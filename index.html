@@ -75,7 +75,7 @@ a { color: inherit; }
 html[data-theme="dark"] :focus-visible { outline-color: var(--naranja); }
 :focus-visible { outline: 3px solid var(--lila); outline-offset: 3px; border-radius: 6px; }
 .dark :focus-visible { outline-color: var(--naranja); }
-.wrap { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+.wrap { max-width: 1180px; margin: 0 auto; padding: 0 24px; }
 .dark { background: var(--grafito); color: var(--blanco); --logo-ink: #ffffff; }
 .logo-svg { display: block; height: 34px; width: calc(34px * 5.62); }
 
@@ -85,8 +85,8 @@ html[data-theme="dark"] :focus-visible { outline-color: var(--naranja); }
 .links { display: flex; gap: 26px; margin-left: auto; margin-right: -6px; font-weight: 500; font-size: .95rem; }
 .links a { text-decoration: none; color: var(--muted-d); padding: 6px 2px; }
 .links a:hover { color: var(--blanco); }
-.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 13px 24px; border-radius: 12px; font-weight: 700; text-decoration: none; border: 2px solid transparent; font-family: var(--font); font-size: 1rem; line-height: 1.2; cursor: pointer; transition: transform .15s, box-shadow .15s, border-color .15s; }
-.btn:hover { transform: translateY(-2px); box-shadow: 0 10px 24px rgba(0, 0, 0, .25); }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 13px 24px; border-radius: 10px; font-weight: 600; text-decoration: none; border: 1.5px solid transparent; font-family: var(--font); font-size: .98rem; line-height: 1.2; cursor: pointer; transition: transform .15s, box-shadow .15s, border-color .15s, background-color .15s; }
+.btn:hover { transform: translateY(-1px); box-shadow: 0 8px 20px rgba(0, 0, 0, .22); }
 .btn-acento { background: var(--naranja); color: var(--grafito); }
 .btn-outline-d { border-color: rgba(255, 255, 255, .38); color: var(--blanco); }
 .btn-outline-d:hover { border-color: var(--blanco); }
@@ -112,27 +112,39 @@ html[data-theme="dark"] :focus-visible { outline-color: var(--naranja); }
 .net canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
 
 /* Secciones */
-section.s { padding: 84px 0; }
+section.s { padding: 100px 0; }
 .bg-gris { background: var(--bg-alt); }
-.s-head { max-width: 40em; margin-bottom: 42px; }
-.kicker { font-size: .8rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--kicker); margin-bottom: 12px; }
-.s-head h2 { font-size: clamp(1.8rem, 3.8vw, 2.5rem); font-weight: 800; }
-.s-head p { color: var(--muted); margin-top: 14px; font-size: 1.08rem; }
+.s-head { max-width: 42em; margin-bottom: 52px; }
+.kicker { display: inline-flex; align-items: center; gap: 12px; font-size: .78rem; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: var(--kicker); margin-bottom: 14px; }
+.kicker::before { content: ""; width: 26px; height: 2px; background: var(--grad); border-radius: 2px; }
+.s-head h2 { font-size: clamp(1.8rem, 3.6vw, 2.45rem); font-weight: 700; letter-spacing: -.028em; }
+.s-head p { color: var(--muted); margin-top: 16px; font-size: 1.07rem; max-width: 38em; }
 .grid { display: grid; gap: 18px; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
 .grid.two { grid-template-columns: repeat(auto-fit, minmax(440px, 1fr)); }
 @media (max-width: 520px) { .grid.two { grid-template-columns: minmax(0,1fr); } }
-.card { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 28px; transition: transform .2s, box-shadow .2s, border-color .2s; }
-.card:hover { transform: translateY(-4px); box-shadow: 0 14px 32px rgba(15, 23, 42, .08); border-color: var(--line-h); }
-.ico { width: 48px; height: 48px; border-radius: 13px; display: grid; place-items: center; margin-bottom: 20px; color: var(--grafito); }
-.ico.c1 { background: var(--verde); } .ico.c2 { background: var(--lila); color: var(--blanco); } .ico.c3 { background: var(--naranja); }
-.ico svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
-.card h3 { font-size: 1.15rem; font-weight: 700; margin-bottom: 8px; }
+.card { position: relative; overflow: hidden; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 30px; transition: transform .2s, box-shadow .2s, border-color .2s; }
+.card::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 2px; background: var(--grad); opacity: 0; transition: opacity .2s; }
+.card:hover { transform: translateY(-2px); box-shadow: 0 16px 36px rgba(15, 23, 42, .09); border-color: var(--line-h); }
+.card:hover::before { opacity: 1; }
+.ico { width: 46px; height: 46px; border-radius: 11px; display: grid; place-items: center; margin-bottom: 22px; border: 1px solid transparent; }
+.ico.c1 { background: rgba(16, 185, 129, .12); color: #0a8a63; border-color: rgba(16, 185, 129, .25); }
+.ico.c2 { background: rgba(147, 51, 234, .10); color: #7e22ce; border-color: rgba(147, 51, 234, .22); }
+.ico.c3 { background: rgba(249, 115, 22, .12); color: #c2570c; border-color: rgba(249, 115, 22, .28); }
+html[data-theme="dark"] .ico.c1 { color: #34d399; background: rgba(16, 185, 129, .16); } html[data-theme="dark"] .ico.c2 { color: #c084fc; background: rgba(147, 51, 234, .20); } html[data-theme="dark"] .ico.c3 { color: #fb923c; background: rgba(249, 115, 22, .18); }
+.ico svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.card h3 { font-size: 1.1rem; font-weight: 700; margin-bottom: 8px; letter-spacing: -.01em; }
 .card p { color: var(--muted); font-size: .98rem; }
+.card-cta { background: linear-gradient(150deg, #0f172a 0%, #18223d 100%); border-color: rgba(255, 255, 255, .08); color: var(--blanco); display: flex; flex-direction: column; justify-content: center; align-items: flex-start; gap: 4px; }
+.card-cta::before { opacity: 1; }
+.card-cta h3 { font-size: 1.25rem; }
+.card-cta p { color: var(--muted-d); margin-bottom: 20px; }
+.card-cta .btn { padding: 11px 20px; }
 .tools { margin-top: 34px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
 .tools b { font-size: .85rem; font-weight: 700; margin-right: 6px; }
 .tools span { font-size: .85rem; font-weight: 600; padding: 5px 13px; border: 1px solid var(--line); border-radius: 99px; background: var(--surface); color: var(--muted); }
-.tag { display: inline-block; font-size: .72rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; padding: 4px 11px; border-radius: 99px; margin-bottom: 14px; color: var(--grafito); }
-.tag.demo { background: #d1fae5; } .tag.prod { background: #f3e8ff; } .tag.soon { background: #ffedd5; }
+.tag { display: inline-block; font-size: .68rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; padding: 4px 10px; border-radius: 6px; margin: 0 6px 16px 0; border: 1px solid transparent; }
+.tag.demo { background: rgba(16, 185, 129, .12); color: #0a7a58; border-color: rgba(16, 185, 129, .28); } .tag.prod { background: rgba(147, 51, 234, .10); color: #7e22ce; border-color: rgba(147, 51, 234, .24); } .tag.soon { background: rgba(249, 115, 22, .12); color: #b45309; border-color: rgba(249, 115, 22, .3); }
+html[data-theme="dark"] .tag.demo { color: #34d399; } html[data-theme="dark"] .tag.prod { color: #c084fc; } html[data-theme="dark"] .tag.soon { color: #fb923c; }
 .more { margin-top: 26px; font-weight: 600; }
 .more a { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; text-decoration-color: var(--naranja); }
 
@@ -147,11 +159,11 @@ section.s { padding: 84px 0; }
 .emblem p { color: var(--blanco); margin: 0; font-weight: 600; font-size: 1.05rem; }
 .emblem p em { font-style: normal; color: var(--muted-d); font-weight: 500; display: block; margin-top: 4px; }
 .steps { display: grid; gap: 22px; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); margin-top: 64px; counter-reset: paso; }
-.steps-h { margin-top: 64px; font-size: 1.3rem; font-weight: 800; }
+.steps-h { margin-top: 72px; font-size: 1.25rem; font-weight: 700; letter-spacing: -.01em; }
 .steps { margin-top: 20px; }
-.step { padding-top: 18px; border-top: 3px solid var(--line-h); }
-.step:nth-child(1):hover { border-top-color: var(--verde); } .step:nth-child(2):hover { border-top-color: var(--lila); } .step:nth-child(3):hover { border-top-color: var(--naranja); } .step:nth-child(4):hover { border-top-color: var(--verde); }
-.step::before { counter-increment: paso; content: "0" counter(paso); font-weight: 800; font-size: 1.4rem; color: var(--text); display: block; margin-bottom: 6px; }
+.step { padding-top: 20px; border-top: 1px solid var(--line-h); position: relative; }
+.step::after { content: ""; position: absolute; left: 0; top: -1px; width: 44px; height: 3px; background: var(--grad); border-radius: 2px; }
+.step::before { counter-increment: paso; content: "0" counter(paso); font-weight: 700; font-size: .85rem; letter-spacing: .12em; color: var(--kicker); display: block; margin-bottom: 10px; }
 .step h3 { font-size: 1.08rem; margin-bottom: 6px; }
 .step p { color: var(--muted); font-size: .97rem; }
 
@@ -162,8 +174,12 @@ section.s { padding: 84px 0; }
 .contact h2 { font-size: clamp(2rem, 4.6vw, 3rem); font-weight: 800; max-width: 16em; }
 .contact .lead { margin-top: 16px; color: var(--muted-d); max-width: 36em; font-size: 1.1rem; }
 .contact .cta { margin-top: 30px; }
-.foot { margin-top: 84px; padding-top: 28px; border-top: 1px solid var(--line-d); display: flex; flex-wrap: wrap; gap: 16px 28px; align-items: center; justify-content: space-between; color: var(--muted-d); font-size: .9rem; }
-.foot a { color: var(--muted-d); }
+.foot { margin-top: 84px; padding-top: 36px; border-top: 1px solid var(--line-d); display: grid; grid-template-columns: 1.4fr 1fr 1.2fr; gap: 32px; color: var(--muted-d); font-size: .93rem; }
+.foot h4 { margin: 0 0 12px; font-size: .74rem; letter-spacing: .16em; text-transform: uppercase; color: var(--blanco); font-weight: 700; }
+.foot ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.foot p { margin: 14px 0 0; max-width: 24em; }
+.legal { margin-top: 36px; padding-top: 20px; border-top: 1px solid var(--line-d); display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: space-between; color: var(--muted-d); font-size: .85rem; }
+.foot a { color: var(--muted-d); text-decoration: none; }
 .foot a:hover { color: var(--blanco); }
 .foot .logo-svg { height: 30px; width: calc(30px * 5.62); }
 
@@ -186,7 +202,7 @@ html[data-theme="dark"] .bg-art .tgrid { background-image: linear-gradient(rgba(
 @keyframes floaty { from { transform: translateY(0) rotate(0deg); } to { transform: translateY(-22px) rotate(3deg); } }
 @keyframes drift { from { transform: translate(0, 0) scale(1); } to { transform: translate(40px, -30px) scale(1.08); } }
 html[data-theme="dark"] .card { backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
-html[data-theme="dark"] .tag { color: var(--grafito); }
+
 
 @media (max-width: 860px) {
   .hero-in, .about { grid-template-columns: minmax(0, 1fr); }
@@ -195,8 +211,9 @@ html[data-theme="dark"] .tag { color: var(--grafito); }
   .links { display: none; }
   .theme-toggle { margin-left: auto; }
   .nav .btn { margin-left: 0; }
-      section.s { padding: 60px 0; }
+      section.s { padding: 64px 0; }
   .contact { padding-top: 64px; }
+  .foot { grid-template-columns: minmax(0, 1fr); gap: 28px; }
 }
 @media (max-width: 420px) { .logo-svg { height: 28px; width: calc(28px * 5.62); } }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .btn, .card, .theme-toggle { transition: none; } .bg-art *, </style>
@@ -255,6 +272,7 @@ html[data-theme="dark"] .tag { color: var(--grafito); }
         <article class="card"><div class="ico c3"><svg viewBox="0 0 24 24"><path d="M4 7h11M4 7l3-3M4 7l3 3M20 17H9M20 17l-3-3M20 17l-3 3"/></svg></div><h3>Automatización de procesos</h3><p>Eliminamos tareas repetitivas con flujos automáticos, con n8n y código propio, que reducen errores y ahorran tiempo.</p></article>
         <article class="card"><div class="ico c1"><svg viewBox="0 0 24 24"><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="m8.2 10.8 7.6-3.6M8.2 13.2l7.6 3.6"/></svg></div><h3>Integración de sistemas</h3><p>Conectamos APIs y sistemas existentes para que la información circule sin cargas manuales.</p></article>
         <article class="card"><div class="ico c3"><svg viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="3"/><path d="M9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3M10 10h4v4h-4z"/></svg></div><h3>Soluciones con inteligencia artificial</h3><p>Asistentes de consulta, clasificación de documentos y análisis con modelos de lenguaje, usando tu información con criterio.</p></article>
+        <article class="card card-cta"><h3>¿Tenés otro desafío?</h3><p>Contanos qué necesitás y buscamos la mejor forma de resolverlo.</p><a class="btn btn-acento" href="#contacto">Hablemos</a></article>
       </div>
       <div class="tools"><b>Trabajamos con</b><span>Python</span><span>SQL</span><span>n8n</span><span>Metabase</span><span>Docker</span><span>APIs</span><span>Active Directory</span></div>
     </div>
@@ -305,10 +323,20 @@ html[data-theme="dark"] .tag { color: var(--grafito); }
     <p class="lead">Escribinos y coordinamos una charla sin compromiso para ver cómo podemos ayudarte.</p>
     <div class="cta" id="contact-btns"></div>
     <div class="foot">
-      <a href="#inicio" aria-label="Aditron, volver al inicio"><svg class="logo-svg" viewBox="0 0 4136 736" aria-hidden="true"><use href="#logo-h"/></svg></a>
-      <span>Ideas that move forward. · Chaco, Argentina</span>
-      <span>© <span id="yr">2026</span> Aditron · <a href="https://www.instagram.com/aditron.tech" rel="noopener" target="_blank">@aditron.tech</a></span>
+      <div>
+        <a href="#inicio" aria-label="Aditron, volver al inicio"><svg class="logo-svg" viewBox="0 0 4136 736" aria-hidden="true"><use href="#logo-h"/></svg></a>
+        <p>Software · Technology · Innovation. Soluciones digitales para organizaciones que quieren avanzar.</p>
+      </div>
+      <div>
+        <h4>Navegación</h4>
+        <ul><li><a href="#servicios">Servicios</a></li><li><a href="#soluciones">Soluciones</a></li><li><a href="#nosotros">Nosotros</a></li></ul>
+      </div>
+      <div>
+        <h4>Contacto</h4>
+        <ul id="foot-contact"><li>Chaco, Argentina</li></ul>
+      </div>
     </div>
+    <div class="legal"><span>© <span id="yr">2026</span> Aditron. Todos los derechos reservados.</span><span>Ideas that move forward.</span></div>
   </div>
 </footer>
 
@@ -335,6 +363,11 @@ const CONTACT = {
   if (CONTACT.whatsapp) add("https://wa.me/" + CONTACT.whatsapp + "?text=" + encodeURIComponent("Hola Aditron, quiero consultar por un proyecto."), "Escribir por WhatsApp", true);
   if (CONTACT.email) add("mailto:" + CONTACT.email, "Enviar un email", false);
   if (CONTACT.instagram) add("https://www.instagram.com/" + CONTACT.instagram, "Escribir por Instagram", true);
+  var fc = document.getElementById("foot-contact");
+  function li(href, text, ext) { var l = document.createElement("li"), a = document.createElement("a"); a.href = href; a.textContent = text; if (ext) { a.target = "_blank"; a.rel = "noopener"; } l.appendChild(a); fc.appendChild(l); }
+  if (CONTACT.email) li("mailto:" + CONTACT.email, CONTACT.email, false);
+  if (CONTACT.whatsapp) li("https://wa.me/" + CONTACT.whatsapp, "WhatsApp", true);
+  if (CONTACT.instagram) li("https://www.instagram.com/" + CONTACT.instagram, "@" + CONTACT.instagram, true);
   document.getElementById("yr").textContent = new Date().getFullYear();
 })();
 
