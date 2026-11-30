@@ -2,11 +2,12 @@ const crypto = require("crypto");
 const { PRODUCTO, siteUrl, faltan, precio, firmar, mp, enviarEmail, responder, esc } = require("./_lib");
 const DIAS_VALIDEZ = 7;
 
-function idDePago(req) {
+// Mercado Pago avisa con type=order (API de Orders) y data.id = id de la orden.
+function idDeOrden(req) {
   const q = req.query || {};
   const b = req.body && typeof req.body === "object" ? req.body : {};
-  const tipo = q.type || q.topic || b.type || b.topic;
-  if (tipo !== "payment") return null;
+  const tipo = String(q.type || q.topic || b.type || b.topic || "");
+  if (tipo !== "order" && tipo !== "orders_v2") return null;
   const id = (q["data.id"] || q.id || (b.data && b.data.id) || b.id);
   return id ? String(id) : null;
 }
@@ -41,23 +42,31 @@ function armarEmail(nombre, enlace) {
 }
 
 module.exports = async (req, res) => {
-  const id = idDePago(req);
+  const id = idDeOrden(req);
   if (!id) return responder(res, 200, { ok: true, ignorado: true });
   try {
     faltan(["MP_ACCESS_TOKEN", "SIGNING_SECRET", "RESEND_API_KEY", "ARCHIVO_URL"]);
     if (!firmaValida(req, id)) return responder(res, 401, { error: "Firma inválida." });
     // La notificación solo avisa; el estado real se consulta a Mercado Pago.
-    const pago = await mp("/v1/payments/" + encodeURIComponent(id));
-    const meta = pago.metadata || {};
-    if (pago.status !== "approved" || meta.producto !== PRODUCTO.id) return responder(res, 200, { ok: true, estado: pago.status });
-    if (Number(pago.transaction_amount) < precio()) { console.error("Monto menor al precio. Pago", id); return responder(res, 200, { ok: true, monto: "menor" }); }
-    const email = String(meta.email || (pago.payer && pago.payer.email) || "").toLowerCase();
-    if (!email) throw new Error("El pago " + id + " no trae email.");
-    const nombre = meta.nombre || "";
+    const orden = await mp("/v1/orders/" + encodeURIComponent(id));
+    const pagada = orden.status === "processed" && orden.status_detail === "accredited";
+    if (!pagada || !String(orden.external_reference || "").startsWith(PRODUCTO.id + ":")) return responder(res, 200, { ok: true, estado: orden.status, detalle: orden.status_detail });
+    if (Number(orden.total_paid_amount) < precio()) { console.error("Monto pagado menor al precio. Orden", id); return responder(res, 200, { ok: true, monto: "menor" }); }
+    const pagador = orden.payer || {};
+    const pago0 = (orden.transactions && orden.transactions.payments && orden.transactions.payments[0]) || {};
+    const email = String(pagador.email || (pago0.payer && pago0.payer.email) || "").toLowerCase();
+    const nombre = pagador.first_name || "";
+    const copia = process.env.VENTAS_EMAIL || "aditron.tech@gmail.com";
+    if (!email) {
+      // Cobrada pero sin email del comprador: avisamos a Aditron para entregar a mano.
+      console.error("VENTA SIN EMAIL. Orden", id);
+      await enviarEmail({ para: copia, asunto: "Venta sin email: orden " + id, html: "<p>Se cobró la orden <b>" + esc(id) + "</b> pero Mercado Pago no informó el email del comprador. Buscala en tu panel de Mercado Pago y mandale el curso a mano.</p>", texto: "Se cobró la orden " + id + " pero no vino el email. Buscala en Mercado Pago y mandale el curso a mano.", clave: "sinmail-" + id });
+      return responder(res, 200, { ok: true, aviso: "sin-email" });
+    }
     const enlace = siteUrl() + "/api/descargar?t=" + encodeURIComponent(firmar({ pid: id, exp: Date.now() + DIAS_VALIDEZ * 864e5 }));
     const m = armarEmail(nombre, enlace);
-    await enviarEmail({ para: email, copia: process.env.VENTAS_EMAIL || "aditron.tech@gmail.com", asunto: "Tu curso Academia Python ya está listo para descargar", html: m.html, texto: m.texto, clave: "pago-" + id });
-    console.log("VENTA", JSON.stringify({ pago: id, email, nombre, monto: pago.transaction_amount, medio: pago.payment_method_id }));
+    await enviarEmail({ para: email, copia, asunto: "Tu curso Academia Python ya está listo para descargar", html: m.html, texto: m.texto, clave: "pago-" + id });
+    console.log("VENTA", JSON.stringify({ orden: id, email, nombre, monto: orden.total_paid_amount }));
     responder(res, 200, { ok: true, entregado: true });
   } catch (e) {
     console.error("webhook-mp:", e.message, e.body ? JSON.stringify(e.body) : "");
