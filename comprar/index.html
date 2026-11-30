@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Comprar Academia Python | Aditron</title>
+<meta name="description" content="Comprá el curso completo de Python para datos y automatización: 10 módulos con videos y proyecto final.">
+<meta name="theme-color" content="#0F172A">
+<link rel="canonical" href="https://aditron.com.ar/comprar/">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<script>(function(){var t;try{t=localStorage.getItem("aditron-theme")}catch(e){}if(!t&&window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches)t="dark";document.documentElement.setAttribute("data-theme",t==="dark"?"dark":"light")})();</script>
+<link rel="stylesheet" href="../assets/legal.css">
+<style>
+label{display:block;font-weight:600;margin:14px 0 4px}
+input[type=text],input[type=email]{width:100%;font:inherit;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--text)}
+.chk{display:flex;gap:10px;align-items:flex-start;font-weight:400;margin:16px 0} .chk input{margin-top:6px}
+button.btn{border:0;cursor:pointer;font:inherit;font-weight:700;width:100%;font-size:1.05rem} button.btn[disabled]{opacity:.6;cursor:wait}
+.err{color:#b91c1c;font-weight:600;min-height:1.4em;margin:10px 0 0} .precio{font-size:2rem;font-weight:800;margin:4px 0}
+code{background:var(--alt);padding:2px 7px;border-radius:6px}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap"><a href="../" aria-label="Aditron, volver al inicio"><img src="../assets/logo-horizontal-claro.svg" alt="Aditron"></a><a class="back" href="../">← Volver al sitio</a></div></header>
+<main><div class="wrap">
+<h1>Academia Python: curso completo</h1>
+<p class="upd">Aplicación para Windows · funciona sin internet</p>
+<div class="box">
+<p style="margin:0 0 6px"><strong>Incluye</strong></p>
+<ul style="margin:0;padding-left:20px"><li>10 módulos con video de cada lección</li><li>Más de 80 ejercicios con autoevaluación</li><li>Proyecto final para tu portfolio en GitHub</li></ul>
+<p class="precio" id="precio">&nbsp;</p>
+</div>
+
+<form id="f" novalidate>
+<label for="nombre">Nombre y apellido</label><input type="text" id="nombre" autocomplete="name" required>
+<label for="email">Email (te enviamos el curso acá)</label><input type="email" id="email" autocomplete="email" required>
+<label class="chk"><input type="checkbox" id="acepto"><span>Leí y acepto los <a href="../terminos/" target="_blank" rel="noopener">términos y condiciones</a>.</span></label>
+<button class="btn" id="pagar" type="submit">Pagar con Mercado Pago</button>
+<p class="err" id="err" role="alert"></p>
+</form>
+<p style="font-size:.95rem;color:var(--muted)">Pagás de forma segura en Mercado Pago, con tarjeta o dinero en cuenta. Apenas se aprueba el pago te llega un email con el enlace de descarga. Tenés 10 días para arrepentirte: <a href="../arrepentimiento/">botón de arrepentimiento</a>.</p>
+
+<h2>¿Preferís pagar por transferencia?</h2>
+<p>Transferí a uno de estos alias y mandanos el comprobante a <a href="mailto:aditron.tech@gmail.com?subject=Comprobante%20Academia%20Python">aditron.tech@gmail.com</a>. Te enviamos el curso por email.</p>
+<p>Mercado Pago: <code>aditron.tech.mp</code> · Lemon: <code>aditron.tech.lemon</code></p>
+<script>
+(function(){
+  var $=function(i){return document.getElementById(i)};
+  fetch("/api/producto").then(function(r){return r.json()}).then(function(d){
+    if(d&&d.precio){$("precio").textContent="$"+Number(d.precio).toLocaleString("es-AR")}else{$("precio").textContent="Consultá el precio por email"}
+  }).catch(function(){$("precio").textContent="Consultá el precio por email"});
+  $("f").addEventListener("submit",function(e){
+    e.preventDefault(); $("err").textContent="";
+    var b=$("pagar"); b.disabled=true; b.textContent="Abriendo Mercado Pago…";
+    fetch("/api/crear-pago",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({nombre:$("nombre").value,email:$("email").value,acepto:$("acepto").checked})})
+      .then(function(r){return r.json().then(function(j){return{ok:r.ok,j:j}})})
+      .then(function(x){ if(x.ok&&x.j.url){location.href=x.j.url}else{throw new Error(x.j.error||"No pudimos iniciar el pago.")} })
+      .catch(function(er){$("err").textContent=er.message;b.disabled=false;b.textContent="Pagar con Mercado Pago"});
+  });
+})();
+</script>
+</div></main>
+<footer><div class="wrap"><a href="../terminos/">Términos y condiciones</a><a href="../arrepentimiento/">Botón de arrepentimiento</a><a href="mailto:aditron.tech@gmail.com">aditron.tech@gmail.com</a><p>© 2026 Aditron · Chaco, Argentina</p></div></footer>

@@ -13,4 +13,8 @@
     <loc>https://aditron.com.ar/arrepentimiento/</loc>
     <priority>0.3</priority>
   </url>
+  <url>
+    <loc>https://aditron.com.ar/comprar/</loc>
+    <priority>0.5</priority>
+  </url>
 </urlset>

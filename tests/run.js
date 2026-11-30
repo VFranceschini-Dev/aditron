@@ -1,0 +1,33 @@
+// Pruebas con Mercado Pago y Resend simulados. Uso: node tests/run.js
+process.env.SIGNING_SECRET = "secreto-de-prueba"; process.env.MP_ACCESS_TOKEN = "TEST-x"; process.env.RESEND_API_KEY = "re_x";
+process.env.ARCHIVO_URL = "https://ejemplo.test/archivo.zip"; process.env.PRECIO_ARS = "34900";
+const assert = require("assert");
+const enviados = []; let estadoPago = "approved", monto = 34900;
+global.fetch = async (url, o) => {
+  const ok = (j, s) => ({ ok: (s || 200) < 400, status: s || 200, text: async () => JSON.stringify(j) });
+  if (url.includes("/checkout/preferences")) { const b = JSON.parse(o.body); assert(b.items[0].unit_price === 34900); assert(b.notification_url.endsWith("/api/webhook-mp")); return ok({ init_point: "https://mp.test/pagar/1" }); }
+  if (url.includes("/v1/payments/")) return ok({ status: estadoPago, transaction_amount: monto, payment_method_id: "visa", metadata: { producto: "academia-python", email: "ana@ejemplo.com", nombre: "Ana" }, payer: { email: "otro@x.com" } });
+  if (url.includes("api.resend.com")) { enviados.push({ h: o.headers, b: JSON.parse(o.body) }); return ok({ id: "e1" }); }
+  throw new Error("URL inesperada " + url);
+};
+const mk = (extra) => { const r = Object.assign({ method: "GET", query: {}, headers: {}, body: undefined }, extra); const res = { headers: {}, setHeader(k, v) { this.headers[k] = v; }, end(t) { this.body = t; } }; return { req: r, res }; };
+const run = async (h, extra) => { const x = mk(extra); await require(h)(x.req, x.res); return x.res; };
+(async () => {
+  let r = await run("../api/producto"); assert.equal(r.statusCode, 200); assert.equal(JSON.parse(r.body).precio, 34900);
+  r = await run("../api/crear-pago", { method: "POST", body: { nombre: "Ana", email: "mal", acepto: true } }); assert.equal(r.statusCode, 400);
+  r = await run("../api/crear-pago", { method: "POST", body: { nombre: "Ana", email: "ana@ejemplo.com", acepto: false } }); assert.equal(r.statusCode, 400);
+  r = await run("../api/crear-pago", { method: "POST", body: { nombre: "Ana", email: "ana@ejemplo.com", acepto: true } }); assert.equal(r.statusCode, 200); assert.equal(JSON.parse(r.body).url, "https://mp.test/pagar/1");
+  r = await run("../api/webhook-mp", { method: "POST", query: { type: "payment", "data.id": "123" } }); assert.equal(r.statusCode, 200); assert.equal(enviados.length, 1);
+  assert.equal(enviados[0].b.to[0], "ana@ejemplo.com"); assert.equal(enviados[0].h["Idempotency-Key"], "pago-123");
+  const link = enviados[0].b.text.match(/https:\/\/aditron\.com\.ar\/api\/descargar\?t=\S+/)[0]; const t = decodeURIComponent(link.split("t=")[1]);
+  r = await run("../api/descargar", { query: { t } }); assert.equal(r.statusCode, 302); assert.equal(r.headers.Location, process.env.ARCHIVO_URL);
+  r = await run("../api/descargar", { query: { t: t.slice(0, -2) + "xx" } }); assert.equal(r.statusCode, 410);
+  r = await run("../api/descargar", { query: {} }); assert.equal(r.statusCode, 410);
+  const { firmar } = require("../api/_lib"); r = await run("../api/descargar", { query: { t: firmar({ pid: "1", exp: Date.now() - 1000 }) } }); assert.equal(r.statusCode, 410);
+  estadoPago = "pending"; enviados.length = 0; r = await run("../api/webhook-mp", { method: "POST", query: { type: "payment", "data.id": "124" } }); assert.equal(enviados.length, 0);
+  estadoPago = "approved"; monto = 100; r = await run("../api/webhook-mp", { method: "POST", query: { type: "payment", "data.id": "125" } }); assert.equal(enviados.length, 0);
+  r = await run("../api/webhook-mp", { method: "POST", query: { type: "merchant_order", id: "9" } }); assert.equal(r.statusCode, 200);
+  process.env.MP_WEBHOOK_SECRET = "s"; monto = 34900; r = await run("../api/webhook-mp", { method: "POST", query: { type: "payment", "data.id": "126" }, headers: {} }); assert.equal(r.statusCode, 401);
+  delete process.env.MP_WEBHOOK_SECRET; delete process.env.PRECIO_ARS; r = await run("../api/producto"); assert.equal(r.statusCode, 503);
+  console.log("OK: todas las pruebas pasaron");
+})().catch(e => { console.error("FALLÓ", e); process.exit(1); });
