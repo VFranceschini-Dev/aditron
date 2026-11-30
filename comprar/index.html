@@ -15,7 +15,7 @@ label{display:block;font-weight:600;margin:14px 0 4px}
 input[type=text],input[type=email]{width:100%;font:inherit;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--text)}
 .chk{display:flex;gap:10px;align-items:flex-start;font-weight:400;margin:16px 0} .chk input{margin-top:6px}
 button.btn{border:0;cursor:pointer;font:inherit;font-weight:700;width:100%;font-size:1.05rem} button.btn[disabled]{opacity:.6;cursor:wait}
-.err{color:#b91c1c;font-weight:600;min-height:1.4em;margin:10px 0 0} .precio{font-size:2rem;font-weight:800;margin:4px 0}
+.err{color:#b91c1c;font-weight:600;min-height:1.4em;margin:10px 0 0} .precio{font-size:2rem;font-weight:800;margin:4px 0} .precio s{font-size:1.1rem;font-weight:500;color:#64748b;margin-right:10px} .lanz[hidden]{display:none} .lanz{display:inline-block;background:#fff1e0;color:#b45309;border:1px solid #fdba74;border-radius:999px;font-size:.78rem;font-weight:700;padding:3px 10px;margin:0 0 6px}
 code{background:var(--alt);padding:2px 7px;border-radius:6px}
 </style>
 </head>
@@ -27,6 +27,7 @@ code{background:var(--alt);padding:2px 7px;border-radius:6px}
 <div class="box">
 <p style="margin:0 0 6px"><strong>Incluye</strong></p>
 <ul style="margin:0;padding-left:20px"><li>10 módulos con video de cada lección</li><li>Más de 80 ejercicios con autoevaluación</li><li>Proyecto final para tu portfolio en GitHub</li></ul>
+<p class="lanz" id="lanz" hidden>Precio de lanzamiento</p>
 <p class="precio" id="precio">&nbsp;</p>
 </div>
 
@@ -46,7 +47,7 @@ code{background:var(--alt);padding:2px 7px;border-radius:6px}
 (function(){
   var $=function(i){return document.getElementById(i)};
   fetch("/api/producto").then(function(r){return r.json()}).then(function(d){
-    if(d&&d.precio){$("precio").textContent="$"+Number(d.precio).toLocaleString("es-AR")}else{$("precio").textContent="Consultá el precio por email"}
+    if(d&&d.precio){var fm=function(n){return "$"+Number(n).toLocaleString("es-AR")};$("precio").textContent=fm(d.precio);if(d.regular){var t=document.createElement("s");t.textContent=fm(d.regular);$("precio").insertBefore(t,$("precio").firstChild);$("lanz").hidden=false}}else{$("precio").textContent="Consultá el precio por email"}
   }).catch(function(){$("precio").textContent="Consultá el precio por email"});
   $("f").addEventListener("submit",function(e){
     e.preventDefault(); $("err").textContent="";

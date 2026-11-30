@@ -3,6 +3,9 @@ const crypto = require("crypto");
 
 const PRODUCTO = { id: "academia-python", nombre: "Academia Python (curso completo)" };
 
+// Precio regular de lista (solo informativo, se muestra tachado). El precio que se cobra es PRECIO_ARS.
+function precioRegular() { const n = Number(process.env.PRECIO_REGULAR_ARS) || 28900; return n; }
+
 function siteUrl() { return (process.env.SITE_URL || "https://aditron.com.ar").replace(/\/$/, ""); }
 
 function faltan(claves) {
@@ -69,4 +72,4 @@ function responder(res, codigo, obj) {
 }
 function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c])); }
 
-module.exports = { PRODUCTO, siteUrl, faltan, precio, firmar, verificar, mp, enviarEmail, responder, esc };
+module.exports = { precioRegular, PRODUCTO, siteUrl, faltan, precio, firmar, verificar, mp, enviarEmail, responder, esc };
