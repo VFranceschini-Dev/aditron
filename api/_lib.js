@@ -4,7 +4,7 @@ const crypto = require("crypto");
 const PRODUCTO = { id: "academia-python", nombre: "Academia Python (curso completo)" };
 
 // Precio regular de lista (solo informativo, se muestra tachado). El precio que se cobra es PRECIO_ARS.
-function precioRegular() { const n = Number(process.env.PRECIO_REGULAR_ARS) || 39900; return n; }
+function precioRegular() { const n = Number(process.env.PRECIO_REGULAR_ARS) || 99900; return n; }
 
 function siteUrl() { return (process.env.SITE_URL || "https://aditron.com.ar").replace(/\/$/, ""); }
 
