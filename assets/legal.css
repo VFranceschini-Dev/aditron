@@ -1,0 +1,22 @@
+@font-face { font-family: "Plus Jakarta Sans"; src: url("fonts/plus-jakarta-sans-latin-wght-normal.woff2") format("woff2"); font-weight: 200 800; font-style: normal; font-display: swap; }
+:root { --bg:#fff; --text:#0f172a; --muted:#55657a; --line:#dde5ee; --alt:#f1f5f9; --acc:#9333ea; --grad:linear-gradient(90deg,#10b981 0%,#9333ea 55%,#f97316 100%); }
+html[data-theme="dark"] { --bg:#0a1020; --text:#e8edf5; --muted:#a8b5c8; --line:rgba(255,255,255,.14); --alt:rgba(24,35,62,.82); --acc:#c084fc; }
+* { box-sizing: border-box; }
+body { margin:0; background:var(--bg); color:var(--text); font-family:"Plus Jakarta Sans",Arial,system-ui,sans-serif; font-size:17px; line-height:1.7; -webkit-font-smoothing:antialiased; }
+.top { background:#0f172a; border-bottom:4px solid transparent; border-image:var(--grad) 1; padding:18px 0; }
+.wrap { width:min(820px,92vw); margin:0 auto; }
+.top .wrap { display:flex; justify-content:space-between; align-items:center; gap:16px; }
+.top img { height:30px; display:block; }
+.top a.back { color:#a8b5c8; text-decoration:none; font-weight:600; font-size:.95rem; }
+.top a.back:hover { color:#fff; }
+main { padding:48px 0 72px; }
+h1 { font-size:clamp(2rem,5vw,2.8rem); line-height:1.15; margin:0 0 8px; font-weight:800; letter-spacing:-.02em; }
+.upd { color:var(--muted); font-size:.92rem; margin:0 0 32px; }
+h2 { font-size:1.3rem; margin:36px 0 8px; font-weight:700; }
+p, li { color:var(--text); } li { margin:4px 0; }
+a { color:var(--acc); } :focus-visible { outline:3px solid #f97316; outline-offset:2px; }
+.box { background:var(--alt); border:1px solid var(--line); border-radius:14px; padding:20px 22px; margin:20px 0; }
+.btn { display:inline-block; background:#10b981; color:#fff !important; font-weight:700; text-decoration:none; padding:14px 26px; border-radius:12px; }
+.btn:hover { filter:brightness(.93); }
+footer { border-top:1px solid var(--line); padding:24px 0 40px; color:var(--muted); font-size:.92rem; }
+footer a { color:var(--muted); margin-right:16px; }
