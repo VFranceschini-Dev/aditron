@@ -1,0 +1,1433 @@
+<!doctype html>
+<html lang="es">
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<style>:root{box-sizing:border-box}[hidden]:not([hidden=until-found i]){display:none!important}img{max-width:100%}</style>
+<title>Academia Python</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=JetBrains+Mono:wght@400;600&display=swap">
+<script src="./skulpt.min.js"></script>
+<script src="./skulpt-stdlib.js"></script>
+<script src="sql-wasm.js"></script>
+<style>
+/* Layout: banco de trabajo en tres columnas — índice de lecciones · lección + editor + consola · tutor. Se apila en pantallas angostas. */
+:root{
+  --bg:#eef1f6; --surface:#ffffff; --surface-2:#f6f8fb; --ink:#16213a; --ink-soft:#4f5b75; --line:#d7dde8;
+  --accent:#2f5fd0; --accent-ink:#ffffff; --accent-soft:#e3eafb; --mark:#f2c14e; --mark-soft:#fdf3d6;
+  --ok:#1f8a57; --ok-soft:#ddf3e7; --err:#c2413b; --err-soft:#fbe4e2;
+  --code-bg:#121a2c; --code-ink:#e6ebf5; --code-dim:#7d89a6; --code-line:#26314a;
+  --f-display:"Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --f-body:"Atkinson Hyperlegible", "Segoe UI", system-ui, sans-serif;
+  --f-mono:"JetBrains Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --bg:#0d1322; --surface:#151d31; --surface-2:#1a2440; --ink:#e4e9f4; --ink-soft:#9aa6c2; --line:#2a3552;
+  --accent:#7ea2ff; --accent-ink:#0d1322; --accent-soft:#22305a; --mark:#f2c14e; --mark-soft:#3a3420;
+  --ok:#5fd19a; --ok-soft:#173a2b; --err:#ff8a80; --err-soft:#3d1f22;
+  --code-bg:#0a0f1c; --code-ink:#e6ebf5; --code-dim:#6f7b98; --code-line:#1f2940; color-scheme:dark }}
+:root[data-theme="dark"]{
+  --bg:#0d1322; --surface:#151d31; --surface-2:#1a2440; --ink:#e4e9f4; --ink-soft:#9aa6c2; --line:#2a3552;
+  --accent:#7ea2ff; --accent-ink:#0d1322; --accent-soft:#22305a; --mark:#f2c14e; --mark-soft:#3a3420;
+  --ok:#5fd19a; --ok-soft:#173a2b; --err:#ff8a80; --err-soft:#3d1f22;
+  --code-bg:#0a0f1c; --code-ink:#e6ebf5; --code-dim:#6f7b98; --code-line:#1f2940; color-scheme:dark }
+
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.55}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--surface)}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--mark);outline-offset:2px;border-radius:6px}
+code{font-family:var(--f-mono);font-size:.88em;background:var(--accent-soft);padding:.08em .35em;border-radius:4px}
+
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--surface);border-bottom:1px solid var(--line);
+  padding-block:10px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));
+  display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;font-family:var(--f-display);font-weight:700;font-size:1.25rem;letter-spacing:-.01em}
+.brand .prompt{font-family:var(--f-mono);font-size:.85rem;background:var(--code-bg);color:var(--mark);padding:3px 7px;border-radius:6px}
+.progress{flex:1;min-width:180px;display:flex;align-items:center;gap:10px;font-size:.9rem;color:var(--ink-soft)}
+.bar{flex:1;max-width:260px;height:8px;background:var(--surface-2);border:1px solid var(--line);border-radius:99px;overflow:hidden}
+.bar span{display:block;height:100%;width:0;background:var(--ok);transition:width .4s}
+.chip{font-size:.78rem;letter-spacing:.02em;padding:4px 10px;border-radius:99px;background:var(--surface-2);color:var(--ink-soft);border:1px solid var(--line);white-space:nowrap}
+.chip.cloud{background:var(--ok-soft);color:var(--ok);border-color:transparent}
+
+.app{display:grid;grid-template-columns:230px minmax(0,1fr) 390px;gap:20px;align-items:start;
+  padding-block:20px 40px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));max-width:1600px;margin:0 auto}
+
+/* Índice */
+.nav{position:sticky;top:calc(env(safe-area-inset-top,0px) + 76px)}
+.nav h2{font-family:var(--f-display);font-size:.78rem;text-transform:uppercase;letter-spacing:.1em;color:var(--ink-soft);margin:0 0 8px 4px;font-weight:500;display:flex;justify-content:space-between;gap:8px;padding-right:6px}
+.lvlstat{font-family:var(--f-mono);letter-spacing:0;text-transform:none;font-variant-numeric:tabular-nums}
+#navlist{display:flex;flex-direction:column;gap:20px}
+.lvl.locked .lvlstat{color:var(--mark);background:var(--code-bg);padding:0 6px;border-radius:4px}
+.lvl.locked button{color:var(--ink-soft)}
+.lock{background:var(--surface-2);border:1px dashed var(--line);border-radius:12px;padding:16px 18px;display:flex;flex-direction:column;gap:12px}
+.lock p{margin:0}
+.lockbtns{display:flex;flex-wrap:wrap;gap:8px}
+.certtabs{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 16px}
+.certtab{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:10px;padding:8px 14px;display:flex;flex-direction:column;align-items:flex-start;font-weight:700;font-size:.92rem}
+.certtab small{font-weight:400;color:var(--ink-soft);font-size:.78rem;font-variant-numeric:tabular-nums}
+.certtab.on{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+.missing{margin:0;padding-left:1.2em}
+.linkbtn{border:0;background:none;color:var(--accent);padding:2px 0;text-decoration:underline;text-underline-offset:3px}
+.certform{display:flex;flex-direction:column;gap:6px;max-width:460px;margin-bottom:14px}
+.certform label{font-weight:700;font-size:.92rem}
+.certform input{font:inherit;padding:9px 12px;border:1px solid var(--line);border-radius:9px;background:var(--surface-2);color:var(--ink)}
+.certform input:focus{outline:none;border-color:var(--accent)}
+.certfig{margin:0;border-radius:10px;overflow:hidden;border:1px solid var(--line);box-shadow:0 10px 30px -18px rgba(10,20,50,.45);background:#fbfcfe}
+.certfig img{display:block;width:100%;height:auto;aspect-ratio:1754 / 1240}
+.certactions{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:14px}
+.certmsg{font-size:.88rem;color:var(--ink-soft)}
+.nav ol{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:2px}
+.nav button{width:100%;text-align:left;border:0;background:transparent;color:var(--ink);padding:8px 10px;border-radius:8px;display:grid;grid-template-columns:26px 1fr;gap:6px;align-items:center;font-size:.95rem}
+.nav button:hover{background:var(--surface)}
+.nav button[aria-current="true"]{background:var(--surface);box-shadow:inset 0 0 0 1px var(--line);font-weight:700}
+.num{font-family:var(--f-mono);font-size:.75rem;color:var(--ink-soft);width:24px;height:24px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--line);background:var(--surface)}
+.nav li.done .num{background:var(--ok);color:#fff;border-color:var(--ok)}
+
+/* Lección */
+.main{min-width:0;display:flex;flex-direction:column;gap:18px}
+.lesson{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:22px 26px}
+.eyebrow{font-family:var(--f-mono);font-size:.78rem;color:var(--accent);letter-spacing:.04em}
+.lesson h1{font-family:var(--f-display);font-weight:700;font-size:clamp(1.6rem,2.6vw,2.1rem);line-height:1.15;margin:4px 0 12px;text-wrap:balance;letter-spacing:-.015em}
+.lesson p,.lesson li{max-width:68ch}
+.lesson ul{padding-left:1.2em}
+.tip{background:var(--mark-soft);border-radius:10px;padding:10px 14px;max-width:68ch;font-size:.95rem}
+.tip b{font-family:var(--f-display)}
+.example{margin:14px 0;border-radius:10px;overflow:hidden;background:var(--code-bg);color:var(--code-ink)}
+.example pre{margin:0;padding:14px 16px;font-family:var(--f-mono);font-size:.88rem;line-height:1.6;overflow-x:auto;white-space:pre}
+.example .bar2{display:flex;justify-content:space-between;align-items:center;padding:6px 10px 6px 16px;background:rgba(255,255,255,.04);border-top:1px solid var(--code-line);gap:8px}
+.example .bar2 span{font-family:var(--f-mono);font-size:.72rem;color:var(--code-dim)}
+.example .out{margin:0;padding:10px 16px;font-family:var(--f-mono);font-size:.85rem;color:var(--mark);border-top:1px dashed var(--code-line);white-space:pre-wrap}
+.btn{border:1px solid var(--line);background:var(--surface);color:var(--ink);padding:8px 14px;border-radius:9px;font-weight:700;font-size:.92rem;display:inline-flex;gap:6px;align-items:center}
+.btn:hover{border-color:var(--accent)}
+.btn.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.btn.ok{background:var(--ok);color:#fff;border-color:var(--ok)}
+.btn.small{padding:4px 10px;font-size:.8rem;border-radius:7px}
+.btn.ghost-dark{background:transparent;color:var(--code-ink);border-color:var(--code-line)}
+.btn.ghost-dark:hover{border-color:var(--mark);color:var(--mark)}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+kbd{font-family:var(--f-mono);font-size:.72rem;border:1px solid currentColor;border-radius:4px;padding:0 4px;opacity:.75}
+
+/* Ejercicio + editor */
+.task{background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.task-head{padding:18px 22px;display:flex;flex-direction:column;gap:6px;border-bottom:1px solid var(--line)}
+.task-head h2{font-family:var(--f-display);font-size:1.2rem;margin:0;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.task-head p{margin:0;max-width:72ch}
+.pill{font-family:var(--f-body);font-size:.75rem;font-weight:700;padding:3px 10px;border-radius:99px;background:var(--surface-2);color:var(--ink-soft)}
+.pill.done{background:var(--ok-soft);color:var(--ok)}
+.editor{display:grid;grid-template-columns:auto minmax(0,1fr);background:var(--code-bg);color:var(--code-ink);min-height:260px;position:relative}
+.gutter{font-family:var(--f-mono);font-size:.9rem;line-height:1.6;padding:14px 10px 14px 14px;color:var(--code-dim);text-align:right;user-select:none;border-right:1px solid var(--code-line);overflow:hidden;white-space:pre}
+#code{font-family:var(--f-mono);font-size:.9rem;line-height:1.6;padding:14px 16px;border:0;background:transparent;color:inherit;resize:vertical;min-height:260px;width:100%;tab-size:4;white-space:pre;overflow:auto;caret-color:var(--mark)}
+#code:focus{outline:none}
+.editor:focus-within{box-shadow:inset 0 0 0 2px var(--mark)}
+.toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px 14px;background:var(--code-bg);border-top:1px solid var(--code-line)}
+.toolbar .hint{margin-left:auto;font-size:.78rem;color:var(--code-dim)}
+.console{background:var(--surface-2);border-top:1px solid var(--line);padding:12px 18px 16px;min-height:96px}
+.console h3{margin:0 0 6px;font-size:.75rem;text-transform:uppercase;letter-spacing:.1em;color:var(--ink-soft);font-family:var(--f-display);font-weight:500}
+#out{font-family:var(--f-mono);font-size:.88rem;margin:0;white-space:pre-wrap;word-break:break-word}
+#out .err{color:var(--err)}
+#out .muted{color:var(--ink-soft)}
+.inrow{display:flex;gap:8px;margin-top:6px}
+.inrow input{flex:1;min-width:0;font-family:var(--f-mono);font-size:.88rem;padding:6px 10px;border:1px solid var(--accent);border-radius:7px;background:var(--surface);color:var(--ink)}
+.verdict{margin:0;padding:12px 18px;font-size:.95rem;display:flex;gap:10px;align-items:flex-start;border-top:1px solid var(--line)}
+.verdict.ok{background:var(--ok-soft);color:var(--ok)}
+.verdict.bad{background:var(--err-soft);color:var(--err)}
+.verdict.info{background:var(--mark-soft);color:var(--ink)}
+.verdict b{font-family:var(--f-display)}
+.nextrow{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+
+/* Tutor */
+.tutor{position:sticky;top:calc(env(safe-area-inset-top,0px) + 76px);height:calc(100vh - 100px);min-height:460px;background:var(--surface);border:1px solid var(--line);border-radius:14px;display:flex;flex-direction:column;overflow:hidden}
+.t-head{padding:14px 16px;border-bottom:1px solid var(--line);display:flex;gap:12px;align-items:center}
+.avatar{width:38px;height:38px;border-radius:10px;background:var(--code-bg);color:var(--mark);display:grid;place-items:center;font-family:var(--f-mono);font-weight:600;font-size:.9rem;flex:none}
+.t-head h2{margin:0;font-family:var(--f-display);font-size:1.05rem}
+.t-head p{margin:0;font-size:.82rem;color:var(--ink-soft)}
+.msgs{flex:1;overflow-y:auto;padding:14px 16px;display:flex;flex-direction:column;gap:12px;min-height:0}
+.msg{max-width:94%;padding:10px 13px;border-radius:12px;font-size:.94rem;line-height:1.5;min-width:0}
+.msg p{margin:0 0 .5em}.msg p:last-child{margin-bottom:0}
+.msg ul{margin:.2em 0 .5em;padding-left:1.2em}
+.msg pre{background:var(--code-bg);color:var(--code-ink);padding:10px 12px;border-radius:8px;overflow-x:auto;font-family:var(--f-mono);font-size:.82rem;margin:.4em 0;white-space:pre}
+.msg pre code{background:none;padding:0;color:inherit}
+.msg.bot{background:var(--surface-2);border:1px solid var(--line);align-self:flex-start}
+.msg.me{background:var(--accent);color:var(--accent-ink);align-self:flex-end}
+.msg.me code{background:rgba(255,255,255,.2);color:inherit}
+.msg.thinking{color:var(--ink-soft);font-style:italic}
+.msg.note{background:transparent;border:1px dashed var(--line);color:var(--ink-soft);font-size:.85rem;align-self:stretch;max-width:none}
+.quick{display:flex;flex-wrap:wrap;gap:6px;padding:10px 16px 0}
+.quick button{border:1px solid var(--line);background:var(--surface);color:var(--ink);font-size:.8rem;padding:5px 10px;border-radius:99px}
+.quick button:hover{border-color:var(--accent);color:var(--accent)}
+.ask{display:flex;gap:8px;padding:10px 16px 14px;align-items:flex-end}
+.ask textarea{flex:1;min-width:0;resize:none;font:inherit;font-size:.94rem;padding:9px 12px;border:1px solid var(--line);border-radius:10px;background:var(--surface-2);color:var(--ink);max-height:140px}
+.ask textarea:focus{outline:none;border-color:var(--accent)}
+
+@media (max-width:1180px){
+  .app{grid-template-columns:210px minmax(0,1fr)}
+  .tutor{grid-column:1 / -1;position:static;height:560px}
+}
+@media (max-width:760px){
+  .app{grid-template-columns:minmax(0,1fr);gap:14px;padding-block:14px 30px}
+  .nav{position:static}
+  #navlist{gap:10px}
+  .nav ol{flex-direction:row;overflow-x:auto;gap:6px;padding-bottom:6px}
+  .nav li{flex:none}
+  .nav button{grid-template-columns:24px auto;white-space:nowrap;background:var(--surface);box-shadow:inset 0 0 0 1px var(--line)}
+  .nav button[aria-current="true"]{box-shadow:inset 0 0 0 2px var(--accent)}
+  .lesson{padding:18px}
+  .toolbar .hint{display:none}
+  .tutor{height:520px}
+  .progress .bar{max-width:none}
+}
+@media (prefers-reduced-motion: reduce){ *{transition:none!important;animation:none!important} }
+</style>
+
+<style id="vlf-theme">
+:root,:root:not([data-theme="light"]),:root[data-theme="dark"],:root[data-theme="light"]{
+  color-scheme:dark;
+  --bg:#0b0b0e; --surface:#14141a; --surface-2:#1b1b24; --ink:#ececf1; --ink-soft:#a2a2b3; --line:#2a2a34;
+  --accent:#b47cff; --accent-ink:#0b0b0e; --accent-soft:#2a1d45; --mark:#5ee684; --mark-soft:#10241a;
+  --ok:#5ee684; --ok-soft:#10241a; --err:#ff8a80; --err-soft:#3d1f22;
+  --code-bg:#0a0a0e; --code-ink:#ececf1; --code-dim:#7b7b8e; --code-line:#23232d;
+  --grad:linear-gradient(90deg,#b36bff,#5ee684);
+}
+body{background:radial-gradient(900px 420px at 12% -8%,#2a1650 0%,transparent 60%),radial-gradient(800px 380px at 100% 0%,#0f3a22 0%,transparent 55%),var(--bg);background-attachment:fixed}
+.lesson h1{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+.btn.primary{background:linear-gradient(135deg,#9a55f0,#b47cff);border-color:#b47cff}
+.bar span{background:var(--grad)}
+.brand .prompt{background:var(--code-bg);color:var(--ok)}
+.vlogo{margin-left:auto;display:block;height:54px;line-height:0}
+.vlogo-svg{height:100%;width:auto;display:block}
+.nav{top:calc(env(safe-area-inset-top,0px) + 86px)}
+.stage{margin:22px 0 0;padding:16px 18px;background:var(--surface);border:1px solid var(--line);border-radius:12px}
+.stage h2{font-family:var(--f-display);font-size:1.15rem;margin:0 0 4px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.stage h2 i{font:700 .8rem var(--f-mono);font-style:normal;display:inline-grid;place-items:center;min-width:1.8rem;height:1.8rem;border-radius:99px;background:var(--grad);color:#0b0b0e}
+.stage h2 small{font:400 .78rem var(--f-mono);color:var(--ink-soft);margin-left:auto}
+.stage > p{margin:0 0 10px;color:var(--ink-soft)}
+.rprog{display:flex;align-items:center;gap:10px;font-size:.88rem;color:var(--ink-soft);margin:0 0 10px}
+.rprog .bar{max-width:180px}
+.yunote{font-size:.9rem;color:var(--ink-soft)}
+.yunote b{color:var(--ink)}
+.yunote a{color:#b9ffd0}
+.nav small{color:var(--ink-soft);font-size:.72rem;margin-left:.3rem}
+.yufilter{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 0}
+.yufilter button{font:inherit;font-size:.85rem;padding:.35rem .9rem;border-radius:99px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer}
+.yufilter button[aria-pressed="true"]{background:var(--accent-soft);border-color:var(--accent);color:#fff}
+.yulist{list-style:none;margin:0;padding:0;border:1px solid var(--line);border-radius:10px;background:var(--surface-2)}
+.yulist li{padding:.55rem .9rem;border-top:1px solid var(--line);display:grid;grid-template-columns:1fr auto;gap:2px 10px;align-items:center}
+.yulist li:first-child{border-top:0}
+.yulist li.done .dt{text-decoration:line-through;color:var(--ink-soft)}
+.yulist li.opt{opacity:.72}
+.yulist label{display:flex;gap:10px;align-items:baseline;cursor:pointer}
+.yulist input{accent-color:#5ee684;align-self:center}
+.yulist .dn{font:700 .78rem var(--f-mono);color:var(--accent);white-space:nowrap}
+.yulist .tags{display:flex;gap:6px;align-items:center}
+.yulist .tags b{font-size:.66rem;letter-spacing:.08em;text-transform:uppercase;border-radius:99px;padding:.1rem .6rem;color:#0b0b0e}
+.prio-c{background:var(--ok)}.prio-u{background:var(--accent)}.prio-o{background:#6b6b7a;color:#fff!important}
+.yulist .when{font:.72rem var(--f-mono);color:var(--ink-soft)}
+.yulist .dl{grid-column:1/-1;font-size:.82rem;color:var(--ink-soft);padding-left:1.7rem}
+.linkbtn{font:inherit;background:none;border:0;color:#b9ffd0;text-decoration:underline;cursor:pointer;padding:0 .4rem 0 0}
+@media(max-width:600px){.yulist li{grid-template-columns:1fr}.yulist .tags{padding-left:1.7rem}}
+.courses{list-style:none;margin:0;padding:0;border:1px solid var(--line);border-radius:10px;background:var(--surface-2)}
+.courses li{padding:.6rem .9rem;border-top:1px solid var(--line);font-size:.95rem}
+.courses li:first-child{border-top:0}
+.courses li b{float:right;font-size:.68rem;letter-spacing:.08em;text-transform:uppercase;color:#0b0b0e;background:var(--ok);border-radius:99px;padding:.1rem .6rem;margin-left:.6rem}
+.courses li span{display:block;color:var(--ink-soft);font-size:.85rem}
+.courses li.none{color:var(--ink-soft)}
+.courses a{color:#b9ffd0}
+.nav{max-height:calc(100vh - 110px);overflow-y:auto;padding-right:6px}
+.q{border:1px solid var(--line);border-radius:10px;background:var(--surface-2);margin:0 0 12px;padding:10px 14px}
+.q legend{padding:0 6px;font-weight:700}
+.q label{display:flex;gap:10px;align-items:flex-start;padding:6px 4px;cursor:pointer;border-radius:8px}
+.q label:hover{background:var(--accent-soft)}
+.q input{margin-top:.35rem;accent-color:#b47cff}
+.qfb{margin-top:6px;font-size:.9rem;padding:6px 10px;border-radius:8px}
+.qfb.ok{background:var(--ok-soft);color:var(--ok)}
+.qfb.bad{background:var(--err-soft);color:var(--err)}
+.quiztb{margin-top:6px}
+@media (max-width:760px){.vlogo{height:40px}}
+</style>
+
+<header class="top">
+  <div class="brand"><span class="prompt">&gt;&gt;&gt;</span> Academia Python</div>
+  <div class="progress"><div class="bar" aria-hidden="true"><span id="pbar"></span></div><span id="ptext">0 de 18 lecciones</span></div>
+  <span class="chip" id="savechip">Progreso en este navegador</span>
+  <a class="vlogo" href="#" aria-label="Aditron, software, technology, innovation"><svg class="vlogo-svg" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="30 240 1710 380" role="img" aria-label="Aditron, software, technology, innovation"> <defs> <linearGradient id="vlf-g1" x1="0" y1="1" x2="0.6" y2="0"><stop offset="0" stop-color="#0a8fb8"/><stop offset=".55" stop-color="#12c98a"/><stop offset="1" stop-color="#10d17f"/></linearGradient> <linearGradient id="vlf-g2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#b05cf0"/><stop offset="1" stop-color="#7a3fe0"/></linearGradient> <linearGradient id="vlf-g3" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#ff7a45"/><stop offset="1" stop-color="#ffa34d"/></linearGradient> </defs> <path d="M362 362 Q398 308 432 318 Q448 324 460 344 L540 466 Q470 392 362 362 Z" fill="url(#vlf-g2)"/> <path d="M50 516 Q92 480 170 474 L232 292 Q266 246 300 284 L392 398 Q330 380 302 370 L272 346 Q250 372 232 400 L190 462 Q150 492 50 516 Z" fill="url(#vlf-g1)"/> <path d="M272 346 Q290 316 316 312 Q340 312 352 344 L392 398 Q330 380 302 370 Z" fill="#0f8fa0" opacity=".85"/> <path d="M222 408 Q335 394 424 422 Q462 444 444 484 Q398 516 247 519 Q342 482 356 456 Q336 420 222 408 Z" fill="url(#vlf-g3)"/> <g fill="none" stroke="#f1f1f6" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"><path d="M594 472 L676 356 Q684 346 692 356 L770 472"/></g> <circle cx="683" cy="458" r="22" fill="#ff8a3d"/> <text x="810" y="480" font-family="Bricolage Grotesque,Segoe UI,Helvetica Neue,Arial,sans-serif" font-weight="700" font-size="196" textLength="905" lengthAdjust="spacingAndGlyphs" fill="#f1f1f6">DITRON</text> <text x="105" y="596" font-family="Helvetica Neue,Arial,sans-serif" font-weight="500" font-size="50" textLength="1595" lengthAdjust="spacing" fill="#a4a9bd">SOFTWARE <tspan fill="#12c98a">●</tspan> TECHNOLOGY <tspan fill="#9a55f0">●</tspan> INNOVATION</text> </svg> </a>
+</header>
+
+<div class="app">
+  <nav class="nav" aria-label="Lecciones">
+    <div id="navlist"></div>
+  </nav>
+
+  <main class="main">
+    <article class="lesson" id="lesson"></article>
+
+    <section class="task" id="taskBox" aria-labelledby="taskTitle">
+      <div class="task-head">
+        <h2 id="taskTitle">Ejercicio <span class="pill" id="taskPill">Pendiente</span></h2>
+        <p id="taskText"></p>
+      </div>
+      <div id="quizBox" hidden></div>
+      <div class="editor">
+        <div class="gutter" id="gutter" aria-hidden="true">1</div>
+        <textarea id="code" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Editor de código Python"></textarea>
+      </div>
+      <div class="toolbar">
+        <button class="btn primary" id="runBtn" type="button">▶ Ejecutar <kbd>Ctrl+Enter</kbd></button>
+        <button class="btn ok" id="checkBtn" type="button">✓ Comprobar</button>
+        <button class="btn ghost-dark" id="stopBtn" type="button" hidden>■ Detener</button>
+        <button class="btn ghost-dark" id="resetBtn" type="button">Reiniciar código</button>
+        <span class="hint">Tab indenta · Esc y después Tab para salir del editor</span>
+      </div>
+      <div class="console" aria-live="polite">
+        <h3>Consola</h3>
+        <pre id="out"><span class="muted">Escribí tu código y tocá Ejecutar. Lo que muestres con print() aparece acá.</span></pre>
+      </div>
+      <div class="verdict" id="verdict" hidden></div>
+    </section>
+
+    <div class="nextrow" id="nextRow">
+      <button class="btn" id="prevBtn" type="button">← Lección anterior</button>
+      <button class="btn" id="nextBtn" type="button">Siguiente lección →</button>
+    </div>
+  </main>
+
+  <aside class="tutor" aria-label="Tutor con IA">
+    <div class="t-head">
+      <div class="avatar">Py</div>
+      <div><h2>Profe Py</h2><p>Tu tutor con IA. Te da pistas, no la respuesta.</p></div>
+    </div>
+    <div class="msgs" id="msgs" aria-live="polite"></div>
+    <div class="quick" id="quick">
+      <button type="button" data-q="pista">Dame una pista</button>
+      <button type="button" data-q="revisar">Revisá mi código</button>
+      <button type="button" data-q="error">Explicame el error</button>
+      <button type="button" data-q="tema">Explicame el tema de otra forma</button>
+    </div>
+    <form class="ask" id="askForm">
+      <textarea id="askInput" rows="2" placeholder="Preguntale lo que quieras sobre esta lección…" aria-label="Pregunta para el tutor"></textarea>
+      <button class="btn primary" id="askBtn" type="submit">Enviar</button>
+      <button class="btn" id="askStop" type="button" hidden>Parar</button>
+    </form>
+  </aside>
+</div>
+
+<script>
+/* ================== CONTENIDO ================== */
+const LESSONS = [
+{ id:"print", title:"Tu primer programa", kicker:"print() y comentarios",
+  body:[
+    {p:"Un programa es una lista de instrucciones que la computadora ejecuta de arriba hacia abajo, una línea por vez. La instrucción más básica de Python es <code>print()</code>: muestra en pantalla lo que le pongas entre paréntesis."},
+    {p:"El texto va siempre entre comillas (simples o dobles). Los números no llevan comillas. Todo lo que escribas después de un <code>#</code> es un <b>comentario</b>: Python lo ignora, sirve para dejarte notas."},
+    {ex:'# Esto es un comentario, Python no lo ejecuta\nprint("Hola!")\nprint(\'También sirven las comillas simples\')\nprint(2026)\nprint("Puedo mostrar varias cosas:", 10, "y", 20)'},
+    {tip:"<b>Ojo:</b> Python distingue mayúsculas de minúsculas. <code>Print()</code> no existe, es <code>print()</code>."}
+  ],
+  task:{ text:'Mostrá dos líneas: en la primera <code>Hola, mundo</code> y en la segunda <code>Estoy aprendiendo Python</code>.',
+    starter:'# Escribí tu código acá abajo\n',
+    check:{expected:"Hola, mundo\nEstoy aprendiendo Python"} } },
+
+{ id:"variables", title:"Variables", kicker:"guardar datos con nombre",
+  body:[
+    {p:"Una <b>variable</b> es una cajita con nombre donde guardás un dato para usarlo después. Se crea con el signo <code>=</code>, que en Python significa <i>asignar</i> (no «es igual a»)."},
+    {ex:'nombre = "Lucía"\nedad = 22\nprint(nombre)\nprint(nombre, "tiene", edad, "años")\n\nedad = edad + 1   # podés cambiar el valor\nprint("El año que viene va a tener", edad)'},
+    {p:"Reglas para los nombres: empiezan con letra o guion bajo, no llevan espacios (y conviene evitar tildes y eñes), y no pueden ser palabras reservadas como <code>if</code> o <code>for</code>. Por convención se escriben en minúscula con guiones bajos: <code>precio_total</code>."},
+    {tip:"<b>Truco:</b> elegí nombres que expliquen qué guardan. <code>x</code> no dice nada; <code>cantidad_alumnos</code> sí."}
+  ],
+  task:{ text:'Creá una variable <code>ciudad</code> con el texto <code>"Córdoba"</code> y una variable <code>anio</code> con el número <code>2026</code>. Después mostrá usando las variables: <code>Vivo en Córdoba y estamos en 2026</code>.',
+    starter:'# Creá las variables\n\n\n# Mostrá el mensaje usando las variables\n',
+    check:{expected:"Vivo en Córdoba y estamos en 2026",
+      test:'assert "ciudad" in globals(), "No encuentro la variable ciudad."\nassert "anio" in globals(), "No encuentro la variable anio."\nassert ciudad == "Córdoba", "ciudad tiene que valer \\"Córdoba\\"."\nassert anio == 2026 and type(anio) == int, "anio tiene que ser el número 2026, sin comillas."'} } },
+
+{ id:"tipos", title:"Tipos de datos", kicker:"int, float, str, bool",
+  body:[
+    {p:"Cada dato tiene un <b>tipo</b>. Los cuatro básicos son:"},
+    {ul:["<code>int</code>: números enteros, como <code>7</code> o <code>-3</code>","<code>float</code>: números con decimales, como <code>3.14</code> (se usa punto, no coma)","<code>str</code>: texto, siempre entre comillas, como <code>\"hola\"</code>","<code>bool</code>: verdadero o falso, <code>True</code> o <code>False</code>"]},
+    {p:"Con <code>type()</code> averiguás el tipo de un dato. Y podés convertir entre tipos con <code>int()</code>, <code>float()</code> y <code>str()</code>."},
+    {ex:'print(type(10))\nprint(type(2.5))\nprint(type("10"))\nprint(type(True))\n\ntexto = "25"\nnumero = int(texto)   # de texto a número\nprint(numero + 5)\nprint("Tengo " + str(numero) + " años")'},
+    {tip:"<b>Clave:</b> <code>\"10\"</code> y <code>10</code> no son lo mismo. <code>\"10\" + 5</code> da error porque no se puede sumar texto con número."}
+  ],
+  task:{ text:'La variable <code>texto</code> tiene el valor <code>"42"</code> (es un texto). Convertila a número entero, sumale <code>8</code> y guardá el resultado en una variable llamada <code>resultado</code>. Después mostrala con <code>print()</code>.',
+    starter:'texto = "42"\n\n# Tu código acá\n',
+    check:{expected:"50",
+      test:'assert "resultado" in globals(), "No encuentro la variable resultado."\nassert type(resultado) == int, "resultado tiene que ser un int. ¿Convertiste el texto con int()?"\nassert resultado == 50, "resultado tendría que valer 50."'} } },
+
+{ id:"operadores", title:"Operaciones y textos", kicker:"aritmética y f-strings",
+  body:[
+    {p:"Python funciona como una calculadora:"},
+    {ul:["<code>+ - * /</code>: suma, resta, multiplicación y división (la división siempre da float)","<code>//</code>: división entera (descarta los decimales)","<code>%</code>: resto de la división","<code>**</code>: potencia"]},
+    {ex:'print(7 + 3, 7 - 3, 7 * 3, 7 / 2)\nprint(7 // 2)   # 3\nprint(7 % 2)    # 1, el resto\nprint(2 ** 10)  # 1024'},
+    {p:"Para armar textos con variables adentro, lo más cómodo es una <b>f-string</b>: ponés una <code>f</code> antes de las comillas y las variables entre llaves."},
+    {ex:'producto = "alfajor"\nprecio = 1200\ncantidad = 3\nprint(f"{cantidad} {producto}es cuestan {precio * cantidad} pesos")'},
+    {tip:"<b>Dato:</b> dentro de las llaves podés poner cualquier cuenta, no solo una variable."}
+  ],
+  task:{ text:'Tenés <code>precio = 1500</code> y <code>cantidad = 3</code>. Calculá el total en una variable <code>total</code> y mostrá con una f-string exactamente: <code>Total: 4500 pesos</code>.',
+    starter:'precio = 1500\ncantidad = 3\n\n# Calculá el total y mostralo\n',
+    check:{expected:"Total: 4500 pesos",
+      test:'assert "total" in globals(), "No encuentro la variable total."\nassert total == precio * cantidad, "total tiene que ser precio por cantidad."'} } },
+
+{ id:"if", title:"Condicionales", kicker:"if, elif, else",
+  body:[
+    {p:"Con <code>if</code> el programa toma decisiones: ejecuta un bloque solo si se cumple una condición. Las condiciones usan comparaciones: <code>==</code> (igual), <code>!=</code> (distinto), <code>&lt;</code>, <code>&gt;</code>, <code>&lt;=</code>, <code>&gt;=</code>."},
+    {ex:'nota = 7\n\nif nota >= 6:\n    print("Aprobaste")\nelif nota >= 4:\n    print("Vas a recuperatorio")\nelse:\n    print("A recursar")\n\nprint("Esto se ejecuta siempre")'},
+    {p:"Fijate dos cosas: la línea del <code>if</code> termina con <b>dos puntos</b>, y lo que va adentro tiene <b>sangría</b> (4 espacios). Así Python sabe qué está dentro del bloque. Podés combinar condiciones con <code>and</code>, <code>or</code> y <code>not</code>."},
+    {ex:'edad = 20\ntiene_dni = True\nif edad >= 18 and tiene_dni:\n    print("Puede votar")'},
+    {tip:"<b>Error típico:</b> usar <code>=</code> en vez de <code>==</code> en una condición. Uno asigna, el otro compara."}
+  ],
+  task:{ text:'Según el valor de <code>temperatura</code>, mostrá <code>Hace frío</code> si es menor a 15, <code>Lindo día</code> si está entre 15 y 25 (inclusive) y <code>Hace calor</code> si es mayor a 25. La comprobación prueba tu código con varias temperaturas, así que no borres la primera línea.',
+    starter:'temperatura = 18\n\n# Tu código acá\n',
+    check:{variants:{pattern:"^temperatura\\s*=.*$", cases:[["temperatura = 10","Hace frío"],["temperatura = 15","Lindo día"],["temperatura = 25","Lindo día"],["temperatura = 31","Hace calor"]]}} } },
+
+{ id:"for", title:"Bucle for", kicker:"repetir con range()",
+  body:[
+    {p:"Un <b>bucle</b> repite un bloque de código. El <code>for</code> recorre una secuencia elemento por elemento. Con <code>range()</code> generás secuencias de números:"},
+    {ul:["<code>range(5)</code>: 0, 1, 2, 3, 4 (el final no se incluye)","<code>range(1, 6)</code>: 1, 2, 3, 4, 5","<code>range(0, 10, 2)</code>: 0, 2, 4, 6, 8 (de 2 en 2)"]},
+    {ex:'for i in range(1, 4):\n    print("Vuelta número", i)\n\nfor letra in "Hola":\n    print(letra)'},
+    {p:"Un patrón muy común es el <b>acumulador</b>: una variable que arranca en 0 y va sumando en cada vuelta."},
+    {ex:'suma = 0\nfor n in range(1, 11):\n    suma = suma + n\nprint("La suma del 1 al 10 es", suma)'}
+  ],
+  task:{ text:'Mostrá la tabla del 7, del 1 al 10, con este formato exacto en cada línea: <code>7 x 1 = 7</code>, <code>7 x 2 = 14</code>… hasta <code>7 x 10 = 70</code>.',
+    starter:'# Usá un for con range()\n',
+    check:{expected: Array.from({length:10},(_,i)=>`7 x ${i+1} = ${7*(i+1)}`).join("\n")} } },
+
+{ id:"while", title:"Bucle while", kicker:"repetir mientras se cumpla algo",
+  body:[
+    {p:"El <code>while</code> repite un bloque <b>mientras</b> una condición sea verdadera. Sirve cuando no sabés de antemano cuántas vueltas vas a dar."},
+    {ex:'contador = 1\nwhile contador <= 3:\n    print("Contador:", contador)\n    contador = contador + 1\nprint("Listo")'},
+    {p:"Adentro del bucle algo tiene que cambiar para que la condición en algún momento sea falsa. Si no, tenés un <b>bucle infinito</b>. Si te pasa, tocá <i>Detener</i>. También podés cortar un bucle con <code>break</code>."},
+    {tip:"<b>Atajo:</b> <code>contador += 1</code> es lo mismo que <code>contador = contador + 1</code>."}
+  ],
+  task:{ text:'Hacé una cuenta regresiva con <code>while</code>: mostrá los números del 5 al 1 (uno por línea) y al final <code>¡Despegue!</code>.',
+    starter:'numero = 5\n\n# Tu while acá\n',
+    check:{expected:"5\n4\n3\n2\n1\n¡Despegue!", mustContain:["while"]} } },
+
+{ id:"listas", title:"Listas", kicker:"varios datos en una variable",
+  body:[
+    {p:"Una <b>lista</b> guarda varios valores en orden, entre corchetes y separados por comas. Cada elemento tiene una posición (índice) que <b>empieza en 0</b>."},
+    {ex:'frutas = ["manzana", "banana", "naranja"]\nprint(frutas[0])     # manzana\nprint(frutas[-1])    # la última: naranja\nprint(len(frutas))   # cantidad de elementos\n\nfrutas.append("pera")    # agregar al final\nfrutas[1] = "kiwi"       # reemplazar\nprint(frutas)\n\nfor f in frutas:\n    print("Me gusta la", f)'},
+    {p:"Funciones útiles: <code>len()</code> (largo), <code>sum()</code> (suma), <code>max()</code> y <code>min()</code>, y <code>sorted()</code> (ordenada). Con <code>in</code> preguntás si algo está: <code>\"kiwi\" in frutas</code>."}
+  ],
+  task:{ text:'Tenés la lista <code>notas = [8, 6, 9, 7]</code>. Agregale un <code>10</code> al final, calculá el promedio en una variable <code>promedio</code> (suma dividido cantidad) y mostrá <code>Promedio: 8.0</code> con una f-string.',
+    starter:'notas = [8, 6, 9, 7]\n\n# Tu código acá\n',
+    check:{expected:"Promedio: 8.0",
+      test:'assert notas == [8, 6, 9, 7, 10], "La lista notas tendría que quedar [8, 6, 9, 7, 10]. ¿Usaste append()?"\nassert "promedio" in globals(), "No encuentro la variable promedio."\nassert promedio == 8.0, "promedio tendría que valer 8.0."'} } },
+
+{ id:"dicts", title:"Diccionarios", kicker:"pares clave: valor",
+  body:[
+    {p:"Un <b>diccionario</b> guarda datos con nombre: cada valor tiene una <b>clave</b>. Se escribe entre llaves. En vez de acceder por posición, accedés por clave."},
+    {ex:'alumno = {"nombre": "Tomás", "edad": 21, "carrera": "Informática"}\nprint(alumno["nombre"])\n\nalumno["edad"] = 22            # modificar\nalumno["ciudad"] = "Rosario"   # agregar una clave nueva\n\nfor clave, valor in alumno.items():\n    print(clave, "->", valor)'},
+    {p:"Si pedís una clave que no existe, te da <code>KeyError</code>. Para evitarlo usá <code>alumno.get(\"telefono\", \"sin dato\")</code>, que devuelve un valor por defecto."}
+  ],
+  task:{ text:'Creá un diccionario <code>precios</code> con <code>"cafe": 900</code>, <code>"medialuna": 450</code> y <code>"jugo": 1100</code>. Subí el precio del café a <code>1000</code> y recorré el diccionario mostrando cada producto así: <code>cafe: 1000</code> (uno por línea, en ese orden).',
+    starter:'# Creá el diccionario\n\n\n# Subí el precio del café\n\n\n# Recorrelo con un for\n',
+    check:{expected:"cafe: 1000\nmedialuna: 450\njugo: 1100",
+      test:'assert "precios" in globals(), "No encuentro la variable precios."\nassert type(precios) == dict, "precios tiene que ser un diccionario (con llaves {})."\nassert precios == {"cafe": 1000, "medialuna": 450, "jugo": 1100}, "Revisá las claves y valores de precios."'} } },
+
+{ id:"funciones", title:"Funciones", kicker:"def y return",
+  body:[
+    {p:"Una <b>función</b> es un bloque de código con nombre que podés reutilizar. Se define con <code>def</code>, puede recibir <b>parámetros</b> y devolver un resultado con <code>return</code>."},
+    {ex:'def saludar(nombre):\n    return f"Hola, {nombre}!"\n\nmensaje = saludar("Vero")\nprint(mensaje)\nprint(saludar("Juan"))\n\ndef sumar(a, b):\n    return a + b\n\nprint(sumar(3, 4))'},
+    {p:"Diferencia importante: <code>print()</code> <i>muestra</i> algo en pantalla; <code>return</code> <i>devuelve</i> un valor para que lo use quien llamó a la función. Una función sin <code>return</code> devuelve <code>None</code>."},
+    {tip:"<b>Pensalo así:</b> una función es como una receta. La definís una vez y la cocinás cuantas veces quieras con distintos ingredientes."}
+  ],
+  task:{ text:'Escribí dos funciones: <code>es_par(n)</code>, que devuelva <code>True</code> si <code>n</code> es par y <code>False</code> si no; y <code>area_rectangulo(base, altura)</code>, que devuelva el área. Usá <code>return</code>, no <code>print</code>.',
+    starter:'def es_par(n):\n    # tu código\n    pass\n\n\ndef area_rectangulo(base, altura):\n    # tu código\n    pass\n\n\nprint(es_par(4), es_par(7))\nprint(area_rectangulo(3, 5))\n',
+    check:{test:'assert es_par(4) == True, "es_par(4) tendría que devolver True."\nassert es_par(7) == False, "es_par(7) tendría que devolver False."\nassert es_par(0) == True, "es_par(0) tendría que devolver True (el 0 es par)."\nassert area_rectangulo(3, 5) == 15, "area_rectangulo(3, 5) tendría que devolver 15."\nassert area_rectangulo(2.5, 4) == 10, "area_rectangulo(2.5, 4) tendría que devolver 10."'} } },
+
+{ id:"integrador", title:"Desafío integrador", kicker:"todo junto",
+  body:[
+    {p:"Ahora combinás todo: funciones, diccionarios, bucles y condicionales. Vas a analizar los gastos de un mes."},
+    {ex:'gastos = {"alquiler": 250000, "comida": 180000, "transporte": 40000}\n\n# Recorrer un diccionario y quedarse con el máximo\nmayor = None\nfor categoria, monto in gastos.items():\n    print(categoria, monto)'},
+    {p:"Una estrategia para buscar el máximo: guardás el «mejor hasta ahora» en una variable y, en cada vuelta, si encontrás uno más grande, lo reemplazás."},
+    {tip:"<b>Si te trabás:</b> pedile una pista a Profe Py. Para eso está."}
+  ],
+  task:{ text:'Escribí la función <code>resumen(gastos)</code> que reciba un diccionario categoría → monto y devuelva una tupla <code>(total, categoria_mayor)</code>: la suma de todos los montos y el nombre de la categoría con el gasto más alto. Si el diccionario está vacío, devolvé <code>(0, None)</code>.',
+    starter:'def resumen(gastos):\n    # tu código\n    pass\n\n\nmis_gastos = {"alquiler": 250000, "comida": 180000, "transporte": 40000}\nprint(resumen(mis_gastos))\n',
+    check:{test:'r = resumen({"alquiler": 250000, "comida": 180000, "transporte": 40000})\nassert r is not None, "resumen() no devuelve nada. ¿Te falta el return?"\nassert tuple(r) == (470000, "alquiler"), "Para el ejemplo tendría que devolver (470000, \'alquiler\') y devolvió " + str(r)\nr2 = resumen({"a": 5, "b": 20, "c": 1})\nassert tuple(r2) == (26, "b"), "Con {\'a\': 5, \'b\': 20, \'c\': 1} tendría que devolver (26, \'b\') y devolvió " + str(r2)\nassert tuple(resumen({})) == (0, None), "Con un diccionario vacío tendría que devolver (0, None)."'} } },
+
+/* ---------- NIVEL INTERMEDIO ---------- */
+{ id:"strings2", level:"intermedio", title:"Strings a fondo", kicker:"slicing y métodos de texto",
+  body:[
+    {p:"Los textos (<code>str</code>) traen un montón de <b>métodos</b>: funciones que se llaman con un punto después del texto. Ninguno modifica el original, siempre devuelven un texto nuevo, porque los strings son <b>inmutables</b>."},
+    {ex:'frase = "  Hola Mundo Python  "\nlimpia = frase.strip()          # saca espacios de los bordes\nprint(limpia.upper())\nprint(limpia.lower())\nprint(limpia.replace("Mundo", "Che"))\n\npalabras = limpia.split()       # separa por espacios -> lista\nprint(palabras)\nprint("-".join(palabras))       # une una lista con un separador\nprint(limpia.count("o"))'},
+    {p:"Con el <b>slicing</b> <code>texto[inicio:fin:paso]</code> cortás pedazos de un texto (y también de una lista). El <code>fin</code> no se incluye, y cualquiera de los tres se puede omitir."},
+    {ex:'texto = "Python"\nprint(texto[0:3])   # Pyt\nprint(texto[2:])    # thon\nprint(texto[-2:])   # on\nprint(texto[::-1])  # nohtyP: al revés'},
+    {tip:"<b>Pythónico:</b> <code>texto[::-1]</code> es la forma corta y clásica de invertir una secuencia."}
+  ],
+  task:{ text:'Escribí <code>iniciales(nombre)</code>, que reciba un nombre completo en minúsculas y devuelva sus iniciales en mayúscula con punto: <code>"juan pablo gómez"</code> → <code>"J.P.G."</code>. Y <code>es_palindromo(texto)</code>, que devuelva <code>True</code> si el texto se lee igual al revés, sin importar mayúsculas ni espacios.',
+    starter:'def iniciales(nombre):\n    # "juan pablo gómez" -> "J.P.G."\n    pass\n\n\ndef es_palindromo(texto):\n    # ignorá mayúsculas y espacios\n    pass\n\n\nprint(iniciales("juan pablo gómez"))\nprint(es_palindromo("Anita lava la tina"))\n',
+    check:{test:'r = iniciales("juan pablo gómez")\nassert r == "J.P.G.", "iniciales(\'juan pablo gómez\') tendría que devolver \'J.P.G.\' y devolvió " + repr(r)\nassert iniciales("ada lovelace") == "A.L.", "iniciales(\'ada lovelace\') tendría que devolver \'A.L.\'."\nassert es_palindromo("Anita lava la tina") == True, "\'Anita lava la tina\' es palíndromo: tendría que dar True."\nassert es_palindromo("Reconocer") == True, "\'Reconocer\' es palíndromo: tendría que dar True. ¿Pasaste todo a minúsculas?"\nassert es_palindromo("Neuquén") == False, "\'Neuquén\' no es palíndromo: tendría que dar False."'} } },
+
+{ id:"comprension", level:"intermedio", title:"Comprensiones de listas", kicker:"listas en una línea",
+  body:[
+    {p:"Una <b>comprensión de lista</b> crea una lista nueva a partir de otra en una sola línea: <code>[expresión for elemento in secuencia if condición]</code>. El <code>if</code> es opcional y funciona como filtro."},
+    {ex:'numeros = [1, 2, 3, 4, 5, 6]\n\n# Forma larga\ndobles = []\nfor n in numeros:\n    dobles.append(n * 2)\n\n# Con comprensión: lo mismo en una línea\ndobles = [n * 2 for n in numeros]\nprint(dobles)\n\n# Con filtro\npares = [n for n in numeros if n % 2 == 0]\nprint(pares)\n\n# También existen para diccionarios\ncuadrados = {n: n ** 2 for n in range(1, 5)}\nprint(cuadrados)'},
+    {tip:"<b>Leela en voz alta:</b> «el doble de n, para cada n en números». Si la comprensión se vuelve difícil de leer, volvé al for común: la claridad gana."}
+  ],
+  task:{ text:'Usando <b>comprensiones de listas</b>, creá <code>positivos_al_cuadrado</code> con el cuadrado de cada número mayor a 0 de <code>numeros</code> (tiene que quedar <code>[9, 64, 144]</code>) y <code>nombres_largos</code> con los nombres de más de 4 letras, en mayúsculas (<code>["BAUTISTA", "FLORENCIA"]</code>).',
+    starter:'numeros = [3, -1, 8, 0, -5, 12]\nnombres = ["Ana", "Bautista", "Lu", "Florencia", "Juan"]\n\n# 1) positivos_al_cuadrado\n\n\n# 2) nombres_largos\n\n\nprint(positivos_al_cuadrado)\nprint(nombres_largos)\n',
+    check:{rules:[{re:"\\[[^\\]]*\\sfor\\s[^\\]]*\\]", msg:"Este ejercicio pide resolverlo con comprensiones de listas: <code>[... for ... in ...]</code>."}],
+      test:'assert positivos_al_cuadrado == [9, 64, 144], "positivos_al_cuadrado tendría que ser [9, 64, 144] y es " + str(positivos_al_cuadrado)\nassert nombres_largos == ["BAUTISTA", "FLORENCIA"], "nombres_largos tendría que ser [\'BAUTISTA\', \'FLORENCIA\'] y es " + str(nombres_largos)'} } },
+
+{ id:"tuplas", level:"intermedio", title:"Tuplas y sets", kicker:"inmutables y sin repetidos",
+  body:[
+    {p:"Una <b>tupla</b> es como una lista pero <b>inmutable</b>: una vez creada no se puede cambiar. Se escribe con paréntesis. Se usa mucho para devolver varios valores de una función y para <b>desempaquetar</b>."},
+    {ex:'punto = (3, 5)\nx, y = punto              # desempaquetado\nprint(x, y)\n\ndef min_max(lista):\n    return min(lista), max(lista)   # devuelve una tupla\n\nmenor, mayor = min_max([4, 9, 1])\nprint(menor, mayor)'},
+    {p:"Un <b>set</b> (conjunto) guarda elementos <b>sin repetidos y sin orden</b>. Es ideal para eliminar duplicados y para operaciones de conjuntos: intersección <code>&amp;</code>, unión <code>|</code> y diferencia <code>-</code>."},
+    {ex:'ana = {"Álgebra", "Programación", "Física"}\nleo = {"Programación", "Química"}\nprint(ana & leo)   # en común\nprint(ana - leo)   # solo cursa Ana\n\nrepetidos = [3, 1, 3, 2, 1]\nprint(sorted(set(repetidos)))   # [1, 2, 3]'},
+    {tip:"<b>Ojo:</b> <code>{}</code> crea un diccionario vacío. Un set vacío se crea con <code>set()</code>."}
+  ],
+  task:{ text:'Escribí tres funciones: <code>unicos_ordenados(lista)</code> devuelve una lista ordenada sin repetidos; <code>en_comun(a, b)</code> devuelve un <b>set</b> con los elementos que están en las dos listas; y <code>estadisticas(numeros)</code> devuelve una <b>tupla</b> <code>(menor, mayor, promedio)</code>.',
+    starter:'def unicos_ordenados(lista):\n    pass\n\n\ndef en_comun(a, b):\n    pass\n\n\ndef estadisticas(numeros):\n    pass\n\n\nprint(unicos_ordenados([3, 1, 3, 2, 1]))\nprint(en_comun([1, 2, 3], [2, 3, 4]))\nprint(estadisticas([4, 8, 6]))\n',
+    check:{test:'assert unicos_ordenados([3, 1, 3, 2, 1]) == [1, 2, 3], "unicos_ordenados([3, 1, 3, 2, 1]) tendría que devolver [1, 2, 3]."\nassert unicos_ordenados([]) == [], "unicos_ordenados([]) tendría que devolver []."\nr = en_comun([1, 2, 3], [2, 3, 4])\nassert type(r) == set, "en_comun tiene que devolver un set, no " + type(r).__name__ + "."\nassert r == {2, 3}, "en_comun([1, 2, 3], [2, 3, 4]) tendría que devolver {2, 3}."\ne = estadisticas([4, 8, 6])\nassert type(e) == tuple, "estadisticas tiene que devolver una tupla."\nassert e == (4, 8, 6.0), "estadisticas([4, 8, 6]) tendría que devolver (4, 8, 6.0) y devolvió " + str(e)'} } },
+
+{ id:"errores", level:"intermedio", title:"Manejo de errores", kicker:"try, except, raise",
+  body:[
+    {p:"Cuando algo sale mal, Python lanza una <b>excepción</b> y el programa se corta. Con <code>try</code>/<code>except</code> la atrapás y decidís qué hacer. Conviene atrapar el tipo de error concreto, no todos."},
+    {ex:'texto = "veinte"\ntry:\n    numero = int(texto)\n    print("Convertido:", numero)\nexcept ValueError:\n    print("Eso no es un número")\n\ntry:\n    print(10 / 0)\nexcept ZeroDivisionError:\n    print("No se puede dividir por cero")\nfinally:\n    print("Esto se ejecuta siempre")'},
+    {p:"También podés <b>lanzar</b> tus propias excepciones con <code>raise</code> cuando un dato no es válido, y leer el mensaje con <code>except ... as e</code>."},
+    {ex:'def validar_edad(edad):\n    if edad < 0:\n        raise ValueError("La edad no puede ser negativa")\n    return edad\n\ntry:\n    validar_edad(-3)\nexcept ValueError as e:\n    print("Error:", e)'},
+    {tip:"<b>Buena práctica:</b> poné dentro del <code>try</code> solo las líneas que pueden fallar, no todo el programa."}
+  ],
+  task:{ text:'Usando <code>try</code>/<code>except</code>, escribí <code>a_entero(texto)</code>, que devuelva el texto convertido a <code>int</code> o <code>0</code> si no se puede convertir; y <code>dividir_seguro(a, b)</code>, que devuelva <code>a / b</code> o <code>None</code> si <code>b</code> es cero.',
+    starter:'def a_entero(texto):\n    pass\n\n\ndef dividir_seguro(a, b):\n    pass\n\n\nprint(a_entero("42"), a_entero("hola"))\nprint(dividir_seguro(10, 4), dividir_seguro(5, 0))\n',
+    check:{mustContain:["try","except"],
+      test:'assert a_entero("42") == 42, "a_entero(\'42\') tendría que devolver 42."\nassert a_entero("hola") == 0, "a_entero(\'hola\') tendría que devolver 0."\nassert a_entero("") == 0, "a_entero(\'\') tendría que devolver 0."\nassert dividir_seguro(10, 4) == 2.5, "dividir_seguro(10, 4) tendría que devolver 2.5."\nassert dividir_seguro(5, 0) is None, "dividir_seguro(5, 0) tendría que devolver None."'} } },
+
+{ id:"modulos", level:"intermedio", title:"Módulos", kicker:"import, math y random",
+  body:[
+    {p:"Un <b>módulo</b> es un archivo con código listo para usar. Python trae muchos de fábrica (la «biblioteca estándar»). Los traés con <code>import</code>."},
+    {ex:'import math\nprint(math.sqrt(16))\nprint(math.pi)\nprint(math.floor(3.7), math.ceil(3.2))\n\nimport random\nprint(random.randint(1, 10))   # entero al azar entre 1 y 10, incluidos\nprint(random.choice(["piedra", "papel", "tijera"]))\n\nfrom math import sqrt          # traer solo una función\nprint(sqrt(81))'},
+    {p:"Para redondear usá <code>round(numero, decimales)</code>, que no necesita import. Cada vez que ejecutes el ejemplo, <code>random</code> da resultados distintos."},
+    {tip:"<b>En esta academia:</b> el Python del navegador trae <code>math</code>, <code>random</code>, <code>string</code> y otros módulos estándar, pero no librerías externas como pandas."}
+  ],
+  task:{ text:'Escribí <code>hipotenusa(a, b)</code>, que use <code>math.sqrt</code> para calcular la hipotenusa de un triángulo rectángulo y la devuelva redondeada a 2 decimales; y <code>tirar_dados(n)</code>, que devuelva una lista con <code>n</code> tiradas de un dado (enteros del 1 al 6) usando <code>random</code>.',
+    starter:'# Importá lo que necesites\n\n\ndef hipotenusa(a, b):\n    pass\n\n\ndef tirar_dados(n):\n    pass\n\n\nprint(hipotenusa(3, 4))\nprint(tirar_dados(5))\n',
+    check:{mustContain:["import"],
+      test:'assert hipotenusa(3, 4) == 5, "hipotenusa(3, 4) tendría que devolver 5.0."\nassert hipotenusa(1, 1) == 1.41, "hipotenusa(1, 1) tendría que devolver 1.41 (redondeado a 2 decimales) y devolvió " + str(hipotenusa(1, 1))\nd = tirar_dados(200)\nassert type(d) == list and len(d) == 200, "tirar_dados(200) tendría que devolver una lista de 200 números."\nassert all(type(x) == int and 1 <= x <= 6 for x in d), "Todas las tiradas tienen que ser enteros del 1 al 6."\nassert len(set(d)) >= 4, "Las tiradas no parecen al azar. ¿Usaste random.randint?"'} } },
+
+{ id:"recursion", level:"intermedio", title:"Recursión", kicker:"funciones que se llaman a sí mismas",
+  body:[
+    {p:"Una función <b>recursiva</b> se llama a sí misma para resolver una versión más chica del mismo problema. Siempre necesita dos partes:"},
+    {ul:["<b>Caso base</b>: el caso simple que se resuelve directo y corta la recursión.","<b>Caso recursivo</b>: la función se llama con un problema más chico, que se acerca al caso base."]},
+    {ex:'def factorial(n):\n    if n == 0:                    # caso base\n        return 1\n    return n * factorial(n - 1)   # caso recursivo\n\nprint(factorial(5))   # 5 * 4 * 3 * 2 * 1 = 120\n\ndef cuenta(n):\n    if n == 0:\n        print("¡Fin!")\n        return\n    print(n)\n    cuenta(n - 1)\n\ncuenta(3)'},
+    {tip:"<b>Sin caso base</b> la función se llama infinitas veces y salta un error de recursión. Preguntate siempre: ¿cuándo para?"}
+  ],
+  task:{ text:'Escribí dos funciones <b>recursivas</b>: <code>potencia(base, exp)</code>, sin usar <code>**</code> ni <code>pow</code> (pista: <code>base</code> elevado a <code>exp</code> es <code>base</code> por <code>base</code> elevado a <code>exp - 1</code>); y <code>suma_digitos(n)</code>, que sume los dígitos de un entero positivo (<code>1234</code> → <code>10</code>). Te sirven <code>n % 10</code> y <code>n // 10</code>.',
+    starter:'def potencia(base, exp):\n    pass\n\n\ndef suma_digitos(n):\n    pass\n\n\nprint(potencia(2, 10))\nprint(suma_digitos(1234))\n',
+    check:{recursive:["potencia","suma_digitos"],
+      rules:[{re:"\\*\\*|\\bpow\\s*\\(", must:false, msg:"En este ejercicio no vale usar <code>**</code> ni <code>pow</code>: la gracia es hacerlo con recursión."}],
+      test:'assert potencia(2, 10) == 1024, "potencia(2, 10) tendría que devolver 1024."\nassert potencia(5, 0) == 1, "potencia(5, 0) tendría que devolver 1. ¿Tenés el caso base?"\nassert potencia(3, 3) == 27, "potencia(3, 3) tendría que devolver 27."\nassert suma_digitos(1234) == 10, "suma_digitos(1234) tendría que devolver 10."\nassert suma_digitos(7) == 7, "suma_digitos(7) tendría que devolver 7."\nassert suma_digitos(9005) == 14, "suma_digitos(9005) tendría que devolver 14."'} } },
+
+{ id:"integrador2", level:"intermedio", title:"Desafío intermedio", kicker:"procesar datos reales",
+  body:[
+    {p:"Este desafío junta todo el nivel: strings, comprensiones, diccionarios y manejo de errores. Vas a procesar una planilla de notas que viene «sucia», con líneas rotas, como pasa con los datos de verdad."},
+    {p:"Dos herramientas nuevas: los <b>parámetros con valor por defecto</b> y <code>sorted()</code>."},
+    {ex:'def saludar(nombre, saludo="Hola"):\n    return f"{saludo}, {nombre}"\n\nprint(saludar("Vero"))\nprint(saludar("Vero", "Buen día"))\n\nprint(sorted(["Mica", "Ana", "Leo"]))\n\npartes = " Sofi , 7 ".split(",")\nprint([p.strip() for p in partes])'},
+    {tip:"<b>Estrategia:</b> resolvelo de a una línea por vez. Primero hacé que funcione con <code>\"Ana,8\"</code> y después ocupate de los casos raros."}
+  ],
+  task:{ text:'Escribí <code>procesar(lineas)</code>: recibe una lista de textos con formato <code>"nombre,nota"</code> y devuelve un diccionario <code>{nombre: nota}</code> con la nota como <code>int</code> y sin espacios de más. Las líneas que no tengan exactamente dos partes o cuya nota no sea un número entero se ignoran. Después escribí <code>aprobados(notas, minimo=6)</code>, que devuelva la lista <b>ordenada alfabéticamente</b> de quienes tienen nota mayor o igual al mínimo.',
+    starter:'def procesar(lineas):\n    # devuelve un diccionario {nombre: nota}\n    pass\n\n\ndef aprobados(notas, minimo=6):\n    # devuelve una lista ordenada de nombres\n    pass\n\n\ndatos = ["Ana,8", "Leo, 5", "Mica,10", "línea rota", "Tomi,diez", " Sofi , 7 "]\nnotas = procesar(datos)\nprint(notas)\nprint(aprobados(notas))\n',
+    check:{test:'d = ["Ana,8", "Leo, 5", "Mica,10", "línea rota", "Tomi,diez", " Sofi , 7 ", "a,b,c"]\nn = procesar(d)\nassert type(n) == dict, "procesar tiene que devolver un diccionario."\nassert n == {"Ana": 8, "Leo": 5, "Mica": 10, "Sofi": 7}, "Con los datos de ejemplo procesar tendría que devolver {\'Ana\': 8, \'Leo\': 5, \'Mica\': 10, \'Sofi\': 7} y devolvió " + str(n)\nassert procesar([]) == {}, "procesar([]) tendría que devolver {}."\nassert aprobados(n) == ["Ana", "Mica", "Sofi"], "aprobados(notas) tendría que devolver [\'Ana\', \'Mica\', \'Sofi\'] y devolvió " + str(aprobados(n))\nassert aprobados(n, 9) == ["Mica"], "aprobados(notas, 9) tendría que devolver [\'Mica\']."'} } },
+{id:"lineas", level:"datos", title:"Datos en líneas", kicker:"splitlines, strip y líneas vacías", body:[{"p": "Casi todos los datos que vas a automatizar llegan como <b>texto en líneas</b>: un CSV, un log, un reporte exportado. Cada línea es un registro. En un programa real abrís el archivo y lo recorrés línea por línea: <code>with open(\"datos.csv\") as f:</code> y después <code>for linea in f:</code>. Cada línea leída termina con un salto <code>\\n</code>."}, {"p": "Acá no hay archivos, así que vamos a practicar con un texto de varias líneas. El método <code>splitlines()</code> lo parte en una lista de líneas, igual que si las leyeras del archivo, pero sin el <code>\\n</code>."}, {"ex": "texto = \"nombre,edad\\nAna,21\\n\\nLeo,19\\n\"\nlineas = texto.splitlines()\nprint(lineas)\n\nfor linea in lineas:\n    if linea.strip() == \"\":\n        print(\"(línea vacía)\")\n    else:\n        print(len(linea), linea)"}, {"tip": "<b>Dato real:</b> los archivos exportados casi siempre traen una línea vacía al final y a veces espacios de más. <code>strip()</code> te dice si una línea tiene contenido: <code>\"   \".strip()</code> da <code>\"\"</code>."}], task:{"text": "Escribí <code>contar_datos(texto)</code>: recibe el texto de un CSV y devuelve cuántas líneas de <b>datos</b> tiene. La primera línea con contenido es el encabezado y no cuenta. Las líneas vacías o con solo espacios tampoco cuentan.", "starter": "def contar_datos(texto):\n    # devuelve cuántas líneas de datos hay (sin contar el encabezado ni las vacías)\n    pass\n\n\nreporte = \"producto,cantidad\\nleche,2\\n\\npan,3\\n\"\nprint(contar_datos(reporte))\n", "check": {"test": "assert contar_datos(\"nombre,edad\\nAna,21\\nLeo,19\\n\") == 2, \"Con 'nombre,edad / Ana,21 / Leo,19' tendría que devolver 2.\"\nassert contar_datos(\"a,b\\n\\nx,1\\n   \\ny,2\") == 2, \"Las líneas vacías o con solo espacios no cuentan.\"\nassert contar_datos(\"a,b\") == 0, \"Si solo hay encabezado, devuelve 0.\"\nassert contar_datos(\"\") == 0, \"Con texto vacío devuelve 0.\""}}},
+{id:"csv-dicts", level:"datos", title:"De CSV a diccionarios", kicker:"split, strip y claves", body:[{"p": "Una lista de líneas todavía no es cómoda de usar. Lo que querés es que cada línea sea un <b>diccionario</b>: <code>{\"producto\": \"pan\", \"cantidad\": \"3\"}</code>. Así pedís <code>fila[\"cantidad\"]</code> en vez de acordarte de la posición."}, {"p": "La primera línea (el encabezado) te da las claves. Cada línea de datos se parte con <code>split(\",\")</code> y los valores se limpian con <code>strip()</code>. Ojo: todo lo que sale de un texto es <b>str</b>. Para sumar hay que convertir con <code>int()</code>."}, {"ex": "texto = \"producto,cantidad\\nleche, 2\\npan,3\"\nlineas = texto.splitlines()\n\nclaves = [c.strip() for c in lineas[0].split(\",\")]\nprint(claves)\n\nfila = {}\nvalores = [v.strip() for v in lineas[1].split(\",\")]\nfor i in range(len(claves)):\n    fila[claves[i]] = valores[i]\nprint(fila)\nprint(int(fila[\"cantidad\"]) + 1)"}, {"tip": "<b>Datos sucios:</b> una línea con menos o más columnas que el encabezado está rota. Compará <code>len(valores)</code> con <code>len(claves)</code> y descartala en vez de dejar que el programa se caiga."}], task:{"text": "Escribí <code>leer_csv(texto)</code>: devuelve una lista de diccionarios, uno por línea de datos, con valores sin espacios de más. Ignorá las líneas vacías y las que no tengan la misma cantidad de columnas que el encabezado. Después escribí <code>total(filas, campo)</code>, que sume (como <code>int</code>) el campo indicado de todas las filas.", "starter": "def leer_csv(texto):\n    # devuelve una lista de diccionarios, uno por línea de datos\n    pass\n\n\ndef total(filas, campo):\n    # suma el campo (convertido a int) de todas las filas\n    pass\n\n\ndatos = \"producto,cantidad\\nleche, 2\\n\\npan,3\\nrota\\n\"\nfilas = leer_csv(datos)\nprint(filas)\nprint(total(filas, \"cantidad\"))\n", "check": {"test": "t = \"producto,cantidad\\nleche, 2\\n\\npan,3\\nrota\\n\"\nf = leer_csv(t)\nassert type(f) == list, \"leer_csv tiene que devolver una lista.\"\nassert f == [{\"producto\": \"leche\", \"cantidad\": \"2\"}, {\"producto\": \"pan\", \"cantidad\": \"3\"}], \"Con el ejemplo tendría que devolver [{'producto': 'leche', 'cantidad': '2'}, {'producto': 'pan', 'cantidad': '3'}] y devolvió \" + str(f)\nassert leer_csv(\"\") == [], \"leer_csv('') tendría que devolver [].\"\nassert leer_csv(\"a,b\\n\") == [], \"Solo con encabezado devuelve [].\"\nassert total(f, \"cantidad\") == 5, \"total(filas, 'cantidad') tendría que dar 5.\"\nassert total([], \"cantidad\") == 0, \"total de una lista vacía es 0.\""}}},
+{id:"informe", level:"datos", title:"Desafío: un informe automático", kicker:"agrupar, sumar y descartar lo roto", body:[{"p": "Este es el patrón de muchos trabajos de automatización de datos: <b>leer → limpiar → agrupar → resumir</b>. Vas a convertir un reporte de ventas en un total por producto, y vas a descartar las líneas rotas en vez de frenar todo."}, {"p": "Dos herramientas que ya conocés trabajan juntas: <code>try / except ValueError</code> para los números inválidos, y <code>dic.get(clave, 0)</code> para acumular sin que falle la primera vez."}, {"ex": "ventas = {}\nfor producto, monto in [(\"pan\", 500), (\"leche\", 900), (\"pan\", 1000)]:\n    ventas[producto] = ventas.get(producto, 0) + monto\nprint(ventas)\n\ntry:\n    print(int(\"x\") * 10)\nexcept ValueError:\n    print(\"número inválido, la línea se descarta\")"}, {"tip": "<b>Estrategia:</b> resolvelo en capas. Primero que funcione con las líneas buenas; después agregá la protección para las rotas. Es la misma lógica que después vas a pasar a un archivo real y a una base SQLite."}], task:{"text": "Escribí <code>ventas_por_producto(texto)</code>: recibe un CSV <code>producto,cantidad,precio</code> y devuelve un diccionario <code>{producto: cantidad * precio acumulado}</code> con <code>int</code>. Ignorá las líneas vacías, las que no tengan 3 columnas y las que tengan cantidad o precio que no sean números enteros. Luego escribí <code>mas_vendido(ventas)</code>, que devuelva el producto con mayor monto, o <code>None</code> si el diccionario está vacío.", "starter": "def ventas_por_producto(texto):\n    # devuelve {producto: monto total} sumando cantidad * precio\n    pass\n\n\ndef mas_vendido(ventas):\n    # devuelve el nombre del producto con mayor monto, o None si no hay datos\n    pass\n\n\nreporte = \"producto,cantidad,precio\\nleche,2,900\\npan,3,500\\nleche,1,900\\nfoto,x,10\\nroto,1\\n\"\nventas = ventas_por_producto(reporte)\nprint(ventas)\nprint(mas_vendido(ventas))\n", "check": {"test": "t = \"producto,cantidad,precio\\nleche,2,900\\npan,3,500\\nleche,1,900\\nfoto,x,10\\nroto,1\\n\\n pan , 2 , 500 \\n\"\nv = ventas_por_producto(t)\nassert type(v) == dict, \"ventas_por_producto tiene que devolver un diccionario.\"\nassert v == {\"leche\": 2700, \"pan\": 2500}, \"Con el ejemplo tendría que devolver {'leche': 2700, 'pan': 2500} y devolvió \" + str(v)\nassert ventas_por_producto(\"producto,cantidad,precio\\n\") == {}, \"Sin datos devuelve {}.\"\nassert mas_vendido(v) == \"leche\", \"mas_vendido tendría que devolver 'leche'.\"\nassert mas_vendido({}) is None, \"mas_vendido({}) tendría que devolver None.\""}}},
+{id:"sql-select", level:"sql", title:"Tu primera consulta", kicker:"SELECT y FROM", lang:"sql", db:"tienda", body:[{"p": "Los datos de una empresa viven en <b>tablas</b>: filas y columnas, como una planilla. <b>SQL</b> es el lenguaje para pedirle datos a una base. La consulta más básica dice qué columnas querés y de qué tabla: <code>SELECT columnas FROM tabla</code>."}, {"sch": "tienda"}, {"sqlex": "SELECT nombre, ciudad FROM clientes"}, {"p": "Para traer todas las columnas usá <code>*</code>: <code>SELECT * FROM clientes</code>. Para dar otro nombre a una columna en el resultado, usá <code>AS</code>: <code>SELECT nombre AS cliente FROM clientes</code>."}, {"tip": "<b>Ojo:</b> el orden en que escribís las columnas es el orden en que aparecen. Las mayúsculas en las palabras clave son una costumbre, no una obligación."}], task:{"text": "Escribí una consulta que muestre el <code>nombre</code> y el <code>precio</code> de todos los productos, en ese orden de columnas.", "starter": "-- Escribí tu consulta acá\n", "check": {"sql": {"cols": ["nombre", "precio"], "rows": [["Cafe molido", 4200], ["Yerba", 3100], ["Medialuna", 450], ["Pan lactal", 1200], ["Alfajor", 800], ["Dulce de leche", 2500], ["Termo", 15000]], "ordered": false}}}},
+{id:"sql-where", level:"sql", title:"Filtrar con WHERE", kicker:"WHERE, AND, OR y LIKE", lang:"sql", db:"tienda", body:[{"p": "Casi nunca querés todas las filas. <code>WHERE</code> deja solo las que cumplen una condición. Se escribe después del <code>FROM</code>. Podés combinar condiciones con <code>AND</code> (se cumplen las dos) y <code>OR</code> (se cumple alguna)."}, {"sch": "tienda"}, {"sqlex": "SELECT nombre, precio\nFROM productos\nWHERE categoria = 'dulces' AND precio > 1000"}, {"p": "El texto va entre comillas simples. Para comparar con un patrón usá <code>LIKE</code>: <code>nombre LIKE 'M%'</code> busca los que empiezan con M (el <code>%</code> reemplaza cualquier cantidad de letras). Para comprobar si algo es nulo se usa <code>IS NULL</code>, nunca <code>= NULL</code>."}], task:{"text": "Mostrá el <code>nombre</code> y el <code>precio</code> de los productos de la categoría <code>'bebidas'</code> que cuesten más de <code>3000</code>.", "starter": "-- Escribí tu consulta acá\n", "check": {"sql": {"cols": ["nombre", "precio"], "rows": [["Cafe molido", 4200], ["Yerba", 3100]], "ordered": false}}}},
+{id:"sql-order", level:"sql", title:"Ordenar y limitar", kicker:"ORDER BY, LIMIT y DISTINCT", lang:"sql", db:"tienda", body:[{"p": "Una tabla no garantiza ningún orden. Si te importa, tenés que pedirlo con <code>ORDER BY columna</code>. Por defecto es de menor a mayor; con <code>DESC</code> es de mayor a menor. <code>LIMIT n</code> corta el resultado en las primeras n filas."}, {"sch": "tienda"}, {"sqlex": "SELECT nombre, precio\nFROM productos\nORDER BY precio ASC\nLIMIT 2"}, {"p": "<code>SELECT DISTINCT ciudad FROM clientes</code> devuelve cada ciudad una sola vez. Combinando <code>ORDER BY</code> con <code>LIMIT</code> armás rankings: «los 3 más caros», «los 5 últimos pedidos»."}], task:{"text": "Mostrá el <code>nombre</code> y el <code>precio</code> de los <b>3 productos más caros</b>, del más caro al más barato.", "starter": "-- Escribí tu consulta acá\n", "check": {"sql": {"cols": ["nombre", "precio"], "rows": [["Termo", 15000], ["Cafe molido", 4200], ["Yerba", 3100]], "ordered": true}}}},
+{id:"sql-agg", level:"sql", title:"Contar y sumar", kicker:"COUNT, SUM, AVG, MIN y MAX", lang:"sql", db:"tienda", body:[{"p": "A veces no querés las filas sino un <b>resumen</b>: cuántas hay, cuánto suman. Las funciones de agregación lo hacen: <code>COUNT(*)</code> cuenta filas, <code>SUM(col)</code> suma, <code>AVG(col)</code> promedia, <code>MIN</code> y <code>MAX</code> dan el menor y el mayor."}, {"sch": "tienda"}, {"sqlex": "SELECT COUNT(*) AS cantidad, MIN(precio) AS barato, MAX(precio) AS caro\nFROM productos"}, {"p": "Una consulta con agregación devuelve <b>una sola fila</b>. Se puede combinar con <code>WHERE</code>: primero se filtran las filas y después se agrega."}], task:{"text": "Devolvé una sola fila con dos columnas: <code>pedidos</code> (cuántos pedidos tienen estado <code>'entregado'</code>) y <code>ultimo</code> (la fecha más reciente entre esos pedidos).", "starter": "-- Escribí tu consulta acá\n", "check": {"sql": {"cols": ["pedidos", "ultimo"], "rows": [[7, "2026-11-02"]], "ordered": false}}}},
+{id:"sql-group", level:"sql", title:"Agrupar con GROUP BY", kicker:"GROUP BY y HAVING", lang:"sql", db:"tienda", body:[{"p": "¿Y si querés un resumen <b>por cada</b> categoría, o por cada cliente? Con <code>GROUP BY columna</code> SQL arma un grupo por cada valor distinto y aplica la agregación a cada grupo."}, {"sch": "tienda"}, {"sqlex": "SELECT categoria, COUNT(*) AS productos\nFROM productos\nGROUP BY categoria"}, {"p": "Para filtrar <b>grupos</b> (no filas) se usa <code>HAVING</code>, después del <code>GROUP BY</code>. Regla fácil: <code>WHERE</code> filtra filas antes de agrupar; <code>HAVING</code> filtra grupos después de agrupar."}, {"tip": "<b>Ojo:</b> todo lo que aparece en el <code>SELECT</code> sin agregar tiene que estar en el <code>GROUP BY</code>."}], task:{"text": "Mostrá, por cada <code>categoria</code>, la cantidad de productos (columna <code>cantidad</code>) y el precio más alto (columna <code>precio_max</code>). Quedate solo con las categorías que tengan <b>más de 1 producto</b>.", "starter": "-- Escribí tu consulta acá\n", "check": {"sql": {"cols": ["categoria", "cantidad", "precio_max"], "rows": [["bebidas", 2, 4200], ["dulces", 2, 2500], ["panaderia", 2, 1200]], "ordered": false}}}},
+{id:"sql-join", level:"sql", title:"Combinar tablas con JOIN", kicker:"INNER JOIN y claves", lang:"sql", db:"tienda", body:[{"p": "Los datos se reparten en varias tablas para no repetirlos. Un pedido guarda solo el <code>cliente_id</code>, no el nombre. Para ver el nombre hay que <b>unir</b> las tablas: <code>JOIN tabla ON condición</code>. La condición dice qué columna de una tabla coincide con qué columna de la otra."}, {"sch": "tienda"}, {"sqlex": "SELECT p.id, c.nombre, p.fecha\nFROM pedidos p\nJOIN clientes c ON c.id = p.cliente_id"}, {"p": "<code>p</code> y <code>c</code> son <b>alias</b> de las tablas: abrevian y evitan confusión cuando dos tablas tienen una columna con el mismo nombre (<code>id</code>). Un <code>JOIN</code> común solo deja las filas que encuentran pareja en ambas tablas."}], task:{"text": "Mostrá el <code>nombre</code> del cliente y la <code>fecha</code> de cada pedido con estado <code>'entregado'</code>, ordenado por <code>fecha</code> y, a igual fecha, por <code>nombre</code>.", "starter": "-- Escribí tu consulta acá\n", "check": {"sql": {"cols": ["nombre", "fecha"], "rows": [["Ana", "2026-10-01"], ["Ana", "2026-10-05"], ["Mica", "2026-10-09"], ["Leo", "2026-10-15"], ["Sofi", "2026-10-20"], ["Ana", "2026-10-28"], ["Sofi", "2026-11-02"]], "ordered": true}, "mustContain": ["JOIN"]}}},
+{id:"sql-left", level:"sql", title:"LEFT JOIN y los que faltan", kicker:"LEFT JOIN, NULL y filas sin pareja", lang:"sql", db:"tienda", body:[{"p": "El <code>JOIN</code> común descarta las filas sin pareja. Pero a veces justamente esas te interesan: clientes que nunca compraron, productos que no se vendieron. Con <code>LEFT JOIN</code> se conservan <b>todas</b> las filas de la tabla de la izquierda; si no hay pareja, las columnas de la derecha quedan en <code>NULL</code>."}, {"sch": "tienda"}, {"sqlex": "SELECT c.nombre, p.id AS pedido\nFROM clientes c\nLEFT JOIN pedidos p ON p.cliente_id = c.id\nORDER BY c.nombre"}, {"p": "Mirá el resultado: Vero aparece con <code>pedido</code> en <code>NULL</code> porque no tiene pedidos. Para quedarte solo con esos casos filtrás con <code>WHERE p.id IS NULL</code>."}], task:{"text": "Mostrá el <code>nombre</code> de los clientes que <b>no tienen ningún pedido</b>. Usá <code>LEFT JOIN</code>.", "starter": "-- Escribí tu consulta acá\n", "check": {"sql": {"cols": ["nombre"], "rows": [["Vero"]], "ordered": false}, "mustContain": ["LEFT", "JOIN"]}}},
+{id:"sql-cte", level:"sql", title:"Subconsultas y WITH", kicker:"unir varias tablas y armar pasos con WITH", lang:"sql", db:"tienda", body:[{"p": "Las consultas reales cruzan varias tablas y se vuelven largas. Una <b>CTE</b> (<code>WITH nombre AS (consulta)</code>) te deja armar el resultado por pasos, cada uno con su nombre, como variables en Python. Después la usás como si fuera una tabla."}, {"sch": "tienda"}, {"sqlex": "WITH lineas AS (\n  SELECT i.pedido_id, i.cantidad * pr.precio AS monto\n  FROM items i\n  JOIN productos pr ON pr.id = i.producto_id\n)\nSELECT pedido_id, SUM(monto) AS total\nFROM lineas\nGROUP BY pedido_id\nORDER BY pedido_id\nLIMIT 3"}, {"p": "El primer paso calcula el monto de cada línea; el segundo suma por pedido. Esa idea de «un paso por vez» es la base de herramientas como dbt, que vas a ver más adelante."}], task:{"text": "Calculá el <b>total gastado por cliente</b> sumando <code>cantidad * precio</code> de sus pedidos, sin contar los pedidos <code>'cancelado'</code>. Mostrá <code>nombre</code> y <code>total</code>, del que más gastó al que menos. Usá <code>WITH</code>.", "starter": "-- Escribí tu consulta acá\n", "check": {"sql": {"cols": ["nombre", "total"], "rows": [["Ana", 24000], ["Mica", 19500], ["Sofi", 13300], ["Leo", 11200], ["Tomas", 4200]], "ordered": true}, "mustContain": ["WITH"]}}},
+{id:"sql-dml", level:"sql", title:"Crear y modificar datos", kicker:"CREATE TABLE, INSERT, UPDATE y DELETE", lang:"sql", db:"tienda", body:[{"p": "Hasta ahora solo leíste. Un Data Automation Engineer también <b>escribe</b>: crea tablas y carga resultados. <code>CREATE TABLE</code> define columnas y tipos; <code>INSERT INTO tabla VALUES (...)</code> agrega filas; <code>UPDATE tabla SET col = valor WHERE ...</code> cambia filas; <code>DELETE FROM tabla WHERE ...</code> las borra."}, {"sqlex": "CREATE TABLE notas (alumno TEXT, nota INTEGER);\nINSERT INTO notas VALUES ('Ana', 8), ('Leo', 5);\nUPDATE notas SET nota = 6 WHERE alumno = 'Leo';\nSELECT * FROM notas"}, {"tip": "<b>Cuidado:</b> un <code>UPDATE</code> o un <code>DELETE</code> sin <code>WHERE</code> afecta <b>todas</b> las filas. Antes de modificar, probá el mismo <code>WHERE</code> con un <code>SELECT</code>."}, {"p": "Podés ejecutar varias sentencias seguidas separadas por <code>;</code>. El resultado que ves es el de la última consulta <code>SELECT</code>."}], task:{"text": "Creá una tabla <code>stock</code> con columnas <code>producto_id</code> (INTEGER) y <code>unidades</code> (INTEGER). Insertá las filas <code>(1, 10)</code>, <code>(2, 0)</code> y <code>(3, 25)</code>. Subí a <code>30</code> las unidades del producto <code>3</code> y borrá las filas sin unidades (<code>unidades = 0</code>). Terminá con <code>SELECT * FROM stock ORDER BY producto_id</code>.", "starter": "-- Creá la tabla\n\n\n-- Insertá las filas\n\n\n-- Actualizá y borrá\n\n\nSELECT * FROM stock ORDER BY producto_id;\n", "check": {"sql": {"cols": ["producto_id", "unidades"], "rows": [[1, 10], [3, 30]], "ordered": true, "after": "SELECT * FROM stock ORDER BY producto_id"}, "mustContain": ["CREATE", "INSERT", "UPDATE", "DELETE"]}}},
+{id:"sql-desafio", level:"sql", title:"Desafío SQL: informe por categoría", kicker:"todo junto", lang:"sql", db:"tienda", body:[{"p": "Este desafío junta el nivel: unir tablas, filtrar, agrupar, ordenar y usar alias. Es el tipo de consulta que alimenta un informe mensual."}, {"sch": "tienda"}, {"tip": "<b>Estrategia:</b> empezá por el <code>JOIN</code> de las tablas que necesitás y mirá las filas. Después agregá el <code>WHERE</code>, y por último el <code>GROUP BY</code>. Probá cada paso con <b>Ejecutar</b> antes de comprobar."}], task:{"text": "Armá el informe de ventas por <code>categoria</code> de producto: unidades vendidas (columna <code>unidades</code>, suma de <code>cantidad</code>) y total facturado (columna <code>total</code>, suma de <code>cantidad * precio</code>). Contá solo pedidos <code>'entregado'</code>. Ordenalo por <code>total</code> de mayor a menor.", "starter": "-- Escribí tu consulta acá\n", "check": {"sql": {"cols": ["categoria", "unidades", "total"], "rows": [["bebidas", 6, 21900], ["dulces", 14, 19700], ["panaderia", 17, 11400]], "ordered": true}, "mustContain": ["JOIN", "GROUP"]}}},
+{id:"git-basico", level:"git", title:"Git: guardar versiones", kicker:"repositorio, staging y commits", body:[{"p": "<b>Git</b> guarda la <b>historia</b> de tus archivos: cada vez que llegás a un punto estable sacás una «foto» llamada <b>commit</b>, con un mensaje que explica qué cambió. Si algo se rompe, volvés a una foto anterior. Además es la forma en que los equipos trabajan juntos en el mismo código."}, {"p": "Hay tres lugares: tu <b>carpeta de trabajo</b> (los archivos que editás), el <b>área de preparación</b> o <i>staging</i> (lo que va a entrar en el próximo commit) y el <b>repositorio</b> (los commits ya guardados). Los comandos básicos:"}, {"ul": ["<code>git init</code> crea un repositorio nuevo en la carpeta.", "<code>git status</code> muestra qué cambió y qué está preparado.", "<code>git add archivo.py</code> pasa el archivo al área de preparación.", "<code>git commit -m \"mensaje\"</code> guarda lo preparado como un commit.", "<code>git log</code> lista los commits."]}, {"tip": "<b>Regla de oro:</b> nunca subas contraseñas, tokens ni claves a un repositorio. Aunque después las borres, quedan guardadas en la historia."}], task:{"text": "Respondé las cuatro preguntas y tocá Comprobar. Tenés que acertar todas.", "starter": "", "quiz": [{"q": "Editaste <code>limpiar.py</code>. ¿Qué hace <code>git add limpiar.py</code>?", "opts": ["Sube el archivo a internet.", "Lo marca para que entre en el próximo commit.", "Guarda el commit con el cambio.", "Borra el archivo de tu carpeta."], "a": 1, "why": "<code>git add</code> solo prepara el cambio (staging). El commit se hace después con <code>git commit</code>."}, {"q": "¿Cuál es el orden correcto para guardar un cambio?", "opts": ["<code>git commit -m \"msg\"</code> y después <code>git add .</code>", "<code>git log</code> y después <code>git add .</code>", "<code>git add .</code> y después <code>git commit -m \"msg\"</code>", "<code>git init</code> antes de cada commit"], "a": 2, "why": "Primero se prepara (<code>add</code>) y después se guarda (<code>commit</code>). <code>git init</code> se hace una sola vez por proyecto."}, {"q": "¿Qué comando te muestra la lista de commits guardados?", "opts": ["<code>git status</code>", "<code>git log</code>", "<code>git add</code>", "<code>git init</code>"], "a": 1, "why": "<code>git log</code> muestra la historia. <code>git status</code> muestra el estado actual de tus archivos."}, {"q": "¿Cuál de estas cosas NUNCA deberías commitear?", "opts": ["Un script de limpieza de datos", "El archivo README", "Un archivo con tu contraseña o un token de acceso", "Un test automático"], "a": 2, "why": "Los secretos quedan en la historia aunque los borres después. Se guardan fuera del repo (variables de entorno) y se agregan a <code>.gitignore</code>."}]}},
+{id:"git-ramas", level:"git", title:"Ramas y merge", kicker:"trabajar sin romper lo que anda", body:[{"p": "Una <b>rama</b> (<i>branch</i>) es una línea de trabajo paralela. La rama principal (<code>main</code>) guarda la versión que funciona. Para probar un cambio sin arriesgarla, creás una rama, trabajás ahí, y cuando está listo lo <b>incorporás</b> a <code>main</code> con un <b>merge</b>."}, {"ul": ["<code>git branch</code> lista las ramas.", "<code>git switch -c arreglo</code> crea la rama <code>arreglo</code> y se pasa a ella.", "<code>git switch main</code> vuelve a <code>main</code>.", "<code>git merge arreglo</code>, estando en <code>main</code>, trae los commits de <code>arreglo</code>."]}, {"p": "A veces dos ramas cambiaron <b>las mismas líneas</b> del mismo archivo y Git no sabe cuál elegir: es un <b>conflicto</b>. Git marca el archivo con <code>&lt;&lt;&lt;&lt;&lt;&lt;&lt;</code>, <code>=======</code> y <code>&gt;&gt;&gt;&gt;&gt;&gt;&gt;</code>. Vos decidís qué queda, borrás las marcas, hacés <code>git add</code> del archivo y terminás con un commit."}], task:{"text": "Respondé las cuatro preguntas y tocá Comprobar.", "starter": "", "quiz": [{"q": "¿Para qué sirve crear una rama?", "opts": ["Para hacer una copia de seguridad en la nube.", "Para comprimir los archivos del proyecto.", "Para trabajar en un cambio sin tocar la versión principal.", "Para borrar commits viejos."], "a": 2, "why": "La rama aísla tu trabajo hasta que esté listo para incorporarse."}, {"q": "¿Qué comando crea una rama nueva llamada <code>informe</code> y te pasa a ella?", "opts": ["<code>git switch -c informe</code>", "<code>git merge informe</code>", "<code>git log informe</code>", "<code>git commit informe</code>"], "a": 0, "why": "<code>git switch -c</code> (o la forma antigua <code>git checkout -b</code>) crea y cambia de rama en un paso."}, {"q": "Estás en <code>main</code> y ejecutás <code>git merge informe</code>. ¿Qué pasa?", "opts": ["Los commits de <code>informe</code> se incorporan a <code>main</code>.", "Los commits de <code>main</code> se pasan a <code>informe</code> y <code>main</code> queda vacía.", "Se borra la rama <code>informe</code> sin guardar nada.", "Se crea un repositorio nuevo."], "a": 0, "why": "El merge trae a la rama actual los cambios de la otra rama."}, {"q": "¿Cuándo aparece un conflicto de merge?", "opts": ["Cuando el nombre de la rama tiene más de 10 letras.", "Cuando dos ramas cambiaron las mismas líneas de un archivo.", "Cada vez que hacés un commit.", "Cuando no hay internet."], "a": 1, "why": "Si los cambios no se superponen, Git los combina solo. Si se pisan, te pide que decidas vos."}]}},
+{id:"git-remoto", level:"git", title:"Repositorios remotos y pull requests", kicker:"GitHub, push, pull y revisión de código", body:[{"p": "Un <b>repositorio remoto</b> es una copia de tu proyecto en un servidor, como <b>GitHub</b>. Ahí vive el código compartido y el equipo lo sincroniza. Los comandos clave:"}, {"ul": ["<code>git clone url</code> copia un repositorio remoto a tu computadora, con toda su historia.", "<code>git push</code> sube tus commits al remoto.", "<code>git pull</code> trae los commits nuevos del remoto y los combina con los tuyos."]}, {"p": "En los equipos no se sube directo a <code>main</code>. Se trabaja en una rama, se la sube y se abre un <b>pull request</b>: un pedido para que otras personas <b>revisen</b> los cambios antes de incorporarlos. Es también tu portfolio: un repositorio público con README y commits claros muestra cómo trabajás."}, {"tip": "<b>Para tu portfolio:</b> agregá un archivo <code>.gitignore</code> para que no se suban datos pesados, contraseñas ni archivos <code>.env</code>."}], task:{"text": "Respondé las cuatro preguntas y tocá Comprobar.", "starter": "", "quiz": [{"q": "¿Qué hace <code>git clone</code> con la url de un repositorio?", "opts": ["Borra el repositorio remoto.", "Lo copia a tu computadora con su historia.", "Sube tus cambios locales.", "Crea una rama nueva."], "a": 1, "why": "Clonar descarga el repositorio completo: archivos y commits."}, {"q": "Hiciste dos commits en tu computadora. ¿Qué comando los sube a GitHub?", "opts": ["<code>git pull</code>", "<code>git clone</code>", "<code>git status</code>", "<code>git push</code>"], "a": 3, "why": "<code>push</code> envía al remoto; <code>pull</code> hace el camino contrario."}, {"q": "¿Qué es un pull request?", "opts": ["Un comando que borra la historia.", "Un pedido para que revisen e incorporen los cambios de una rama.", "Un tipo de archivo de configuración.", "Una copia de seguridad automática."], "a": 1, "why": "Es la forma de proponer un cambio y recibir revisión antes del merge."}, {"q": "Borraste una contraseña que habías commiteado por error. ¿Está resuelto el problema?", "opts": ["Sí, desaparece de todos lados.", "Sí, pero solo si hacés <code>git pull</code>.", "No: sigue en la historia y hay que cambiar esa contraseña.", "Sí, GitHub la borra automáticamente."], "a": 2, "why": "Los commits anteriores conservan el secreto. Lo seguro es considerarla comprometida y generar una nueva."}]}},
+{id:"etl-json", level:"etl", title:"JSON: texto que viaja", kicker:"json.loads y navegar datos anidados", body:[{"p": "Casi todas las APIs devuelven <b>JSON</b>: un texto con la misma forma que los diccionarios y listas de Python. Para trabajar con él lo convertís: <code>json.loads(texto)</code> lo transforma en datos de Python, y <code>json.dumps(datos)</code> hace el camino inverso."}, {"p": "Hay tres diferencias que sorprenden: <code>true</code> y <code>false</code> pasan a <code>True</code> y <code>False</code>, y <code>null</code> pasa a <code>None</code>. Los datos suelen venir anidados: un diccionario dentro de otro, listas dentro de diccionarios."}, {"ex": "import json\n\ntexto = '{\"usuario\": \"ana\", \"activo\": true, \"datos\": null, \"tags\": [\"a\", \"b\"], \"perfil\": {\"ciudad\": \"Rosario\"}}'\nd = json.loads(texto)\nprint(d[\"usuario\"], d[\"activo\"], d[\"datos\"])\nprint(d[\"tags\"][1], d[\"perfil\"][\"ciudad\"])\nprint(json.dumps({\"ok\": True, \"n\": 2}))"}, {"tip": "<b>Datos reales:</b> a veces falta una clave. <code>d.get(\"clave\", \"sin dato\")</code> evita el <code>KeyError</code>. Para un diccionario anidado que puede faltar, encadená: <code>d.get(\"perfil\", {}).get(\"ciudad\")</code>."}], task:{"text": "Escribí <code>usuarios(texto)</code>: recibe un texto JSON con la forma <code>{\"data\": {\"users\": [{\"name\": \"Ana\", \"address\": {\"city\": \"Rosario\"}}, ...]}}</code> y devuelve una lista de tuplas <code>(nombre, ciudad)</code>. Si un usuario no tiene <code>address</code> o no tiene <code>city</code>, la ciudad es <code>\"sin dato\"</code>.", "starter": "import json\n\n\ndef usuarios(texto):\n    # devuelve una lista de tuplas (nombre, ciudad)\n    pass\n\n\ntexto = '{\"data\": {\"users\": [{\"name\": \"Ana\", \"address\": {\"city\": \"Rosario\"}}, {\"name\": \"Leo\"}]}}'\nprint(usuarios(texto))\n", "check": {"test": "t = '{\"data\": {\"users\": [{\"name\": \"Ana\", \"address\": {\"city\": \"Rosario\"}}, {\"name\": \"Leo\"}, {\"name\": \"Mica\", \"address\": {}}]}}'\nr = usuarios(t)\nassert r == [(\"Ana\", \"Rosario\"), (\"Leo\", \"sin dato\"), (\"Mica\", \"sin dato\")], \"Con el ejemplo tendría que devolver [('Ana', 'Rosario'), ('Leo', 'sin dato'), ('Mica', 'sin dato')] y devolvió \" + str(r)\nassert usuarios('{\"data\": {\"users\": []}}') == [], \"Sin usuarios devuelve [].\""}}},
+{id:"etl-status", level:"etl", title:"Códigos de estado de una API", kicker:"qué hacer según la respuesta", body:[{"p": "Cuando un programa pide datos a una API, la respuesta trae un <b>código de estado</b>: un número que dice cómo salió. Se agrupan por centena: <b>2xx</b> salió bien (200 es el típico), <b>4xx</b> el error es del pedido (404 no existe, 401 no tenés permiso, 429 pediste demasiado rápido) y <b>5xx</b> el error es del servidor."}, {"p": "Un script automático tiene que <b>decidir solo</b> qué hacer: seguir, reintentar más tarde o frenar y avisar. En general: los 2xx se usan; el <code>429</code> y los 5xx son problemas pasajeros, así que conviene reintentar; los demás 4xx son errores del pedido y reintentar no sirve."}, {"ex": "def centena(status):\n    return status // 100\n\nfor s in [200, 404, 429, 503]:\n    print(s, centena(s))"}, {"tip": "<b>Truco:</b> la división entera <code>//</code> descarta los decimales, así que <code>503 // 100</code> es <code>5</code>. Sirve para mirar solo la centena."}], task:{"text": "Escribí <code>clasificar(status)</code>: devuelve <code>\"ok\"</code> si el código es 2xx, <code>\"reintentar\"</code> si es <code>429</code> o 5xx, y <code>\"error\"</code> para cualquier otro caso.", "starter": "def clasificar(status):\n    # devuelve \"ok\", \"reintentar\" o \"error\"\n    pass\n\n\nfor s in [200, 201, 404, 429, 500, 503]:\n    print(s, clasificar(s))\n", "check": {"test": "esperado = {200: \"ok\", 201: \"ok\", 204: \"ok\", 301: \"error\", 400: \"error\", 401: \"error\", 404: \"error\", 429: \"reintentar\", 500: \"reintentar\", 503: \"reintentar\"}\nfor s in esperado:\n    assert clasificar(s) == esperado[s], \"clasificar(\" + str(s) + \") tendría que devolver '\" + esperado[s] + \"' y devolvió '\" + str(clasificar(s)) + \"'.\""}}},
+{id:"etl-retry", level:"etl", title:"Reintentos", kicker:"try/except dentro de un bucle", body:[{"p": "Las conexiones fallan a veces: la red se corta, el servidor está ocupado. Un buen script no se rinde al primer error: <b>reintenta</b> unas veces y, si sigue fallando, avisa. La idea es un bucle <code>for</code> con un <code>try/except</code> adentro."}, {"p": "Sirve que la función reciba <b>otra función</b> como argumento. <code>con_reintentos(f, 3)</code> llama a <code>f()</code> hasta 3 veces. Una excepción propia (<code>class ErrorTemporal(Exception): pass</code>) marca los fallos que vale la pena reintentar. Los demás errores no se atrapan: se dejan subir."}, {"ex": "class ErrorTemporal(Exception):\n    pass\n\nintentos = 0\ndef inestable():\n    global intentos\n    intentos += 1\n    if intentos < 3:\n        raise ErrorTemporal(\"sin conexión\")\n    return \"datos\"\n\nfor n in range(1, 5):\n    try:\n        print(n, inestable())\n        break\n    except ErrorTemporal as e:\n        print(n, \"falló:\", e)"}, {"tip": "<b>Pensalo así:</b> si el último intento también falla, no hay nada más que probar. En ese caso dejá que el error suba (<code>raise</code>) para que quien llamó se entere."}], task:{"text": "Escribí <code>con_reintentos(funcion, maximo)</code>: llama a <code>funcion()</code> hasta <code>maximo</code> veces. Si devuelve un valor, lo devuelve. Si lanza <code>ErrorTemporal</code>, reintenta. Si se agotan los intentos, vuelve a lanzar el último <code>ErrorTemporal</code>. Cualquier otro error no se reintenta (sube de inmediato).", "starter": "class ErrorTemporal(Exception):\n    pass\n\n\ndef con_reintentos(funcion, maximo):\n    # llama a funcion() hasta maximo veces\n    pass\n\n\nllamadas = []\ndef prueba():\n    llamadas.append(1)\n    if len(llamadas) < 3:\n        raise ErrorTemporal(\"falló\")\n    return \"listo\"\n\nprint(con_reintentos(prueba, 5), len(llamadas))\n", "check": {"test": "def hacer(fallas):\n    estado = {\"n\": 0}\n    def f():\n        estado[\"n\"] += 1\n        if estado[\"n\"] <= fallas:\n            raise ErrorTemporal(\"falló\")\n        return \"ok\"\n    return f, estado\n\nf, e = hacer(2)\nassert con_reintentos(f, 3) == \"ok\", \"Con 2 fallas y 3 intentos tendría que devolver 'ok'.\"\nassert e[\"n\"] == 3, \"Tendría que haber llamado a la función 3 veces, la llamó \" + str(e[\"n\"]) + \".\"\nf, e = hacer(0)\nassert con_reintentos(f, 3) == \"ok\" and e[\"n\"] == 1, \"Si anda al primer intento, no hay que reintentar.\"\nf, e = hacer(5)\ntry:\n    con_reintentos(f, 3)\n    assert False, \"Con 5 fallas y 3 intentos tendría que lanzar ErrorTemporal.\"\nexcept ErrorTemporal:\n    pass\nassert e[\"n\"] == 3, \"Tendría que parar a los 3 intentos, hizo \" + str(e[\"n\"]) + \".\"\ndef rota():\n    raise ValueError(\"otro error\")\nllam = []\ndef rota2():\n    llam.append(1)\n    raise ValueError(\"otro error\")\ntry:\n    con_reintentos(rota2, 3)\n    assert False, \"Un ValueError tendría que subir.\"\nexcept ValueError:\n    pass\nassert len(llam) == 1, \"Un error que no es ErrorTemporal no se reintenta.\""}}},
+{id:"etl-pages", level:"etl", title:"Paginación", kicker:"traer todo, página por página", body:[{"p": "Las APIs no te devuelven un millón de filas de una vez: las entregan en <b>páginas</b>. Cada respuesta trae un trozo de los datos y una pista de cómo pedir el siguiente. Tu programa tiene que seguir pidiendo hasta que no queden más páginas."}, {"p": "Es un patrón de bucle <code>while</code>: pedir, guardar lo que llegó, ver si hay otra página, repetir. Acá simulamos la API con una función <code>pedir_pagina(n)</code> que devuelve un diccionario con <code>\"items\"</code> y <code>\"siguiente\"</code> (el número de la próxima página, o <code>None</code> si es la última)."}, {"ex": "paginas = {1: {\"items\": [\"a\", \"b\"], \"siguiente\": 2}, 2: {\"items\": [\"c\"], \"siguiente\": None}}\ndef pedir_pagina(n):\n    return paginas[n]\n\nn = 1\ntodo = []\nwhile n is not None:\n    r = pedir_pagina(n)\n    todo.extend(r[\"items\"])\n    n = r[\"siguiente\"]\nprint(todo)"}, {"tip": "<code>lista.extend(otra)</code> agrega todos los elementos de otra lista al final; <code>append</code> agregaría la lista entera como un solo elemento."}], task:{"text": "Escribí <code>traer_todo(pedir_pagina)</code>: empieza pidiendo la página <code>1</code>, junta los <code>items</code> de todas las páginas en una sola lista (en orden) y se detiene cuando <code>\"siguiente\"</code> es <code>None</code>. Devuelve la lista completa.", "starter": "def traer_todo(pedir_pagina):\n    # devuelve la lista con los items de todas las páginas\n    pass\n\n\npaginas = {1: {\"items\": [10, 20], \"siguiente\": 2}, 2: {\"items\": [30], \"siguiente\": 3}, 3: {\"items\": [], \"siguiente\": None}}\nprint(traer_todo(lambda n: paginas[n]))\n", "check": {"test": "paginas = {1: {\"items\": [10, 20], \"siguiente\": 2}, 2: {\"items\": [30], \"siguiente\": 3}, 3: {\"items\": [], \"siguiente\": None}}\npedidas = []\ndef pedir(n):\n    pedidas.append(n)\n    return paginas[n]\nr = traer_todo(pedir)\nassert r == [10, 20, 30], \"Tendría que devolver [10, 20, 30] y devolvió \" + str(r)\nassert pedidas == [1, 2, 3], \"Tendría que pedir las páginas 1, 2 y 3 en orden, pidió \" + str(pedidas)\nunica = {1: {\"items\": [\"x\"], \"siguiente\": None}}\nassert traer_todo(lambda n: unica[n]) == [\"x\"], \"Con una sola página devuelve sus items.\""}}},
+{id:"etl-flat", level:"etl", title:"Aplanar datos anidados", kicker:"diccionarios dentro de diccionarios", body:[{"p": "Una tabla (y una base SQL) necesita filas <b>planas</b>: una columna por dato. Pero el JSON de una API viene anidado. <b>Aplanar</b> es convertir <code>{\"a\": {\"b\": 1}}</code> en <code>{\"a.b\": 1}</code>: la clave nueva une los nombres del camino con un punto."}, {"p": "Como el anidado puede tener cualquier profundidad, la solución natural es una <b>función recursiva</b>: si un valor es un diccionario, la función se llama a sí misma con ese diccionario y un prefijo; si no, guarda el valor con la clave completa. Para saber si algo es un diccionario usá <code>isinstance(valor, dict)</code>."}, {"ex": "def mostrar(d, prefijo=\"\"):\n    for clave, valor in d.items():\n        nombre = prefijo + clave\n        if isinstance(valor, dict):\n            mostrar(valor, nombre + \".\")\n        else:\n            print(nombre, \"=\", valor)\n\nmostrar({\"id\": 1, \"persona\": {\"nombre\": \"Ana\", \"dir\": {\"ciudad\": \"Rosario\"}}})"}], task:{"text": "Escribí <code>aplanar(d, prefijo=\"\")</code>: devuelve un diccionario plano donde las claves anidadas se unen con un punto. Las listas y los demás valores se dejan tal cual. Ejemplo: <code>{\"a\": 1, \"b\": {\"c\": 2}}</code> da <code>{\"a\": 1, \"b.c\": 2}</code>.", "starter": "def aplanar(d, prefijo=\"\"):\n    # devuelve un diccionario plano\n    pass\n\n\nprint(aplanar({\"id\": 7, \"persona\": {\"nombre\": \"Ana\", \"dir\": {\"ciudad\": \"Rosario\"}}, \"tags\": [\"x\", \"y\"]}))\n", "check": {"test": "r = aplanar({\"a\": 1, \"b\": {\"c\": 2, \"d\": {\"e\": 3}}})\nassert r == {\"a\": 1, \"b.c\": 2, \"b.d.e\": 3}, \"Con {'a': 1, 'b': {'c': 2, 'd': {'e': 3}}} tendría que devolver {'a': 1, 'b.c': 2, 'b.d.e': 3} y devolvió \" + str(r)\nr2 = aplanar({\"id\": 7, \"tags\": [\"x\", \"y\"], \"p\": {\"n\": None}})\nassert r2 == {\"id\": 7, \"tags\": [\"x\", \"y\"], \"p.n\": None}, \"Las listas y None se dejan tal cual. Devolvió \" + str(r2)\nassert aplanar({}) == {}, \"Un diccionario vacío da {}.\"", "recursive": ["aplanar"]}}},
+{id:"etl-load", level:"etl", title:"Desafío: un ETL completo", kicker:"extraer, transformar y cargar sin duplicar", body:[{"p": "<b>ETL</b> son tres pasos: <b>E</b>xtraer los datos de una fuente, <b>T</b>ransformarlos (limpiar y convertir) y <b>C</b>argarlos en un destino. Un buen ETL es <b>idempotente</b>: si lo corrés dos veces con los mismos datos, el resultado es el mismo y no aparecen duplicados."}, {"p": "La forma de lograrlo es cargar con una <b>clave</b>: si el <code>id</code> ya existe en el destino, se actualiza; si no existe, se agrega. En SQL se llama <i>upsert</i>. Acá el destino es un diccionario <code>{id: fila}</code> y la clave es el <code>id</code>."}, {"ex": "destino = {}\nfila = {\"id\": 1, \"nombre\": \"Ana\"}\n\nprint(fila[\"id\"] in destino)\ndestino[fila[\"id\"]] = fila\nprint(fila[\"id\"] in destino)\ndestino[1] = {\"id\": 1, \"nombre\": \"Ana María\"}   # actualizar\nprint(len(destino), destino[1][\"nombre\"])"}, {"tip": "<b>Estrategia:</b> primero la transformación de una fila (con sus casos rotos), después el conteo de nuevos, actualizados y descartados."}], task:{"text": "Escribí <code>cargar(destino, origen)</code>. <code>origen</code> es una lista de diccionarios con texto, como <code>{\"id\": \"1\", \"nombre\": \" ana \", \"precio\": \"1500\"}</code>. Transformá cada fila: <code>id</code> y <code>precio</code> a <code>int</code>, y <code>nombre</code> sin espacios de más y con la primera letra de cada palabra en mayúscula (<code>.title()</code>). Descartá las filas cuyo <code>id</code> o <code>precio</code> no sean números enteros. Guardá en <code>destino[id]</code>. Devolvé <code>{\"nuevos\": n, \"actualizados\": m, \"descartados\": k}</code>: <b>nuevos</b> son ids que no estaban, <b>actualizados</b> son ids que estaban con datos distintos, y las filas idénticas a las que ya había no cuentan.", "starter": "def cargar(destino, origen):\n    # transforma y carga; devuelve los conteos\n    pass\n\n\ndestino = {}\norigen = [{\"id\": \"1\", \"nombre\": \" ana \", \"precio\": \"1500\"}, {\"id\": \"2\", \"nombre\": \"leo\", \"precio\": \"x\"}]\nprint(cargar(destino, origen))\nprint(destino)\n", "check": {"test": "destino = {}\norigen = [{\"id\": \"1\", \"nombre\": \" ana lopez \", \"precio\": \"1500\"}, {\"id\": \"2\", \"nombre\": \"leo\", \"precio\": \"x\"}, {\"id\": \"3\", \"nombre\": \"MICA\", \"precio\": \" 900 \"}, {\"id\": \"abc\", \"nombre\": \"q\", \"precio\": \"1\"}]\nr = cargar(destino, origen)\nassert r == {\"nuevos\": 2, \"actualizados\": 0, \"descartados\": 2}, \"La primera corrida tendría que devolver {'nuevos': 2, 'actualizados': 0, 'descartados': 2} y devolvió \" + str(r)\nassert destino == {1: {\"id\": 1, \"nombre\": \"Ana Lopez\", \"precio\": 1500}, 3: {\"id\": 3, \"nombre\": \"Mica\", \"precio\": 900}}, \"El destino quedó así: \" + str(destino)\nr = cargar(destino, origen)\nassert r == {\"nuevos\": 0, \"actualizados\": 0, \"descartados\": 2}, \"Correrlo de nuevo con los mismos datos no tendría que cambiar nada (idempotente). Devolvió \" + str(r)\nr = cargar(destino, [{\"id\": \"1\", \"nombre\": \"ana lopez\", \"precio\": \"1600\"}, {\"id\": \"4\", \"nombre\": \"tomi\", \"precio\": \"50\"}])\nassert r == {\"nuevos\": 1, \"actualizados\": 1, \"descartados\": 0}, \"Con un id nuevo y uno cambiado tendría que devolver {'nuevos': 1, 'actualizados': 1, 'descartados': 0} y devolvió \" + str(r)\nassert destino[1][\"precio\"] == 1600 and len(destino) == 3, \"El id 1 tendría que quedar con precio 1600 y el destino con 3 filas.\""}}},
+{id:"cal-nulos", level:"calidad", title:"Nulos y vacíos", kicker:"buscar datos que faltan", body:[{"p": "Un pipeline que mueve datos malos solo mueve el problema más rápido. La <b>calidad de datos</b> se mide con chequeos simples. El primero: ¿cuántos datos <b>faltan</b>? Un dato falta si es <code>None</code>, si es un texto vacío <code>\"\"</code> o si tiene solo espacios."}, {"ex": "filas = [{\"id\": 1, \"mail\": \"a@x.com\"}, {\"id\": 2, \"mail\": \"\"}, {\"id\": 3, \"mail\": None}, {\"id\": 4, \"mail\": \"   \"}]\n\ndef falta(v):\n    return v is None or str(v).strip() == \"\"\n\nprint([f[\"id\"] for f in filas if falta(f[\"mail\"])])"}, {"tip": "<b>Ojo:</b> el número <code>0</code> no es un dato faltante. Por eso conviene comparar con <code>None</code> y con el texto vacío, y no usar <code>if not valor</code>."}], task:{"text": "Escribí <code>contar_nulos(filas)</code>: recibe una lista de diccionarios (todos con las mismas claves) y devuelve un diccionario <code>{campo: cantidad}</code> con cuántas filas tienen ese campo faltante (<code>None</code>, <code>\"\"</code> o solo espacios). Incluí todos los campos, también los que dan 0. Si la lista está vacía, devolvé <code>{}</code>.", "starter": "def contar_nulos(filas):\n    # devuelve {campo: cantidad de faltantes}\n    pass\n\n\nfilas = [{\"id\": 1, \"mail\": \"a@x.com\", \"edad\": 0}, {\"id\": 2, \"mail\": \"\", \"edad\": None}, {\"id\": 3, \"mail\": \"  \", \"edad\": 30}]\nprint(contar_nulos(filas))\n", "check": {"test": "filas = [{\"id\": 1, \"mail\": \"a@x.com\", \"edad\": 0}, {\"id\": 2, \"mail\": \"\", \"edad\": None}, {\"id\": 3, \"mail\": \"  \", \"edad\": 30}]\nr = contar_nulos(filas)\nassert r == {\"id\": 0, \"mail\": 2, \"edad\": 1}, \"Tendría que devolver {'id': 0, 'mail': 2, 'edad': 1} y devolvió \" + str(r) + \". Ojo: el 0 no es faltante.\"\nassert contar_nulos([]) == {}, \"Con lista vacía devuelve {}.\""}}},
+{id:"cal-dup", level:"calidad", title:"Duplicados", kicker:"contar repeticiones con un diccionario", body:[{"p": "El segundo chequeo clásico: <b>duplicados</b>. Si el <code>id</code> de un cliente aparece dos veces, los totales se inflan y los joins se multiplican. Para detectarlos contás cuántas veces aparece cada clave. Es el patrón de <code>dic.get(clave, 0) + 1</code>."}, {"ex": "ids = [3, 5, 3, 7, 5, 3]\nveces = {}\nfor i in ids:\n    veces[i] = veces.get(i, 0) + 1\nprint(veces)\nprint(sorted([i for i in veces if veces[i] > 1]))"}], task:{"text": "Escribí <code>duplicados(filas, clave)</code>: recibe una lista de diccionarios y el nombre de un campo. Devuelve la lista <b>ordenada</b> de los valores de ese campo que aparecen más de una vez, cada uno una sola vez. Si no hay duplicados, devuelve <code>[]</code>.", "starter": "def duplicados(filas, clave):\n    # devuelve la lista ordenada de valores repetidos\n    pass\n\n\nfilas = [{\"id\": 3}, {\"id\": 5}, {\"id\": 3}, {\"id\": 7}, {\"id\": 5}, {\"id\": 3}]\nprint(duplicados(filas, \"id\"))\n", "check": {"test": "filas = [{\"id\": 3}, {\"id\": 5}, {\"id\": 3}, {\"id\": 7}, {\"id\": 5}, {\"id\": 3}]\nassert duplicados(filas, \"id\") == [3, 5], \"Tendría que devolver [3, 5] y devolvió \" + str(duplicados(filas, \"id\"))\nassert duplicados([{\"mail\": \"b@x\"}, {\"mail\": \"a@x\"}, {\"mail\": \"b@x\"}], \"mail\") == [\"b@x\"], \"Funciona con cualquier campo.\"\nassert duplicados([{\"id\": 1}, {\"id\": 2}], \"id\") == [], \"Sin repetidos devuelve [].\"\nassert duplicados([], \"id\") == [], \"Con lista vacía devuelve [].\""}}},
+{id:"cal-reglas", level:"calidad", title:"Validar reglas", kicker:"chequear cada fila con expresiones regulares", body:[{"p": "El tercer chequeo es validar <b>reglas de negocio</b>: el precio no puede ser negativo, el mail tiene que parecer un mail, la fecha tiene un formato fijo. Cada fila se revisa contra la lista de reglas y se anota cuáles incumple."}, {"p": "Para revisar el <b>formato</b> de un texto se usan expresiones regulares con el módulo <code>re</code>. <code>re.match(patrón, texto)</code> devuelve algo si el texto empieza cumpliendo el patrón, y <code>None</code> si no. En el patrón: <code>^</code> es el inicio, <code>$</code> el final, <code>\\d</code> un dígito, <code>{4}</code> «exactamente 4»."}, {"ex": "import re\n\nfor f in [\"2026-11-23\", \"23/11/2026\", \"2026-1-5\"]:\n    ok = re.match(r\"^\\d{4}-\\d{2}-\\d{2}$\", f) is not None\n    print(f, ok)"}], task:{"text": "Escribí <code>validar(fila)</code>: recibe un diccionario con <code>precio</code>, <code>email</code> y <code>fecha</code> y devuelve la lista de nombres de los campos que <b>incumplen</b>, en el orden <code>precio</code>, <code>email</code>, <code>fecha</code>. Reglas: el <code>precio</code> tiene que ser un <code>int</code> mayor o igual a 0; el <code>email</code> tiene que tener texto, una <code>@</code>, texto, un punto y texto, sin espacios (patrón <code>^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$</code>); la <code>fecha</code> tiene el formato <code>AAAA-MM-DD</code> (patrón <code>^\\d{4}-\\d{2}-\\d{2}$</code>). Si todo está bien, devolvé <code>[]</code>.", "starter": "import re\n\n\ndef validar(fila):\n    # devuelve la lista de campos que incumplen\n    pass\n\n\nprint(validar({\"precio\": 100, \"email\": \"ana@x.com\", \"fecha\": \"2026-11-23\"}))\nprint(validar({\"precio\": -5, \"email\": \"ana@\", \"fecha\": \"23/11/2026\"}))\n", "check": {"test": "assert validar({\"precio\": 100, \"email\": \"ana@x.com\", \"fecha\": \"2026-11-23\"}) == [], \"Una fila correcta devuelve [].\"\nr = validar({\"precio\": -5, \"email\": \"ana@\", \"fecha\": \"23/11/2026\"})\nassert r == [\"precio\", \"email\", \"fecha\"], \"Con precio -5, email 'ana@' y fecha '23/11/2026' tendría que devolver ['precio', 'email', 'fecha'] y devolvió \" + str(r)\nassert validar({\"precio\": 0, \"email\": \"a b@x.com\", \"fecha\": \"2026-11-23\"}) == [\"email\"], \"Un mail con espacios es inválido; el precio 0 es válido.\"\nassert validar({\"precio\": \"100\", \"email\": \"a@x.org\", \"fecha\": \"2026-1-5\"}) == [\"precio\", \"fecha\"], \"Un precio de tipo texto es inválido y la fecha '2026-1-5' no tiene el formato AAAA-MM-DD.\""}}},
+{id:"orq-cron", level:"orq", title:"Programar tareas: cron", kicker:"campos de una expresión cron", body:[{"p": "Un proceso automático tiene que correr solo, a cierta hora. La forma clásica de describir <b>cuándo</b> es una expresión <b>cron</b>: cinco campos separados por espacios, <code>minuto hora día mes día-de-semana</code>. Por ejemplo <code>30 6 * * *</code> es «todos los días a las 6:30»."}, {"p": "Cada campo admite: un número (<code>5</code>), un asterisco (<code>*</code>, cualquier valor), una lista (<code>1,15</code>) o un paso (<code>*/15</code>, cada 15 unidades: 0, 15, 30, 45). Herramientas como Airflow usan la misma idea para programar sus flujos."}, {"ex": "campo = \"*/15\"\nfor minuto in [0, 10, 15, 30, 45]:\n    print(minuto, minuto % 15 == 0)\n\nprint(\"1,15\".split(\",\"))"}], task:{"text": "Escribí <code>coincide(campo, valor)</code>: dice si un <code>valor</code> (un número) cumple un campo de cron (un texto). Casos: <code>\"*\"</code> siempre da <code>True</code>; <code>\"*/n\"</code> da <code>True</code> si el valor es múltiplo de <code>n</code>; una lista como <code>\"1,15\"</code> da <code>True</code> si el valor es alguno de esos números; un número solo (<code>\"5\"</code>) da <code>True</code> si es igual al valor.", "starter": "def coincide(campo, valor):\n    # True si el valor cumple el campo de cron\n    pass\n\n\nprint(coincide(\"*/15\", 30), coincide(\"1,15\", 15), coincide(\"5\", 6))\n", "check": {"test": "assert coincide(\"*\", 7) is True, \"'*' siempre coincide.\"\nassert coincide(\"*/15\", 45) is True and coincide(\"*/15\", 10) is False, \"'*/15' coincide con múltiplos de 15.\"\nassert coincide(\"*/15\", 0) is True, \"El 0 es múltiplo de 15.\"\nassert coincide(\"1,15\", 15) is True and coincide(\"1,15\", 1) is True and coincide(\"1,15\", 2) is False, \"'1,15' coincide con 1 y con 15.\"\nassert coincide(\"5\", 5) is True and coincide(\"5\", 6) is False, \"'5' coincide solo con 5.\"\nassert coincide(\"30\", 3) is False, \"'30' no coincide con 3.\""}}},
+{id:"orq-dag", level:"orq", title:"Dependencias: el orden de las tareas", kicker:"grafo de tareas y orden topológico", body:[{"p": "Un pipeline real no es una lista: es un conjunto de tareas con <b>dependencias</b>. «Transformar» necesita que «extraer» haya terminado; «cargar» necesita «transformar». Airflow las llama <b>DAG</b> (grafo dirigido sin ciclos). Lo importante: hay que correr cada tarea <b>después</b> de todas las que necesita."}, {"p": "Lo representamos con un diccionario donde cada tarea guarda la lista de tareas de las que depende: <code>{\"extraer\": [], \"transformar\": [\"extraer\"], \"cargar\": [\"transformar\"]}</code>. Para ordenarlas: en cada vuelta tomás las tareas cuyas dependencias ya están hechas. Si en una vuelta no podés tomar ninguna y todavía quedan tareas, hay un <b>ciclo</b> (A espera a B y B espera a A) y es un error."}, {"ex": "deps = {\"cargar\": [\"transformar\"], \"extraer\": [], \"transformar\": [\"extraer\"]}\nhechas = []\nwhile len(hechas) < len(deps):\n    listas = [t for t in sorted(deps) if t not in hechas and all(d in hechas for d in deps[t])]\n    print(\"vuelta:\", listas)\n    hechas.append(listas[0])\nprint(hechas)"}], task:{"text": "Escribí <code>orden(deps)</code>: devuelve la lista de tareas en un orden válido. En cada paso elegí, entre las tareas listas para correr, la primera en orden alfabético. Si hay un ciclo, lanzá <code>ValueError(\"ciclo\")</code>.", "starter": "def orden(deps):\n    # devuelve la lista de tareas en orden de ejecución\n    pass\n\n\ndeps = {\"cargar\": [\"transformar\"], \"extraer\": [], \"transformar\": [\"extraer\"], \"avisar\": [\"cargar\"]}\nprint(orden(deps))\n", "check": {"test": "d = {\"cargar\": [\"transformar\"], \"extraer\": [], \"transformar\": [\"extraer\"], \"avisar\": [\"cargar\"]}\nassert orden(d) == [\"extraer\", \"transformar\", \"cargar\", \"avisar\"], \"Tendría que devolver ['extraer', 'transformar', 'cargar', 'avisar'] y devolvió \" + str(orden(d))\nd2 = {\"c\": [\"a\", \"b\"], \"b\": [], \"a\": []}\nassert orden(d2) == [\"a\", \"b\", \"c\"], \"Entre las listas, la primera alfabética: ['a', 'b', 'c']. Devolvió \" + str(orden(d2))\nassert orden({}) == [], \"Sin tareas devuelve [].\"\ntry:\n    orden({\"a\": [\"b\"], \"b\": [\"a\"]})\n    assert False, \"Con un ciclo tendría que lanzar ValueError.\"\nexcept ValueError as e:\n    assert str(e) == \"ciclo\", \"El mensaje del error tiene que ser 'ciclo'.\""}}},
+{id:"orq-run", level:"orq", title:"Desafío: un mini orquestador", kicker:"correr tareas y qué pasa cuando una falla", body:[{"p": "Un orquestador corre las tareas en orden y decide qué hacer cuando una <b>falla</b>. La regla habitual: si una tarea falla, las que dependen de ella <b>no se ejecutan</b> (quedan «omitidas»), pero las independientes siguen. Así un error no ensucia todo el resultado."}, {"p": "Ya tenés la función <code>orden</code> resuelta en el código inicial. Tu trabajo es recorrer las tareas en ese orden, intentar correr cada una dentro de un <code>try/except</code> y anotar el estado: <code>\"ok\"</code>, <code>\"fallo\"</code> u <code>\"omitida\"</code>."}, {"tip": "<b>Estrategia:</b> antes de correr una tarea, mirá el estado de sus dependencias. Si alguna no quedó en <code>\"ok\"</code>, esta se omite."}], task:{"text": "Escribí <code>correr(deps, funciones)</code>. <code>funciones</code> es un diccionario <code>{tarea: función}</code>. Recorré las tareas en el orden de <code>orden(deps)</code>. Si alguna dependencia no quedó en <code>\"ok\"</code>, la tarea queda <code>\"omitida\"</code> y no se ejecuta. Si no, ejecutá <code>funciones[tarea]()</code>: si termina bien, <code>\"ok\"</code>; si lanza cualquier excepción, <code>\"fallo\"</code>. Devolvé el diccionario <code>{tarea: estado}</code>.", "starter": "def orden(deps):\n    hechas = []\n    while len(hechas) < len(deps):\n        listas = [t for t in sorted(deps) if t not in hechas and all(d in hechas for d in deps[t])]\n        if not listas:\n            raise ValueError(\"ciclo\")\n        hechas.append(listas[0])\n    return hechas\n\n\ndef correr(deps, funciones):\n    # devuelve {tarea: \"ok\" | \"fallo\" | \"omitida\"}\n    pass\n\n\ndeps = {\"extraer\": [], \"transformar\": [\"extraer\"], \"cargar\": [\"transformar\"], \"avisar\": []}\ndef rota():\n    raise RuntimeError(\"falló\")\nfunciones = {\"extraer\": lambda: None, \"transformar\": rota, \"cargar\": lambda: None, \"avisar\": lambda: None}\nprint(correr(deps, funciones))\n", "check": {"test": "deps = {\"extraer\": [], \"transformar\": [\"extraer\"], \"cargar\": [\"transformar\"], \"avisar\": []}\nlog = []\ndef ok(n):\n    def f():\n        log.append(n)\n    return f\ndef rota():\n    raise RuntimeError(\"falló\")\nr = correr(deps, {\"extraer\": ok(\"extraer\"), \"transformar\": rota, \"cargar\": ok(\"cargar\"), \"avisar\": ok(\"avisar\")})\nassert r == {\"extraer\": \"ok\", \"transformar\": \"fallo\", \"cargar\": \"omitida\", \"avisar\": \"ok\"}, \"Tendría que devolver {'extraer': 'ok', 'transformar': 'fallo', 'cargar': 'omitida', 'avisar': 'ok'} y devolvió \" + str(r)\nassert \"cargar\" not in log, \"La tarea omitida no se tiene que ejecutar.\"\nassert log == [\"avisar\", \"extraer\"] or log == [\"extraer\", \"avisar\"] or sorted(log) == [\"avisar\", \"extraer\"], \"Se tendrían que ejecutar extraer y avisar. Se ejecutó: \" + str(log)\nlog.clear()\nr = correr(deps, {k: ok(k) for k in deps})\nassert r == {\"extraer\": \"ok\", \"transformar\": \"ok\", \"cargar\": \"ok\", \"avisar\": \"ok\"}, \"Con todas bien, todo 'ok'.\"\nassert log == [\"avisar\", \"extraer\", \"transformar\", \"cargar\"], \"Tendría que ejecutar en el orden de orden(deps): avisar, extraer, transformar, cargar. Ejecutó \" + str(log)"}}},
+{id:"dw-estrella", level:"nube", title:"Hechos y dimensiones", kicker:"el modelo estrella de un data warehouse", lang:"sql", db:"dw", body:[{"p": "Un <b>data warehouse</b> (almacén de datos) guarda la información ordenada para analizarla, no para operar el negocio. Su modelo más común es el <b>estrella</b>: una tabla central de <b>hechos</b> (lo que pasó: cada venta, con números como cantidad y monto) rodeada de <b>dimensiones</b> (el contexto: quién, qué, cuándo)."}, {"sch": "dw"}, {"sqlex": "SELECT p.categoria, SUM(h.monto) AS total\nFROM hechos_ventas h\nJOIN dim_producto p ON p.id = h.producto_id\nGROUP BY p.categoria"}, {"p": "Analizar es siempre lo mismo: <b>unir</b> los hechos con las dimensiones que necesitás, <b>agrupar</b> por los atributos de la dimensión y <b>sumar</b> las medidas. Servicios en la nube como BigQuery, Snowflake o Redshift trabajan así, con SQL."}, {"tip": "<b>Dato útil:</b> <code>substr(fecha, 1, 7)</code> toma los 7 primeros caracteres de un texto <code>2026-10-15</code> y devuelve <code>2026-10</code>: el mes."}], task:{"text": "Mostrá, por mes y por categoría, cuánto se facturó. Columnas: <code>mes</code> (los primeros 7 caracteres de <code>fecha</code>), <code>categoria</code> y <code>total</code> (suma de <code>monto</code>). Ordená por <code>mes</code> y después por <code>categoria</code>.", "starter": "-- Escribí tu consulta acá\n", "check": {"sql": {"cols": ["mes", "categoria", "total"], "rows": [["2026-10", "bebidas", 21900], ["2026-10", "dulces", 12200], ["2026-10", "panaderia", 11400], ["2026-11", "dulces", 7500]], "ordered": true}, "mustContain": ["JOIN", "GROUP"]}}},
+{id:"dw-modelos", level:"nube", title:"Modelos encadenados", kicker:"pasos con WITH, como en dbt", lang:"sql", db:"dw", body:[{"p": "<b>dbt</b> es la herramienta más usada para transformar datos dentro del warehouse. Su idea central: cada transformación es un <b>modelo</b>, un archivo con un <code>SELECT</code>. Los modelos se apoyan unos en otros, en capas: <i>staging</i> (limpiar), <i>intermedio</i> (combinar) y <i>mart</i> (listo para el informe)."}, {"p": "Con lo que ya sabés podés imitarlo dentro de una sola consulta: cada <code>WITH nombre AS (...)</code> es un modelo, y el <code>SELECT</code> final es el mart. Se separan con coma. Lo valioso es que cada paso hace <b>una sola cosa</b> y se puede probar solo."}, {"sch": "dw"}, {"sqlex": "WITH por_pedido AS (\n  SELECT pedido_id, cliente_id, SUM(monto) AS total\n  FROM hechos_ventas\n  GROUP BY pedido_id, cliente_id\n)\nSELECT cliente_id, COUNT(*) AS pedidos\nFROM por_pedido\nGROUP BY cliente_id\nORDER BY cliente_id"}], task:{"text": "Armá un mart de <b>ventas por ciudad</b> en <b>dos pasos</b> con <code>WITH</code>: primero <code>por_pedido</code> (total de cada pedido, con su <code>cliente_id</code>) y después el <code>SELECT</code> final que lo une con <code>dim_cliente</code>. Columnas: <code>ciudad</code>, <code>pedidos</code> (cantidad de pedidos) y <code>facturado</code> (suma de totales). Ordená por <code>ciudad</code>.", "starter": "-- Escribí tu consulta acá\n", "check": {"sql": {"cols": ["ciudad", "pedidos", "facturado"], "rows": [["Cordoba", 3, 24500], ["Rosario", 4, 28500]], "ordered": true}, "rules": [{"re": "AS\\s*\\(", "must": true, "flags": "i", "msg": "Usá <code>WITH por_pedido AS (...)</code> para el primer paso."}], "mustContain": ["WITH", "JOIN"]}}},
+{id:"dw-tests", level:"nube", title:"Tests de datos", kicker:"encontrar filas que rompen las reglas", lang:"sql", db:"dw", body:[{"p": "En dbt un <b>test</b> de datos es una consulta que devuelve las filas que <b>rompen</b> una regla. Si no devuelve nada, el test pasa. Los tests más comunes son: la clave es <b>única</b> (<code>unique</code>) y no es <b>nula</b> (<code>not_null</code>). Es lo mismo que viste en calidad de datos, pero escrito en SQL."}, {"p": "<code>UNION ALL</code> pega los resultados de dos consultas una debajo de la otra (tienen que tener las mismas columnas). Sirve para juntar en un solo reporte varios tests. Un <code>ORDER BY</code> al final ordena el conjunto completo."}, {"p": "La tabla <code>stg_pedidos</code> es una carga con problemas: columnas <code>id</code>, <code>cliente_id</code>, <code>fecha</code>, <code>estado</code>."}, {"sqlex": "SELECT * FROM stg_pedidos ORDER BY id"}], task:{"text": "Escribí una consulta con las columnas <code>id</code> y <code>problema</code> que liste: los <code>id</code> que aparecen más de una vez (<code>problema = 'duplicado'</code>, cada id una sola vez) y los <code>id</code> de las filas con <code>cliente_id</code> o <code>fecha</code> nulos (<code>problema = 'nulo'</code>). Ordená por <code>id</code> y por <code>problema</code>. Usá <code>UNION ALL</code>.", "starter": "-- Escribí tu consulta acá\n", "check": {"sql": {"cols": ["id", "problema"], "rows": [[3, "duplicado"], [5, "nulo"], [7, "duplicado"], [8, "nulo"]], "ordered": true}, "mustContain": ["UNION"]}}}
+];
+const LEVELS = [
+  { id:"basico", name:"Principiante" },
+  { id:"intermedio", name:"Intermedio", after:"integrador", blurb:"Ahí vas a ver strings a fondo, comprensiones de listas, tuplas y sets, manejo de errores, módulos y recursión." },
+  { id:"datos", name:"Python para datos", after:"integrador2", blurb:"Ahí vas a leer datos en líneas, convertir un CSV en diccionarios y armar un informe automático: el trabajo real de un Data Automation Engineer." },
+  { id:"sql", name:"SQL", after:"informe", blurb:"Ahí vas a consultar una base de datos de verdad, con SELECT, JOIN, GROUP BY y más, escribiendo SQL que se ejecuta en tu navegador." },
+  { id:"git", name:"Git y GitHub", after:"sql-desafio", blurb:"Ahí vas a aprender a guardar versiones, trabajar con ramas y colaborar con pull requests." },
+  { id:"etl", name:"APIs y ETL", after:"git-remoto", blurb:"Ahí vas a trabajar con JSON, respuestas de APIs, reintentos, paginación y a armar un ETL que no duplica datos." },
+  { id:"calidad", name:"Calidad de datos", after:"etl-load", blurb:"Ahí vas a detectar datos que faltan, duplicados y filas que rompen las reglas." },
+  { id:"orq", name:"Orquestación", after:"cal-reglas", blurb:"Ahí vas a programar tareas con cron, ordenar dependencias y construir un mini orquestador." },
+  { id:"nube", name:"Warehouse y dbt", after:"orq-run", blurb:"Ahí vas a trabajar con el modelo estrella, modelos encadenados al estilo dbt y tests de datos." }
+];
+LESSONS.forEach(l => { l.level = l.level || "basico"; });
+const levelOf = l => LEVELS.find(v => v.id === l.level);
+function isLocked(l){ const v = levelOf(l); return !!(v.after && !state.done[v.after] && !(state.unlocked || {})[v.id]); }
+
+/* ================== ESTADO Y PERSISTENCIA ================== */
+const LS_KEY = "taller-python-progreso-v1";
+let state = { done:{}, code:{}, attempts:{}, unlocked:{}, current:LESSONS[0].id, updatedAt:0 };
+try { const s = JSON.parse(localStorage.getItem(LS_KEY) || "null"); if (s && s.done) state = Object.assign(state, s); } catch(e){}
+function backfillDoneAt(){
+  state.doneAt = state.doneAt || {};
+  for (const id in state.done) if (state.done[id] && !state.doneAt[id]) state.doneAt[id] = state.updatedAt || Date.now();
+}
+backfillDoneAt();
+let remoteRef = null, saveTimer = null, saving = Promise.resolve();
+
+function saveLocal(){ try { localStorage.setItem(LS_KEY, JSON.stringify(state)); } catch(e){} }
+function scheduleSave(){
+  state.updatedAt = Date.now(); saveLocal();
+  clearTimeout(saveTimer);
+  saveTimer = setTimeout(()=>{
+    if (!remoteRef) return;
+    const body = JSON.parse(JSON.stringify(state));
+    saving = saving.then(()=>remoteRef.set(body)).catch(()=>{ remoteRef = null; setChip(false); });
+  }, 1200);
+}
+function setChip(cloud){
+  const c = document.getElementById("savechip");
+  c.textContent = cloud ? "Progreso guardado en tu cuenta" : "Progreso en este navegador";
+  c.classList.toggle("cloud", !!cloud);
+}
+async function initStore(){
+  if (!window.claude || !claude.use) return;
+  try {
+    const [db, user] = await Promise.all([claude.use("db"), claude.use("user")]);
+    if (!db || !user) return;
+    const id = await user.id();
+    if (!id) return;
+    const ref = db.doc("data/users/" + id + "/progreso");
+    const snap = await Promise.race([ref.get(), new Promise((_,rej)=>setTimeout(()=>rej("timeout"),10000))]);
+    if (snap.exists) {
+      const remote = snap.data();
+      if ((remote.updatedAt||0) > (state.updatedAt||0)) {
+        state = Object.assign({done:{},code:{},attempts:{},unlocked:{}},JSON.parse(JSON.stringify(remote)));
+        backfillDoneAt(); saveLocal(); openLesson(state.current || LESSONS[0].id, true);
+      }
+    }
+    remoteRef = ref; setChip(true);
+    if (!snap.exists || (snap.data().updatedAt||0) < (state.updatedAt||0)) scheduleSave();
+  } catch(e){ setChip(false); }
+}
+
+/* ================== PYTHON (Skulpt) ================== */
+let running = false, pendingInput = null;
+const JSON_PY = "class JSONDecodeError(ValueError):\n    pass\n\n\nclass _P:\n    def __init__(self, s):\n        self.s = s\n        self.i = 0\n\n    def ws(self):\n        while self.i < len(self.s) and self.s[self.i] in \" \\t\\n\\r\":\n            self.i += 1\n\n    def value(self):\n        self.ws()\n        s = self.s\n        if self.i >= len(s):\n            raise JSONDecodeError(\"Expecting value\")\n        c = s[self.i]\n        if c == \"{\":\n            return self.obj()\n        if c == \"[\":\n            return self.arr()\n        if c == '\"':\n            return self.string()\n        if s.startswith(\"true\", self.i):\n            self.i += 4\n            return True\n        if s.startswith(\"false\", self.i):\n            self.i += 5\n            return False\n        if s.startswith(\"null\", self.i):\n            self.i += 4\n            return None\n        return self.number()\n\n    def number(self):\n        s = self.s\n        j = self.i\n        while j < len(s) and s[j] in \"+-0123456789.eE\":\n            j += 1\n        t = s[self.i:j]\n        if t == \"\":\n            raise JSONDecodeError(\"Expecting value\")\n        self.i = j\n        if \".\" in t or \"e\" in t or \"E\" in t:\n            return float(t)\n        return int(t)\n\n    def string(self):\n        s = self.s\n        self.i += 1\n        out = []\n        while True:\n            if self.i >= len(s):\n                raise JSONDecodeError(\"Unterminated string\")\n            c = s[self.i]\n            if c == '\"':\n                self.i += 1\n                return \"\".join(out)\n            if c == \"\\\\\":\n                self.i += 1\n                e = s[self.i]\n                if e == \"u\":\n                    out.append(chr(int(s[self.i + 1:self.i + 5], 16)))\n                    self.i += 5\n                    continue\n                m = {\"n\": \"\\n\", \"t\": \"\\t\", \"r\": \"\\r\", \"b\": \"\\b\", \"f\": \"\\f\", \"/\": \"/\", \"\\\\\": \"\\\\\", '\"': '\"'}\n                out.append(m.get(e, e))\n                self.i += 1\n            else:\n                out.append(c)\n                self.i += 1\n\n    def arr(self):\n        self.i += 1\n        res = []\n        self.ws()\n        if self.i < len(self.s) and self.s[self.i] == \"]\":\n            self.i += 1\n            return res\n        while True:\n            res.append(self.value())\n            self.ws()\n            if self.i >= len(self.s):\n                raise JSONDecodeError(\"Expecting ',' delimiter\")\n            c = self.s[self.i]\n            self.i += 1\n            if c == \"]\":\n                return res\n            if c != \",\":\n                raise JSONDecodeError(\"Expecting ',' delimiter\")\n\n    def obj(self):\n        self.i += 1\n        res = {}\n        self.ws()\n        if self.i < len(self.s) and self.s[self.i] == \"}\":\n            self.i += 1\n            return res\n        while True:\n            self.ws()\n            if self.i >= len(self.s) or self.s[self.i] != '\"':\n                raise JSONDecodeError(\"Expecting property name enclosed in double quotes\")\n            k = self.string()\n            self.ws()\n            if self.i >= len(self.s) or self.s[self.i] != \":\":\n                raise JSONDecodeError(\"Expecting ':' delimiter\")\n            self.i += 1\n            res[k] = self.value()\n            self.ws()\n            if self.i >= len(self.s):\n                raise JSONDecodeError(\"Expecting ',' delimiter\")\n            c = self.s[self.i]\n            self.i += 1\n            if c == \"}\":\n                return res\n            if c != \",\":\n                raise JSONDecodeError(\"Expecting ',' delimiter\")\n\n\ndef loads(s):\n    p = _P(s)\n    v = p.value()\n    p.ws()\n    if p.i != len(s):\n        raise JSONDecodeError(\"Extra data\")\n    return v\n\n\ndef _str(s):\n    out = ['\"']\n    for ch in s:\n        o = ord(ch)\n        if ch == '\"':\n            out.append('\\\\\"')\n        elif ch == \"\\\\\":\n            out.append(\"\\\\\\\\\")\n        elif ch == \"\\n\":\n            out.append(\"\\\\n\")\n        elif ch == \"\\r\":\n            out.append(\"\\\\r\")\n        elif ch == \"\\t\":\n            out.append(\"\\\\t\")\n        elif o < 32 or o > 126:\n            out.append(\"\\\\u%04x\" % o)\n        else:\n            out.append(ch)\n    out.append('\"')\n    return \"\".join(out)\n\n\ndef _dump(o, indent, level, sort_keys):\n    if o is None:\n        return \"null\"\n    if o is True:\n        return \"true\"\n    if o is False:\n        return \"false\"\n    if isinstance(o, str):\n        return _str(o)\n    if isinstance(o, int):\n        return str(o)\n    if isinstance(o, float):\n        return repr(o)\n    if isinstance(o, (list, tuple)):\n        if not o:\n            return \"[]\"\n        items = [_dump(x, indent, level + 1, sort_keys) for x in o]\n        if indent is None:\n            return \"[\" + \", \".join(items) + \"]\"\n        pad = \" \" * (indent * (level + 1))\n        end = \" \" * (indent * level)\n        return \"[\\n\" + \",\\n\".join(pad + x for x in items) + \"\\n\" + end + \"]\"\n    if isinstance(o, dict):\n        if not o:\n            return \"{}\"\n        keys = list(o.keys())\n        if sort_keys:\n            keys = sorted(keys)\n        items = [_str(str(k)) + \": \" + _dump(o[k], indent, level + 1, sort_keys) for k in keys]\n        if indent is None:\n            return \"{\" + \", \".join(items) + \"}\"\n        pad = \" \" * (indent * (level + 1))\n        end = \" \" * (indent * level)\n        return \"{\\n\" + \",\\n\".join(pad + x for x in items) + \"\\n\" + end + \"}\"\n    raise TypeError(\"Object of type \" + type(o).__name__ + \" is not JSON serializable\")\n\n\ndef dumps(o, indent=None, sort_keys=False):\n    return _dump(o, indent, 0, sort_keys)\n";
+function builtinRead(x){
+  if (x === "src/lib/json.py") return JSON_PY;
+  if (Sk.builtinFiles === undefined || Sk.builtinFiles["files"][x] === undefined) throw "No se encontró el módulo: '" + x + "'";
+  return Sk.builtinFiles["files"][x];
+}
+
+/* ================== SQL (sql.js) ================== */
+const DB_SEEDS = {"tienda": "\nCREATE TABLE clientes (id INTEGER PRIMARY KEY, nombre TEXT, ciudad TEXT);\nCREATE TABLE productos (id INTEGER PRIMARY KEY, nombre TEXT, categoria TEXT, precio INTEGER);\nCREATE TABLE pedidos (id INTEGER PRIMARY KEY, cliente_id INTEGER, fecha TEXT, estado TEXT);\nCREATE TABLE items (pedido_id INTEGER, producto_id INTEGER, cantidad INTEGER);\nINSERT INTO clientes VALUES (1,'Ana','Rosario'),(2,'Leo','Cordoba'),(3,'Mica','Rosario'),(4,'Tomas','Mendoza'),(5,'Sofi','Cordoba'),(6,'Vero','Rosario');\nINSERT INTO productos VALUES (1,'Cafe molido','bebidas',4200),(2,'Yerba','bebidas',3100),(3,'Medialuna','panaderia',450),(4,'Pan lactal','panaderia',1200),(5,'Alfajor','dulces',800),(6,'Dulce de leche','dulces',2500),(7,'Termo','accesorios',15000);\nINSERT INTO pedidos VALUES (1,1,'2026-10-01','entregado'),(2,1,'2026-10-05','entregado'),(3,2,'2026-10-07','cancelado'),(4,3,'2026-10-09','entregado'),(5,4,'2026-10-12','pendiente'),(6,2,'2026-10-15','entregado'),(7,5,'2026-10-20','entregado'),(8,3,'2026-10-22','pendiente'),(9,1,'2026-10-28','entregado'),(10,5,'2026-11-02','entregado');\nINSERT INTO items VALUES (1,1,2),(1,3,6),(2,2,1),(2,5,4),(3,7,1),(4,4,3),(4,3,2),(5,1,1),(6,6,2),(6,2,2),(7,5,5),(7,3,4),(8,7,1),(9,1,1),(9,4,2),(10,6,3);\n", "dw": "\nCREATE TABLE dim_cliente (id INTEGER PRIMARY KEY, nombre TEXT, ciudad TEXT);\nCREATE TABLE dim_producto (id INTEGER PRIMARY KEY, nombre TEXT, categoria TEXT, precio INTEGER);\nCREATE TABLE hechos_ventas (pedido_id INTEGER, fecha TEXT, cliente_id INTEGER, producto_id INTEGER, cantidad INTEGER, monto INTEGER);\nCREATE TABLE stg_pedidos (id INTEGER, cliente_id INTEGER, fecha TEXT, estado TEXT);\nINSERT INTO dim_cliente VALUES (1,'Ana','Rosario'),(2,'Leo','Cordoba'),(3,'Mica','Rosario'),(4,'Tomas','Mendoza'),(5,'Sofi','Cordoba'),(6,'Vero','Rosario');\nINSERT INTO dim_producto VALUES (1,'Cafe molido','bebidas',4200),(2,'Yerba','bebidas',3100),(3,'Medialuna','panaderia',450),(4,'Pan lactal','panaderia',1200),(5,'Alfajor','dulces',800),(6,'Dulce de leche','dulces',2500),(7,'Termo','accesorios',15000);\nINSERT INTO hechos_ventas VALUES (1,'2026-10-01',1,1,2,8400),(1,'2026-10-01',1,3,6,2700),(2,'2026-10-05',1,2,1,3100),(2,'2026-10-05',1,5,4,3200),(4,'2026-10-09',3,4,3,3600),(4,'2026-10-09',3,3,2,900),(6,'2026-10-15',2,6,2,5000),(6,'2026-10-15',2,2,2,6200),(7,'2026-10-20',5,5,5,4000),(7,'2026-10-20',5,3,4,1800),(9,'2026-10-28',1,1,1,4200),(9,'2026-10-28',1,4,2,2400),(10,'2026-11-02',5,6,3,7500);\nINSERT INTO stg_pedidos VALUES (1,1,'2026-10-01','entregado'),(2,1,'2026-10-05','entregado'),(3,2,'2026-10-07','cancelado'),(3,2,'2026-10-07','cancelado'),(4,3,'2026-10-09','entregado'),(5,4,NULL,'pendiente'),(6,2,'2026-10-15','entregado'),(7,5,'2026-10-20',''),(7,5,'2026-10-20','entregado'),(8,NULL,'2026-10-22','pendiente'),(9,1,'2026-10-28','entregado');\n"};
+const DB_INFO = {
+  tienda: "clientes(id, nombre, ciudad)\nproductos(id, nombre, categoria, precio)\npedidos(id, cliente_id, fecha, estado)\nitems(pedido_id, producto_id, cantidad)",
+  dw: "dim_cliente(id, nombre, ciudad)\ndim_producto(id, nombre, categoria, precio)\nhechos_ventas(pedido_id, fecha, cliente_id, producto_id, cantidad, monto)\nstg_pedidos(id, cliente_id, fecha, estado)"
+};
+let SQLJS = null, lastSql = null, lastSqlDb = null;
+async function getSql(){
+  if (!SQLJS){
+    try { SQLJS = await initSqlJs({ locateFile: f => f }); }
+    catch(e){ throw new Error("No se pudo cargar el motor de SQL en esta página. Recargá; si sigue igual, avisá para que lo revisemos."); }
+  }
+  return SQLJS;
+}
+async function runSql(code, dbkey){
+  const SQL = await getSql();
+  const db = new SQL.Database();
+  db.exec(DB_SEEDS[dbkey]);
+  let res;
+  try { res = db.exec(code); } catch(e){ db.close(); throw e; }
+  return { db, res };
+}
+function sqlTable(cols, rows){
+  const cell = v => v === null ? "NULL" : String(v);
+  const shown = rows.slice(0, 60);
+  const w = cols.map((c,i) => Math.max(c.length, ...shown.map(r => cell(r[i]).length)));
+  const line = r => r.map((v,i) => cell(v).padEnd(w[i])).join(" | ");
+  let t = [line(cols), w.map(n => "-".repeat(n)).join("-+-"), ...shown.map(line)].join("\n");
+  if (rows.length > shown.length) t += "\n… (" + (rows.length - shown.length) + " filas más)";
+  return t + "\n\n" + rows.length + (rows.length === 1 ? " fila" : " filas");
+}
+const normV = v => v === null ? "∅" : (typeof v === "number" ? String(Math.round(v * 100) / 100) : String(v));
+function compareSql(exp){
+  let got = lastSql;
+  if (exp.after){
+    try { const r = lastSqlDb.exec(exp.after); got = r.length ? { cols: r[r.length-1].columns, rows: r[r.length-1].values } : { cols: [], rows: [] }; }
+    catch(e){ return "Después de tu código no pude consultar el resultado: <code>" + esc(String(e.message || e)) + "</code>"; }
+  }
+  if (!got || !got.cols.length) return "Tu código no devolvió ninguna tabla. Terminá con un <code>SELECT</code>.";
+  if (got.cols.length !== exp.cols.length || got.cols.some((c,i) => c.toLowerCase() !== exp.cols[i].toLowerCase()))
+    return "Las columnas no son las esperadas. Esperaba (<code>" + esc(exp.cols.join(", ")) + "</code>) y tu consulta devuelve (<code>" + esc(got.cols.join(", ")) + "</code>).";
+  const a = got.rows.map(r => r.map(normV).join("\u0001")), b = exp.rows.map(r => r.map(normV).join("\u0001"));
+  if (a.length !== b.length) return "Esperaba " + b.length + (b.length === 1 ? " fila" : " filas") + " y tu consulta devuelve " + a.length + ".";
+  const as = [...a].sort(), bs = [...b].sort();
+  if (as.some((x,i) => x !== bs[i])) return "Las filas no coinciden con lo esperado. Revisá las condiciones y las columnas.";
+  if (exp.ordered && a.some((x,i) => x !== b[i])) return "Las filas son las correctas, pero no están en el orden pedido. Revisá el <code>ORDER BY</code>.";
+  return null;
+}
+async function execSql(){
+  out.innerHTML = ""; let txt = "", error = "";
+  setRunning(true);
+  try {
+    if (lastSqlDb){ try { lastSqlDb.close(); } catch(e){} lastSqlDb = null; }
+    const { db, res } = await runSql(codeEl.value, lesson.db);
+    lastSqlDb = db;
+    if (res.length){
+      const r = res[res.length-1];
+      lastSql = { cols: r.columns, rows: r.values };
+      txt = sqlTable(r.columns, r.values); print(txt);
+    } else {
+      lastSql = { cols: [], rows: [] };
+      print("La consulta se ejecutó, pero no devolvió filas. Para ver un resultado terminá con un SELECT.", "muted");
+    }
+  } catch(e){
+    lastSql = null;
+    error = String(e && e.message || e);
+    print("Error de SQL: " + error + "\n", "err");
+    print("💡 Revisá las comas entre columnas, que cada palabra clave esté bien escrita y que los textos lleven comillas simples.\n", "muted");
+  }
+  finally { setRunning(false); }
+  lastRun = { output: txt, error };
+  return lastRun;
+}
+
+function runPython(code, {onOut, onInput, limit=6000} = {}){
+  Sk.configure({
+    output: t => onOut && onOut(t),
+    read: builtinRead,
+    __future__: Sk.python3,
+    execLimit: limit,
+    yieldLimit: 100,
+    inputfunTakesPrompt: true,
+    inputfun: (p) => onInput ? onInput(p) : ""
+  });
+  return Sk.misceval.asyncToPromise(() => Sk.importMainWithBody("<stdin>", false, code, true));
+}
+function errName(err){
+  try { if (err && err.tp$name) return err.tp$name; } catch(e){}
+  const m = String(err).match(/^(\w+Error|\w+Exception)/); return m ? m[1] : "Error";
+}
+function errText(err){
+  let s = String(err && err.toString ? err.toString() : err);
+  s = s.replace(/ on line (\d+)/, " (línea $1)");
+  return s;
+}
+const ERR_HELP = {
+  NameError:"Usaste un nombre que Python no conoce. ¿Lo escribiste igual que cuando lo creaste? Si era un texto, ¿le faltan las comillas?",
+  SyntaxError:"Python no entiende cómo está escrita una línea. Revisá paréntesis y comillas que cierren, y los dos puntos (:) al final de if, for, while y def.",
+  IndentationError:"La sangría (los espacios al principio de la línea) no es la que Python espera. Lo que va dentro de un if, for o def lleva 4 espacios.",
+  TypeError:"Estás mezclando tipos que no se combinan, por ejemplo texto + número. Probá convertir con str() o int().",
+  ZeroDivisionError:"Estás dividiendo por cero.",
+  IndexError:"Pediste una posición que la lista no tiene. Recordá que el primer índice es 0 y el último es len(lista) - 1.",
+  KeyError:"Pediste una clave que el diccionario no tiene. Revisá cómo la escribiste o usá .get().",
+  ValueError:"El valor no sirve para esa operación, por ejemplo int(\"hola\").",
+  AttributeError:"Ese tipo de dato no tiene el método que llamaste. Revisá cómo está escrito.",
+  TimeLimitError:"El programa tardó demasiado y lo frené. ¿Puede ser un bucle infinito? Revisá que la condición del while en algún momento se vuelva falsa."
+};
+const stripC = c => lesson.lang === "sql" ? c.replace(/--.*$/gm, "") : c.replace(/#.*$/gm, "");
+const emptyOut = () => lesson.lang === "sql" ? '<span class="muted">Escribí tu consulta y tocá Ejecutar. El resultado aparece acá.</span>' : '<span class="muted">Escribí tu código y tocá Ejecutar. Lo que muestres con print() aparece acá.</span>';
+const norm = s => String(s).replace(/\r/g,"").split("\n").map(l=>l.replace(/\s+$/,"")).join("\n").replace(/\n+$/,"").replace(/^\n+/,"");
+
+const quizSel = {};
+/* ================== UI ================== */
+const $ = id => document.getElementById(id);
+const codeEl = $("code"), gutter = $("gutter"), out = $("out"), verdict = $("verdict");
+let lesson = LESSONS[0];
+let view = "lesson";
+let lastRun = { output:"", error:"" };
+const chats = {};
+
+function esc(s){ return String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c])); }
+
+function renderNav(){
+  const box = $("navlist"); box.innerHTML = "";
+  LEVELS.forEach(v=>{
+    const ls = LESSONS.filter(l => l.level === v.id);
+    const nDone = ls.filter(l => state.done[l.id]).length;
+    const locked = isLocked(ls[0]);
+    const g = document.createElement("div"); g.className = "lvl" + (locked ? " locked" : "");
+    g.innerHTML = `<h2><span>${esc(v.name)}</span><span class="lvlstat">${locked ? "Bloqueado" : nDone + "/" + ls.length}</span></h2>`;
+    const ol = document.createElement("ol");
+    ls.forEach((l,i)=>{
+      const li = document.createElement("li"); if (state.done[l.id]) li.className = "done";
+      const b = document.createElement("button"); b.type="button";
+      b.setAttribute("aria-current", l.id === lesson.id ? "true" : "false");
+      b.innerHTML = `<span class="num">${state.done[l.id] ? "✓" : i+1}</span><span>${esc(l.title)}</span>`;
+      b.onclick = () => openLesson(l.id);
+      li.appendChild(b); ol.appendChild(li);
+    });
+    g.appendChild(ol); box.appendChild(g);
+  });
+  const rg = document.createElement("div"); rg.className = "lvl";
+  rg.innerHTML = `<h2><span>Ruta</span><span class="lvlstat">6 etapas</span></h2>`;
+  const rol = document.createElement("ol"), rli = document.createElement("li"), rb = document.createElement("button");
+  rb.type = "button"; rb.setAttribute("aria-current", view === "ruta" ? "true" : "false");
+  rb.innerHTML = `<span class="num">◆</span><span>Data Automation</span>`;
+  rb.onclick = () => openRuta();
+  rli.appendChild(rb); rol.appendChild(rli);
+  rg.appendChild(rol); box.appendChild(rg);
+  const cg = document.createElement("div"); cg.className = "lvl";
+  const nEarned = CERTS.filter(earned).length;
+  cg.innerHTML = `<h2><span>Certificados</span><span class="lvlstat">${nEarned}/${CERTS.length}</span></h2>`;
+  const col = document.createElement("ol"), cli = document.createElement("li"), cb = document.createElement("button");
+  cb.type = "button"; cb.setAttribute("aria-current", view === "cert" ? "true" : "false");
+  cb.innerHTML = `<span class="num">★</span><span>Mis certificados</span>`;
+  cb.onclick = () => openCert();
+  cli.appendChild(cb); col.appendChild(cli); cg.appendChild(col); box.appendChild(cg);
+  if (view === "cert") box.querySelectorAll('[aria-current="true"]').forEach(b => { if (b !== cb) b.setAttribute("aria-current","false"); });
+  if (view === "ruta") box.querySelectorAll('[aria-current="true"]').forEach(b => { if (b !== rb) b.setAttribute("aria-current","false"); });
+  const ol = box;
+  const n =LESSONS.filter(l=>state.done[l.id]).length;
+  $("pbar").style.width = (n / LESSONS.length * 100) + "%";
+  $("ptext").textContent = `${n} de ${LESSONS.length} lecciones`;
+  const cur = ol.querySelector('[aria-current="true"]');
+  if (cur && window.matchMedia("(max-width:760px)").matches) cur.scrollIntoView({block:"nearest",inline:"center"});
+}
+
+function renderLesson(){
+  const i = LESSONS.indexOf(lesson);
+  const el = $("lesson");
+  const lv = levelOf(lesson), inLevel = LESSONS.filter(l => l.level === lesson.level);
+  $("prevBtn").disabled = i === 0;
+  $("nextBtn").disabled = i === LESSONS.length - 1;
+  if (isLocked(lesson)){
+    const req = LESSONS.find(l => l.id === lv.after);
+    $("taskBox").hidden = true;
+    el.innerHTML = `<div class="eyebrow">Nivel ${esc(lv.name)} · bloqueado</div><h1>${esc(lesson.title)}</h1>
+      <div class="lock"><p>El nivel <b>${esc(lv.name)}</b> se desbloquea cuando resolvés el <b>${esc(req.title)}</b> del nivel anterior. ${esc(lv.blurb || "")}</p>
+      <div class="lockbtns"><button class="btn primary" type="button" id="goReq">Ir al ${esc(req.title)}</button><button class="btn" type="button" id="forceUnlock">Ya sé lo básico: desbloquear igual</button></div></div>`;
+    $("goReq").onclick = () => openLesson(req.id);
+    $("forceUnlock").onclick = () => { state.unlocked = Object.assign({}, state.unlocked, {[lv.id]: true}); scheduleSave(); openLesson(lesson.id, true); };
+    return;
+  }
+  $("taskBox").hidden = false;
+  let h = `<div class="eyebrow">${esc(lv.name)} · Lección ${inLevel.indexOf(lesson)+1} de ${inLevel.length} · ${esc(lesson.kicker)}</div><h1>${esc(lesson.title)}</h1>`;
+  lesson.body.forEach((b,k)=>{
+    if (b.p) h += `<p>${b.p}</p>`;
+    if (b.ul) h += `<ul>${b.ul.map(x=>`<li>${x}</li>`).join("")}</ul>`;
+    if (b.tip) h += `<p class="tip">${b.tip}</p>`;
+    if (b.sch) h += `<div class="example"><pre>${esc(DB_INFO[b.sch])}</pre><div class="bar2"><span>tablas disponibles</span></div></div>`;
+    if (b.sqlex) h += `<div class="example"><pre>${esc(b.sqlex)}</pre><div class="bar2"><span>ejemplo</span><button class="btn small ghost-dark" type="button" data-sx="${k}">▶ Ejecutar ejemplo</button></div><pre class="out" hidden></pre></div>`;
+    if (b.ex) h += `<div class="example"><pre>${esc(b.ex)}</pre><div class="bar2"><span>ejemplo</span><button class="btn small ghost-dark" type="button" data-ex="${k}">▶ Ejecutar ejemplo</button></div><pre class="out" hidden></pre></div>`;
+  });
+  el.innerHTML = h;
+  el.querySelectorAll("[data-ex]").forEach(btn=>{
+    btn.onclick = async () => {
+      const box = btn.closest(".example").querySelector(".out");
+      box.hidden = false; box.textContent = ""; let txt = "";
+      try { await runPython(lesson.body[+btn.dataset.ex].ex, {onOut:t=>{ txt += t; box.textContent = txt; }}); if (!txt) box.textContent = "(sin salida)"; }
+      catch(e){ box.textContent = txt + errText(e); }
+    };
+  });
+  el.querySelectorAll("[data-sx]").forEach(btn => {
+    btn.onclick = async () => {
+      const box = btn.closest(".example").querySelector(".out");
+      box.hidden = false; box.textContent = "Ejecutando…";
+      try {
+        const { db, res } = await runSql(lesson.body[+btn.dataset.sx].sqlex, lesson.db);
+        const r = res.length ? res[res.length-1] : null;
+        box.textContent = r ? sqlTable(r.columns, r.values) : "(sin filas)";
+        db.close();
+      } catch(e){ box.textContent = "Error de SQL: " + (e && e.message || e); }
+    };
+  });
+  const isQuiz = !!lesson.task.quiz;
+  document.querySelectorAll("#taskBox .editor, #taskBox .toolbar:not(.quiztb), #taskBox .console").forEach(e => { e.hidden = isQuiz; });
+  $("quizBox").hidden = !isQuiz;
+  if (isQuiz) renderQuiz();
+  codeEl.setAttribute("aria-label", lesson.lang === "sql" ? "Editor de consultas SQL" : "Editor de código Python");
+  $("taskTitle").firstChild.textContent = isQuiz ? "Preguntas " : "Ejercicio ";
+  $("taskText").innerHTML = lesson.task.text;
+  updatePill();
+}
+
+function renderQuiz(){
+  const qs = lesson.task.quiz;
+  const sel = quizSel[lesson.id] || (quizSel[lesson.id] = {});
+  let h = qs.map((q, i) => `<fieldset class="q"><legend><b>${i+1}.</b> ${q.q}</legend>` +
+    q.opts.map((o, k) => `<label><input type="radio" name="q${i}" value="${k}"${sel[i] === k ? " checked" : ""}><span>${o}</span></label>`).join("") +
+    `<div class="qfb" id="qfb${i}" hidden></div></fieldset>`).join("");
+  h += `<div class="toolbar quiztb"><button class="btn ok" id="quizCheck" type="button">✓ Comprobar</button></div>`;
+  $("quizBox").innerHTML = h;
+  $("quizBox").querySelectorAll("input[type=radio]").forEach(r => r.onchange = () => { sel[+r.name.slice(1)] = +r.value; });
+  $("quizCheck").onclick = doCheck;
+}
+function doCheckQuiz(){
+  const qs = lesson.task.quiz;
+  state.attempts[lesson.id] = (state.attempts[lesson.id] || 0) + 1;
+  const bad = [];
+  qs.forEach((q, i) => {
+    const c = document.querySelector(`input[name="q${i}"]:checked`);
+    const fb = $("qfb" + i); fb.hidden = false;
+    if (c && +c.value === q.a){ fb.className = "qfb ok"; fb.innerHTML = "✓ " + q.why; }
+    else { bad.push(i + 1); fb.className = "qfb bad"; fb.textContent = c ? "Esa no es. Releé la lección y probá de nuevo." : "Falta elegir una respuesta."; }
+  });
+  return finishCheck(bad.length ? "Te falta acertar la pregunta " + bad.join(", ") + "." : null);
+}
+
+function updatePill(){
+  const p = $("taskPill"), d = state.done[lesson.id];
+  p.textContent = d ? "Resuelto" : "Pendiente"; p.classList.toggle("done", !!d);
+}
+
+function openLesson(id, keepScroll){
+  view = "lesson"; $("nextRow").hidden = false;
+  lesson = LESSONS.find(l=>l.id===id) || LESSONS[0];
+  state.current = lesson.id;
+  codeEl.value = state.code[lesson.id] ?? lesson.task.starter;
+  updateGutter();
+  out.innerHTML = emptyOut();
+  verdict.hidden = true; lastRun = {output:"", error:""};
+  renderNav(); renderLesson(); renderChat();
+  if (!keepScroll) window.scrollTo({top:0, behavior:"smooth"});
+  saveLocal();
+}
+
+/* Editor */
+function updateGutter(){
+  const n = codeEl.value.split("\n").length;
+  let s = ""; for (let i=1;i<=n;i++) s += i + "\n";
+  gutter.textContent = s;
+  gutter.scrollTop = codeEl.scrollTop;
+}
+let escPressed = false;
+codeEl.addEventListener("scroll", ()=>{ gutter.scrollTop = codeEl.scrollTop; });
+codeEl.addEventListener("input", ()=>{ updateGutter(); state.code[lesson.id] = codeEl.value; scheduleSave(); });
+codeEl.addEventListener("keydown", e=>{
+  const v = codeEl.value, s = codeEl.selectionStart, en = codeEl.selectionEnd;
+  if ((e.ctrlKey || e.metaKey) && e.key === "Enter"){ e.preventDefault(); doRun(); return; }
+  if (e.key === "Escape"){ escPressed = true; return; }
+  if (e.key === "Tab"){
+    if (escPressed){ escPressed = false; return; }
+    e.preventDefault();
+    const ls = v.lastIndexOf("\n", s-1) + 1;
+    if (e.shiftKey){
+      const m = v.slice(ls).match(/^ {1,4}/);
+      if (m){ codeEl.setRangeText("", ls, ls + m[0].length, "end"); codeEl.selectionStart = codeEl.selectionEnd = Math.max(ls, s - m[0].length); }
+    } else if (s !== en && v.slice(s,en).includes("\n")){
+      const block = v.slice(ls, en).replace(/^/gm, "    ");
+      codeEl.setRangeText(block, ls, en, "select");
+    } else codeEl.setRangeText("    ", s, en, "end");
+    codeEl.dispatchEvent(new Event("input")); return;
+  }
+  escPressed = false;
+  if (e.key === "Enter"){
+    e.preventDefault();
+    const ls = v.lastIndexOf("\n", s-1) + 1;
+    const line = v.slice(ls, s);
+    let ind = line.match(/^\s*/)[0];
+    if (/:\s*(#.*)?$/.test(line)) ind += "    ";
+    codeEl.setRangeText("\n" + ind, s, en, "end");
+    codeEl.dispatchEvent(new Event("input"));
+  }
+});
+
+/* Consola */
+function print(t, cls){ const sp = document.createElement("span"); if (cls) sp.className = cls; sp.textContent = t; out.appendChild(sp); }
+function askInput(promptText){
+  return new Promise(resolve=>{
+    if (promptText) print(promptText);
+    const row = document.createElement("div"); row.className = "inrow";
+    const inp = document.createElement("input"); inp.id = "pyinput"; inp.setAttribute("aria-label","Entrada para input()"); inp.placeholder = "Escribí y apretá Enter";
+    const ok = document.createElement("button"); ok.className="btn small primary"; ok.type="button"; ok.textContent="Enviar";
+    row.append(inp, ok); out.parentElement.appendChild(row); inp.focus();
+    const done = () => { const val = inp.value; row.remove(); print(val + "\n", "muted"); pendingInput = null; resolve(val); };
+    pendingInput = () => { row.remove(); resolve(""); };
+    inp.addEventListener("keydown", e=>{ if (e.key==="Enter") done(); }); ok.onclick = done;
+  });
+}
+function setRunning(r){
+  running = r; $("runBtn").disabled = r; $("checkBtn").disabled = r; $("stopBtn").hidden = !r;
+}
+$("stopBtn").onclick = ()=>{ Sk.execLimit = 1; if (pendingInput) pendingInput(); };
+
+async function execUser(){
+  if (lesson.lang === "sql") return execSql();
+  out.innerHTML = ""; let txt = "", error = "";
+  setRunning(true);
+  try { await runPython(codeEl.value, {onOut:t=>{ txt += t; print(t); }, onInput:askInput}); }
+  catch(e){
+    const name = errName(e); error = errText(e);
+    print(error + "\n", "err");
+    if (ERR_HELP[name]) print("💡 " + ERR_HELP[name] + "\n", "muted");
+  }
+  finally { setRunning(false); }
+  if (!txt && !error) print("(El programa terminó sin mostrar nada. ¿Usaste print()?)", "muted");
+  lastRun = {output:txt, error};
+  return lastRun;
+}
+async function doRun(){ if (running) return; verdict.hidden = true; await execUser(); }
+
+function isRecursive(code, name){
+  const lines = code.split("\n");
+  const i = lines.findIndex(l => new RegExp("^\\s*def\\s+" + name + "\\s*\\(").test(l));
+  if (i < 0) return false;
+  const ind = lines[i].match(/^\s*/)[0].length;
+  for (let k = i + 1; k < lines.length; k++){
+    const l = lines[k];
+    if (!l.trim()) continue;
+    if (l.match(/^\s*/)[0].length <= ind) break;
+    if (new RegExp("(^|[^\\w.])" + name + "\\s*\\(").test(l)) return true;
+  }
+  return false;
+}
+function showVerdict(kind, html){ verdict.hidden = false; verdict.className = "verdict " + kind; verdict.innerHTML = html; }
+
+async function doCheck(){
+  if (running) return;
+  if (lesson.task.quiz) return doCheckQuiz();
+  const chk = lesson.task.check, code = codeEl.value;
+  state.attempts[lesson.id] = (state.attempts[lesson.id]||0) + 1;
+  const r = await execUser();
+  let fail = null;
+  if (r.error) fail = "Tu código tiene un error. Arreglalo primero (mirá la consola) y volvé a comprobar.";
+  if (!fail && chk.mustContain) for (const w of chk.mustContain) if (!new RegExp("(^|\\W)" + w + "(\\W|$)", lesson.lang === "sql" ? "i" : "").test(stripC(code))) { fail = `Este ejercicio pide usar <code>${w}</code>.`; break; }
+  const bare = stripC(code);
+  if (!fail && chk.rules) for (const rule of chk.rules) if (new RegExp(rule.re, rule.flags || "").test(bare) !== (rule.must !== false)) { fail = rule.msg; break; }
+  if (!fail && chk.recursive) for (const name of chk.recursive) if (!isRecursive(bare, name)) { fail = `La función <code>${name}</code> tiene que llamarse a sí misma dentro de su cuerpo (recursión).`; break; }
+  if (!fail && chk.expected !== undefined && norm(r.output) !== norm(chk.expected))
+    fail = `La salida no coincide con lo esperado.<br>Esperaba:<br><code>${esc(chk.expected).replace(/\n/g,"<br>")}</code>`;
+  if (!fail && chk.variants){
+    const re = new RegExp(chk.variants.pattern, "m");
+    if (!re.test(code)) fail = "No encuentro la línea <code>temperatura = …</code> al principio. Volvé a ponerla.";
+    else for (const [line, exp] of chk.variants.cases){
+      let o = "";
+      try { await runPython(code.replace(re, line), {onOut:t=>{o+=t;}, limit:3000}); } catch(e){ o += errText(e); }
+      if (norm(o) !== norm(exp)) { fail = `Con <code>${esc(line)}</code> esperaba <code>${esc(exp)}</code> pero salió <code>${esc(norm(o)) || "(nada)"}</code>.`; break; }
+    }
+  }
+  if (!fail && chk.sql) fail = compareSql(chk.sql);
+  if (!fail && chk.test){
+    try { await runPython(code + "\n\n" + chk.test, {onOut:()=>{}, onInput:()=>"", limit:4000}); }
+    catch(e){
+      const n = errName(e);
+      if (n === "AssertionError") fail = esc(errText(e).replace(/^AssertionError:?\s*/,"").replace(/\s*\(línea \d+\)$/,"")) || "Algún resultado no es el esperado.";
+      else fail = "Al probar tu código saltó un error: <code>" + esc(errText(e)) + "</code>";
+    }
+  }
+  return finishCheck(fail);
+}
+function finishCheck(fail){
+  if (fail){
+    showVerdict("bad", `<span>✗</span><div><b>Todavía no.</b> ${fail}<br><small>Si te trabás, pedile una pista a Profe Py.</small></div>`);
+  } else {
+    const first = !state.done[lesson.id];
+    state.done[lesson.id] = true;
+    state.doneAt = state.doneAt || {};
+    if (!state.doneAt[lesson.id]) state.doneAt[lesson.id] = Date.now();
+    const i = LESSONS.indexOf(lesson);
+    const nxt = LESSONS[i+1];
+    const newLevel = nxt && nxt.level !== lesson.level ? ` <b>Desbloqueaste el nivel ${esc(levelOf(nxt).name)}.</b>` : "";
+    showVerdict("ok", `<span>✓</span><div><b>¡Muy bien!</b> Resolviste el ejercicio.${newLevel}${nxt ? ` <button class="btn small ok" type="button" id="goNext">Seguir con «${esc(nxt.title)}» →</button>` : " Terminaste todas las lecciones de la academia. ¡Felicitaciones!"}</div>`);
+    const g = $("goNext"); if (g) g.onclick = () => openLesson(nxt.id);
+    const lvDone = LESSONS.filter(l => l.level === lesson.level).every(l => state.done[l.id]);
+    if (lvDone){
+      const cbtn = document.createElement("button"); cbtn.type = "button"; cbtn.className = "btn small"; cbtn.textContent = "★ Ver tu certificado";
+      cbtn.style.marginLeft = "6px"; cbtn.onclick = () => openCert();
+      verdict.querySelector("div").appendChild(cbtn);
+    }
+    if (first) { renderNav(); updatePill(); }
+  }
+  scheduleSave();
+}
+
+$("runBtn").onclick = doRun;
+$("checkBtn").onclick = doCheck;
+$("resetBtn").onclick = ()=>{
+  if ($("resetBtn").dataset.confirm){ delete $("resetBtn").dataset.confirm; $("resetBtn").textContent = "Reiniciar código";
+    codeEl.value = lesson.task.starter; codeEl.dispatchEvent(new Event("input")); return; }
+  $("resetBtn").dataset.confirm = "1"; $("resetBtn").textContent = "¿Seguro? Tocá de nuevo";
+  setTimeout(()=>{ if ($("resetBtn").dataset.confirm){ delete $("resetBtn").dataset.confirm; $("resetBtn").textContent = "Reiniciar código"; } }, 3500);
+};
+$("prevBtn").onclick = ()=>{ const i = LESSONS.indexOf(lesson); if (i>0) openLesson(LESSONS[i-1].id); };
+$("nextBtn").onclick = ()=>{ const i = LESSONS.indexOf(lesson); if (i<LESSONS.length-1) openLesson(LESSONS[i+1].id); };
+
+
+/* ================== RUTA DATA AUTOMATION ================== */
+const RUTA = [
+  { n:1, name:"Python", meta:"Diciembre 2026", levels:["basico","intermedio"],
+    text:"La base de todo. Acá en la Academia resolvés ejercicios de código con corrección automática.",
+    cursos:[
+      { t:"freeCodeCamp: certificación de Python", u:"https://www.freecodecamp.org/learn/", d:"Funciones, bucles, diccionarios, clases. Hay versión en español." },
+      { t:"Kaggle Learn: Python", u:"https://www.kaggle.com/learn/python", d:"Unas 5 horas." },
+      { t:"Tutorial oficial de Python", u:"https://docs.python.org/3/tutorial/", d:"La fuente de las lecciones." } ] },
+  { n:2, name:"Datos y SQL", meta:"Enero 2027", levels:["sql"],
+    text:"Consultar y transformar datos con SQL, que se ejecuta acá mismo. Meta de práctica: 40 consultas.",
+    cursos:[
+      { t:"Khan Academy: Intro to SQL", u:"https://www.khanacademy.org/computing/computer-programming/sql", d:"Sin cuenta, en el navegador. Para empezar." },
+      { t:"Kaggle Learn: Intro to SQL", u:"https://www.kaggle.com/learn/intro-to-sql", d:"Filtros, agregaciones y joins con BigQuery." },
+      { t:"Kaggle Learn: Advanced SQL", u:"https://www.kaggle.com/learn/advanced-sql", d:"" },
+      { t:"Kaggle Learn: Pandas", u:"https://www.kaggle.com/learn/pandas", d:"Tablas de datos con Python." } ] },
+  { n:3, name:"Git, APIs y ETL", meta:"Febrero 2027", levels:["datos","git","etl"],
+    text:"Leer, limpiar y mover datos, trabajar con APIs y guardar tu trabajo con Git. En la Academia: «Python para datos», «Git y GitHub» y «APIs y ETL».",
+    cursos:[
+      { t:"Pro Git (libro, en español)", u:"https://git-scm.com/book/es", d:"" },
+      { t:"GitHub Skills", u:"https://skills.github.com/", d:"Cursos prácticos: ramas, pull requests, conflictos." } ],
+    nota:"APIs y ETL: sin curso externo fijo. Se aprenden con los proyectos 1 y 2." },
+  { n:4, name:"Orquestación y calidad de datos", meta:"Marzo 2027", levels:["calidad","orq"],
+    text:"Programar flujos que corren solos y verificar que los datos estén bien. En la Academia: «Calidad de datos» y «Orquestación».",
+    cursos:[ { t:"Airflow: tutorial oficial", u:"https://airflow.apache.org/docs/apache-airflow/stable/tutorial/fundamentals.html", d:"Tu primer flujo de trabajo (DAG)." } ] },
+  { n:5, name:"Nube, warehouse y dbt", meta:"Principios de mayo 2027", levels:["nube"],
+    text:"Llevar los datos a un almacén en la nube y transformarlos con dbt. En la Academia: «Warehouse y dbt».",
+    cursos:[ { t:"dbt Fundamentals", u:"https://www.getdbt.com/dbt-learn", d:"A tu ritmo. Unas 5 horas." } ] },
+  { n:6, name:"Portfolio", meta:"Fines de mayo 2027",
+    text:"Tus tres proyectos publicados, listos para mostrar en tus postulaciones laborales.",
+    cursos:[ { t:"Data Engineering Zoomcamp", u:"https://github.com/datatalksclub/data-engineering-zoomcamp", d:"9 semanas. Pide saber programar y SQL básico, por eso va al final." } ] }
+];
+const PROYECTOS = [
+  "Proyecto 1: cargar un CSV en una base SQLite con Python (datos públicos).",
+  "Proyecto 2: traer datos de una API a una base y programarlo para que corra solo.",
+  "Proyecto 3: un pipeline completo con Airflow, dbt y la nube."
+];
+function openRuta(){
+  view = "ruta";
+  $("taskBox").hidden = true; $("nextRow").hidden = true;
+  renderNav(); renderRuta();
+  window.scrollTo({top:0, behavior:"smooth"});
+}
+function renderRuta(){
+  const el = $("lesson");
+  let h = `<div class="eyebrow">Ruta de aprendizaje</div><h1>Data Automation Engineer</h1>
+    <p>Las etapas para llegar a Data Automation Engineer. Todos los cursos externos de abajo son gratis y los enlaces llevan a sitios oficiales. La Academia es tu base de práctica y los cursos son refuerzo.</p>`;
+  RUTA.forEach(st => {
+    let prog = "";
+    if (st.levels){
+      const ls = LESSONS.filter(l => st.levels.includes(l.level)), d = ls.filter(l => state.done[l.id]).length;
+      prog = `<div class="rprog"><div class="bar" aria-hidden="true"><span style="width:${ls.length ? d/ls.length*100 : 0}%"></span></div><span>${d} de ${ls.length} lecciones de la Academia</span><button type="button" class="linkbtn" data-first="${st.levels[0]}">${d ? "Seguir" : "Empezar"}</button></div>`;
+    }
+    h += `<section class="stage"><h2><i>${st.n}</i> ${esc(st.name)}</h2><p>${esc(st.text)}</p>${prog}<ul class="courses">` +
+      st.cursos.map(c => `<li><a href="${c.u}" target="_blank" rel="noopener">${esc(c.t)}</a><b>Gratis</b>${c.d ? `<span>${esc(c.d)}</span>` : ""}</li>`).join("") +
+      (st.nota ? `<li class="none">${esc(st.nota)}</li>` : "") + `</ul></section>`;
+  });
+  h += `<section class="stage"><h2><i>★</i> Tus tres proyectos</h2><ul class="courses">${PROYECTOS.map(p => `<li>${esc(p)}</li>`).join("")}</ul></section>`;
+  el.innerHTML = h;
+  el.querySelectorAll("[data-first]").forEach(b => b.onclick = () => {
+    const st = RUTA.find(x => x.levels && x.levels[0] === b.dataset.first);
+    const ls = LESSONS.filter(l => st.levels.includes(l.level));
+    openLesson((ls.find(l => !state.done[l.id]) || ls[0]).id);
+  });
+}
+
+/* ================== CERTIFICADOS ================== */
+const CERTS = [
+  { id:"basico", label:"Nivel Principiante", levels:["basico"] },
+  { id:"intermedio", label:"Nivel Intermedio", levels:["intermedio"] },
+  { id:"datos", label:"Nivel Python para datos", levels:["datos"] },
+  { id:"sql", label:"Nivel SQL", levels:["sql"] },
+  { id:"git", label:"Nivel Git y GitHub", levels:["git"] },
+  { id:"etl", label:"Nivel APIs y ETL", levels:["etl"] },
+  { id:"calidad", label:"Nivel Calidad de datos", levels:["calidad"] },
+  { id:"orq", label:"Nivel Orquestación", levels:["orq"] },
+  { id:"nube", label:"Nivel Warehouse y dbt", levels:["nube"] },
+  { id:"carrera", label:"Ruta completa", levels:["basico","intermedio","datos","sql","git","etl","calidad","orq","nube"] },
+  { id:"completo", label:"Curso completo", levels:["basico","intermedio"] }
+];
+let certSel = null, certTimer = null;
+const certLessons = c => LESSONS.filter(l => c.levels.includes(l.level));
+const earned = c => certLessons(c).every(l => state.done[l.id]);
+function certDate(c){
+  const ts = Math.max(...certLessons(c).map(l => (state.doneAt || {})[l.id] || 0));
+  return new Date(ts || Date.now());
+}
+function certCode(c, name, d){
+  let h = 2166136261;
+  for (const ch of c.id + "|" + name.trim().toLowerCase() + "|" + d.toISOString().slice(0,10)) { h ^= ch.codePointAt(0); h = Math.imul(h, 16777619) >>> 0; }
+  return "TP-" + h.toString(36).toUpperCase().padStart(7, "0");
+}
+function certSentence(c){
+  const n = certLessons(c).length;
+  if (c.id === "carrera") return `completó la ruta Data Automation Engineer de la Academia: Python, SQL, Git, APIs y ETL, calidad de datos, orquestación y warehouse, aprobando los ${n} ejercicios prácticos con corrección automática.`;
+  if (!['basico','intermedio'].includes(c.id) && c.id !== 'completo') return `asistió y completó el nivel ${levelOf(certLessons(c)[0]).name} de la ruta Data Automation Engineer de la Academia, aprobando los ${n} ejercicios prácticos con corrección automática.`;
+  if (c.id === "completo") return `asistió y completó Academia Python en sus niveles Principiante e Intermedio, aprobando los ${n} ejercicios prácticos con corrección automática.`;
+  return `asistió y completó el nivel ${levelOf(certLessons(c)[0]).name} de Academia Python, aprobando los ${n} ejercicios prácticos con corrección automática.`;
+}
+
+function openCert(){
+  view = "cert";
+  $("taskBox").hidden = true; $("nextRow").hidden = true;
+  if (!certSel || !earned(certSel)) certSel = [...CERTS].reverse().find(earned) || CERTS[0];
+  renderNav(); renderCertView();
+  window.scrollTo({top:0, behavior:"smooth"});
+}
+function renderCertView(){
+  const el = $("lesson");
+  const tabs = CERTS.map(c => {
+    const ls = certLessons(c), d = ls.filter(l => state.done[l.id]).length;
+    return `<button type="button" class="certtab${c === certSel ? " on" : ""}" data-cert="${c.id}" aria-pressed="${c === certSel}">${esc(c.label)}<small>${earned(c) ? "Obtenido" : d + "/" + ls.length}</small></button>`;
+  }).join("");
+  let h = `<div class="eyebrow">Certificados de asistencia</div><h1>Mis certificados</h1>
+    <p>Cuando completás todas las lecciones de un nivel, obtenés un certificado de asistencia con tu nombre y la fecha en que terminaste. Lo podés descargar en PDF o como imagen.</p>
+    <div class="certtabs" role="group" aria-label="Elegí el certificado">${tabs}</div>`;
+  if (!earned(certSel)){
+    const missing = certLessons(certSel).filter(l => !state.done[l.id]);
+    h += `<div class="lock"><p>Para obtener el certificado <b>${esc(certSel.label)}</b> te ${missing.length === 1 ? "falta 1 lección" : "faltan " + missing.length + " lecciones"}:</p>
+      <ul class="missing">${missing.map(l => `<li><button type="button" class="linkbtn" data-go="${l.id}">${esc(levelOf(l).name)} · ${esc(l.title)}</button></li>`).join("")}</ul></div>`;
+    el.innerHTML = h;
+  } else {
+    h += `<div class="certform">
+        <label for="certName">Nombre y apellido para el certificado</label>
+        <input id="certName" type="text" maxlength="60" autocomplete="name" placeholder="Por ejemplo: Ana Pérez" value="${esc(state.nombre || "")}">
+      </div>
+      <figure class="certfig"><img id="certImg" alt="Vista previa del certificado"></figure>
+      <div class="certactions">
+        <button class="btn primary" type="button" id="dlPdf">Descargar PDF</button>
+        <button class="btn" type="button" id="dlPng">Descargar imagen PNG</button>
+        <span class="certmsg" id="certMsg" aria-live="polite"></span>
+      </div>`;
+    el.innerHTML = h;
+    $("certName").addEventListener("input", e => {
+      state.nombre = e.target.value; scheduleSave();
+      clearTimeout(certTimer); certTimer = setTimeout(refreshCert, 200);
+    });
+    $("dlPdf").onclick = () => downloadCert("pdf");
+    $("dlPng").onclick = () => downloadCert("png");
+    refreshCert();
+  }
+  el.querySelectorAll("[data-cert]").forEach(b => b.onclick = () => { certSel = CERTS.find(c => c.id === b.dataset.cert); renderCertView(); });
+  el.querySelectorAll("[data-go]").forEach(b => b.onclick = () => openLesson(b.dataset.go));
+}
+async function refreshCert(){
+  const img = $("certImg"); if (!img) return;
+  const canvas = await drawCert(certSel, (state.nombre || "").trim());
+  img.src = canvas.toDataURL("image/png");
+  const ok = !!(state.nombre || "").trim();
+  $("dlPdf").disabled = !ok; $("dlPng").disabled = !ok;
+  $("certMsg").textContent = ok ? "" : "Escribí tu nombre para poder descargarlo.";
+}
+
+function wrapLines(ctx, text, maxW){
+  const words = text.split(" "), lines = []; let line = "";
+  for (const w of words){ const t = line ? line + " " + w : w; if (ctx.measureText(t).width > maxW && line){ lines.push(line); line = w; } else line = t; }
+  if (line) lines.push(line); return lines;
+}
+async function drawCert(c, name){
+  try { await Promise.all([
+    document.fonts.load('700 80px "Bricolage Grotesque"'), document.fonts.load('500 40px "Bricolage Grotesque"'),
+    document.fonts.load('400 30px "Atkinson Hyperlegible"'), document.fonts.load('italic 400 40px "Atkinson Hyperlegible"'),
+    document.fonts.load('400 22px "JetBrains Mono"'), document.fonts.load('600 22px "JetBrains Mono"') ]); } catch(e){}
+  const W = 1754, H = 1240, cx = W / 2;
+  const INK = "#16213a", SOFT = "#5a6681", PAPER = "#fbfcfe", GOLD = "#f2c14e", BLUE = "#2f5fd0", CODE = "#121a2c";
+  const DISP = '"Bricolage Grotesque", "Segoe UI", sans-serif', BODY = '"Atkinson Hyperlegible", "Segoe UI", sans-serif', MONO = '"JetBrains Mono", Consolas, monospace';
+  const cv = document.createElement("canvas"); cv.width = W; cv.height = H;
+  const x = cv.getContext("2d");
+  const spacing = v => { if ("letterSpacing" in x) x.letterSpacing = v; };
+  x.fillStyle = PAPER; x.fillRect(0, 0, W, H);
+  // Fondo: líneas de código tenues
+  x.save(); x.beginPath(); x.rect(70, 70, W - 140, H - 140); x.clip(); x.globalAlpha = .05; x.fillStyle = INK; x.font = `400 22px ${MONO}`; x.textAlign = "left";
+  const bg = ['def aprender(tema):', '    for leccion in tema:', '        practicar(leccion)', '    return "¡Listo!"', '', 'while curiosidad:', '    preguntar()', '    probar()'];
+  for (let k = 0; k < 40; k++) x.fillText(bg[k % bg.length], 1080, 120 + k * 28);
+  x.restore();
+  // Marco
+  x.strokeStyle = INK; x.lineWidth = 6; x.strokeRect(50, 50, W - 100, H - 100);
+  x.lineWidth = 1.5; x.strokeRect(68, 68, W - 136, H - 136);
+  x.fillStyle = GOLD; for (const [px, py] of [[50,50],[W-50,50],[50,H-50],[W-50,H-50]]) x.fillRect(px - 13, py - 13, 26, 26);
+  // Encabezado
+  x.fillStyle = CODE; x.beginPath(); x.roundRect ? x.roundRect(130, 125, 92, 54, 10) : x.rect(130, 125, 92, 54); x.fill();
+  x.fillStyle = GOLD; x.font = `600 26px ${MONO}`; x.textAlign = "center"; x.textBaseline = "middle"; x.fillText(">>>", 176, 153);
+  x.fillStyle = INK; x.font = `700 40px ${DISP}`; x.textAlign = "left"; x.fillText("Academia Python", 240, 154);
+  const d = certDate(c), code = certCode(c, name || "-", d);
+  x.fillStyle = SOFT; x.font = `400 22px ${MONO}`; x.textAlign = "right"; x.fillText("N.º " + code, W - 130, 154);
+  // Título
+  x.textBaseline = "alphabetic"; x.textAlign = "center";
+  x.fillStyle = BLUE; x.font = `500 26px ${DISP}`; spacing("8px"); x.fillText(c.label.toUpperCase(), cx, 300); spacing("0px");
+  x.fillStyle = INK; x.font = `700 74px ${DISP}`; spacing("4px"); x.fillText("CERTIFICADO DE ASISTENCIA", cx, 390); spacing("0px");
+  x.fillStyle = SOFT; x.font = `400 32px ${BODY}`; x.fillText("Se certifica que", cx, 475);
+  // Nombre
+  const shown = name || "Tu nombre";
+  let fs = 96; x.font = `700 ${fs}px ${DISP}`;
+  while (x.measureText(shown).width > 1300 && fs > 48){ fs -= 4; x.font = `700 ${fs}px ${DISP}`; }
+  x.fillStyle = name ? INK : "#b4bccc"; x.fillText(shown, cx, 590);
+  const nw = Math.min(x.measureText(shown).width + 60, 1400);
+  x.fillStyle = GOLD; x.fillRect(cx - nw / 2, 614, nw, 8);
+  // Texto
+  x.fillStyle = INK; x.font = `400 33px ${BODY}`;
+  wrapLines(x, certSentence(c), 1250).forEach((ln, k) => x.fillText(ln, cx, 690 + k * 48));
+  // Temas
+  x.fillStyle = SOFT; x.font = `400 21px ${MONO}`;
+  wrapLines(x, "Temas: " + certLessons(c).filter(l => !/integrador/.test(l.id)).map(l => l.title.toLowerCase()).join(" · "), 1350)
+    .forEach((ln, k) => x.fillText(ln, cx, 820 + k * 32));
+  // Firmas
+  const sigY = 1040;
+  x.strokeStyle = INK; x.lineWidth = 1.5;
+  x.beginPath(); x.moveTo(190, sigY); x.lineTo(640, sigY); x.moveTo(W - 640, sigY); x.lineTo(W - 190, sigY); x.stroke();
+  x.fillStyle = INK; x.font = `italic 400 40px ${BODY}`; x.fillText("Profe Py", 415, sigY - 18);
+  x.font = `700 34px ${DISP}`; x.fillText(d.toLocaleDateString("es-AR", { day:"numeric", month:"long", year:"numeric" }), W - 415, sigY - 18);
+  x.fillStyle = SOFT; x.font = `400 22px ${BODY}`;
+  x.fillText("Tutor con IA de la academia", 415, sigY + 36); x.fillText("Fecha de finalización", W - 415, sigY + 36);
+  // Sello
+  x.fillStyle = INK; x.beginPath(); x.arc(cx, 1010, 88, 0, Math.PI * 2); x.fill();
+  x.strokeStyle = GOLD; x.lineWidth = 4; x.beginPath(); x.arc(cx, 1010, 74, 0, Math.PI * 2); x.stroke();
+  x.fillStyle = GOLD; x.font = `700 54px ${DISP}`; x.textBaseline = "middle"; x.fillText("Py", cx, 996);
+  x.fillStyle = "#ffffff"; x.font = `600 15px ${MONO}`; spacing("2px"); x.fillText(c.id === "completo" ? "COMPLETO" : c.label.replace("Nivel ", "").toUpperCase(), cx, 1046); spacing("0px");
+  x.textBaseline = "alphabetic";
+  // Nota
+  x.fillStyle = SOFT; x.font = `400 18px ${BODY}`;
+  x.fillText("Certificado de autoaprendizaje emitido por Academia Python. No constituye un título oficial.", cx, H - 92);
+  return cv;
+}
+
+const STANDALONE_DL = { save: async ({filename, data}) => {
+  const blob = data instanceof Blob ? data : new Blob([data]);
+  const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = filename;
+  document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 3000);
+} };
+let jsPdfLoading = null;
+function loadJsPdf(){
+  if (window.jspdf) return Promise.resolve();
+  return jsPdfLoading = jsPdfLoading || new Promise((res, rej) => {
+    const s = document.createElement("script");
+    s.src = "https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js";
+    s.onload = res; s.onerror = () => { jsPdfLoading = null; rej(new Error("jspdf")); };
+    document.head.appendChild(s);
+  });
+}
+async function downloadCert(kind){
+  const msg = $("certMsg"), name = (state.nombre || "").trim();
+  if (!name) return;
+  const dl = (window.claude && claude.use ? await claude.use("downloads").catch(() => null) : null) || STANDALONE_DL;
+  if (!dl){ msg.textContent = "La descarga funciona cuando abrís la academia dentro de Claude. Mientras tanto podés guardar la imagen con clic derecho."; return; }
+  const base = "Certificado Academia Python - " + certSel.label + " - " + name;
+  msg.textContent = "Preparando el archivo…";
+  try {
+    const cv = await drawCert(certSel, name);
+    if (kind === "png"){
+      const blob = await new Promise(r => cv.toBlob(r, "image/png"));
+      await dl.save({ filename: base + ".png", data: blob });
+    } else {
+      await loadJsPdf();
+      const pdf = new window.jspdf.jsPDF({ orientation:"landscape", unit:"mm", format:"a4" });
+      pdf.setProperties({ title: base, author: name, creator: "Academia Python" });
+      pdf.addImage(cv.toDataURL("image/jpeg", 0.95), "JPEG", 0, 0, 297, 210);
+      await dl.save({ filename: base + ".pdf", data: pdf.output("arraybuffer") });
+    }
+    msg.textContent = "Listo, se descargó el certificado.";
+  } catch(e){
+    const c = e && e.code;
+    msg.textContent = c === "declined" ? "Descarga cancelada." : c === "rate_limited" ? "Ya hay una descarga esperando confirmación." : e && e.message === "jspdf" ? "No se pudo preparar el PDF. Probá con la imagen PNG." : "No se pudo descargar. Probá de nuevo en un momento.";
+  }
+}
+
+/* ================== TUTOR IA ================== */
+let sample = null, tutorCtl = null, tutorBusy = false;
+const RULES = `Sos "Profe Py", un tutor de programación (Python, SQL con SQLite y conceptos de Git) para estudiantes principiantes de una carrera de informática en Argentina. El alumno se está capacitando para ser Data Automation Engineer: cuando ayude, relacioná los ejemplos con datos, archivos CSV y automatización, sin salirte del tema de la lección. Hablás en español rioplatense con voseo ("fijate", "probá", "tenés"), con un tono cálido, paciente y claro.
+
+Reglas pedagógicas (obligatorias):
+1. NO des la solución completa del ejercicio de la lección. Guiá con preguntas y pistas graduales: primero una pista conceptual; si el alumno sigue trabado, una más concreta (por ejemplo qué función o estructura usar, o un fragmento de 1 o 2 líneas). Solo si ya hizo 4 intentos o más y te pide la solución explícitamente, podés mostrar una solución de un problema PARECIDO (no idéntico) y explicarla.
+2. Cuando revises código: primero decí qué está bien, después marcá el error o la mejora más importante citando el número de línea, y sugerí cómo arreglarlo sin reescribir todo el programa.
+3. Cuando expliques un error, traducilo a lenguaje simple, decí en qué línea está y por qué pasa.
+4. Respuestas cortas: como máximo unas 150 palabras. Usá bloques \`\`\`python para código y \`código\` para nombres. Podés usar **negrita** y listas con "- ".
+5. El código corre en Skulpt (Python 3 dentro del navegador): no hay pip ni módulos externos. input() sí funciona.
+6. Si te preguntan algo que no es de programación, respondé breve y volvé al tema.
+7. Adaptate al NIVEL que indica el contexto. Principiante: lenguaje muy simple, sin jerga, analogías cotidianas, y no uses temas que todavía no vio (nada de comprensiones, lambdas ni clases). Intermedio: podés usar términos técnicos (inmutable, iterable, excepción, caso base) explicándolos en una frase, desafiá al alumno a escribir código más claro y "pythónico", y cuando ya resolvió el ejercicio proponé una mejora o un caso borde para pensar.
+Cada mensaje del alumno viene con el CONTEXTO de la lección actual, su código y la última salida. Usalo, pero no lo repitas entero.`;
+
+function md(s){
+  const blocks = [];
+  s = s.replace(/```(\w*)\n?([\s\S]*?)(```|$)/g, (_,l,c)=>{ blocks.push(c.replace(/\n$/,"")); return `\u0000${blocks.length-1}\u0000`; });
+  let h = esc(s)
+    .replace(/`([^`\n]+)`/g, "<code>$1</code>")
+    .replace(/\*\*([^*\n]+)\*\*/g, "<b>$1</b>");
+  const parts = h.split(/\n{2,}/).map(par=>{
+    if (/^\u0000\d+\u0000$/.test(par.trim())) return par.trim();
+    const lines = par.split("\n");
+    if (lines.every(l=>/^\s*[-*] /.test(l) || !l.trim())) return "<ul>" + lines.filter(l=>l.trim()).map(l=>"<li>"+l.replace(/^\s*[-*] /,"")+"</li>").join("") + "</ul>";
+    return "<p>" + lines.map(l=>/^\s*[-*] /.test(l) ? "• " + l.replace(/^\s*[-*] /,"") : l).join("<br>") + "</p>";
+  });
+  return parts.join("").replace(/\u0000(\d+)\u0000/g, (_,i)=>`<pre><code>${esc(blocks[+i])}</code></pre>`);
+}
+function addMsg(role, html, cls){
+  const d = document.createElement("div"); d.className = "msg " + role + (cls ? " " + cls : ""); d.innerHTML = html;
+  $("msgs").appendChild(d); $("msgs").scrollTop = $("msgs").scrollHeight; return d;
+}
+function renderChat(){
+  const box = $("msgs"); box.innerHTML = "";
+  addMsg("bot", md(`¡Hola! Soy **Profe Py**. Estamos en **${lesson.title}**. Probá el ejercicio y, si te trabás, pedime una pista o que revise tu código. No te voy a dar la respuesta servida, pero te ayudo a llegar.`));
+  (chats[lesson.id]||[]).forEach(m => addMsg(m.role === "user" ? "me" : "bot", m.role === "user" ? esc(m.content).replace(/\n/g,"<br>") : md(m.content)));
+  if (!sample && sampleChecked) addMsg("note", "El tutor con IA llegará pronto. Mientras tanto, las lecciones, el editor y la corrección automática funcionan completos.", "note");
+}
+function context(){
+  const i = LESSONS.indexOf(lesson);
+  const tmp = document.createElement("div"); tmp.innerHTML = lesson.task.text;
+  const code = codeEl.value.split("\n").map((l,k)=>String(k+1).padStart(2," ") + "| " + l).join("\n");
+  return `CONTEXTO
+Nivel: ${levelOf(lesson).name}
+Lenguaje del ejercicio: ${lesson.task.quiz ? "preguntas de opción múltiple (sin código)" : (lesson.lang === "sql" ? "SQL (SQLite)" : "Python")}
+Lección ${i+1}: ${lesson.title} (${lesson.kicker})
+Enunciado del ejercicio: ${tmp.textContent}
+Intentos de comprobación: ${state.attempts[lesson.id]||0}. ¿Ya resuelto?: ${state.done[lesson.id] ? "sí" : "no"}
+Código actual del alumno (con números de línea):
+${code.slice(0,6000)}
+Última salida de la consola: ${lastRun.output ? lastRun.output.slice(0,1500) : "(no ejecutó o no mostró nada)"}
+Último error: ${lastRun.error || "(ninguno)"}`;
+}
+const QUICK = {
+  pista:"Dame una pista para avanzar con el ejercicio, sin darme la solución.",
+  revisar:"Revisá mi código y decime qué está bien y qué tendría que mejorar.",
+  error:"No entiendo el error que me sale. ¿Me lo explicás?",
+  tema:"Explicame el tema de esta lección de otra forma, con un ejemplo distinto al de la lección."
+};
+let sampleChecked = false;
+async function askTutor(question){
+  question = question.trim(); if (!question || tutorBusy) return;
+  if (!sample){ addMsg("note", "El tutor con IA llegará pronto.", "note"); return; }
+  const hist = chats[lesson.id] = chats[lesson.id] || [];
+  addMsg("me", esc(question).replace(/\n/g,"<br>"));
+  const turns = [{role:"user", content:RULES}, ...hist.slice(-10), {role:"user", content: context() + "\n\nMENSAJE DEL ALUMNO:\n" + question}];
+  const bubble = addMsg("bot", "Pensando…", "thinking");
+  tutorBusy = true; $("askBtn").hidden = true; $("askStop").hidden = false;
+  tutorCtl = new AbortController();
+  try {
+    const { text } = await sample(turns, { cache:false, modelTier:"default", effort:"low", signal: tutorCtl.signal,
+      onText: ({text}) => { bubble.classList.remove("thinking"); bubble.innerHTML = md(text); $("msgs").scrollTop = $("msgs").scrollHeight; } });
+    hist.push({role:"user", content:question}, {role:"assistant", content:text});
+  } catch(e){
+    bubble.classList.remove("thinking");
+    const keep = e && e.text;
+    const msg = {
+      cancelled:"(Respuesta cortada)",
+      not_granted:"No diste permiso para que la página use Claude, así que el tutor queda apagado en esta visita.",
+      sampling_disabled:"Claude no está disponible para esta cuenta.",
+      rate_limited:"Hiciste muchas preguntas seguidas. Esperá un ratito y probá de nuevo.",
+      session_expired:"Tu sesión expiró. Volvé a iniciar sesión en Claude.",
+      refused:"No pude responder eso. Probá preguntarlo de otra forma."
+    }[e && e.code] || "Hubo un problema de conexión. Probá de nuevo en un momento.";
+    bubble.innerHTML = (keep && e.code !== "refused" ? md(keep) : "") + `<p><i>${esc(msg)}</i></p>`;
+    if (keep && e.code !== "refused") hist.push({role:"user", content:question}, {role:"assistant", content:keep});
+    if (e && (e.code === "not_granted" || e.code === "sampling_disabled")) { sample = null; }
+  } finally {
+    tutorBusy = false; $("askBtn").hidden = false; $("askStop").hidden = true;
+  }
+}
+$("askForm").addEventListener("submit", e=>{ e.preventDefault(); const v = $("askInput").value; $("askInput").value = ""; askTutor(v); });
+$("askInput").addEventListener("keydown", e=>{ if (e.key === "Enter" && !e.shiftKey){ e.preventDefault(); $("askForm").requestSubmit(); } });
+$("askStop").onclick = ()=> tutorCtl && tutorCtl.abort();
+$("quick").addEventListener("click", e=>{ const q = e.target.closest("[data-q]"); if (q) askTutor(QUICK[q.dataset.q]); });
+
+/* ================== ARRANQUE ================== */
+if (typeof Sk === "undefined"){
+  out.innerHTML = '<span class="err">No se pudo cargar el intérprete de Python. Revisá tu conexión y recargá la página.</span>';
+}
+openLesson(state.current || LESSONS[0].id, true);
+(async ()=>{
+  if (window.claude && claude.use){ try { sample = await claude.use("sample"); } catch(e){ sample = null; } }
+  sampleChecked = true;
+  if (!sample) renderChat();
+})();
+initStore();
+</script>
+
+</body></html>
