@@ -139,6 +139,10 @@ html[data-theme="dark"] .ico.c1 { color: #34d399; background: rgba(16, 185, 129,
 .card-cta h3 { font-size: 1.25rem; }
 .card-cta p { color: var(--muted-d); margin-bottom: 20px; }
 .card-cta .btn { padding: 11px 20px; }
+.card-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
+.card-actions .btn { padding: 11px 20px; }
+.btn-line { border-color: var(--line-h); color: var(--text); }
+.btn-line:hover { border-color: var(--text); }
 .tools { margin-top: 34px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
 .tools b { font-size: .85rem; font-weight: 700; margin-right: 6px; }
 .tools span { font-size: .85rem; font-weight: 600; padding: 5px 13px; border: 1px solid var(--line); border-radius: 99px; background: var(--surface); color: var(--muted); }
@@ -291,7 +295,7 @@ html[data-theme="dark"] .card { backdrop-filter: blur(6px); -webkit-backdrop-fil
         <article class="card"><span class="tag demo">Demo</span><h3>Turnos online</h3><p>Reserva y gestión de citas para negocios de servicios, con agenda ordenada y menos idas y vueltas por mensaje.</p></article>
         <article class="card"><span class="tag demo">Demo</span><h3>Trazabilidad de unidades</h3><p>Seguimiento del uso y del estado de vehículos de demostración en una concesionaria, con registro de cada movimiento.</p></article>
         <article class="card"><span class="tag prod">Capacitación</span> <span class="tag soon">Próximamente</span><h3>Academia SQL</h3><p>Capacitación completa en SQL de 6 semanas, con ejercicios, autoevaluaciones y un proyecto final. Aplicación para Windows que funciona sin conexión.</p></article>
-        <article class="card"><span class="tag prod">Capacitación</span> <span class="tag soon">Próximamente</span><h3>Academia Python</h3><p>Curso de Python orientado a la automatización de datos, para pasar de cero a resolver tareas reales. Habrá una versión gratuita para empezar.</p></article>
+        <article class="card"><span class="tag prod">Capacitación</span> <span class="tag demo">Disponible</span><h3>Academia Python</h3><p>Curso de Python orientado a la automatización de datos, para pasar de cero a resolver tareas reales: 10 módulos con videos, ejercicios y proyecto final. App para Windows que funciona sin conexión. Probá una parte gratis.</p><div class="card-actions"><a class="btn btn-acento" href="/comprar/">Comprar el curso completo</a><a class="btn btn-line" href="/academia/">Probar gratis</a></div></article>
       </div>
       <p class="more">¿Tenés un proceso para mejorar? <a href="#contacto">Contanos y lo vemos juntos.</a></p>
     </div>
