@@ -13,7 +13,7 @@ global.fetch = async (url, o) => {
 const mk = (extra) => { const r = Object.assign({ method: "GET", query: {}, headers: {}, body: undefined }, extra); const res = { headers: {}, setHeader(k, v) { this.headers[k] = v; }, end(t) { this.body = t; } }; return { req: r, res }; };
 const run = async (h, extra) => { const x = mk(extra); await require(h)(x.req, x.res); return x.res; };
 (async () => {
-  let r = await run("../api/producto"); assert.equal(r.statusCode, 200); assert.equal(JSON.parse(r.body).precio, 34900); assert.equal(JSON.parse(r.body).regular, null);
+  let r = await run("../api/producto"); assert.equal(r.statusCode, 200); assert.equal(JSON.parse(r.body).precio, 34900); assert.equal(JSON.parse(r.body).regular, 39900);
   r = await run("../api/crear-pago", { method: "POST", body: { nombre: "Ana", email: "mal", acepto: true } }); assert.equal(r.statusCode, 400);
   r = await run("../api/crear-pago", { method: "POST", body: { nombre: "Ana", email: "ana@ejemplo.com", acepto: false } }); assert.equal(r.statusCode, 400);
   r = await run("../api/crear-pago", { method: "POST", body: { nombre: "Ana", email: "ana@ejemplo.com", acepto: true } }); assert.equal(r.statusCode, 200); assert.equal(JSON.parse(r.body).url, "https://mp.test/pagar/1");
