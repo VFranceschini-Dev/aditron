@@ -5,8 +5,8 @@ const assert = require("assert");
 const enviados = []; let estadoPago = "processed", detalle = "accredited", monto = 34900, conEmail = true;
 global.fetch = async (url, o) => {
   const ok = (j, s) => ({ ok: (s || 200) < 400, status: s || 200, text: async () => JSON.stringify(j) });
-  if (url.endsWith("/v1/orders") && o.method === "POST") { const b = JSON.parse(o.body); assert(b.type === "online" && b.processing_mode === "manual"); assert(b.total_amount === "34900.00" && b.items[0].unit_price === "34900.00"); assert(b.external_reference.length <= 64 && b.external_reference.startsWith("academia-python:")); assert(b.payer.email === "ana@ejemplo.com"); assert(o.headers["X-Idempotency-Key"]); assert(b.config.online.success_url.includes("/gracias/")); return ok({ id: "ORD1", checkout_url: "https://mp.test/pagar/1" }); }
-  if (url.includes("/v1/orders/")) return ok({ id: "ORD1", status: estadoPago, status_detail: detalle, total_paid_amount: String(monto), external_reference: "academia-python:1", payer: conEmail ? { email: "ana@ejemplo.com", first_name: "Ana" } : {} });
+  if (url.endsWith("/v1/orders") && o.method === "POST") { const b = JSON.parse(o.body); assert(b.type === "online" && b.processing_mode === "manual"); assert(b.total_amount === "34900.00" && b.items[0].unit_price === "34900.00"); assert(b.external_reference.length <= 64 && b.external_reference.startsWith("academia-python_") && /^[A-Za-z0-9_-]+$/.test(b.external_reference)); assert(b.payer.email === "ana@ejemplo.com"); assert(o.headers["X-Idempotency-Key"]); assert(b.config.online.success_url.includes("/gracias/")); return ok({ id: "ORD1", checkout_url: "https://mp.test/pagar/1" }); }
+  if (url.includes("/v1/orders/")) return ok({ id: "ORD1", status: estadoPago, status_detail: detalle, total_paid_amount: String(monto), external_reference: "academia-python_1", payer: conEmail ? { email: "ana@ejemplo.com", first_name: "Ana" } : {} });
   if (url.includes("api.resend.com")) { enviados.push({ h: o.headers, b: JSON.parse(o.body) }); return ok({ id: "e1" }); }
   throw new Error("URL inesperada " + url);
 };

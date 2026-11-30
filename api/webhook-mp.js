@@ -50,7 +50,7 @@ module.exports = async (req, res) => {
     // La notificación solo avisa; el estado real se consulta a Mercado Pago.
     const orden = await mp("/v1/orders/" + encodeURIComponent(id));
     const pagada = orden.status === "processed" && orden.status_detail === "accredited";
-    if (!pagada || !String(orden.external_reference || "").startsWith(PRODUCTO.id + ":")) return responder(res, 200, { ok: true, estado: orden.status, detalle: orden.status_detail });
+    if (!pagada || !String(orden.external_reference || "").startsWith(PRODUCTO.id + "_")) return responder(res, 200, { ok: true, estado: orden.status, detalle: orden.status_detail });
     if (Number(orden.total_paid_amount) < precio()) { console.error("Monto pagado menor al precio. Orden", id); return responder(res, 200, { ok: true, monto: "menor" }); }
     const pagador = orden.payer || {};
     const pago0 = (orden.transactions && orden.transactions.payments && orden.transactions.payments[0]) || {};

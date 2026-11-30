@@ -21,7 +21,7 @@ module.exports = async (req, res) => {
         type: "online",
         processing_mode: "manual",
         total_amount: importe,
-        external_reference: PRODUCTO.id + ":" + Date.now(),
+        external_reference: PRODUCTO.id + "_" + Date.now(),
         description: PRODUCTO.nombre,
         payer: { email, first_name: nombre },
         items: [{ external_code: PRODUCTO.id, title: PRODUCTO.nombre, quantity: 1, unit_price: importe }],
