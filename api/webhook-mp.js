@@ -50,11 +50,12 @@ module.exports = async (req, res) => {
     // La notificación solo avisa; el estado real se consulta a Mercado Pago.
     const orden = await mp("/v1/orders/" + encodeURIComponent(id));
     const pagada = orden.status === "processed" && orden.status_detail === "accredited";
-    if (!pagada || !String(orden.external_reference || "").startsWith(PRODUCTO.id + "_")) return responder(res, 200, { ok: true, estado: orden.status, detalle: orden.status_detail });
+    if (!pagada || !String(orden.external_reference || "").startsWith("ap_")) return responder(res, 200, { ok: true, estado: orden.status, detalle: orden.status_detail });
     if (Number(orden.total_paid_amount) < precio()) { console.error("Monto pagado menor al precio. Orden", id); return responder(res, 200, { ok: true, monto: "menor" }); }
     const pagador = orden.payer || {};
     const pago0 = (orden.transactions && orden.transactions.payments && orden.transactions.payments[0]) || {};
-    const email = String(pagador.email || (pago0.payer && pago0.payer.email) || "").toLowerCase();
+    const deRef = (() => { try { const e = Buffer.from(String(orden.external_reference).slice(3), "base64url").toString(); return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(e) ? e : ""; } catch (x) { return ""; } })();
+    const email = String(deRef || pagador.email || (pago0.payer && pago0.payer.email) || "").toLowerCase();
     const nombre = pagador.first_name || "";
     const copia = process.env.VENTAS_EMAIL || "aditron.tech@gmail.com";
     if (!email) {

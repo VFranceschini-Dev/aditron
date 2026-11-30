@@ -2,6 +2,13 @@ const crypto = require("crypto");
 const { PRODUCTO, siteUrl, faltan, precio, mp, responder } = require("./_lib");
 const RE_EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
+// external_reference (máx. 64, solo letras, números, - y _): "ap_" + email en base64url.
+// Así el email del comprador vuelve en la orden sin necesidad de base de datos.
+function referencia(email) {
+  const cod = Buffer.from(email).toString("base64url");
+  return "ap_" + (cod.length <= 61 ? cod : Date.now());
+}
+
 module.exports = async (req, res) => {
   if (req.method !== "POST") return responder(res, 405, { error: "Método no permitido." });
   const b = req.body && typeof req.body === "object" ? req.body : {};
@@ -21,7 +28,7 @@ module.exports = async (req, res) => {
         type: "online",
         processing_mode: "manual",
         total_amount: importe,
-        external_reference: PRODUCTO.id + "_" + Date.now(),
+        external_reference: referencia(email),
         description: PRODUCTO.nombre,
         payer: { email, first_name: nombre },
         items: [{ external_code: PRODUCTO.id, title: PRODUCTO.nombre, quantity: 1, unit_price: importe }],
