@@ -28,7 +28,7 @@ function firmaValida(req, id) {
 function armarEmail(nombre, enlace) {
   const sitio = siteUrl();
   const html = '<div style="font-family:Arial,sans-serif;max-width:560px;margin:auto;color:#0f172a;line-height:1.6">' +
-    '<h2>¡Gracias por tu compra, ' + esc(nombre || "") + '!</h2>' +
+    '<h2>¡Gracias por tu compra' + (nombre ? ', ' + esc(nombre) : '') + '!</h2>' +
     '<p>Ya podés descargar <strong>' + esc(PRODUCTO.nombre) + '</strong>: los 10 módulos con videos, el proyecto final y todo el material.</p>' +
     '<p><a href="' + esc(enlace) + '" style="display:inline-block;background:#10b981;color:#fff;text-decoration:none;font-weight:bold;padding:14px 26px;border-radius:10px">Descargar el curso</a></p>' +
     '<p style="color:#55657a;font-size:14px">Este enlace es personal y vence en ' + DIAS_VALIDEZ + ' días. Si vence, escribinos y te mandamos otro.</p>' +
