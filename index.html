@@ -320,7 +320,7 @@ html[data-theme="dark"] .card { backdrop-filter: blur(6px); -webkit-backdrop-fil
           </button>
           <div class="pres-body">
             <div class="pres-t"><span class="pres-dot"></span>Leia te presenta Aditron y sus cursos</div>
-            <p class="pres-h" id="presHint">Tocá a Leia para escuchar la presentación</p>
+            <p class="pres-h" id="presHint">Dale play para escuchar la presentación</p>
             <div class="pres-bar" aria-hidden="true"><i id="presProg"></i></div>
             <audio id="presAud" preload="none" src="/assets/audio/presentacion-aditron.mp3"></audio>
           </div>
@@ -629,12 +629,12 @@ const CONTACT = {
 <script>
 (function(){var box=document.getElementById("presAudio");if(!box)return;
 var a=document.getElementById("presAud"),btn=document.getElementById("presBtn"),hint=document.getElementById("presHint"),prog=document.getElementById("presProg");
-function on(){box.classList.add("on");btn.setAttribute("aria-pressed","true");hint.textContent="Tocá a Leia para pausar"}
-function off(t){box.classList.remove("on");btn.setAttribute("aria-pressed","false");hint.textContent=t||"Tocá a Leia para escuchar la presentación"}
+function on(){box.classList.add("on");btn.setAttribute("aria-pressed","true");hint.textContent="Pulsá pausa para detenerla"}
+function off(t){box.classList.remove("on");btn.setAttribute("aria-pressed","false");hint.textContent=t||"Dale play para escuchar la presentación"}
 btn.addEventListener("click",function(){if(a.paused){var r=a.play();if(r&&r.catch)r.catch(function(){off()})}else a.pause()});
 a.addEventListener("play",on);
-a.addEventListener("pause",function(){if(!a.ended)off("Tocá a Leia para seguir escuchando")});
-a.addEventListener("ended",function(){off("Tocá a Leia para escuchar de nuevo");prog.style.width="0"});
+a.addEventListener("pause",function(){if(!a.ended)off("Dale play para seguir escuchando")});
+a.addEventListener("ended",function(){off("Dale play para escuchar de nuevo");prog.style.width="0"});
 a.addEventListener("timeupdate",function(){if(a.duration)prog.style.width=(a.currentTime/a.duration*100)+"%"});})();
 </script>
 </body>
