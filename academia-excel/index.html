@@ -310,7 +310,7 @@ const PROXIMOS = [
 
 /* ---------- Estado y progreso ---------- */
 const FREE_MAX = 3;
-const BUY_URL = "mailto:aditron.tech@gmail.com?subject=Comprobante%20Academia%20Excel%20completo&body=Hola%20Aditron%2C%20adjunto%20el%20comprobante%20de%20mi%20transferencia%20para%20Academia%20Excel%20completo.%0A%0ANombre%3A%20%0A";
+const BUY_URL = "https://aditron.com.ar/comprar/?curso=xl";
 const isFree = m => m.n <= FREE_MAX;
 const PRICE = "";            /* ej.: "$34.900"; vacío = no se muestra */
 const ALIASES = [{ n: "Mercado Pago", a: "aditron.tech.mp" }, { n: "Lemon", a: "aditron.tech.lemon" }];
@@ -394,8 +394,8 @@ function ctaBox(title) {
     '<li>El <strong>proyecto final</strong> con datos públicos y el <strong>certificado de finalización</strong>.</li>' +
     '<li>Funciona sin internet y tu progreso queda en tu equipo.</li></ul>' +
     '<div class="pay"><strong>Cómo comprarlo</strong><ol class="plain"><li>Transferí' + (PRICE ? " <b>" + esc(PRICE) + "</b>" : "") + ' desde tu banco o billetera a uno de estos alias:<ul class="plain">' + ALIASES.map(x => "<li>" + esc(x.n) + ": <code>" + esc(x.a) + '</code> <button type="button" class="copyalias" data-alias="' + esc(x.a) + '">Copiar</button></li>').join("") + "</ul></li>" +
-    '<li>Enviá el comprobante por email con el botón de abajo.</li><li>Te mandamos la versión completa por email.</li></ol></div>' +
-    '<a class="buy" href="' + BUY_URL + '">Enviar comprobante por email</a>' +
+    '<li>Enviá el comprobante a <b>aditron.tech@gmail.com</b>, o pagá directo con Mercado Pago con el botón de abajo.</li><li>Te mandamos la versión completa por email.</li></ol></div>' +
+    '<a class="buy" href="' + BUY_URL + '">Comprar con Mercado Pago</a>' +
     '<p class="note" style="margin:10px 0 0">Si comprás a distancia, tenés 10 días para arrepentirte.</p></aside>';
 }
 function freeBar() {
