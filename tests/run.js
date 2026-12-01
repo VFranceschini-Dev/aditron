@@ -1,6 +1,6 @@
 // Pruebas con Mercado Pago y Resend simulados. Uso: node tests/run.js
 process.env.SIGNING_SECRET = "secreto-de-prueba"; process.env.MP_ACCESS_TOKEN = "TEST-x"; process.env.RESEND_API_KEY = "re_x";
-process.env.ARCHIVO_URL = "https://ejemplo.test/archivo.zip"; process.env.PRECIO_ARS = "34900"; process.env.PRECIO_SQL_ARS = "29900"; process.env.PRECIO_PACK_ARS = "49900"; process.env.PRECIO_DA_ARS = "39900"; process.env.ARCHIVO_URL_DA = "https://ejemplo.test/da.zip"; process.env.PRECIO_QA_ARS = "39900"; process.env.ARCHIVO_URL_QA = "https://ejemplo.test/qa.zip"; process.env.PRECIO_BI_ARS = "39900"; process.env.ARCHIVO_URL_BI = "https://ejemplo.test/bi.zip"; process.env.ARCHIVO_URL_SQL = "https://ejemplo.test/sql.zip";
+process.env.ARCHIVO_URL = "https://ejemplo.test/archivo.zip"; process.env.PRECIO_ARS = "34900"; process.env.PRECIO_SQL_ARS = "29900"; process.env.PRECIO_PACK_ARS = "49900"; process.env.PRECIO_DA_ARS = "39900"; process.env.ARCHIVO_URL_DA = "https://ejemplo.test/da.zip"; process.env.PRECIO_QA_ARS = "39900"; process.env.ARCHIVO_URL_QA = "https://ejemplo.test/qa.zip"; process.env.PRECIO_BI_ARS = "39900"; process.env.ARCHIVO_URL_BI = "https://ejemplo.test/bi.zip"; process.env.PRECIO_XL_ARS = "39900"; process.env.ARCHIVO_URL_XL = "https://ejemplo.test/xl.zip"; process.env.ARCHIVO_URL_SQL = "https://ejemplo.test/sql.zip";
 const assert = require("assert");
 const enviados = []; let estadoPago = "processed", detalle = "accredited", monto = 34900, conEmail = true, refOrden = null, ultimaOrden = null;
 global.fetch = async (url, o) => {
@@ -60,6 +60,10 @@ const run = async (h, extra) => { const x = mk(extra); await require(h)(x.req, x
   r = await run("../api/producto", { query: { curso: "bi" } }); assert.equal(JSON.parse(r.body).precio, 39900); assert.match(JSON.parse(r.body).nombre, /Power BI/);
   global.modoSql = true; r = await run("../api/crear-pago", { method: "POST", body: { curso: "bi", nombre: "Ana", email: "ana@ejemplo.com", acepto: true } }); global.modoSql = false;
   assert.equal(r.statusCode, 200); assert(/^ab_[A-Za-z0-9_-]+$/.test(ultimaOrden.external_reference));
+  // Academia Excel: precio propio y referencia "ax_"
+  r = await run("../api/producto", { query: { curso: "xl" } }); assert.equal(JSON.parse(r.body).precio, 39900); assert.match(JSON.parse(r.body).nombre, /Excel/);
+  global.modoSql = true; r = await run("../api/crear-pago", { method: "POST", body: { curso: "xl", nombre: "Ana", email: "ana@ejemplo.com", acepto: true } }); global.modoSql = false;
+  assert.equal(r.statusCode, 200); assert(/^ax_[A-Za-z0-9_-]+$/.test(ultimaOrden.external_reference));
   // Sin archivo configurado no se crea el pago
   const guardado = process.env.ARCHIVO_URL_DA; delete process.env.ARCHIVO_URL_DA;
   global.modoSql = true; r = await run("../api/crear-pago", { method: "POST", body: { curso: "da", nombre: "Ana", email: "ana@ejemplo.com", acepto: true } }); global.modoSql = false;
