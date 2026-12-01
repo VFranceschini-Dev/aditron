@@ -6,12 +6,13 @@ const crypto = require("crypto");
 const PRODUCTOS = {
   python: { clave: "python", id: "academia-python", nombre: "Academia Python (curso completo)", corto: "Academia Python", prefijo: "ap_", precioEnv: "PRECIO_ARS", regularEnv: "PRECIO_REGULAR_ARS", archivoEnv: "ARCHIVO_URL" },
   sql: { clave: "sql", id: "academia-sql", nombre: "Academia SQL (curso completo)", corto: "Academia SQL", prefijo: "as_", precioEnv: "PRECIO_SQL_ARS", regularEnv: "PRECIO_REGULAR_SQL_ARS", archivoEnv: "ARCHIVO_URL_SQL" }
+  ,pack: { clave: "pack", id: "pack-python-sql", nombre: "Pack Academia Python + Academia SQL (2 cursos completos)", corto: "Pack Python + SQL", prefijo: "ak_", precioEnv: "PRECIO_PACK_ARS", regularEnv: "PRECIO_REGULAR_PACK_ARS", regularDefecto: 179900, incluye: ["python", "sql"] }
 };
 function producto(clave) { return PRODUCTOS[String(clave || "").toLowerCase()] || PRODUCTOS.python; }
 function productoDeRef(ref) { const r = String(ref || ""); return Object.keys(PRODUCTOS).map(k => PRODUCTOS[k]).find(p => r.startsWith(p.prefijo)) || null; }
 
 // Precio regular de lista (solo informativo, se muestra tachado). El precio que se cobra es PRECIO_ARS.
-function precioRegular(p) { return Number(process.env[(p || PRODUCTOS.python).regularEnv]) || 99900; }
+function precioRegular(p) { return Number(process.env[(p || PRODUCTOS.python).regularEnv]) || (p && p.regularDefecto) || 99900; }
 
 function siteUrl() { return (process.env.SITE_URL || "https://aditron.com.ar").replace(/\/$/, ""); }
 

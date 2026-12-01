@@ -46,13 +46,20 @@ code{background:var(--alt);padding:2px 7px;border-radius:6px}
 <script>
 (function(){
   var $=function(i){return document.getElementById(i)};
-  var curso=(new URLSearchParams(location.search).get("curso")||"").toLowerCase()==="sql"?"sql":"python";
+  var q=(new URLSearchParams(location.search).get("curso")||"").toLowerCase(), curso=q==="sql"||q==="pack"?q:"python";
   if(curso==="sql"){
     document.title="Comprar Academia SQL | Aditron";
     document.querySelector("h1").textContent="Academia SQL: curso completo";
     document.querySelectorAll("li").forEach(function(li){if(li.textContent.indexOf("portfolio en GitHub")>-1)li.textContent="Proyecto final con una base de datos completa para tu portfolio";});
     var md=document.querySelector('meta[name="description"]'); if(md)md.setAttribute("content","Comprá el curso completo de SQL, de cero a analista de datos: 10 módulos con videos y proyecto final.");
     var mt=document.querySelector('a[href^="mailto:aditron.tech@gmail.com?subject=Comprobante"]'); if(mt)mt.href="mailto:aditron.tech@gmail.com?subject=Comprobante%20Academia%20SQL";
+  }
+  if(curso==="pack"){
+    document.title="Comprar Pack Python + SQL | Aditron";
+    document.querySelector("h1").textContent="Pack Python + SQL: dos cursos completos";
+    var mp=document.querySelector('meta[name="description"]'); if(mp)mp.setAttribute("content","Academia Python y Academia SQL completas con un solo pago: 20 módulos con videos, proyectos finales y certificados.");
+    var ul=document.querySelector(".box ul"); if(ul)ul.innerHTML="<li>Academia Python completa: 10 módulos con video y proyecto final</li><li>Academia SQL completa: 10 módulos con video y proyecto final</li><li>Dos apps para Windows que funcionan sin internet, con tu progreso guardado</li><li>Certificado de finalización de Aditron en cada curso</li><li>Un solo pago y un solo email con las dos descargas</li>";
+    var mt2=document.querySelector('a[href^="mailto:aditron.tech@gmail.com?subject=Comprobante"]'); if(mt2)mt2.href="mailto:aditron.tech@gmail.com?subject=Comprobante%20Pack%20Python%20SQL";
   }
   fetch("/api/producto?curso="+curso).then(function(r){return r.json()}).then(function(d){
     if(d&&d.precio){var fm=function(n){return "$"+Number(n).toLocaleString("es-AR")};$("precio").textContent=fm(d.precio);if(d.regular){var t=document.createElement("s");t.textContent=fm(d.regular);$("precio").insertBefore(t,$("precio").firstChild);$("lanz").hidden=false}}else{$("precio").textContent="Consultá el precio por email"}
