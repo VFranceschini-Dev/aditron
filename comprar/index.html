@@ -50,6 +50,7 @@ code{background:var(--alt);padding:2px 7px;border-radius:6px}
   if(curso==="sql"){
     document.title="Comprar Academia SQL | Aditron";
     document.querySelector("h1").textContent="Academia SQL: curso completo";
+    document.querySelectorAll("li").forEach(function(li){if(li.textContent.indexOf("portfolio en GitHub")>-1)li.textContent="Proyecto final con una base de datos completa para tu portfolio";});
     var md=document.querySelector('meta[name="description"]'); if(md)md.setAttribute("content","Comprá el curso completo de SQL, de cero a analista de datos: 10 módulos con videos y proyecto final.");
     var mt=document.querySelector('a[href^="mailto:aditron.tech@gmail.com?subject=Comprobante"]'); if(mt)mt.href="mailto:aditron.tech@gmail.com?subject=Comprobante%20Academia%20SQL";
   }
