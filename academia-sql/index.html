@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta name="description" content="Probá gratis Academia SQL: los 3 primeros módulos del curso de SQL, con ejercicios y autoevaluación. Aditron, Chaco, Argentina.">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Academia SQL</title>
+<style>
+  .vid{width:100%;max-width:900px;display:block;border-radius:12px;background:#0f172a;border:1px solid var(--line,#cbd5e1)}
+  .vidcap{font-size:.9rem;opacity:.75;margin:8px 0 0}
+
+@font-face { font-family: "Manrope"; src: url("fonts/manrope-latin-wght-normal.woff2") format("woff2"); font-weight: 200 800; font-style: normal; font-display: swap; }
+@font-face { font-family: "IBM Plex Mono"; src: url("fonts/ibm-plex-mono-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "IBM Plex Mono"; src: url("fonts/ibm-plex-mono-latin-500-normal.woff2") format("woff2"); font-weight: 500; font-style: normal; font-display: swap; }
+:root {
+  /* Layout: barra de progreso fija arriba, navegación lateral de módulos, contenido en una columna de lectura. */
+  --bg: #f2f5f7;
+  --surface: #ffffff;
+  --ink: #14212b;
+  --muted: #566774;
+  --line: #d9e1e7;
+  --accent: #0a6c8f;
+  --accent-ink: #ffffff;
+  --accent-soft: #dff0f6;
+  --warm: #a85500;
+  --ok: #1c7a4a;
+  --code-bg: #0f1c26;
+  --code-ink: #dbe7ee;
+  --font-body: "Manrope", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0c141b; --surface: #131d27; --ink: #e6eef3; --muted: #93a4b1; --line: #243442;
+    --accent: #4cc3e8; --accent-ink: #06222c; --accent-soft: #12303c; --warm: #f0a04b; --ok: #54c98a;
+    --code-bg: #08111a; --code-ink: #dbe7ee; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0c141b; --surface: #131d27; --ink: #e6eef3; --muted: #93a4b1; --line: #243442;
+  --accent: #4cc3e8; --accent-ink: #06222c; --accent-soft: #12303c; --warm: #f0a04b; --ok: #54c98a;
+  --code-bg: #08111a; --code-ink: #dbe7ee; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { background: var(--bg); color: var(--ink); font-family: var(--font-body); font-size: 16px; line-height: 1.6; }
+a { color: var(--accent); }
+code { font-family: var(--font-mono); font-size: .88em; background: var(--accent-soft); padding: .1em .38em; border-radius: 4px; }
+h1, h2, h3 { line-height: 1.2; text-wrap: balance; margin: 0; }
+button { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+
+.top { position: sticky; top: 0; z-index: 5; background: var(--surface); border-bottom: 1px solid var(--line); }
+.top-in { max-width: 1180px; margin: 0 auto; padding: 12px 20px; display: flex; align-items: center; gap: 20px; flex-wrap: wrap; }
+.brand { font-weight: 800; font-size: 1.1rem; letter-spacing: -.01em; }
+.brand span { color: var(--accent); }
+.prog { flex: 1; min-width: 200px; display: flex; align-items: center; gap: 12px; }
+.bar { flex: 1; height: 8px; background: var(--line); border-radius: 99px; overflow: hidden; }
+.bar > i { display: block; height: 100%; width: 0; background: var(--accent); border-radius: 99px; transition: width .3s; }
+.pct { font-variant-numeric: tabular-nums; font-weight: 700; font-size: .9rem; min-width: 7.5em; text-align: right; }
+.reset { background: none; border: 1px solid var(--line); border-radius: 8px; padding: 4px 10px; font-size: .8rem; color: var(--muted); cursor: pointer; }
+.reset:hover { border-color: var(--warm); color: var(--warm); }
+
+.shell { max-width: 1180px; margin: 0 auto; padding: 24px 20px 64px; display: grid; grid-template-columns: 250px minmax(0, 1fr); gap: 32px; }
+nav.side { position: sticky; top: 76px; align-self: start; display: flex; flex-direction: column; gap: 2px; max-height: calc(100vh - 96px); overflow-y: auto; }
+.nav-h { font-size: .72rem; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); font-weight: 700; margin: 14px 10px 4px; }
+.nav-h:first-child { margin-top: 0; }
+nav.side a { display: flex; align-items: center; gap: 10px; padding: 8px 10px; border-radius: 8px; color: var(--ink); text-decoration: none; font-size: .92rem; font-weight: 500; }
+nav.side a:hover { background: var(--accent-soft); }
+nav.side a[aria-current="page"] { background: var(--accent); color: var(--accent-ink); font-weight: 700; }
+nav.side .n { font-family: var(--font-mono); font-size: .78rem; width: 1.6em; opacity: .8; }
+nav.side .st { margin-left: auto; font-size: .76rem; font-variant-numeric: tabular-nums; opacity: .85; }
+nav.side .st.done { color: var(--ok); font-weight: 800; }
+nav.side a[aria-current="page"] .st.done { color: var(--accent-ink); }
+
+main { min-width: 0; max-width: 780px; }
+.eyebrow { font-size: .78rem; text-transform: uppercase; letter-spacing: .08em; color: var(--warm); font-weight: 700; margin-bottom: 6px; }
+main h1 { font-size: clamp(1.7rem, 4vw, 2.3rem); font-weight: 800; letter-spacing: -.02em; }
+.meta { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 6px; }
+.chip { font-size: .82rem; padding: 3px 11px; border: 1px solid var(--line); border-radius: 99px; background: var(--surface); color: var(--muted); }
+.chip b { color: var(--ink); font-weight: 700; }
+.lead { font-size: 1.08rem; margin: 14px 0 0; }
+section.blk { margin-top: 34px; }
+section.blk > h2 { font-size: 1.12rem; font-weight: 800; margin-bottom: 12px; padding-bottom: 8px; border-bottom: 2px solid var(--accent); display: inline-block; }
+section.blk h3 { font-size: 1rem; margin: 18px 0 8px; }
+ul.plain, ol.plain { margin: 0; padding-left: 1.25em; }
+ul.plain li, ol.plain li { margin: 6px 0; }
+.tablewrap { overflow-x: auto; margin: 12px 0; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); }
+table { border-collapse: collapse; width: 100%; font-size: .9rem; }
+th, td { text-align: left; padding: 9px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { font-size: .76rem; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); background: var(--bg); }
+tr:last-child td { border-bottom: 0; }
+
+.code { margin: 12px 0; border-radius: 10px; background: var(--code-bg); overflow: hidden; border: 1px solid var(--line); }
+.code-h { display: flex; justify-content: space-between; align-items: center; padding: 6px 12px; font-family: var(--font-mono); font-size: .74rem; color: #8ea2b1; border-bottom: 1px solid #1f3140; }
+.code-h button { background: none; border: 1px solid #2b4152; color: #b9ccd9; border-radius: 6px; padding: 2px 9px; font-size: .74rem; cursor: pointer; font-family: var(--font-body); }
+.code-h button:hover { border-color: #4cc3e8; color: #4cc3e8; }
+.code pre code { background: none; padding: 0; border-radius: 0; font-size: inherit; }
+.code pre { margin: 0; padding: 14px 16px; overflow-x: auto; font-family: var(--font-mono); font-size: .84rem; line-height: 1.65; color: var(--code-ink); }
+.k { color: #7dd3fc; font-weight: 500; }
+.s { color: #fcd34d; }
+.c { color: #7f93a3; font-style: italic; }
+
+ul.checks { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+ul.checks label { display: flex; gap: 12px; align-items: flex-start; padding: 10px 12px; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; cursor: pointer; }
+ul.checks label:hover { border-color: var(--accent); }
+ul.checks input { margin-top: .28em; width: 18px; height: 18px; accent-color: var(--accent); flex: none; }
+ul.checks .num { font-family: var(--font-mono); font-size: .8rem; color: var(--muted); flex: none; width: 1.7em; margin-top: .12em; }
+ul.checks li.done label { background: var(--accent-soft); border-color: transparent; }
+ul.checks li.done .t { text-decoration: line-through; text-decoration-color: var(--muted); color: var(--muted); }
+.challenge { background: var(--surface); border: 1px solid var(--line); border-left: 4px solid var(--warm); border-radius: 10px; padding: 14px 16px; }
+.challenge label { display: flex; gap: 12px; cursor: pointer; align-items: flex-start; }
+.challenge input { margin-top: .3em; width: 18px; height: 18px; accent-color: var(--warm); flex: none; }
+
+details { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; margin: 8px 0; }
+details summary { cursor: pointer; padding: 11px 14px; font-weight: 600; list-style-position: inside; }
+details[open] summary { border-bottom: 1px solid var(--line); }
+details .ans { padding: 11px 14px; color: var(--muted); }
+details .ans::before { content: "Respuesta  "; font-size: .72rem; text-transform: uppercase; letter-spacing: .06em; color: var(--ok); font-weight: 800; margin-right: 6px; }
+
+.pager { display: flex; justify-content: space-between; gap: 12px; margin-top: 44px; flex-wrap: wrap; }
+.pager a { display: inline-flex; flex-direction: column; padding: 10px 16px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); text-decoration: none; color: var(--ink); max-width: 100%; }
+.pager a:hover { border-color: var(--accent); }
+.pager small { color: var(--muted); font-size: .74rem; text-transform: uppercase; letter-spacing: .06em; }
+.pager a.next { margin-left: auto; text-align: right; }
+
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin-top: 18px; }
+.stat { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; }
+.stat b { display: block; font-size: 1.6rem; font-weight: 800; color: var(--accent); font-variant-numeric: tabular-nums; line-height: 1.2; }
+.stat span { font-size: .82rem; color: var(--muted); }
+.note { font-size: .86rem; color: var(--muted); margin-top: 10px; }
+
+.brand small { display: block; font-size: .68rem; font-weight: 600; color: var(--muted); letter-spacing: .02em; line-height: 1.2; }
+.foot { margin-top: 48px; padding-top: 16px; border-top: 1px solid var(--line); font-size: .8rem; color: var(--muted); }
+.veil { position: fixed; inset: 0; z-index: 50; background: rgba(8, 16, 24, .8); display: flex; align-items: center; justify-content: center; padding: 16px; }
+.dlg { background: var(--surface); color: var(--ink); border: 1px solid var(--line); border-radius: 14px; max-width: 640px; width: 100%; max-height: 100%; display: flex; flex-direction: column; overflow: hidden; }
+.dlg > h2 { font-size: 1.25rem; font-weight: 800; padding: 20px 22px 6px; }
+.dlg .body { overflow-y: auto; padding: 0 22px 12px; font-size: .92rem; }
+.dlg .body h3 { font-size: .95rem; margin: 16px 0 4px; }
+.dlg .body p { margin: 4px 0; }
+.dlg .act { padding: 14px 22px; border-top: 1px solid var(--line); display: flex; gap: 16px; align-items: center; justify-content: space-between; flex-wrap: wrap; }
+.dlg .act label { display: flex; gap: 10px; align-items: center; cursor: pointer; font-weight: 600; font-size: .92rem; }
+.dlg .act input { width: 18px; height: 18px; accent-color: var(--accent); }
+.btn { background: var(--accent); color: var(--accent-ink); border: 0; border-radius: 10px; padding: 10px 18px; font-weight: 700; cursor: pointer; }
+.btn:disabled { opacity: .45; cursor: not-allowed; }
+.legal h3 { font-size: 1rem; margin: 20px 0 6px; }
+.legal p, .legal li { margin: 6px 0; }
+@media (max-width: 860px) {
+  .shell { grid-template-columns: minmax(0, 1fr); gap: 16px; padding-top: 16px; }
+  nav.side { position: static; flex-direction: row; overflow-x: auto; max-height: none; gap: 6px; padding-bottom: 6px; }
+  .nav-h { display: none; }
+  nav.side a { flex: none; white-space: nowrap; border: 1px solid var(--line); background: var(--surface); }
+  nav.side .st { display: none; }
+  .pct { min-width: 0; }
+}
+@media (prefers-reduced-motion: reduce) { .bar > i { transition: none; } }
+  .brand .free{font-style:normal;font-size:.6rem;font-weight:800;background:#0d9467;color:#fff;border-radius:6px;padding:2px 7px;margin-left:8px;vertical-align:middle;letter-spacing:.05em;text-transform:uppercase}
+  .freebar{background:#e8f8f1;border:1px solid #7dd3b0;color:#064e3b;border-radius:12px;padding:12px 16px;margin:0 0 20px;font-weight:600}
+  .cta{border:2px solid var(--accent);background:linear-gradient(135deg,var(--accent-soft),var(--surface));border-radius:16px;padding:22px 26px;margin:30px 0}
+  .cta h2{margin:0 0 8px}
+  .cta .buy{display:inline-block;background:var(--accent);color:#fff;font-weight:800;text-decoration:none;padding:14px 26px;border-radius:12px;margin-top:10px}
+  .cta .buy:hover{filter:brightness(.92)}
+  .pay{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin-top:12px}
+  .pay ol{margin:6px 0 0}
+  .copyalias{font:inherit;font-size:.85rem;font-weight:700;border:1px solid var(--accent);color:var(--accent);background:transparent;border-radius:8px;padding:3px 10px;cursor:pointer;margin-left:6px}
+  .ghost{margin-top:8px}.ghost span{display:block;height:12px;border-radius:6px;background:var(--line);margin:10px 0;filter:blur(2px)}
+  nav.side .st.lock{opacity:.7}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="top-in">
+    <div class="brand" id="brand"></div>
+    <div class="prog" role="group" aria-label="Progreso total">
+      <div class="bar"><i id="barfill"></i></div>
+      <div class="pct" id="pct">0 de 0 · 0 %</div>
+    </div>
+    <button class="reset" id="reset" type="button">Reiniciar progreso</button>
+  </div>
+</header>
+<div class="shell">
+  <nav class="side" id="nav" aria-label="Contenido de la capacitación"></nav>
+  <main id="main" tabindex="-1"></main>
+</div>
+
+<script>
+/* ---------- Marca y datos del titular (editá solo este bloque) ---------- */
+const BRAND = {
+  empresa: "Aditron",
+  producto: "Academia SQL",
+  version: "1.2-gratis",
+  anio: "2026",
+  email: "aditron.tech@gmail.com",
+  jurisdiccion: "si sos consumidor/a, el tribunal de tu domicilio real; en los demás casos, los tribunales ordinarios de la Provincia del Chaco"
+};
+
+/* ---------- Datos de la capacitación ---------- */
+const SEMANAS = [
+  { s: 1, mods: "1. Fundamentos y SELECT · 2. Filtrado, orden y funciones", ent: "30 consultas resueltas y un diagrama ER de Chinook dibujado a mano" },
+  { s: 2, mods: "3. Agregaciones · 4. JOINs", ent: "10 reportes de negocio con JOIN y GROUP BY" },
+  { s: 3, mods: "5. Subconsultas y CTEs · 6. DDL y DML", ent: "Script SQL que crea tu propia base con datos de prueba" },
+  { s: 4, mods: "7. Funciones de ventana · 8. Modelado e índices", ent: "Modelo ER normalizado del proyecto final y un EXPLAIN comentado" },
+  { s: 5, mods: "9. Transacciones y vistas · 10. SQL con Python y Metabase", ent: "Script Python que ejecuta consultas y un tablero en Metabase" },
+  { s: 6, mods: "Proyecto final y evaluación", ent: "Repositorio en GitHub con README, script SQL y presentación" }
+];
+
+const MODS = [{"n":1,"sem":1,"titulo":"Fundamentos de bases de datos y SELECT","dur":"1,5 días","base":"Chinook","intro":"Al terminar este módulo instalás tu entorno, entendés cómo se organiza una base relacional y escribís consultas de lectura simples.","conceptos":["**Base relacional:** datos en tablas (filas = registros, columnas = atributos) relacionadas por claves.","**Clave primaria (PK)** identifica de forma única cada fila. **Clave foránea (FK)** apunta a la PK de otra tabla.","**Familias de SQL:** DQL (consultar, `SELECT`), DML (modificar datos), DDL (definir estructura), TCL (transacciones) y DCL (permisos).","**Orden lógico de ejecución:** `FROM` → `WHERE` → `GROUP BY` → `HAVING` → `SELECT` → `ORDER BY` → `LIMIT`. Entenderlo evita la mayoría de los errores de alias y filtros."],"codigo":[{"t":"Primeras consultas","l":"sql","c":"-- Ver las primeras filas de una tabla\nSELECT * FROM track LIMIT 10;\n\n-- Elegir columnas y renombrarlas con alias\nSELECT name AS cancion,\n       unitprice AS precio,\n       milliseconds / 60000.0 AS minutos\nFROM track;\n\n-- Valores únicos\nSELECT DISTINCT genreid FROM track;\n\n-- Cantidad de filas\nSELECT COUNT(*) FROM track;"}],"ejercicios":["Listá todas las columnas de `artist` y `album`.","Mostrá el nombre y el precio de las 20 primeras canciones.","Mostrá los países distintos donde hay clientes (`customer`).","Calculá la duración de cada canción en segundos con alias `segundos`.","Mostrá nombre y apellido de los empleados con la columna `fullname`, combinando ambos con `||`.","Contá cuántas facturas (`invoice`) existen.","Listá las ciudades de facturación distintas.","Dibujá a mano las relaciones entre `artist`, `album` y `track` usando sus PK y FK."],"desafio":"Armá una consulta que devuelva nombre, compositor y duración en minutos con un decimal de 15 canciones, sin repetir filas idénticas. Guardala como `modulo1_desafio.sql`.","quiz":[["¿Qué diferencia hay entre una PK y una FK?","La PK identifica de forma única cada fila de su tabla; la FK es una columna que apunta a la PK de otra tabla y crea la relación."],["¿Qué hace `DISTINCT` y sobre qué columnas actúa?","Elimina filas duplicadas del resultado, considerando la combinación de todas las columnas seleccionadas."],["¿Por qué no se puede usar en `WHERE` un alias definido en el `SELECT`?","Porque `WHERE` se ejecuta antes que `SELECT`: el alias todavía no existe en ese momento."],["¿`SELECT *` es buena práctica en producción? ¿Por qué?","No. Trae columnas innecesarias, es frágil ante cambios de esquema y consume más red y memoria. Conviene nombrar las columnas."],["¿A qué familia de SQL pertenece `CREATE TABLE`?","DDL: definición de estructura."]]},{"n":2,"sem":1,"titulo":"Filtrado, ordenamiento y funciones","dur":"3,5 días","base":"Chinook","intro":"Aprendés a filtrar filas con precisión, ordenar resultados, manejar valores nulos y transformar texto, fechas y tipos.","conceptos":["**Operadores:** `=`, `<>`, `<`, `>`, `BETWEEN`, `IN`, `LIKE`/`ILIKE`, `IS NULL`, combinados con `AND`, `OR`, `NOT`. Usá paréntesis cuando mezcles `AND` y `OR`.","**NULL** significa «desconocido». `NULL = NULL` no es verdadero; se compara con `IS NULL`. Cualquier operación aritmética con NULL da NULL.","**Ordenar y paginar:** `ORDER BY col DESC`, `LIMIT` y `OFFSET`.","**Texto:** `UPPER`, `LOWER`, `LENGTH`, `TRIM`, `SUBSTRING`, `REPLACE`, `CONCAT`, `||`.","**Fechas:** `CURRENT_DATE`, `EXTRACT(YEAR FROM fecha)`, `DATE_TRUNC('month', fecha)`, intervalos (`fecha + INTERVAL '7 days'`).","**Conversión y condicionales:** `CAST(x AS tipo)`, `COALESCE(x, valor)`, `NULLIF`, `CASE WHEN ... THEN ... ELSE ... END`."],"codigo":[{"t":"Filtros, nulos, fechas y CASE","l":"sql","c":"-- Filtros combinados\nSELECT name, unitprice\nFROM track\nWHERE (genreid = 1 OR genreid = 3)\n  AND unitprice >= 0.99\n  AND name ILIKE '%love%'\nORDER BY unitprice DESC, name\nLIMIT 10;\n\n-- Nulos\nSELECT firstname, lastname, company\nFROM customer\nWHERE company IS NULL;\n\n-- Fechas\nSELECT invoiceid,\n       invoicedate,\n       EXTRACT(YEAR FROM invoicedate) AS anio,\n       DATE_TRUNC('month', invoicedate) AS mes\nFROM invoice;\n\n-- CASE para clasificar\nSELECT name,\n       milliseconds,\n       CASE\n         WHEN milliseconds < 180000 THEN 'corta'\n         WHEN milliseconds < 300000 THEN 'media'\n         ELSE 'larga'\n       END AS tipo_duracion\nFROM track;"}],"ejercicios":["Canciones cuyo nombre empiece con «A» y cuesten más de 0,99.","Clientes de Brasil, Canadá o Francia, ordenados por apellido.","Facturas con total entre 5 y 10, de la más cara a la más barata.","Clientes sin teléfono (`phone IS NULL`).","Mostrá `COALESCE(company, 'Particular')` como `tipo_cliente`.","Facturas emitidas en 2010, mostrando el mes con `DATE_TRUNC`.","Emails en minúscula y la parte posterior a `@`, usando `SUBSTRING` y `POSITION`.","Clasificá las facturas en «chica», «mediana» y «grande» con `CASE`.","Paginá las canciones de a 20: mostrá la página 3 con `LIMIT` y `OFFSET`.","Explicá por qué `WHERE company = NULL` no devuelve filas."],"desafio":"Obtené los 10 clientes de países de habla hispana más recientes en facturar, con un campo `segmento` («frecuente» u «ocasional») definido por un `CASE`. Justificá el criterio en un comentario SQL.","quiz":[["¿Qué diferencia hay entre `LIKE` e `ILIKE`?","`LIKE` distingue mayúsculas y minúsculas; `ILIKE` (PostgreSQL) no."],["¿Cuál es el resultado de `NULL OR TRUE`?","`TRUE`."],["¿Qué devuelve `COALESCE(NULL, NULL, 5)`?","`5`, el primer valor no nulo."],["¿Qué problema tiene paginar con `OFFSET` en tablas muy grandes?","Debe recorrer y descartar todas las filas anteriores, por lo que se vuelve lento en páginas profundas. Se prefiere paginar por clave (keyset)."],["¿Cómo obtenés el año de una fecha en PostgreSQL?","Con `EXTRACT(YEAR FROM fecha)` o `DATE_PART('year', fecha)`."]]},{"n":3,"sem":2,"titulo":"Agregaciones, GROUP BY y HAVING","dur":"2 días","base":"Chinook","intro":"Resumís miles de filas en métricas: totales, promedios, conteos y rankings por categoría.","conceptos":["**Funciones de agregación:** `COUNT`, `SUM`, `AVG`, `MIN`, `MAX`. Todas ignoran NULL, salvo `COUNT(*)`.","**`GROUP BY`:** toda columna del `SELECT` que no esté agregada debe estar en el `GROUP BY`.","**`WHERE` vs `HAVING`:** `WHERE` filtra filas antes de agrupar; `HAVING` filtra grupos ya agregados.","**`COUNT(DISTINCT col)`** cuenta valores únicos.","**`FILTER` y `CASE` dentro de agregados** permiten calcular varias métricas condicionales en una sola pasada."],"codigo":[{"t":"Totales, grupos y FILTER","l":"sql","c":"-- Total y promedio por país\nSELECT billingcountry,\n       COUNT(*)            AS facturas,\n       SUM(total)          AS ventas,\n       ROUND(AVG(total),2) AS ticket_promedio\nFROM invoice\nGROUP BY billingcountry\nORDER BY ventas DESC;\n\n-- Solo grupos grandes\nSELECT billingcountry, SUM(total) AS ventas\nFROM invoice\nGROUP BY billingcountry\nHAVING SUM(total) > 100;\n\n-- Métricas condicionales en una sola consulta\nSELECT EXTRACT(YEAR FROM invoicedate) AS anio,\n       COUNT(*) AS facturas,\n       COUNT(*) FILTER (WHERE total > 5) AS facturas_grandes\nFROM invoice\nGROUP BY 1\nORDER BY 1;"}],"ejercicios":["Cantidad de canciones por género (`genreid`).","Duración promedio de las canciones en minutos, por álbum.","Los 5 países con más clientes.","Ventas totales por año y mes.","Géneros con más de 100 canciones (`HAVING`).","Precio mínimo, máximo y promedio de las canciones.","Cantidad de clientes por ciudad, solo ciudades con 2 o más clientes.","Por año, la cantidad de facturas con total mayor a 10 usando `FILTER`.","Explicá la diferencia entre `COUNT(*)` y `COUNT(company)`."],"desafio":"Armá un reporte de ventas por país con facturas, total, ticket promedio, factura máxima y porcentaje sobre las ventas globales. Pista: el total global se puede calcular con una subconsulta escalar, que verás en el módulo 5.","quiz":[["¿Por qué falla `SELECT country, name, COUNT(*) FROM customer GROUP BY country`?","Porque `name` no está agregada ni en el `GROUP BY`: el motor no sabe qué valor mostrar por grupo."],["¿Cuándo usás `HAVING` y no `WHERE`?","Cuando el filtro depende de un valor agregado (por ejemplo `SUM(total) > 100`). `WHERE` filtra filas antes de agrupar."],["¿`AVG` incluye las filas con NULL?","No. `AVG` ignora los NULL, tanto en el numerador como en el denominador."],["¿Qué devuelve `SUM` sobre cero filas?","`NULL`, no cero. Se usa `COALESCE(SUM(x), 0)` si se necesita cero."],["¿Qué significa `GROUP BY 1`?","Agrupar por la primera columna del `SELECT`, referida por su posición."]]},{"n":4,"sem":2,"titulo":"JOINs y combinación de tablas","dur":"3 días","base":"Chinook","intro":"Es el módulo central del curso: combinás tablas relacionadas para responder preguntas reales.","temas":["INNER JOIN y LEFT JOIN","Condiciones en ON y en WHERE","Alias de tablas y columnas"],"nej":10},{"n":5,"sem":3,"titulo":"Subconsultas, CTEs y operaciones de conjuntos","dur":"2,5 días","base":"Chinook","intro":"Descomponés problemas complejos en pasos legibles y reutilizables.","temas":["Subconsultas y EXISTS","CTEs con WITH","Operaciones de conjuntos"],"nej":8},{"n":6,"sem":3,"titulo":"DDL y DML: crear, modificar e insertar datos","dur":"2,5 días","base":"Base propia: academia","intro":"Pasás de leer datos a construirlos: creás tablas, definís reglas de integridad y mantenés los datos.","temas":["Tipos de datos y restricciones","Integridad referencial","CREATE, INSERT, UPDATE y DELETE"],"nej":9},{"n":7,"sem":4,"titulo":"Funciones de ventana","dur":"2 días","base":"Chinook","intro":"Calculás rankings, acumulados y comparaciones entre filas sin perder el detalle de cada registro, algo que `GROUP BY` no permite.","temas":["Ranking con ROW_NUMBER y RANK","Desplazamiento con LAG y LEAD","Acumulados y promedios móviles","Top N por grupo"],"nej":8},{"n":8,"sem":4,"titulo":"Modelado, normalización e índices","dur":"3 días","base":"academia y Pagila","intro":"Aprendés a diseñar un esquema correcto antes de escribir una sola tabla y a hacer que las consultas sean rápidas.","temas":["Modelo entidad-relación","Normalización","Claves e índices","EXPLAIN"],"nej":8},{"n":9,"sem":5,"titulo":"Transacciones, vistas y buenas prácticas","dur":"2 días","base":"academia","intro":"Protegés la consistencia de los datos y organizás tu código SQL para que otros lo puedan mantener.","temas":["Transacciones y ACID","Niveles de aislamiento","Vistas","Permisos y seguridad"],"nej":8},{"n":10,"sem":5,"titulo":"SQL con Python y Metabase, y automatización","dur":"3 días","base":"Chinook y academia","intro":"Llevás lo aprendido a un flujo de trabajo real: consultar desde código, automatizar reportes y mostrar resultados en tableros.","temas":["Conexión desde Python","Consultas parametrizadas","Carga masiva","Tableros en Metabase"],"nej":8}];
+
+const PERFIL = [
+  "Consultar cualquier base relacional con `SELECT`, filtros, agregaciones, `JOIN`, subconsultas, CTEs y funciones de ventana.",
+  "Crear y modificar tablas con claves, restricciones e índices, y cargar datos de forma segura (`INSERT`, `UPDATE`, `DELETE`, transacciones).",
+  "Modelar un problema real en un esquema normalizado y justificar tus decisiones.",
+  "Leer un plan de ejecución (`EXPLAIN`) y optimizar una consulta lenta.",
+  "Ejecutar SQL desde Python y armar tableros en Metabase.",
+  "Presentar un proyecto de portfolio en GitHub, útil para postulaciones."
+];
+const METODO = [
+  "**Concepto:** leés la explicación corta y los ejemplos.",
+  "**Práctica guiada:** escribís las consultas del ejemplo y cambiás parámetros para ver qué pasa.",
+  "**Ejercicios:** los resolvés sin mirar la solución; si te trabás más de 15 minutos, buscás una pista.",
+  "**Mini desafío:** una pregunta de negocio que combina lo aprendido.",
+  "**Autoevaluación:** 5 preguntas. Si acertás menos de 4, repetís los ejercicios antes de avanzar."
+];
+const HERRAMIENTAS = [
+  ["PostgreSQL 16 (SQLite para los primeros días)", "Motor principal del curso", "Gratis"],
+  ["DBeaver Community", "Editor SQL, diagramas ER, exportar resultados", "Gratis"],
+  ["Python 3 + `psycopg2` y `pandas`", "Módulo 10: SQL desde código", "Gratis"],
+  ["Metabase", "Módulo 10: tableros sobre tus consultas", "Gratis (versión open source)"],
+  ["Datasets públicos: Chinook, Northwind, Pagila/Sakila", "Todos los ejercicios", "Gratis"]
+];
+const REGLAS = [
+  "No pasás al módulo siguiente sin acertar 4 de 5 preguntas de autoevaluación.",
+  "Escribís cada consulta a mano; copiar y pegar solo vale para el esquema de datos.",
+  "Guardás todo en un repositorio propio, una carpeta por módulo, con commits diarios."
+];
+const PROPUESTAS = [];
+const REQUISITOS = [
+  "**Modelo de datos:** diagrama ER y script de creación en 3FN con al menos 5 tablas, claves, restricciones y 3 índices justificados.",
+  "**Carga:** proceso reproducible que importe los datos desde CSV y los valide.",
+  "**Consultas analíticas:** mínimo 12, que incluyan `JOIN` múltiples, agregaciones, CTEs, funciones de ventana y una subconsulta correlacionada.",
+  "**Vistas:** al menos 2 vistas, una de ellas materializada.",
+  "**Integridad:** una transacción con `ROLLBACK` demostrable y un trigger o función.",
+  "**Rendimiento:** un `EXPLAIN ANALYZE` antes y después de crear un índice, con la mejora medida.",
+  "**Python y Metabase:** un script parametrizado que exporte un reporte y un tablero con 4 o más gráficos y un filtro.",
+  "**Documentación:** `README.md` con objetivo, esquema, cómo reproducir, hallazgos y capturas del tablero."
+];
+const CRONO = [];
+const REPO = "";
+const RUBRICA = [
+  ["Autoevaluaciones (10 módulos)", "20 %", "4 de 5 en cada una"],
+  ["Mini desafíos", "20 %", "Consulta correcta, legible y comentada"],
+  ["Proyecto final: modelo y carga", "20 %", "3FN, restricciones, carga reproducible"],
+  ["Proyecto final: consultas y rendimiento", "25 %", "12 consultas válidas y mejora medida con `EXPLAIN`"],
+  ["Proyecto final: documentación y presentación", "15 %", "README claro y defensa oral de 10 minutos"]
+];
+const ERRORES = [
+  ["`UPDATE` o `DELETE` sin `WHERE`", "Se modifican o borran todas las filas", "Escribí primero el `SELECT` con el mismo `WHERE` y usá transacciones"],
+  ["`JOIN` sin `ON` o con condición incorrecta", "Producto cartesiano o duplicados", "Verificá el conteo de filas antes y después del `JOIN`"],
+  ["Filtro de la tabla derecha en el `WHERE` de un `LEFT JOIN`", "Pierde las filas sin coincidencia", "Movés la condición al `ON`"],
+  ["Comparar con `= NULL`", "Nunca devuelve filas", "Usá `IS NULL` o `IS NOT NULL`"],
+  ["`NOT IN` con subconsulta que devuelve NULL", "Resultado vacío inesperado", "Usá `NOT EXISTS`"],
+  ["Columna no agregada fuera del `GROUP BY`", "Error de ejecución", "Agrupá por todas las columnas no agregadas"],
+  ["Sumar luego de un `JOIN` uno a muchos", "Totales inflados", "Agregá en una CTE antes de unir"],
+  ["Función sobre una columna indexada en `WHERE`", "El índice no se usa", "Reescribí el filtro como rango"],
+  ["Concatenar texto del usuario en la consulta", "Inyección SQL", "Consultas parametrizadas"]
+];
+const RECURSOS = [
+  "Documentación oficial de PostgreSQL, secciones SQL Language y Performance Tips.",
+  "Práctica interactiva: SQLBolt, SQLZoo, Mode SQL Tutorial, LeetCode (sección Database) y HackerRank (SQL).",
+  "Bases de ejemplo: Chinook, Northwind, Pagila y Sakila.",
+  "Libros: *Learning SQL* (Alan Beaulieu) y *SQL Performance Explained* (Markus Winand).",
+  "Datos públicos para el proyecto: Kaggle y los portales de datos abiertos de tu ciudad o país."
+];
+const PROXIMOS = [
+  "Reforzar con 50 ejercicios adicionales de LeetCode y HackerRank (nivel medio).",
+  "Profundizar en un data warehouse: modelo estrella, tablas de hechos y dimensiones.",
+  "Aprender dbt para transformar datos con SQL versionado.",
+  "Sumar orquestación con n8n o Airflow para tus pipelines."
+];
+
+/* ---------- Estado y progreso ---------- */
+const FREE_MAX = 3;
+const BUY_URL = "/comprar/?curso=sql";
+const isFree = m => m.n <= FREE_MAX;
+const PRICE = "";            /* ej.: "$34.900"; vacío = no se muestra */
+const ALIASES = [{ n: "Mercado Pago", a: "aditron.tech.mp" }, { n: "Lemon", a: "aditron.tech.lemon" }];
+const KEY = "academia-sql-gratis-v1";
+let store = {};
+try { store = JSON.parse(localStorage.getItem(KEY) || "{}") || {}; } catch (e) { store = {}; }
+function save() { try { localStorage.setItem(KEY, JSON.stringify(store)); } catch (e) { /* sin almacenamiento: el progreso vive solo en esta pestaña */ } }
+
+const TOTAL = MODS.filter(isFree).reduce((a, m) => a + m.ejercicios.length + 1, 0);
+function modDone(m) { return m.ejercicios.filter((_, i) => store["e" + m.n + "-" + i]).length + (store["d" + m.n] ? 1 : 0); }
+function modTotal(m) { return m.ejercicios.length + 1; }
+function projDone() { return REQUISITOS.filter((_, i) => store["r" + i]).length; }
+function allDone() { return MODS.filter(isFree).reduce((a, m) => a + modDone(m), 0); }
+
+/* ---------- Utilidades de render ---------- */
+function esc(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
+function fmt(s) {
+  return esc(s)
+    .replace(/`([^`]+)`/g, "<code>$1</code>")
+    .replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>")
+    .replace(/\*([^*]+)\*/g, "<em>$1</em>");
+}
+const SQLKW = "SELECT|FROM|WHERE|GROUP|BY|HAVING|ORDER|LIMIT|OFFSET|JOIN|LEFT|RIGHT|FULL|INNER|CROSS|ON|AS|AND|OR|NOT|IN|IS|NULL|LIKE|ILIKE|BETWEEN|CASE|WHEN|THEN|ELSE|END|DISTINCT|UNION|ALL|INTERSECT|EXCEPT|WITH|RECURSIVE|INSERT|INTO|VALUES|UPDATE|SET|DELETE|CREATE|TABLE|VIEW|MATERIALIZED|INDEX|ALTER|ADD|COLUMN|DROP|PRIMARY|KEY|FOREIGN|REFERENCES|UNIQUE|CHECK|DEFAULT|CASCADE|RESTRICT|CONFLICT|DO|OVER|PARTITION|ROWS|PRECEDING|CURRENT|ROW|EXISTS|BEGIN|COMMIT|ROLLBACK|EXPLAIN|ANALYZE|GRANT|ROLE|LOGIN|PASSWORD|FILTER|TO|DESC|ASC|REFRESH|IF";
+const RE_SQL = new RegExp("(--[^\\n]*)|('(?:[^']|'')*')|\\b(" + SQLKW + ")\\b", "gi");
+const RE_PY = /(#[^\n]*)|(\b(?:import|from|as|def|return|print)\b)/g;
+function highlight(code, lang) {
+  if (lang === "text") return esc(code);
+  const re = lang === "python" ? RE_PY : RE_SQL;
+  re.lastIndex = 0;
+  let out = "", last = 0, m;
+  while ((m = re.exec(code)) !== null) {
+    out += esc(code.slice(last, m.index));
+    const cls = (m[1] !== undefined) ? "c" : (lang === "python" ? "k" : (m[2] !== undefined ? "s" : "k"));
+    out += '<span class="' + cls + '">' + esc(m[0]) + "</span>";
+    last = m.index + m[0].length;
+    if (m[0].length === 0) re.lastIndex++;
+  }
+  return out + esc(code.slice(last));
+}
+function codeBlock(b) {
+  return '<div class="code"><div class="code-h"><span>' + esc(b.t) + " · " + esc(b.l) + '</span><button type="button" data-copy>Copiar</button></div><pre><code>' + highlight(b.c, b.l) + "</code></pre></div>";
+}
+function table(h, rows) {
+  return '<div class="tablewrap"><table><thead><tr>' + h.map(x => "<th>" + esc(x) + "</th>").join("") +
+    "</tr></thead><tbody>" + rows.map(r => "<tr>" + r.map(c => "<td>" + fmt(c) + "</td>").join("") + "</tr>").join("") + "</tbody></table></div>";
+}
+function ul(items, cls) { return '<ul class="plain">' + items.map(i => "<li>" + fmt(i) + "</li>").join("") + "</ul>"; }
+function ol(items) { return '<ol class="plain">' + items.map(i => "<li>" + fmt(i) + "</li>").join("") + "</ol>"; }
+function checks(items, prefix) {
+  return '<ul class="checks">' + items.map((t, i) => {
+    const k = prefix + i, on = !!store[k];
+    return '<li class="' + (on ? "done" : "") + '"><label><input type="checkbox" data-k="' + k + '"' + (on ? " checked" : "") + '><span class="num">' + (i + 1) + '</span><span class="t">' + fmt(t) + "</span></label></li>";
+  }).join("") + "</ul>";
+}
+function sec(title, body) { return '<section class="blk"><h2>' + esc(title) + "</h2>" + body + "</section>"; }
+
+/* ---------- Vistas ---------- */
+const ROUTES = [{ id: "plan", label: "Resumen y plan" }]
+  .concat(MODS.map(m => ({ id: "modulo-" + m.n, label: m.titulo, mod: m })))
+  .concat([{ id: "proyecto", label: "Proyecto final" }, { id: "evaluacion", label: "Evaluación y recursos" }, { id: "licencia", label: "Licencia y avisos" }]);
+
+function viewPlan() {
+  return freeBar() + '<div class="eyebrow">Programa de 6 semanas</div><h1>Capacitación completa en SQL: de cero a analista de datos</h1>' +
+    '<p class="lead">En 6 semanas, con 6 horas diarias, pasás de escribir tu primer <code>SELECT</code> a diseñar bases de datos, escribir consultas analíticas avanzadas y conectar SQL con Python y Metabase. Todo se practica con datos públicos, sin usar información real de tu trabajo.</p>' +
+    '<div class="stats"><div class="stat"><b>6</b><span>semanas</span></div><div class="stat"><b>180</b><span>horas de estudio</span></div><div class="stat"><b>10</b><span>módulos</span></div><div class="stat"><b>86</b><span>ejercicios</span></div></div>' +
+    sec("Perfil de salida", "<p>Al terminar vas a poder:</p>" + ul(PERFIL)) +
+    sec("Metodología", "<p>Cada módulo sigue el mismo ciclo:</p>" + ol(METODO)) +
+    sec("Herramientas y datos", table(["Herramienta", "Para qué se usa", "Costo"], HERRAMIENTAS) +
+      '<p class="note">Usá Chinook (tienda de música) en los módulos 1 a 5 y Northwind o Pagila (alquiler de películas) desde el módulo 6, porque tienen relaciones más ricas.</p>') +
+    sec("Plan de estudio: 30 horas por semana",
+      "<p>El plan asume 5 días de estudio por semana con 6 horas diarias. Cada día se reparte igual: 2 horas de concepto y práctica guiada, 3 horas de ejercicios y 1 hora de repaso o mini desafío. El sábado es opcional, para recuperar atrasos.</p>" +
+      table(["Semana", "Módulos", "Entregable al cierre"], SEMANAS.map(s => [String(s.s), s.mods, s.ent])) +
+      "<h3>Reglas de avance</h3>" + ul(REGLAS)) +
+    '<div class="pager"><span></span><a class="next" href="#modulo-1"><small>Empezar</small>Módulo 1: ' + esc(MODS[0].titulo) + "</a></div>";
+}
+function ctaBox(title) {
+  return '<aside class="cta"><h2>' + esc(title) + '</h2><ul class="plain">' +
+    '<li>Los <strong>7 módulos restantes</strong>: JOINs, subconsultas y CTEs, DDL y DML, funciones de ventana, modelado e índices, transacciones y SQL con Python y Metabase.</li>' +
+    '<li><strong>10 videos</strong> de lección y más de <strong>80 ejercicios</strong> con autoevaluación.</li>' +
+    '<li>El <strong>proyecto final</strong>: un sistema de análisis en SQL para tu portfolio en GitHub, con requisitos y rúbrica.</li>' +
+    '<li>Funciona sin internet y tu progreso queda en tu equipo.</li></ul>' +
+    '<div class="pay"><strong>Cómo comprarlo</strong><ol class="plain"><li>Transferí' + (PRICE ? " <b>" + esc(PRICE) + "</b>" : "") + ' desde tu banco o billetera a uno de estos alias:<ul class="plain">' + ALIASES.map(x => "<li>" + esc(x.n) + ": <code>" + esc(x.a) + '</code> <button type="button" class="copyalias" data-alias="' + esc(x.a) + '">Copiar</button></li>').join("") + "</ul></li>" +
+    '<li>Enviá el comprobante por email con el botón de abajo.</li><li>Te mandamos la versión completa por email.</li></ol></div>' +
+    '<a class="buy" href="' + BUY_URL + '">Comprar con Mercado Pago</a>' +
+    '<p class="note" style="margin:10px 0 0">Si comprás a distancia, tenés 10 días para arrepentirte.</p></aside>';
+}
+function freeBar() {
+  return '<div class="freebar">Versión gratuita: los módulos 1 a 3 completos, con videos. Los módulos 4 a 10 y el proyecto final son de la versión completa.</div>';
+}
+function viewLocked(m) {
+  const prev = MODS[m.n - 2], next = MODS[m.n];
+  return '<div class="eyebrow">Módulo ' + m.n + " de 10 · Semana " + m.sem + '</div><h1>🔒 ' + esc(m.titulo) + "</h1>" +
+    '<div class="meta"><span class="chip">Duración <b>' + esc(m.dur) + '</b></span><span class="chip">Base de práctica <b>' + esc(m.base) + "</b></span></div>" +
+    '<p class="lead">' + fmt(m.intro) + "</p>" +
+    sec("Lo que vas a aprender", ul(m.temas.concat(["y más"])) + '<div class="ghost" aria-hidden="true"><span style="width:92%"></span><span style="width:78%"></span><span style="width:85%"></span></div>') +
+    sec("Qué incluye este módulo", ul(["Video de la lección con voz en español", "Práctica guiada con código listo para copiar", m.nej + " ejercicios y un mini desafío", "Autoevaluación de 5 preguntas"])) +
+    ctaBox("Desbloqueá este módulo y los otros 6") +
+    '<div class="pager">' + (prev ? '<a href="#modulo-' + prev.n + '"><small>Anterior</small>' + esc(prev.titulo) + "</a>" : "<span></span>") +
+    (next ? '<a class="next" href="#modulo-' + next.n + '"><small>Siguiente</small>' + esc(next.titulo) + "</a>" : '<a class="next" href="#proyecto"><small>Siguiente</small>Proyecto final</a>') + "</div>";
+}
+function viewLockedProject() {
+  return '<div class="eyebrow">Semana 6</div><h1>🔒 Proyecto final integrador</h1>' +
+    '<p class="lead">Construís un sistema de análisis completo sobre un dominio a tu elección con datos públicos: modelo en 3FN, carga, consultas analíticas, vistas y un tablero. Termina en un repositorio público de GitHub para tu portfolio.</p>' +
+    sec("Qué incluye", ul(["3 propuestas de proyecto con datos públicos", REQUISITOS.length + " requisitos obligatorios para marcar", "Cronograma de 5 días", "Estructura sugerida del repositorio y rúbrica de evaluación"])) +
+    ctaBox("Terminá con un proyecto para tu portfolio") +
+    '<div class="pager"><a href="#modulo-10"><small>Anterior</small>' + esc(MODS[9].titulo) + '</a><a class="next" href="#evaluacion"><small>Siguiente</small>Evaluación y recursos</a></div>';
+}
+
+function viewMod(m) {
+  if (!isFree(m)) return viewLocked(m);
+  const idx = m.n - 1, prev = MODS[idx - 1], next = MODS[idx + 1];
+  let h = '<div class="eyebrow">Módulo ' + m.n + " de 10 · Semana " + m.sem + "</div><h1>" + esc(m.titulo) + "</h1>" +
+    '<div class="meta"><span class="chip">Duración <b>' + esc(m.dur) + '</b></span><span class="chip">Base de práctica <b>' + esc(m.base) + "</b></span></div>" +
+    '<p class="lead">' + fmt(m.intro) + "</p>";
+  h += '<section class="blk" id="vid-sec"><h2>Video de la lección</h2><video class="vid" controls preload="metadata" src="videos/modulo-' + m.n + '.mp4#t=1.5" onerror="this.parentNode.style.display=\'none\'"></video><p class="vidcap">Voz generada con inteligencia artificial. Pausá el video cuando quieras y probá el código por tu cuenta.</p></section>';
+  h += sec("Conceptos clave", ul(m.conceptos) + (m.tabla ? table(m.tabla.h, m.tabla.r) : ""));
+  h += sec("Práctica guiada", m.codigo.map(codeBlock).join("") + (m.extra ? '<p style="margin-top:14px">' + fmt(m.extra) + "</p>" : ""));
+  h += sec("Ejercicios", '<p class="note" style="margin:0 0 10px">Marcá cada ejercicio cuando lo resuelvas sin mirar la solución.</p>' + checks(m.ejercicios, "e" + m.n + "-"));
+  const d = !!store["d" + m.n];
+  h += sec("Mini desafío", '<div class="challenge"><label><input type="checkbox" data-k="d' + m.n + '"' + (d ? " checked" : "") + "><span>" + fmt(m.desafio) + "</span></label></div>");
+  h += sec("Autoevaluación", '<p class="note" style="margin:0 0 6px">Respondé en voz alta o por escrito y después abrí la respuesta. Necesitás 4 de 5 para avanzar.</p>' +
+    m.quiz.map((q, i) => "<details><summary>" + (i + 1) + ". " + fmt(q[0]) + '</summary><div class="ans">' + fmt(q[1]) + "</div></details>").join(""));
+  if (m.n === FREE_MAX) h += ctaBox("Terminaste la parte gratuita. ¿Seguimos?");
+  h += '<div class="pager">' + (prev ? '<a href="#modulo-' + prev.n + '"><small>Anterior</small>' + esc(prev.titulo) + "</a>" : '<a href="#plan"><small>Anterior</small>Resumen y plan</a>') +
+    (next ? '<a class="next" href="#modulo-' + next.n + '"><small>Siguiente</small>' + esc(next.titulo) + "</a>" : '<a class="next" href="#proyecto"><small>Siguiente</small>Proyecto final</a>') + "</div>";
+  return h;
+}
+function viewProyecto() {
+  return viewLockedProject();
+}
+function viewProyectoCompleto() {
+  return '<div class="eyebrow">Semana 6</div><h1>Proyecto final integrador</h1>' +
+    '<div class="meta"><span class="chip">Duración <b>5 días</b></span><span class="chip">Entrega <b>repositorio público en GitHub</b></span></div>' +
+    '<p class="lead">Construís un sistema de análisis completo sobre un dominio a tu elección con datos públicos. Podés partir de una de estas tres propuestas o definir la tuya.</p>' +
+    table(["Propuesta", "Datos públicos sugeridos", "Preguntas que debe responder"], PROPUESTAS) +
+    sec("Requisitos obligatorios", '<p class="note" style="margin:0 0 10px">Marcá cada requisito cuando esté listo en tu repositorio.</p>' + checks(REQUISITOS, "r")) +
+    sec("Cronograma de la semana", table(["Día", "Foco"], CRONO)) +
+    sec("Estructura sugerida del repositorio", codeBlock({ t: "Repositorio", l: "text", c: REPO }) + '<p class="note">Antes de publicar, revisá que no haya credenciales ni datos reales de tu trabajo en el repositorio.</p>') +
+    '<div class="pager"><a href="#modulo-10"><small>Anterior</small>' + esc(MODS[9].titulo) + '</a><a class="next" href="#evaluacion"><small>Siguiente</small>Evaluación y recursos</a></div>';
+}
+function viewEval() {
+  return '<div class="eyebrow">Cierre</div><h1>Evaluación, errores comunes y recursos</h1>' +
+    '<p class="lead">Aprobás la capacitación con 70 puntos o más sobre 100 y un proyecto final que cumpla los 8 requisitos obligatorios.</p>' +
+    sec("Rúbrica de evaluación", table(["Componente", "Peso", "Criterio de logro"], RUBRICA)) +
+    sec("Errores comunes y cómo evitarlos", table(["Error", "Consecuencia", "Prevención"], ERRORES)) +
+    sec("Recursos de apoyo", ul(RECURSOS) + '<p class="note">Son sugerencias generales; verificá la disponibilidad y los enlaces actuales antes de usarlos.</p>') +
+    sec("Próximos pasos después del curso", ol(PROXIMOS)) +
+    '<div class="pager"><a href="#proyecto"><small>Anterior</small>Proyecto final</a><a class="next" href="#licencia"><small>Siguiente</small>Licencia y avisos</a></div>';
+}
+
+/* ---------- Licencia, avisos y marca ---------- */
+function legalSections() {
+  const E = esc(BRAND.empresa), P = esc(BRAND.producto);
+  return [
+    ["Licencia", "<p>" + P + " es de <strong>" + E + "</strong> (" + esc(BRAND.email) + "). Licencia personal y no transferible, para estudiar en tus equipos. No se puede copiar, revender ni compartir.</p>"],
+    ["Contenido y privacidad", "<p>Material educativo, sin garantía de resultados. Funciona sin conexión: tu progreso queda solo en tu equipo. No limita tus derechos como consumidor.</p>"],
+    ["Terceros", "<p>Las marcas y herramientas citadas pertenecen a sus titulares. Tipografías Manrope e IBM Plex Mono bajo licencia SIL OFL 1.1 (carpeta <code>fonts</code>).</p>"],
+    ["Arrepentimiento y reclamos", "<p>Si compraste a distancia, podés revocar dentro de los 10 días corridos escribiendo a " + esc(BRAND.email) + " con el asunto «Arrepentimiento». Reclamos: Defensa del Consumidor de Chaco, 0800-444-3346.</p>"],
+    ["Ley aplicable", "<p>Leyes de la República Argentina. Jurisdicción: " + esc(BRAND.jurisdiccion) + ".</p>"]
+  ];
+}
+function legalHtml(wrap) {
+  return legalSections().map(x => wrap ? sec(x[0], x[1]) : "<h3>" + esc(x[0]) + "</h3>" + x[1]).join("");
+}
+function viewLicencia() {
+  return '<div class="eyebrow">Información legal</div><h1>Licencia y avisos</h1><div class="legal">' + legalHtml(false) + "</div>" +
+    '<div class="pager"><a href="#evaluacion"><small>Anterior</small>Evaluación y recursos</a></div>';
+}
+function footer() {
+  return '<div class="foot">© ' + esc(BRAND.anio) + " " + esc(BRAND.empresa) + " · " + esc(BRAND.producto) + " v" + esc(BRAND.version) + ' · Uso personal: no se permite la redistribución. <a href="#licencia">Licencia y avisos</a></div>';
+}
+function initBrand() {
+  const parts = BRAND.producto.split(" ");
+  document.getElementById("brand").innerHTML = esc(parts[0]) + (parts.length > 1 ? " <span>" + esc(parts.slice(1).join(" ")) + "</span>" : "") + ' <em class="free">Gratis</em>' + "<small>por " + esc(BRAND.empresa) + "</small>";
+}
+function showEula() {
+  if (store.eula === BRAND.version) return;
+  const v = document.createElement("div");
+  v.className = "veil";
+  v.innerHTML = '<div class="dlg" role="dialog" aria-modal="true" aria-labelledby="eula-t"><h2 id="eula-t">Antes de empezar</h2><div class="body"><p>Leé y aceptá la licencia para continuar.</p>' + legalHtml(false) +
+    '</div><div class="act"><label><input type="checkbox" id="eula-ck"> Leí y acepto la licencia y los avisos</label><button class="btn" id="eula-ok" type="button" disabled>Aceptar y continuar</button></div></div>';
+  document.body.appendChild(v);
+  const ck = v.querySelector("#eula-ck"), ok = v.querySelector("#eula-ok");
+  ck.addEventListener("change", () => { ok.disabled = !ck.checked; });
+  ok.addEventListener("click", () => { store.eula = BRAND.version; save(); v.remove(); });
+  ck.focus();
+}
+
+/* ---------- Navegación y progreso ---------- */
+const navEl = document.getElementById("nav"), mainEl = document.getElementById("main");
+function renderNav(cur) {
+  let h = '<div class="nav-h">Programa</div>';
+  ROUTES.forEach(r => {
+    if (r.id === "modulo-1") h += '<div class="nav-h">Módulos</div>';
+    if (r.id === "proyecto") h += '<div class="nav-h">Cierre</div>';
+    let st = "";
+    if (r.mod && !isFree(r.mod)) st = '<span class="st lock" title="Versión completa">🔒</span>';
+    else if (r.id === "proyecto") st = '<span class="st lock" title="Versión completa">🔒</span>';
+    else if (r.mod) { const d = modDone(r.mod), t = modTotal(r.mod); st = d === t ? '<span class="st done">✓</span>' : '<span class="st">' + d + "/" + t + "</span>"; }
+    h += '<a href="#' + r.id + '"' + (r.id === cur ? ' aria-current="page"' : "") + '><span class="n">' + (r.mod ? r.mod.n : "") + "</span><span>" + esc(r.label) + "</span>" + st + "</a>";
+  });
+  navEl.innerHTML = h;
+}
+function renderProgress() {
+  const d = allDone(), p = Math.round(100 * d / TOTAL);
+  document.getElementById("barfill").style.width = p + "%";
+  document.getElementById("pct").textContent = d + " de " + TOTAL + " · " + p + " %";
+}
+function current() { const id = (location.hash || "").slice(1); return ROUTES.some(r => r.id === id) ? id : "plan"; }
+function render(scroll) {
+  const id = current();
+  mainEl.innerHTML = id === "plan" ? viewPlan() : id === "proyecto" ? viewProyecto() : id === "evaluacion" ? viewEval() : id === "licencia" ? viewLicencia() : viewMod(ROUTES.find(r => r.id === id).mod);
+  mainEl.insertAdjacentHTML("beforeend", footer());
+  const m = ROUTES.find(r => r.id === id);
+  document.title = (m && m.mod ? "Módulo " + m.mod.n + ": " + m.mod.titulo : m && id !== "plan" ? m.label : "Capacitación SQL") + " · " + BRAND.producto;
+  renderNav(id); renderProgress();
+  if (scroll) window.scrollTo(0, 0);
+}
+window.addEventListener("hashchange", () => render(true));
+
+mainEl.addEventListener("change", e => {
+  const k = e.target.getAttribute && e.target.getAttribute("data-k");
+  if (!k) return;
+  if (e.target.checked) store[k] = 1; else delete store[k];
+  save();
+  const li = e.target.closest("li");
+  if (li) li.classList.toggle("done", e.target.checked);
+  renderNav(current()); renderProgress();
+});
+mainEl.addEventListener("click", e => {
+  const ca = e.target.closest && e.target.closest("[data-alias]");
+  if (ca) {
+    const t = ca.getAttribute("data-alias");
+    const ok = () => { ca.textContent = "Copiado"; setTimeout(() => { ca.textContent = "Copiar"; }, 1500); };
+    try { navigator.clipboard.writeText(t).then(ok, () => { ca.textContent = t; }); } catch (err) { ca.textContent = t; }
+    return;
+  }
+  const b = e.target.closest && e.target.closest("[data-copy]");
+  if (!b) return;
+  const text = b.closest(".code").querySelector("pre").innerText;
+  const ok = () => { b.textContent = "Copiado"; setTimeout(() => { b.textContent = "Copiar"; }, 1500); };
+  const fail = () => { b.textContent = "Seleccioná y copiá a mano"; setTimeout(() => { b.textContent = "Copiar"; }, 2500); };
+  try { navigator.clipboard.writeText(text).then(ok, fail); } catch (err) { fail(); }
+});
+let armed = false;
+const resetBtn = document.getElementById("reset");
+resetBtn.addEventListener("click", () => {
+  if (!armed) { armed = true; resetBtn.textContent = "Tocá de nuevo para confirmar"; setTimeout(() => { armed = false; resetBtn.textContent = "Reiniciar progreso"; }, 3500); return; }
+  store = store.eula ? { eula: store.eula } : {}; save(); armed = false; resetBtn.textContent = "Reiniciar progreso"; render(false);
+});
+initBrand();
+render(false);
+showEula();
+</script>
+</body>
+</html>

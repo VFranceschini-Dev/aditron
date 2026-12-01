@@ -1,12 +1,12 @@
 // Pruebas con Mercado Pago y Resend simulados. Uso: node tests/run.js
 process.env.SIGNING_SECRET = "secreto-de-prueba"; process.env.MP_ACCESS_TOKEN = "TEST-x"; process.env.RESEND_API_KEY = "re_x";
-process.env.ARCHIVO_URL = "https://ejemplo.test/archivo.zip"; process.env.PRECIO_ARS = "34900";
+process.env.ARCHIVO_URL = "https://ejemplo.test/archivo.zip"; process.env.PRECIO_ARS = "34900"; process.env.PRECIO_SQL_ARS = "29900"; process.env.ARCHIVO_URL_SQL = "https://ejemplo.test/sql.zip";
 const assert = require("assert");
-const enviados = []; let estadoPago = "processed", detalle = "accredited", monto = 34900, conEmail = true;
+const enviados = []; let estadoPago = "processed", detalle = "accredited", monto = 34900, conEmail = true, refOrden = null, ultimaOrden = null;
 global.fetch = async (url, o) => {
   const ok = (j, s) => ({ ok: (s || 200) < 400, status: s || 200, text: async () => JSON.stringify(j) });
-  if (url.endsWith("/v1/orders") && o.method === "POST") { const b = JSON.parse(o.body); assert(b.type === "online" && b.processing_mode === "manual"); assert(b.total_amount === "34900.00" && b.items[0].unit_price === "34900.00"); assert(b.external_reference.length <= 64 && /^ap_[A-Za-z0-9_-]+$/.test(b.external_reference)); assert(Buffer.from(b.external_reference.slice(3), "base64url").toString() === "ana@ejemplo.com"); assert(b.payer.email === "ana@ejemplo.com"); assert(o.headers["X-Idempotency-Key"]); assert(b.config.online.success_url.includes("/gracias/")); return ok({ id: "ORD1", checkout_url: "https://mp.test/pagar/1" }); }
-  if (url.includes("/v1/orders/")) return ok({ id: "ORD1", status: estadoPago, status_detail: detalle, total_paid_amount: String(monto), external_reference: conEmail ? "ap_" + Buffer.from("ana@ejemplo.com").toString("base64url") : "ap_123", payer: {} });
+  if (url.endsWith("/v1/orders") && o.method === "POST") { const b = JSON.parse(o.body); ultimaOrden = b; if (global.modoSql) return ok({ checkout_url: "https://mp.test/sql" }); assert(b.type === "online" && b.processing_mode === "manual"); assert(b.total_amount === "34900.00" && b.items[0].unit_price === "34900.00"); assert(b.external_reference.length <= 64 && /^ap_[A-Za-z0-9_-]+$/.test(b.external_reference)); assert(Buffer.from(b.external_reference.slice(3), "base64url").toString() === "ana@ejemplo.com"); assert(b.payer.email === "ana@ejemplo.com"); assert(o.headers["X-Idempotency-Key"]); assert(b.config.online.success_url.includes("/gracias/")); return ok({ id: "ORD1", checkout_url: "https://mp.test/pagar/1" }); }
+  if (url.includes("/v1/orders/")) return ok({ id: "ORD1", status: estadoPago, status_detail: detalle, total_paid_amount: String(monto), external_reference: refOrden || (conEmail ? "ap_" + Buffer.from("ana@ejemplo.com").toString("base64url") : "ap_123"), payer: {} });
   if (url.includes("api.resend.com")) { enviados.push({ h: o.headers, b: JSON.parse(o.body) }); return ok({ id: "e1" }); }
   throw new Error("URL inesperada " + url);
 };
@@ -24,6 +24,16 @@ const run = async (h, extra) => { const x = mk(extra); await require(h)(x.req, x
   r = await run("../api/descargar", { query: { t: t.slice(0, -2) + "xx" } }); assert.equal(r.statusCode, 410);
   r = await run("../api/descargar", { query: {} }); assert.equal(r.statusCode, 410);
   const { firmar } = require("../api/_lib"); r = await run("../api/descargar", { query: { t: firmar({ pid: "1", exp: Date.now() - 1000 }) } }); assert.equal(r.statusCode, 410);
+  // Curso SQL: precio propio, referencia "as_", archivo propio y email con su nombre
+  r = await run("../api/producto", { query: { curso: "sql" } }); assert.equal(JSON.parse(r.body).precio, 29900); assert.match(JSON.parse(r.body).nombre, /SQL/);
+  global.modoSql = true; r = await run("../api/crear-pago", { method: "POST", body: { curso: "sql", nombre: "Ana", email: "ana@ejemplo.com", acepto: true } }); global.modoSql = false;
+  assert.equal(r.statusCode, 200); assert.equal(ultimaOrden.total_amount, "29900.00"); assert.equal(ultimaOrden.items[0].external_code, "academia-sql"); assert(/^as_[A-Za-z0-9_-]+$/.test(ultimaOrden.external_reference));
+  refOrden = "as_" + Buffer.from("ana@ejemplo.com").toString("base64url"); monto = 29900; enviados.length = 0;
+  r = await run("../api/webhook-mp", { method: "POST", query: { type: "order", "data.id": "200" } }); assert.equal(r.statusCode, 200); assert.equal(enviados.length, 1);
+  assert.match(enviados[0].b.subject, /SQL/); const t2 = decodeURIComponent(enviados[0].b.text.match(/https:\/\/aditron\.com\.ar\/api\/descargar\?t=\S+/)[0].split("t=")[1]);
+  r = await run("../api/descargar", { query: { t: t2 } }); assert.equal(r.statusCode, 302); assert.equal(r.headers.Location, "https://ejemplo.test/sql.zip");
+  monto = 100; enviados.length = 0; r = await run("../api/webhook-mp", { method: "POST", query: { type: "order", "data.id": "201" } }); assert.equal(enviados.length, 0);
+  refOrden = null; monto = 34900;
   estadoPago = "processing"; detalle = "in_process"; enviados.length = 0; r = await run("../api/webhook-mp", { method: "POST", query: { type: "order", "data.id": "124" } }); assert.equal(enviados.length, 0);
   estadoPago = "processed"; detalle = "accredited"; monto = 100; r = await run("../api/webhook-mp", { method: "POST", query: { type: "order", "data.id": "125" } }); assert.equal(enviados.length, 0);
   r = await run("../api/webhook-mp", { method: "POST", query: { type: "payment", "data.id": "9" } }); assert.equal(r.statusCode, 200);

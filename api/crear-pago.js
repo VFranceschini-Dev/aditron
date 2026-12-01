@@ -1,12 +1,12 @@
 const crypto = require("crypto");
-const { PRODUCTO, siteUrl, faltan, precio, mp, responder } = require("./_lib");
+const { producto, siteUrl, faltan, precio, mp, responder } = require("./_lib");
 const RE_EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
 // external_reference (máx. 64, solo letras, números, - y _): "ap_" + email en base64url.
 // Así el email del comprador vuelve en la orden sin necesidad de base de datos.
-function referencia(email) {
+function referencia(email, prefijo) {
   const cod = Buffer.from(email).toString("base64url");
-  return "ap_" + (cod.length <= 61 ? cod : Date.now());
+  return prefijo + (cod.length <= 61 ? cod : Date.now());
 }
 
 module.exports = async (req, res) => {
@@ -19,7 +19,8 @@ module.exports = async (req, res) => {
   if (b.acepto !== true) return responder(res, 400, { error: "Tenés que aceptar los términos y condiciones." });
   try {
     faltan(["MP_ACCESS_TOKEN", "SIGNING_SECRET"]);
-    const monto = precio(), sitio = siteUrl();
+    const prod = producto(b.curso);
+    const monto = precio(prod), sitio = siteUrl();
     const importe = monto.toFixed(2);
     const orden = await mp("/v1/orders", {
       method: "POST",
@@ -28,10 +29,10 @@ module.exports = async (req, res) => {
         type: "online",
         processing_mode: "manual",
         total_amount: importe,
-        external_reference: referencia(email),
-        description: PRODUCTO.nombre,
+        external_reference: referencia(email, prod.prefijo),
+        description: prod.nombre,
         payer: { email, first_name: nombre },
-        items: [{ external_code: PRODUCTO.id, title: PRODUCTO.nombre, quantity: 1, unit_price: importe }],
+        items: [{ external_code: prod.id, title: prod.nombre, quantity: 1, unit_price: importe }],
         config: { online: { success_url: sitio + "/gracias/?estado=ok", pending_url: sitio + "/gracias/?estado=pendiente", failure_url: sitio + "/gracias/?estado=error", auto_return: "approved" } }
       })
     });

@@ -1,4 +1,4 @@
-const { siteUrl, verificar, esc } = require("./_lib");
+const { siteUrl, verificar, esc, producto } = require("./_lib");
 function pagina(res, codigo, titulo, texto) {
   res.statusCode = codigo; res.setHeader("Content-Type", "text/html; charset=utf-8"); res.setHeader("Cache-Control", "no-store");
   res.end('<!DOCTYPE html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>' + esc(titulo) + ' | Aditron</title>' +
@@ -7,7 +7,8 @@ function pagina(res, codigo, titulo, texto) {
 module.exports = async (req, res) => {
   const p = verificar((req.query || {}).t);
   if (!p) return pagina(res, 410, "El enlace venció o no es válido", "Escribinos a <a href=\"mailto:aditron.tech@gmail.com\">aditron.tech@gmail.com</a> con tu comprobante y te mandamos uno nuevo.");
-  if (!process.env.ARCHIVO_URL) return pagina(res, 503, "Descarga no disponible", "Escribinos a aditron.tech@gmail.com y te la enviamos.");
-  console.log("DESCARGA", p.pid);
-  res.statusCode = 302; res.setHeader("Location", process.env.ARCHIVO_URL); res.setHeader("Cache-Control", "no-store"); res.end();
+  const prod = producto(p.p), destino = process.env[prod.archivoEnv];
+  if (!destino) return pagina(res, 503, "Descarga no disponible", "Escribinos a aditron.tech@gmail.com y te la enviamos.");
+  console.log("DESCARGA", prod.clave, p.pid);
+  res.statusCode = 302; res.setHeader("Location", destino); res.setHeader("Cache-Control", "no-store"); res.end();
 };

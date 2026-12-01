@@ -1,10 +1,17 @@
 // Utilidades compartidas de las funciones de cobro y entrega.
 const crypto = require("crypto");
 
-const PRODUCTO = { id: "academia-python", nombre: "Academia Python (curso completo)" };
+// Cursos a la venta. Cada uno tiene su precio y su archivo (variables de entorno propias).
+// "prefijo" va en external_reference para saber qué curso se pagó cuando llega el webhook.
+const PRODUCTOS = {
+  python: { clave: "python", id: "academia-python", nombre: "Academia Python (curso completo)", corto: "Academia Python", prefijo: "ap_", precioEnv: "PRECIO_ARS", regularEnv: "PRECIO_REGULAR_ARS", archivoEnv: "ARCHIVO_URL" },
+  sql: { clave: "sql", id: "academia-sql", nombre: "Academia SQL (curso completo)", corto: "Academia SQL", prefijo: "as_", precioEnv: "PRECIO_SQL_ARS", regularEnv: "PRECIO_REGULAR_SQL_ARS", archivoEnv: "ARCHIVO_URL_SQL" }
+};
+function producto(clave) { return PRODUCTOS[String(clave || "").toLowerCase()] || PRODUCTOS.python; }
+function productoDeRef(ref) { const r = String(ref || ""); return Object.keys(PRODUCTOS).map(k => PRODUCTOS[k]).find(p => r.startsWith(p.prefijo)) || null; }
 
 // Precio regular de lista (solo informativo, se muestra tachado). El precio que se cobra es PRECIO_ARS.
-function precioRegular() { const n = Number(process.env.PRECIO_REGULAR_ARS) || 99900; return n; }
+function precioRegular(p) { return Number(process.env[(p || PRODUCTOS.python).regularEnv]) || 99900; }
 
 function siteUrl() { return (process.env.SITE_URL || "https://aditron.com.ar").replace(/\/$/, ""); }
 
@@ -13,9 +20,10 @@ function faltan(claves) {
   if (f.length) { const e = new Error("Falta configurar: " + f.join(", ")); e.code = "CONFIG"; throw e; }
 }
 
-function precio() {
-  const n = Number(process.env.PRECIO_ARS);
-  if (!(n > 0)) { const e = new Error("Falta configurar: PRECIO_ARS"); e.code = "CONFIG"; throw e; }
+function precio(p) {
+  const env = (p || PRODUCTOS.python).precioEnv;
+  const n = Number(process.env[env]);
+  if (!(n > 0)) { const e = new Error("Falta configurar: " + env); e.code = "CONFIG"; throw e; }
   return n;
 }
 
@@ -72,4 +80,4 @@ function responder(res, codigo, obj) {
 }
 function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c])); }
 
-module.exports = { precioRegular, PRODUCTO, siteUrl, faltan, precio, firmar, verificar, mp, enviarEmail, responder, esc };
+module.exports = { precioRegular, PRODUCTOS, producto, productoDeRef, siteUrl, faltan, precio, firmar, verificar, mp, enviarEmail, responder, esc };
