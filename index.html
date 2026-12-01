@@ -139,6 +139,9 @@ html[data-theme="dark"] .ico.c1 { color: #34d399; background: rgba(16, 185, 129,
 .card-cta h3 { font-size: 1.25rem; }
 .card-cta p { color: var(--muted-d); margin-bottom: 20px; }
 .card-cta .btn { padding: 11px 20px; }
+.courses .card { display: flex; flex-direction: column; }
+.courses .card .card-actions { margin-top: auto; padding-top: 20px; }
+.courses .card p { margin-bottom: 4px; }
 .card-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
 .card-actions .btn { padding: 11px 20px; }
 .btn-line { border-color: var(--line-h); color: var(--text); }
@@ -305,30 +308,7 @@ html[data-theme="dark"] .card { backdrop-filter: blur(6px); -webkit-backdrop-fil
           <p>De cero a analista de datos: 10 módulos con video, más de 80 ejercicios y un proyecto final. App para Windows.</p>
           <div class="sc-actions"><a class="btn btn-acento" href="/comprar/?curso=sql">Comprar el curso</a><a class="btn btn-outline-d" href="/academia-sql/">Probar gratis</a></div>
         </article>
-        <article class="sc sc-main">
-          <div><span class="tag prod">Capacitación</span><span class="tag demo">Nuevo</span></div>
-          <h3>Academia Data Analyst</h3>
-          <p>Limpieza de datos, fórmulas, tablas dinámicas, SQL y tableros de KPIs: 10 módulos con ejercicios, datos de práctica y proyecto final. App para Windows.</p>
-          <div class="sc-actions"><a class="btn btn-acento" href="/comprar/?curso=da">Comprar el curso</a><a class="btn btn-outline-d" href="/academia-data-analyst/">Probar gratis</a></div>
-        </article>
-        <article class="sc sc-main">
-          <div><span class="tag prod">Capacitación</span><span class="tag demo">Nuevo</span></div>
-          <h3>Academia Testing QA</h3>
-          <p>Casos de prueba, reporte de defectos, testing exploratorio, SQL y APIs: 10 módulos con ejercicios, una app de práctica con defectos plantados y proyecto final. App para Windows.</p>
-          <div class="sc-actions"><a class="btn btn-acento" href="/comprar/?curso=qa">Comprar el curso</a><a class="btn btn-outline-d" href="/academia-testing-qa/">Probar gratis</a></div>
-        </article>
-        <article class="sc sc-main">
-          <div><span class="tag prod">Capacitación</span><span class="tag demo">Nuevo</span></div>
-          <h3>Academia Power BI</h3>
-          <p>Power Query, modelado en estrella, DAX y diseño de informes: 10 módulos con 70 ejercicios, datos de práctica y proyecto final. App para Windows.</p>
-          <div class="sc-actions"><a class="btn btn-acento" href="/academia-power-bi/">Probar gratis</a></div>
-        </article>
-        <article class="sc sc-main">
-          <div><span class="tag prod">Capacitación</span><span class="tag demo">Nuevo</span></div>
-          <h3>Academia Excel</h3>
-          <p>Fórmulas, BUSCARX, tablas dinámicas, gráficos y tableros: 10 módulos con 70 ejercicios, datos de práctica y proyecto final. App para Windows.</p>
-          <div class="sc-actions"><a class="btn btn-acento" href="/academia-excel/">Probar gratis</a></div>
-        </article>
+        <a class="sc-link" href="#cursos">Ver los 6 cursos ↓</a>
       </div>
     </div>
   </section>
@@ -337,15 +317,52 @@ html[data-theme="dark"] .card { backdrop-filter: blur(6px); -webkit-backdrop-fil
     <div class="wrap">
       <div class="s-head">
         <div class="kicker">Cursos</div>
-        <h2>Aprendé a tu ritmo. Pagás una sola vez.</h2>
+        <h2>Elegí tu curso. Pagás una sola vez.</h2>
         <p>Sin suscripciones ni cuotas mensuales: el curso queda en tu computadora y lo usás cuando quieras, incluso sin internet.</p>
+      </div>
+      <div class="grid courses">
+        <article class="card">
+          <div><span class="tag prod">Capacitación</span><span class="tag demo">Disponible</span></div>
+          <h3>Academia Python</h3>
+          <p>De cero a automatizar tareas con datos: 10 módulos con video, más de 80 ejercicios y un proyecto final. App para Windows.</p>
+          <div class="card-actions"><a class="btn btn-acento" href="/comprar/">Comprar el curso</a><a class="btn btn-line" href="/academia/">Probar gratis</a></div>
+        </article>
+        <article class="card">
+          <div><span class="tag prod">Capacitación</span><span class="tag demo">Disponible</span></div>
+          <h3>Academia SQL</h3>
+          <p>De cero a analista de datos: 10 módulos con video, más de 80 ejercicios y un proyecto final. App para Windows.</p>
+          <div class="card-actions"><a class="btn btn-acento" href="/comprar/?curso=sql">Comprar el curso</a><a class="btn btn-line" href="/academia-sql/">Probar gratis</a></div>
+        </article>
+        <article class="card">
+          <div><span class="tag prod">Capacitación</span><span class="tag demo">Nuevo</span></div>
+          <h3>Academia Excel</h3>
+          <p>Fórmulas, BUSCARX, tablas dinámicas, gráficos y tableros: 10 módulos con 70 ejercicios, datos de práctica y proyecto final. App para Windows.</p>
+          <div class="card-actions"><a class="btn btn-acento" href="/academia-excel/">Probar gratis</a></div>
+        </article>
+        <article class="card">
+          <div><span class="tag prod">Capacitación</span><span class="tag demo">Nuevo</span></div>
+          <h3>Academia Power BI</h3>
+          <p>Power Query, modelado en estrella, DAX y diseño de informes: 10 módulos con 70 ejercicios, datos de práctica y proyecto final. App para Windows.</p>
+          <div class="card-actions"><a class="btn btn-acento" href="/academia-power-bi/">Probar gratis</a></div>
+        </article>
+        <article class="card">
+          <div><span class="tag prod">Capacitación</span><span class="tag demo">Nuevo</span></div>
+          <h3>Academia Data Analyst</h3>
+          <p>Limpieza de datos, fórmulas, tablas dinámicas, SQL y tableros de KPIs: 10 módulos con ejercicios, datos de práctica y proyecto final. App para Windows.</p>
+          <div class="card-actions"><a class="btn btn-acento" href="/comprar/?curso=da">Comprar el curso</a><a class="btn btn-line" href="/academia-data-analyst/">Probar gratis</a></div>
+        </article>
+        <article class="card">
+          <div><span class="tag prod">Capacitación</span><span class="tag demo">Nuevo</span></div>
+          <h3>Academia Testing QA</h3>
+          <p>Casos de prueba, reporte de defectos, testing exploratorio, SQL y APIs: 10 módulos con ejercicios, una app de práctica con defectos plantados y proyecto final. App para Windows.</p>
+          <div class="card-actions"><a class="btn btn-acento" href="/comprar/?curso=qa">Comprar el curso</a><a class="btn btn-line" href="/academia-testing-qa/">Probar gratis</a></div>
+        </article>
       </div>
       <div class="steps">
         <div class="step"><b class="n">1</b><h3>Probá gratis</h3><p>Empezá con la versión gratuita: los primeros módulos, con videos y ejercicios, directo en el navegador.</p></div>
         <div class="step"><b class="n">2</b><h3>Comprá una vez</h3><p>Pagás con Mercado Pago, con tarjeta o dinero en cuenta. También podés pagar por transferencia.</p></div>
         <div class="step"><b class="n">3</b><h3>Descargá y es tuyo</h3><p>Te llega por email el enlace de descarga. Lo instalás en Windows y funciona sin internet.</p></div>
       </div>
-      <p class="more"><a href="/comprar/">Ver qué incluye Academia Python</a> &nbsp;·&nbsp; <a href="/comprar/?curso=sql">Ver qué incluye Academia SQL</a> &nbsp;·&nbsp; <a href="/comprar/?curso=da">Ver qué incluye Academia Data Analyst</a> &nbsp;·&nbsp; <a href="/comprar/?curso=qa">Ver qué incluye Academia Testing QA</a> &nbsp;·&nbsp; <a href="/academia/">Probar Python gratis</a> &nbsp;·&nbsp; <a href="/academia-sql/">Probar SQL gratis</a> &nbsp;·&nbsp; <a href="/academia-data-analyst/">Probar Data Analyst gratis</a> &nbsp;·&nbsp; <a href="/academia-testing-qa/">Probar Testing QA gratis</a> &nbsp;·&nbsp; <a href="/academia-power-bi/">Probar Power BI gratis</a> &nbsp;·&nbsp; <a href="/academia-excel/">Probar Excel gratis</a></p>
     </div>
   </section>
 
