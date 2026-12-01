@@ -32,12 +32,12 @@ function armarEmail(prod, nombre, enlace) {
     '<p>Ya podés descargar <strong>' + esc(prod.nombre) + '</strong>: los 10 módulos con videos, el proyecto final y todo el material.</p>' +
     '<p><a href="' + esc(enlace) + '" style="display:inline-block;background:#10b981;color:#fff;text-decoration:none;font-weight:bold;padding:14px 26px;border-radius:10px">Descargar el curso</a></p>' +
     '<p style="color:#55657a;font-size:14px">Este enlace es personal y vence en ' + DIAS_VALIDEZ + ' días. Si vence, escribinos y te mandamos otro.</p>' +
-    '<h3>Cómo se instala</h3><ol><li>Descomprimí el zip (clic derecho &gt; Extraer todo).</li><li>Hacé doble clic en <em>Instalar-Icono.bat</em>.</li><li>Abrí el ícono “' + esc(prod.corto) + '” del escritorio.</li></ol>' +
+    '<h3>Cómo se instala</h3><ol><li>Si Windows bloquea el archivo: clic derecho sobre el zip &gt; Propiedades &gt; tildá “Desbloquear” &gt; Aceptar.</li><li>Descomprimí el zip (clic derecho &gt; Extraer todo).</li><li>Hacé doble clic en <em>Instalar-Icono.bat</em>.</li><li>Abrí el ícono “' + esc(prod.corto) + '” del escritorio.</li></ol>' +
     '<p style="font-size:14px;color:#55657a">Si Windows muestra un aviso de seguridad, elegí “Más información” y “Ejecutar de todas formas”. Hay una guía en el archivo LEEME.txt.</p>' +
     '<p style="font-size:14px;color:#55657a">Podés arrepentirte de la compra dentro de los 10 días corridos en <a href="' + sitio + '/arrepentimiento/">' + sitio.replace("https://", "") + '/arrepentimiento</a>. Términos: <a href="' + sitio + '/terminos/">' + sitio.replace("https://", "") + '/terminos</a>.</p>' +
     '<p>— Aditron</p></div>';
   const texto = "¡Gracias por tu compra!\n\nDescargá " + prod.nombre + " acá (vence en " + DIAS_VALIDEZ + " días):\n" + enlace +
-    "\n\nInstalación: descomprimí el zip y hacé doble clic en Instalar-Icono.bat.\nArrepentimiento (10 días): " + sitio + "/arrepentimiento/\n— Aditron";
+    "\n\nInstalación: si Windows bloquea el archivo, clic derecho > Propiedades > Desbloquear. Después descomprimí el zip y hacé doble clic en Instalar-Icono.bat.\nArrepentimiento (10 días): " + sitio + "/arrepentimiento/\n— Aditron";
   return { html, texto };
 }
 
