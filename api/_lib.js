@@ -6,7 +6,7 @@ const crypto = require("crypto");
 const PRODUCTOS = {
   python: { clave: "python", id: "academia-python", nombre: "Academia Python (curso completo)", corto: "Academia Python", prefijo: "ap_", precioEnv: "PRECIO_ARS", regularEnv: "PRECIO_REGULAR_ARS", archivoEnv: "ARCHIVO_URL" },
   sql: { clave: "sql", id: "academia-sql", nombre: "Academia SQL (curso completo)", corto: "Academia SQL", prefijo: "as_", precioEnv: "PRECIO_SQL_ARS", regularEnv: "PRECIO_REGULAR_SQL_ARS", archivoEnv: "ARCHIVO_URL_SQL" }
-  ,da: { clave: "da", id: "academia-data-analyst", nombre: "Academia Data Analyst (curso completo)", corto: "Academia Data Analyst", prefijo: "ad_", precioEnv: "PRECIO_DA_ARS", regularEnv: "PRECIO_REGULAR_DA_ARS", archivoEnv: "ARCHIVO_URL_DA", regularDefecto: 79900 }
+  ,da: { clave: "da", id: "academia-data-analyst", nombre: "Academia Data Analyst (curso completo)", corto: "Academia Data Analyst", prefijo: "ad_", precioEnv: "PRECIO_DA_ARS", regularEnv: "PRECIO_REGULAR_DA_ARS", archivoEnv: "ARCHIVO_URL_DA", regularDefecto: 97900 }
   ,pack: { clave: "pack", id: "pack-python-sql", nombre: "Pack Academia Python + Academia SQL (2 cursos completos)", corto: "Pack Python + SQL", prefijo: "ak_", precioEnv: "PRECIO_PACK_ARS", regularEnv: "PRECIO_REGULAR_PACK_ARS", regularDefecto: 179900, incluye: ["python", "sql"] }
 };
 function producto(clave) { return PRODUCTOS[String(clave || "").toLowerCase()] || PRODUCTOS.python; }
