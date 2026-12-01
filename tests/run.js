@@ -1,6 +1,6 @@
 // Pruebas con Mercado Pago y Resend simulados. Uso: node tests/run.js
 process.env.SIGNING_SECRET = "secreto-de-prueba"; process.env.MP_ACCESS_TOKEN = "TEST-x"; process.env.RESEND_API_KEY = "re_x";
-process.env.ARCHIVO_URL = "https://ejemplo.test/archivo.zip"; process.env.PRECIO_ARS = "34900"; process.env.PRECIO_SQL_ARS = "29900"; process.env.PRECIO_PACK_ARS = "49900"; process.env.ARCHIVO_URL_SQL = "https://ejemplo.test/sql.zip";
+process.env.ARCHIVO_URL = "https://ejemplo.test/archivo.zip"; process.env.PRECIO_ARS = "34900"; process.env.PRECIO_SQL_ARS = "29900"; process.env.PRECIO_PACK_ARS = "49900"; process.env.PRECIO_DA_ARS = "39900"; process.env.ARCHIVO_URL_DA = "https://ejemplo.test/da.zip"; process.env.ARCHIVO_URL_SQL = "https://ejemplo.test/sql.zip";
 const assert = require("assert");
 const enviados = []; let estadoPago = "processed", detalle = "accredited", monto = 34900, conEmail = true, refOrden = null, ultimaOrden = null;
 global.fetch = async (url, o) => {
@@ -44,6 +44,18 @@ const run = async (h, extra) => { const x = mk(extra); await require(h)(x.req, x
   const destinos = []; for (const tk of toks) { r = await run("../api/descargar", { query: { t: tk } }); assert.equal(r.statusCode, 302); destinos.push(r.headers.Location); }
   assert.deepEqual(destinos.sort(), ["https://ejemplo.test/archivo.zip", "https://ejemplo.test/sql.zip"]);
   monto = 100; enviados.length = 0; r = await run("../api/webhook-mp", { method: "POST", query: { type: "order", "data.id": "301" } }); assert.equal(enviados.length, 0);
+  // Academia Data Analyst: precio propio, referencia "ad_" y archivo propio
+  r = await run("../api/producto", { query: { curso: "da" } }); assert.equal(JSON.parse(r.body).precio, 39900); assert.match(JSON.parse(r.body).nombre, /Data Analyst/);
+  global.modoSql = true; r = await run("../api/crear-pago", { method: "POST", body: { curso: "da", nombre: "Ana", email: "ana@ejemplo.com", acepto: true } }); global.modoSql = false;
+  assert.equal(r.statusCode, 200); assert.equal(ultimaOrden.total_amount, "39900.00"); assert(/^ad_[A-Za-z0-9_-]+$/.test(ultimaOrden.external_reference));
+  refOrden = "ad_" + Buffer.from("ana@ejemplo.com").toString("base64url"); monto = 39900; enviados.length = 0;
+  r = await run("../api/webhook-mp", { method: "POST", query: { type: "order", "data.id": "400" } }); assert.equal(r.statusCode, 200); assert.equal(enviados.length, 1); assert.match(enviados[0].b.subject, /Data Analyst/);
+  const t3 = decodeURIComponent(enviados[0].b.text.match(/https:\/\/aditron\.com\.ar\/api\/descargar\?t=\S+/)[0].split("t=")[1]);
+  r = await run("../api/descargar", { query: { t: t3 } }); assert.equal(r.statusCode, 302); assert.equal(r.headers.Location, "https://ejemplo.test/da.zip");
+  // Sin archivo configurado no se crea el pago
+  const guardado = process.env.ARCHIVO_URL_DA; delete process.env.ARCHIVO_URL_DA;
+  global.modoSql = true; r = await run("../api/crear-pago", { method: "POST", body: { curso: "da", nombre: "Ana", email: "ana@ejemplo.com", acepto: true } }); global.modoSql = false;
+  assert.notEqual(r.statusCode, 200); process.env.ARCHIVO_URL_DA = guardado;
   refOrden = null; monto = 34900;
   estadoPago = "processing"; detalle = "in_process"; enviados.length = 0; r = await run("../api/webhook-mp", { method: "POST", query: { type: "order", "data.id": "124" } }); assert.equal(enviados.length, 0);
   estadoPago = "processed"; detalle = "accredited"; monto = 100; r = await run("../api/webhook-mp", { method: "POST", query: { type: "order", "data.id": "125" } }); assert.equal(enviados.length, 0);

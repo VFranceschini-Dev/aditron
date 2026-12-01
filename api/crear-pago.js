@@ -1,5 +1,5 @@
 const crypto = require("crypto");
-const { producto, siteUrl, faltan, precio, mp, responder } = require("./_lib");
+const { PRODUCTOS, producto, siteUrl, faltan, precio, mp, responder } = require("./_lib");
 const RE_EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
 // external_reference (máx. 64, solo letras, números, - y _): "ap_" + email en base64url.
@@ -20,6 +20,8 @@ module.exports = async (req, res) => {
   try {
     faltan(["MP_ACCESS_TOKEN", "SIGNING_SECRET"]);
     const prod = producto(b.curso);
+    // No se cobra un curso cuyo archivo de entrega todavía no está configurado.
+    faltan((prod.incluye || [prod.clave]).map(k => PRODUCTOS[k].archivoEnv));
     const monto = precio(prod), sitio = siteUrl();
     const importe = monto.toFixed(2);
     const orden = await mp("/v1/orders", {
