@@ -253,9 +253,9 @@ const METODO = [
   "**Autoevaluación:** 5 preguntas. Si acertás menos de 4, repetís los ejercicios antes de avanzar."
 ];
 const HERRAMIENTAS = [
-  ["Microsoft Excel 2021 o Microsoft 365", "Todo el curso (BUSCARX y Power Query requieren estas versiones o similares)", "De pago; hay alternativas gratuitas con diferencias"],
+  ["Microsoft Excel para la web (Excel en línea)", "Todo el curso, desde el navegador y sin instalar nada", "Gratis con una cuenta de Microsoft"],
   ["Archivos de datos de la app (`ventas`, `productos`, `clientes`, `sucursales`, `ventas_sucio`)", "Todos los ejercicios", "Incluidos"],
-  ["Excel en línea o Google Sheets (opcional)", "Practicar la mayoría de los módulos sin instalar nada; algunas funciones y Power Query pueden faltar o cambiar", "Gratis"],
+  ["Excel de escritorio (2021 o Microsoft 365) o Google Sheets (opcional)", "Excel de escritorio ofrece todas las funciones; Google Sheets sirve para practicar, con diferencias en funciones y sin Power Query", "Excel de escritorio es de pago; Google Sheets es gratis"],
   ["Un lector de PDF", "Revisar el tablero exportado", "Gratis"]
 ];
 const REGLAS = [
@@ -299,7 +299,7 @@ const RECURSOS = [
   "Lista de funciones de Excel por categoría en el soporte de Microsoft.",
   "Datos públicos para el proyecto: portales de datos abiertos de Argentina y de tu provincia, y Kaggle.",
   "Libro: *Storytelling with Data* (Cole Nussbaumer Knaflic), para comunicar con gráficos.",
-  "Excel en línea o Google Sheets para practicar sin instalar nada."
+  "Excel para la web, gratis con una cuenta de Microsoft, para practicar sin instalar nada."
 ];
 const PROXIMOS = [
   "Pasar a Power BI para tableros más grandes (por ejemplo, con Academia Power BI).",
@@ -379,7 +379,7 @@ function viewPlan() {
     sec("Perfil de salida", "<p>Al terminar vas a poder:</p>" + ul(PERFIL)) +
     sec("Metodología", "<p>Cada módulo sigue el mismo ciclo:</p>" + ol(METODO)) +
     sec("Herramientas", table(["Herramienta", "Para qué se usa", "Costo"], HERRAMIENTAS) +
-      '<p class="note">La app del curso funciona sin conexión. Los ejercicios se hacen en Microsoft Excel (2021 o Microsoft 365).</p>') +
+      '<p class="note">La app del curso funciona sin conexión. Los ejercicios se hacen en Excel para la web (gratis con una cuenta de Microsoft) o en Excel de escritorio.</p>') +
     sec("Archivos de práctica", '<p class="note" style="margin:0 0 10px">Son CSV con punto y coma como separador. Todo es ficticio y está pensado para practicar.</p>' + dlList(Object.keys(DATASETS))) +
     sec("Plan de estudio: 25 horas por semana",
       "<p>El plan asume 5 días de estudio por semana con 5 horas diarias. Cada día se reparte igual: 1,5 horas de concepto y práctica guiada, 2,5 horas de ejercicios y 1 hora de repaso o mini desafío. El sábado es opcional, para recuperar atrasos.</p>" +
@@ -394,8 +394,8 @@ function ctaBox(title) {
     '<li>El <strong>proyecto final</strong> con datos públicos y el <strong>certificado de finalización</strong>.</li>' +
     '<li>Funciona sin internet y tu progreso queda en tu equipo.</li></ul>' +
     '<div class="pay"><strong>Cómo comprarlo</strong><ol class="plain"><li>Transferí' + (PRICE ? " <b>" + esc(PRICE) + "</b>" : "") + ' desde tu banco o billetera a uno de estos alias:<ul class="plain">' + ALIASES.map(x => "<li>" + esc(x.n) + ": <code>" + esc(x.a) + '</code> <button type="button" class="copyalias" data-alias="' + esc(x.a) + '">Copiar</button></li>').join("") + "</ul></li>" +
-    '<li>Enviá el comprobante a <b>aditron.tech@gmail.com</b>, o pagá directo con Mercado Pago con el botón de abajo.</li><li>Te mandamos la versión completa por email.</li></ol></div>' +
-    '<a class="buy" href="' + BUY_URL + '">Comprar con Mercado Pago</a>' +
+    '<li>Enviá el comprobante por email con el botón de abajo.</li><li>Te mandamos la versión completa por email.</li></ol></div>' +
+    '<a class="buy" href="' + BUY_URL + '">Enviar comprobante por email</a>' +
     '<p class="note" style="margin:10px 0 0">Si comprás a distancia, tenés 10 días para arrepentirte.</p></aside>';
 }
 function freeBar() {
