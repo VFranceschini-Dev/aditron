@@ -139,6 +139,10 @@ html[data-theme="dark"] .ico.c1 { color: #34d399; background: rgba(16, 185, 129,
 .card-cta h3 { font-size: 1.25rem; }
 .card-cta p { color: var(--muted-d); margin-bottom: 20px; }
 .card-cta .btn { padding: 11px 20px; }
+.group-title { font-size: .8rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); margin: 40px 0 16px; }
+.group-title:first-of-type { margin-top: 0; }
+.group-title::after { content: ""; display: block; width: 36px; height: 3px; border-radius: 2px; background: var(--grad); margin-top: 10px; }
+.grid.courses { grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); }
 .courses .card { display: flex; flex-direction: column; }
 .courses .card .card-actions { margin-top: auto; padding-top: 20px; }
 .courses .card p { margin-bottom: 4px; }
@@ -320,6 +324,7 @@ html[data-theme="dark"] .card { backdrop-filter: blur(6px); -webkit-backdrop-fil
         <h2>Elegí tu curso. Pagás una sola vez.</h2>
         <p>Sin suscripciones ni cuotas mensuales: el curso queda en tu computadora y lo usás cuando quieras, incluso sin internet.</p>
       </div>
+      <h3 class="group-title">Programación y bases de datos</h3>
       <div class="grid courses">
         <article class="card">
           <div><span class="tag prod">Capacitación</span><span class="tag demo">Disponible</span></div>
@@ -333,6 +338,9 @@ html[data-theme="dark"] .card { backdrop-filter: blur(6px); -webkit-backdrop-fil
           <p>De cero a analista de datos: 10 módulos con video, más de 80 ejercicios y un proyecto final. App para Windows.</p>
           <div class="card-actions"><a class="btn btn-acento" href="/comprar/?curso=sql">Comprar el curso</a><a class="btn btn-line" href="/academia-sql/">Probar gratis</a></div>
         </article>
+      </div>
+      <h3 class="group-title">Análisis de datos</h3>
+      <div class="grid courses">
         <article class="card">
           <div><span class="tag prod">Capacitación</span><span class="tag demo">Nuevo</span></div>
           <h3>Academia Excel</h3>
@@ -351,6 +359,9 @@ html[data-theme="dark"] .card { backdrop-filter: blur(6px); -webkit-backdrop-fil
           <p>Limpieza de datos, fórmulas, tablas dinámicas, SQL y tableros de KPIs: 10 módulos con ejercicios, datos de práctica y proyecto final. App para Windows.</p>
           <div class="card-actions"><a class="btn btn-acento" href="/comprar/?curso=da">Comprar el curso</a><a class="btn btn-line" href="/academia-data-analyst/">Probar gratis</a></div>
         </article>
+      </div>
+      <h3 class="group-title">Calidad de software</h3>
+      <div class="grid courses">
         <article class="card">
           <div><span class="tag prod">Capacitación</span><span class="tag demo">Nuevo</span></div>
           <h3>Academia Testing QA</h3>
