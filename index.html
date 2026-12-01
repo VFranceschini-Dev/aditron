@@ -654,7 +654,7 @@ const CONTACT = {
   });
   dlg.querySelector(".pv-close").addEventListener("click", function () { dlg.close(); });
   dlg.addEventListener("click", function (e) { if (e.target === dlg) dlg.close(); });
-  dlg.addEventListener("close", function () { if (!dlg.open) fr.src = "about:blank"; });
+  dlg.addEventListener("close", function () { fr.src = "about:blank"; });
 })();
 </script>
 </body>
