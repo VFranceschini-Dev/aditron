@@ -146,6 +146,15 @@ html[data-theme="dark"] .ico.c1 { color: #34d399; background: rgba(16, 185, 129,
 .courses .card { display: flex; flex-direction: column; }
 .courses .card .card-actions { margin-top: auto; padding-top: 20px; }
 .courses .card p { margin-bottom: 4px; }
+.courses .card { background: linear-gradient(150deg, #0f172a 0%, #18223d 100%); border-color: rgba(255, 255, 255, .10); color: var(--blanco); }
+.courses .card::before { opacity: 1; }
+.courses .card h3 { color: var(--blanco); font-size: 1.25rem; }
+.courses .card p { color: var(--muted-d); }
+.courses .card .tag.prod { background: rgba(147, 51, 234, .22); color: #d8b4fe; border-color: rgba(192, 132, 252, .38); }
+.courses .card .tag.demo { background: rgba(16, 185, 129, .16); color: #34d399; border-color: rgba(52, 211, 153, .35); }
+.courses .card .btn-line { border-color: rgba(255, 255, 255, .38); color: var(--blanco); }
+.courses .card .btn-line:hover { border-color: var(--blanco); }
+.courses .card:hover { border-color: rgba(255, 255, 255, .22); box-shadow: 0 18px 40px rgba(15, 23, 42, .28); }
 .card-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
 .card-actions .btn { padding: 11px 20px; }
 .btn-line { border-color: var(--line-h); color: var(--text); }
