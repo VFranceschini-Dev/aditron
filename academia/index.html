@@ -812,7 +812,7 @@ function renderLesson(){
     const py = lesson.level === "intermedio";
     el.innerHTML = `<div class="eyebrow">Curso completo</div><h1>${esc(lesson.title)}</h1>
       <div class="lock"><p>${py ? "Esta lección es parte del curso <b>Academia Python</b> completo: Python intermedio con ejercicios corregidos al instante." : "Esta lección es parte del curso <b>Data Automation Engineer</b>: Python para datos, SQL, Git, APIs y ETL, calidad de datos, orquestación y warehouse, con ejercicios corregidos al instante."}</p>
-      <div class="lockbtns"><a class="btn primary" href="${py ? PY_URL : DATA_URL}" target="_blank" rel="noopener">${py ? "Quiero Academia Python" : "Quiero Data Automation"}</a><a class="btn" href="${PACK_URL}" target="_blank" rel="noopener">Ver el pack completo</a><button class="btn" type="button" id="goReq">Volver a las lecciones gratuitas</button></div></div>`;
+      <div class="lockbtns"><a class="btn primary" href="${py ? PY_URL : DATA_URL}" target="_blank" rel="noopener">${py ? "Quiero Academia Python" : "Quiero Data Automation"}</a><button class="btn" type="button" id="goReq">Volver a las lecciones gratuitas</button></div></div>`;
     $("goReq").onclick = () => openLesson("print");
     return;
   }

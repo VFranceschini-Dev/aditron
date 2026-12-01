@@ -46,7 +46,7 @@ code{background:var(--alt);padding:2px 7px;border-radius:6px}
 <script>
 (function(){
   var $=function(i){return document.getElementById(i)};
-  var q=(new URLSearchParams(location.search).get("curso")||"").toLowerCase(), curso=q==="sql"||q==="pack"||q==="da"?q:"python";
+  var q=(new URLSearchParams(location.search).get("curso")||"").toLowerCase(), curso=q==="sql"||q==="da"?q:"python";
   if(curso==="sql"){
     document.title="Comprar Academia SQL | Aditron";
     document.querySelector("h1").textContent="Academia SQL: curso completo";
