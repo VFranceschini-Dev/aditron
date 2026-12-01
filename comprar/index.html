@@ -46,7 +46,7 @@ code{background:var(--alt);padding:2px 7px;border-radius:6px}
 <script>
 (function(){
   var $=function(i){return document.getElementById(i)};
-  var q=(new URLSearchParams(location.search).get("curso")||"").toLowerCase(), curso=q==="sql"||q==="da"||q==="qa"?q:"python";
+  var q=(new URLSearchParams(location.search).get("curso")||"").toLowerCase(), curso=q==="sql"||q==="da"||q==="qa"||q==="bi"?q:"python";
   if(curso==="sql"){
     document.title="Comprar Academia SQL | Aditron";
     document.querySelector("h1").textContent="Academia SQL: curso completo";
@@ -67,6 +67,13 @@ code{background:var(--alt);padding:2px 7px;border-radius:6px}
     var md4=document.querySelector('meta[name="description"]'); if(md4)md4.setAttribute("content","Curso completo de Testing QA: casos de prueba, reporte de defectos, testing exploratorio, SQL, APIs y proyecto final. 10 módulos con ejercicios y certificado.");
     var ul4=document.querySelector(".box ul"); if(ul4)ul4.innerHTML="<li>10 módulos: casos de prueba, defectos, testing exploratorio, plan de pruebas, SQL, API y automatización básica</li><li>Más de 50 ejercicios con autoevaluación y una app de práctica con defectos plantados</li><li>Proyecto final de punta a punta y certificado de finalización</li><li>App para Windows que funciona sin internet, con tu progreso guardado</li>";
     var mt4=document.querySelector('a[href^="mailto:aditron.tech@gmail.com?subject=Comprobante"]'); if(mt4)mt4.href="mailto:aditron.tech@gmail.com?subject=Comprobante%20Academia%20Testing%20QA";
+  }
+  if(curso==="bi"){
+    document.title="Comprar Academia Power BI | Aditron";
+    document.querySelector("h1").textContent="Academia Power BI: curso completo";
+    var md5=document.querySelector('meta[name="description"]'); if(md5)md5.setAttribute("content","Curso completo de Power BI: Power Query, modelado en estrella, DAX, visualizaciones y proyecto final. 10 módulos con ejercicios y certificado.");
+    var ul5=document.querySelector(".box ul"); if(ul5)ul5.innerHTML="<li>10 módulos: Power Query, modelado en estrella, DAX, visualizaciones, diseño de informes y análisis avanzado</li><li>70 ejercicios con autoevaluación y datos de práctica para descargar</li><li>Proyecto final de informe ejecutivo y certificado de finalización</li><li>App para Windows que funciona sin internet, con tu progreso guardado. Requiere Power BI Desktop (gratis)</li>";
+    var mt5=document.querySelector('a[href^="mailto:aditron.tech@gmail.com?subject=Comprobante"]'); if(mt5)mt5.href="mailto:aditron.tech@gmail.com?subject=Comprobante%20Academia%20Power%20BI";
   }
   if(curso==="pack"){
     document.title="Comprar Pack Python + SQL | Aditron";
