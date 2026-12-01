@@ -184,6 +184,7 @@ h1{letter-spacing:-.02em}
   .copyalias{font:inherit;font-size:.85rem;font-weight:700;border:1px solid var(--accent);color:var(--accent);background:transparent;border-radius:8px;padding:3px 10px;cursor:pointer;margin-left:6px}
   .ghost{margin-top:8px}.ghost span{display:block;height:12px;border-radius:6px;background:var(--line);margin:10px 0;filter:blur(2px)}
   nav.side .st.lock{opacity:.7}
+.leiavid{display:block;width:100%;max-width:300px;aspect-ratio:9/16;margin:0 auto;border-radius:14px;background:#0f172a;border:1px solid var(--line,#cbd5e1)}
 </style>
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/assets/favicon-192.png" type="image/png" sizes="192x192">
@@ -375,10 +376,14 @@ const ROUTES = [{ id: "plan", label: "Resumen y plan" }]
   .concat(MODS.map(m => ({ id: "modulo-" + m.n, label: m.titulo, mod: m })))
   .concat([{ id: "proyecto", label: "Proyecto final" }, { id: "evaluacion", label: "Evaluación y recursos" }, { id: "licencia", label: "Licencia y avisos" }]);
 
+function leiaVid(k) {
+  const src = location.protocol.indexOf("http") === 0 ? "/assets/video/leia-" + k + ".mp4" : "videos/presentacion.mp4";
+  return '<section class="blk"><h2>Leia te presenta el curso</h2><video class="leiavid" controls preload="metadata" src="' + src + '#t=0.5" onerror="this.parentNode.style.display=\'none\'"></video></section>';
+}
 function viewPlan() {
   return freeBar() + '<div class="eyebrow">Programa de 6 semanas</div><h1>Capacitación completa de Data Analyst: de cero a analista de datos</h1>' +
     '<p class="lead">En 6 semanas, con 5 horas diarias, pasás de abrir un archivo de ventas a limpiar datos, calcular con fórmulas, resumir con tablas dinámicas, consultar con SQL, armar un tablero de KPIs y presentar tus conclusiones. Todo se practica con datos de una tienda ficticia que descargás desde la app, sin usar información real de tu trabajo.</p>' +
-    '<div class="stats"><div class="stat"><b>6</b><span>semanas</span></div><div class="stat"><b>150</b><span>horas de estudio</span></div><div class="stat"><b>10</b><span>módulos</span></div><div class="stat"><b>76</b><span>ejercicios</span></div></div>' +
+    leiaVid("da") + '<div class="stats"><div class="stat"><b>6</b><span>semanas</span></div><div class="stat"><b>150</b><span>horas de estudio</span></div><div class="stat"><b>10</b><span>módulos</span></div><div class="stat"><b>76</b><span>ejercicios</span></div></div>' +
     sec("Perfil de salida", "<p>Al terminar vas a poder:</p>" + ul(PERFIL)) +
     sec("Metodología", "<p>Cada módulo sigue el mismo ciclo:</p>" + ol(METODO)) +
     sec("Herramientas", table(["Herramienta", "Para qué se usa", "Costo"], HERRAMIENTAS) +

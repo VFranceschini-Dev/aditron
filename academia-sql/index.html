@@ -183,6 +183,7 @@ details .ans::before { content: "Respuesta  "; font-size: .72rem; text-transform
 .cta .buy{background:#ea580c;color:#fff}
 h1{letter-spacing:-.02em}
 @media (max-width:560px){.alogo img{height:22px}.brand{padding-left:12px}}
+.leiavid{display:block;width:100%;max-width:300px;aspect-ratio:9/16;margin:0 auto;border-radius:14px;background:#0f172a;border:1px solid var(--line,#cbd5e1)}
 </style>
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/assets/favicon-192.png" type="image/png" sizes="192x192">
@@ -365,10 +366,14 @@ const ROUTES = [{ id: "plan", label: "Resumen y plan" }]
   .concat(MODS.map(m => ({ id: "modulo-" + m.n, label: m.titulo, mod: m })))
   .concat([{ id: "proyecto", label: "Proyecto final" }, { id: "evaluacion", label: "Evaluación y recursos" }, { id: "licencia", label: "Licencia y avisos" }]);
 
+function leiaVid(k) {
+  const src = location.protocol.indexOf("http") === 0 ? "/assets/video/leia-" + k + ".mp4" : "videos/presentacion.mp4";
+  return '<section class="blk"><h2>Leia te presenta el curso</h2><video class="leiavid" controls preload="metadata" src="' + src + '#t=0.5" onerror="this.parentNode.style.display=\'none\'"></video></section>';
+}
 function viewPlan() {
   return freeBar() + '<div class="eyebrow">Programa de 6 semanas</div><h1>Capacitación completa en SQL: de cero a analista de datos</h1>' +
     '<p class="lead">En 6 semanas, con 6 horas diarias, pasás de escribir tu primer <code>SELECT</code> a diseñar bases de datos, escribir consultas analíticas avanzadas y conectar SQL con Python y Metabase. Todo se practica con datos públicos, sin usar información real de tu trabajo.</p>' +
-    '<div class="stats"><div class="stat"><b>6</b><span>semanas</span></div><div class="stat"><b>180</b><span>horas de estudio</span></div><div class="stat"><b>10</b><span>módulos</span></div><div class="stat"><b>86</b><span>ejercicios</span></div></div>' +
+    leiaVid("sql") + '<div class="stats"><div class="stat"><b>6</b><span>semanas</span></div><div class="stat"><b>180</b><span>horas de estudio</span></div><div class="stat"><b>10</b><span>módulos</span></div><div class="stat"><b>86</b><span>ejercicios</span></div></div>' +
     sec("Perfil de salida", "<p>Al terminar vas a poder:</p>" + ul(PERFIL)) +
     sec("Metodología", "<p>Cada módulo sigue el mismo ciclo:</p>" + ol(METODO)) +
     sec("Herramientas y datos", table(["Herramienta", "Para qué se usa", "Costo"], HERRAMIENTAS) +
