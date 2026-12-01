@@ -154,24 +154,6 @@ html[data-theme="dark"] .ico.c1 { color: #34d399; background: rgba(16, 185, 129,
 .courses .card .tag.demo { background: rgba(16, 185, 129, .16); color: #34d399; border-color: rgba(52, 211, 153, .35); }
 .courses .card .btn-line { border-color: rgba(255, 255, 255, .38); color: var(--blanco); }
 .courses .card .btn-line:hover { border-color: var(--blanco); }
-.preview-btn { display: inline-block; margin-top: 14px; font-weight: 600; font-size: .92rem; color: var(--blanco); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; text-decoration-color: var(--naranja); cursor: pointer; align-self: flex-start; }
-.preview-btn:hover { color: var(--naranja); }
-.preview-btn:focus-visible { outline: 2px solid var(--naranja); outline-offset: 4px; border-radius: 4px; }
-#preview { padding: 0; border: 1px solid rgba(255, 255, 255, .18); border-radius: 16px; background: #0f172a; color: #fff; width: min(1100px, 96vw); height: min(88vh, 780px); max-width: none; max-height: none; overflow: hidden; box-shadow: 0 30px 80px rgba(0, 0, 0, .55); }
-#preview[open] { display: flex; flex-direction: column; }
-#preview::backdrop { background: rgba(8, 13, 28, .72); -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); }
-.pv-bar { display: flex; align-items: center; gap: 14px; padding: 12px 16px; border-bottom: 1px solid rgba(255, 255, 255, .12); }
-.pv-title { font-weight: 700; font-size: 1rem; margin-right: auto; }
-.pv-open { color: var(--muted-d); font-size: .88rem; text-decoration: underline; text-underline-offset: 3px; }
-.pv-open:hover { color: #fff; }
-.pv-close { background: transparent; border: 1px solid rgba(255, 255, 255, .3); color: #fff; width: 38px; height: 38px; border-radius: 10px; font-size: 1.2rem; line-height: 1; cursor: pointer; }
-.pv-close:hover { border-color: #fff; }
-.pv-body { position: relative; flex: 1; min-height: 0; background: #fff; }
-.pv-body iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; background: #fff; }
-.pv-load { position: absolute; inset: 0; display: grid; place-items: center; background: #0f172a; color: var(--muted-d); font-weight: 600; }
-.pv-load[hidden] { display: none; }
-body:has(#preview[open]) { overflow: hidden; }
-@media (max-width: 600px) { #preview { width: 100vw; height: 100dvh; border-radius: 0; border: 0; } }
 .courses .card:hover { border-color: rgba(255, 255, 255, .22); box-shadow: 0 18px 40px rgba(15, 23, 42, .28); }
 .card-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
 .card-actions .btn { padding: 11px 20px; }
@@ -358,14 +340,12 @@ html[data-theme="dark"] .card { backdrop-filter: blur(6px); -webkit-backdrop-fil
           <h3>Academia Python</h3>
           <p>De cero a automatizar tareas con datos: 10 módulos con video, más de 80 ejercicios y un proyecto final. App para Windows.</p>
           <div class="card-actions"><a class="btn btn-acento" href="/comprar/">Comprar el curso</a><a class="btn btn-line" href="/academia/">Probar gratis</a></div>
-          <a class="preview-btn" href="/academia/" data-preview="Academia Python">▶ Vista previa interactiva</a>
         </article>
         <article class="card">
           <div><span class="tag prod">Capacitación</span><span class="tag demo">Disponible</span></div>
           <h3>Academia SQL</h3>
           <p>De cero a analista de datos: 10 módulos con video, más de 80 ejercicios y un proyecto final. App para Windows.</p>
           <div class="card-actions"><a class="btn btn-acento" href="/comprar/?curso=sql">Comprar el curso</a><a class="btn btn-line" href="/academia-sql/">Probar gratis</a></div>
-          <a class="preview-btn" href="/academia-sql/" data-preview="Academia SQL">▶ Vista previa interactiva</a>
         </article>
       </div>
       <h3 class="group-title">Análisis de datos</h3>
@@ -375,21 +355,18 @@ html[data-theme="dark"] .card { backdrop-filter: blur(6px); -webkit-backdrop-fil
           <h3>Academia Excel</h3>
           <p>Fórmulas, BUSCARX, tablas dinámicas, gráficos y tableros: 10 módulos con 70 ejercicios, datos de práctica y proyecto final. App para Windows.</p>
           <div class="card-actions"><a class="btn btn-acento" href="/academia-excel/">Probar gratis</a></div>
-          <a class="preview-btn" href="/academia-excel/" data-preview="Academia Excel">▶ Vista previa interactiva</a>
         </article>
         <article class="card">
           <div><span class="tag prod">Capacitación</span><span class="tag demo">Nuevo</span></div>
           <h3>Academia Power BI</h3>
           <p>Power Query, modelado en estrella, DAX y diseño de informes: 10 módulos con 70 ejercicios, datos de práctica y proyecto final. App para Windows.</p>
           <div class="card-actions"><a class="btn btn-acento" href="/academia-power-bi/">Probar gratis</a></div>
-          <a class="preview-btn" href="/academia-power-bi/" data-preview="Academia Power BI">▶ Vista previa interactiva</a>
         </article>
         <article class="card">
           <div><span class="tag prod">Capacitación</span><span class="tag demo">Nuevo</span></div>
           <h3>Academia Data Analyst</h3>
           <p>Limpieza de datos, fórmulas, tablas dinámicas, SQL y tableros de KPIs: 10 módulos con ejercicios, datos de práctica y proyecto final. App para Windows.</p>
           <div class="card-actions"><a class="btn btn-acento" href="/comprar/?curso=da">Comprar el curso</a><a class="btn btn-line" href="/academia-data-analyst/">Probar gratis</a></div>
-          <a class="preview-btn" href="/academia-data-analyst/" data-preview="Academia Data Analyst">▶ Vista previa interactiva</a>
         </article>
       </div>
       <h3 class="group-title">Calidad de software</h3>
@@ -399,7 +376,6 @@ html[data-theme="dark"] .card { backdrop-filter: blur(6px); -webkit-backdrop-fil
           <h3>Academia Testing QA</h3>
           <p>Casos de prueba, reporte de defectos, testing exploratorio, SQL y APIs: 10 módulos con ejercicios, una app de práctica con defectos plantados y proyecto final. App para Windows.</p>
           <div class="card-actions"><a class="btn btn-acento" href="/comprar/?curso=qa">Comprar el curso</a><a class="btn btn-line" href="/academia-testing-qa/">Probar gratis</a></div>
-          <a class="preview-btn" href="/academia-testing-qa/" data-preview="Academia Testing QA">▶ Vista previa interactiva</a>
         </article>
       </div>
       <div class="steps">
@@ -626,35 +602,6 @@ const CONTACT = {
   window.addEventListener("resize", function () { size(); draw(performance.now()); });
   if ("IntersectionObserver" in window) new IntersectionObserver(function (en) { running = en[0].isIntersecting; }).observe(cv);
   if (!reduce) requestAnimationFrame(loop);
-})();
-</script>
-<dialog id="preview" aria-label="Vista previa del curso">
-  <div class="pv-bar">
-    <span class="pv-title"></span>
-    <a class="pv-open" href="#" target="_blank" rel="noopener">Abrir en pantalla completa</a>
-    <button type="button" class="pv-close" aria-label="Cerrar vista previa">✕</button>
-  </div>
-  <div class="pv-body"><div class="pv-load">Cargando vista previa…</div><iframe title="Vista previa del curso" referrerpolicy="same-origin"></iframe></div>
-</dialog>
-<script>
-(function () {
-  var dlg = document.getElementById("preview");
-  if (!dlg || typeof dlg.showModal !== "function") return;
-  var fr = dlg.querySelector("iframe"), ttl = dlg.querySelector(".pv-title"), full = dlg.querySelector(".pv-open"), load = dlg.querySelector(".pv-load");
-  fr.addEventListener("load", function () { if (fr.getAttribute("src") !== "about:blank") load.hidden = true; });
-  document.addEventListener("click", function (e) {
-    var a = e.target.closest("[data-preview]");
-    if (!a) return;
-    e.preventDefault();
-    ttl.textContent = "Vista previa · " + a.getAttribute("data-preview");
-    full.href = a.getAttribute("href");
-    load.hidden = false;
-    fr.src = a.getAttribute("href");
-    dlg.showModal();
-  });
-  dlg.querySelector(".pv-close").addEventListener("click", function () { dlg.close(); });
-  dlg.addEventListener("click", function (e) { if (e.target === dlg) dlg.close(); });
-  dlg.addEventListener("close", function () { fr.src = "about:blank"; });
 })();
 </script>
 </body>
