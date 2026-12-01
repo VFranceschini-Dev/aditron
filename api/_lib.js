@@ -10,7 +10,7 @@ const PRODUCTOS = {
 
   ,qa: { clave: "qa", id: "academia-testing-qa", nombre: "Academia Testing QA (curso completo)", corto: "Academia Testing QA", prefijo: "aq_", precioEnv: "PRECIO_QA_ARS", regularEnv: "PRECIO_REGULAR_QA_ARS", archivoEnv: "ARCHIVO_URL_QA", regularDefecto: 97900 }
   ,bi: { clave: "bi", id: "academia-power-bi", nombre: "Academia Power BI (curso completo)", corto: "Academia Power BI", prefijo: "ab_", precioEnv: "PRECIO_BI_ARS", regularEnv: "PRECIO_REGULAR_BI_ARS", archivoEnv: "ARCHIVO_URL_BI", regularDefecto: 97900 }
-  ,xl: { clave: "xl", id: "academia-excel", nombre: "Academia Excel (curso completo)", corto: "Academia Excel", prefijo: "ax_", precioEnv: "PRECIO_XL_ARS", regularEnv: "PRECIO_REGULAR_XL_ARS", archivoEnv: "ARCHIVO_URL_XL", regularDefecto: 97900 }
+  ,xl: { clave: "xl", id: "academia-excel", nombre: "Academia Excel (curso completo)", corto: "Academia Excel", prefijo: "ax_", precioEnv: "PRECIO_XL_ARS", regularEnv: "PRECIO_REGULAR_XL_ARS", archivoEnv: "ARCHIVO_URL_XL", regularDefecto: 64900 }
   ,pack: { clave: "pack", id: "pack-python-sql", nombre: "Pack Academia Python + Academia SQL (2 cursos completos)", corto: "Pack Python + SQL", prefijo: "ak_", precioEnv: "PRECIO_PACK_ARS", regularEnv: "PRECIO_REGULAR_PACK_ARS", regularDefecto: 179900, incluye: ["python", "sql"] }
 };
 function producto(clave) { return PRODUCTOS[String(clave || "").toLowerCase()] || PRODUCTOS.python; }
