@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Aditron | Software, automatización e integración tecnológica</title>
-<meta name="description" content="Aditron: desarrollo de software, automatización e integración tecnológica para hacer más simples los desafíos de cada organización. Chaco, Argentina.">
+<title>Aditron | Cursos de Python y SQL, y software a medida</title>
+<meta name="description" content="Aditron: cursos de Python y SQL con pago único y desarrollo de software, automatización e integración tecnológica para organizaciones. Chaco, Argentina.">
 <meta name="theme-color" content="#0F172A">
 <link rel="canonical" href="https://aditron.com.ar/">
 <meta property="og:type" content="website">
@@ -94,14 +94,14 @@ html[data-theme="dark"] :focus-visible { outline-color: var(--naranja); }
 .nav .btn { padding: 10px 20px; font-size: .92rem; }
 
 /* Hero */
-.hero { padding: 72px 0 80px; position: relative; overflow: hidden;
+.hero { padding: 56px 0 64px; position: relative; overflow: hidden;
   background: radial-gradient(620px 420px at 88% 12%, rgba(147, 51, 234, .30), transparent 62%), radial-gradient(520px 380px at 6% 92%, rgba(16, 185, 129, .24), transparent 62%), radial-gradient(420px 320px at 58% 108%, rgba(249, 115, 22, .20), transparent 62%), var(--grafito); }
 .hero > .wrap, .contact > .wrap { position: relative; z-index: 1; }
 .hero::before, .contact::after { content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 0; background-image: linear-gradient(rgba(255, 255, 255, .055) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 255, 255, .055) 1px, transparent 1px); background-size: 64px 64px; -webkit-mask-image: radial-gradient(ellipse at 70% 40%, #000 10%, transparent 72%); mask-image: radial-gradient(ellipse at 70% 40%, #000 10%, transparent 72%); }
 .hero-in { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 48px; align-items: center; }
 .tagline { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; font-size: .78rem; font-weight: 600; letter-spacing: .22em; text-transform: uppercase; color: var(--muted-d); }
 .tagline i { width: 7px; height: 7px; border-radius: 50%; display: block; }
-.hero h1 { font-size: clamp(2.3rem, 5.4vw, 3.8rem); font-weight: 800; margin: 20px 0 20px; }
+.hero h1 { font-size: clamp(2.3rem, 4.8vw, 3.4rem); font-weight: 800; margin: 20px 0 20px; }
 .grad { background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
 .hero p.lead { font-size: 1.15rem; color: var(--muted-d); max-width: 34em; }
 .cta { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 30px; }
@@ -143,6 +143,34 @@ html[data-theme="dark"] .ico.c1 { color: #34d399; background: rgba(16, 185, 129,
 .card-actions .btn { padding: 11px 20px; }
 .btn-line { border-color: var(--line-h); color: var(--text); }
 .btn-line:hover { border-color: var(--text); }
+/* Vitrina de cursos en el hero */
+.showcase { position: relative; border: 1px solid var(--line-d); border-radius: 24px; background: rgba(255, 255, 255, .035); overflow: hidden; padding: 18px; display: grid; gap: 14px; }
+.showcase canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; opacity: .5; }
+.sc { position: relative; z-index: 1; background: rgba(15, 23, 42, .8); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); border: 1px solid rgba(255, 255, 255, .16); border-radius: 16px; padding: 22px; color: var(--blanco); }
+.sc-main { border-color: rgba(249, 115, 22, .55); }
+.sc-main::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 3px; background: var(--grad); border-radius: 16px 16px 0 0; }
+.sc h3 { font-size: 1.35rem; font-weight: 700; margin: 12px 0 6px; }
+.sc p { color: var(--muted-d); font-size: .95rem; line-height: 1.55; }
+.sc .tag { margin: 0 6px 0 0; }
+.sc .tag.demo { color: #34d399; } .sc .tag.prod { color: #c084fc; } .sc .tag.soon { color: #fb923c; }
+.sc-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+.sc-actions .btn { padding: 11px 20px; }
+.sc-link { display: inline-block; margin-top: 14px; font-weight: 600; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; text-decoration-color: var(--naranja); }
+/* Cómo funciona */
+.steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+.step { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 28px; }
+.step .n { display: inline-grid; place-items: center; width: 38px; height: 38px; border-radius: 10px; background: var(--grad); color: #fff; font-weight: 800; margin-bottom: 16px; }
+.step h3 { font-size: 1.1rem; font-weight: 700; margin-bottom: 8px; }
+.step p { color: var(--muted); font-size: .98rem; }
+/* Preguntas frecuentes */
+.faq { max-width: 52em; }
+.faq details { border: 1px solid var(--line); border-radius: 12px; background: var(--surface); padding: 0 22px; margin-bottom: 10px; }
+.faq summary { cursor: pointer; font-weight: 700; padding: 18px 0; list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: "+"; font-size: 1.5rem; font-weight: 500; color: var(--kicker); line-height: 1; }
+.faq details[open] summary::after { content: "\2013"; }
+.faq details p { color: var(--muted); padding-bottom: 18px; }
+.faq details p a { text-decoration: underline; text-decoration-color: var(--naranja); text-underline-offset: 3px; }
 .tools { margin-top: 34px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
 .tools b { font-size: .85rem; font-weight: 700; margin-right: 6px; }
 .tools span { font-size: .85rem; font-weight: 600; padding: 5px 13px; border: 1px solid var(--line); border-radius: 99px; background: var(--surface); color: var(--muted); }
@@ -213,7 +241,8 @@ html[data-theme="dark"] .card { backdrop-filter: blur(6px); -webkit-backdrop-fil
 @media (max-width: 860px) {
   .hero-in, .about { grid-template-columns: minmax(0, 1fr); }
   .hero { padding: 48px 0 56px; }
-  .net { aspect-ratio: 4 / 3; }
+  .showcase { padding: 14px; }
+  .steps { grid-template-columns: minmax(0, 1fr); }
   .links { display: none; }
   .theme-toggle { margin-left: auto; }
   .nav .btn { margin-left: 0; }
@@ -235,6 +264,7 @@ html[data-theme="dark"] .card { backdrop-filter: blur(6px); -webkit-backdrop-fil
   <div class="wrap nav-in">
     <a href="#inicio" aria-label="Aditron, ir al inicio"><svg class="logo-svg" viewBox="0 0 4136 736" aria-hidden="true"><use href="#logo-h"/></svg></a>
     <nav class="links" aria-label="Principal">
+      <a href="#cursos">Cursos</a>
       <a href="#servicios">Servicios</a>
       <a href="#soluciones">Soluciones</a>
       <a href="#nosotros">Nosotros</a>
@@ -249,19 +279,49 @@ html[data-theme="dark"] .card { backdrop-filter: blur(6px); -webkit-backdrop-fil
     <div class="wrap hero-in">
       <div>
         <div class="tagline"><span>Software</span><i style="background:var(--verde)"></i><span>Technology</span><i style="background:var(--lila)"></i><span>Innovation</span></div>
-        <h1>Construimos soluciones digitales para <span class="grad">avanzar</span>.</h1>
-        <p class="lead">Desarrollo de software, automatización e integración tecnológica para hacer más simples los desafíos de cada organización.</p>
+        <h1>Tecnología y capacitación para <span class="grad">avanzar</span>.</h1>
+        <p class="lead">Cursos de Python y SQL para trabajar con datos, y desarrollo de software a medida para organizaciones.</p>
         <div class="cta">
-          <a class="btn btn-acento" href="#contacto">Contanos tu proyecto</a>
-          <a class="btn btn-outline-d" href="#servicios">Ver servicios</a>
+          <a class="btn btn-acento" href="/academia/">Probar Academia Python gratis</a>
+          <a class="btn btn-outline-d" href="#contacto">Contanos tu proyecto</a>
         </div>
         <div class="micro">
-          <span><i style="background:var(--verde)"></i>Simplificamos procesos.</span>
-          <span><i style="background:var(--lila)"></i>Conectamos sistemas.</span>
-          <span><i style="background:var(--naranja)"></i>Impulsamos resultados.</span>
+          <span><i style="background:var(--verde)"></i>Pago único, sin mensualidades.</span>
+          <span><i style="background:var(--lila)"></i>Funciona sin internet.</span>
+          <span><i style="background:var(--naranja)"></i>Versión gratis para probar.</span>
         </div>
       </div>
-      <div class="net" aria-hidden="true"><canvas id="net"></canvas></div>
+      <div class="showcase" id="cursos-top">
+        <canvas id="net" aria-hidden="true"></canvas>
+        <article class="sc sc-main">
+          <div><span class="tag prod">Capacitación</span><span class="tag demo">Disponible</span></div>
+          <h3>Academia Python</h3>
+          <p>De cero a automatizar tareas con datos: 10 módulos con video, más de 80 ejercicios y un proyecto final. App para Windows.</p>
+          <div class="sc-actions"><a class="btn btn-acento" href="/comprar/">Comprar el curso</a><a class="btn btn-outline-d" href="/academia/">Probar gratis</a></div>
+        </article>
+        <article class="sc">
+          <div><span class="tag prod">Capacitación</span><span class="tag soon">Próximamente</span></div>
+          <h3>Academia SQL</h3>
+          <p>6 semanas de SQL con ejercicios, autoevaluaciones y proyecto final. Funciona sin conexión.</p>
+          <a class="sc-link" href="mailto:aditron.tech@gmail.com?subject=Avisame%20cuando%20salga%20Academia%20SQL">Avisame cuando salga →</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="s" id="cursos">
+    <div class="wrap">
+      <div class="s-head">
+        <div class="kicker">Cursos</div>
+        <h2>Aprendé a tu ritmo. Pagás una sola vez.</h2>
+        <p>Sin suscripciones ni cuotas mensuales: el curso queda en tu computadora y lo usás cuando quieras, incluso sin internet.</p>
+      </div>
+      <div class="steps">
+        <div class="step"><b class="n">1</b><h3>Probá gratis</h3><p>Empezá con la versión gratuita: los primeros módulos, con videos y ejercicios, directo en el navegador.</p></div>
+        <div class="step"><b class="n">2</b><h3>Comprá una vez</h3><p>Pagás con Mercado Pago, con tarjeta o dinero en cuenta. También podés pagar por transferencia.</p></div>
+        <div class="step"><b class="n">3</b><h3>Descargá y es tuyo</h3><p>Te llega por email el enlace de descarga. Lo instalás en Windows y funciona sin internet.</p></div>
+      </div>
+      <p class="more"><a href="/comprar/">Ver qué incluye Academia Python</a> &nbsp;·&nbsp; <a href="/academia/">Probar la versión gratis</a></p>
     </div>
   </section>
 
@@ -289,13 +349,11 @@ html[data-theme="dark"] .card { backdrop-filter: blur(6px); -webkit-backdrop-fil
       <div class="s-head">
         <div class="kicker">Soluciones</div>
         <h2>De la idea a una solución concreta.</h2>
-        <p>Ejemplos de lo que construimos y materiales de capacitación desarrollados por Aditron.</p>
+        <p>Ejemplos de lo que construimos para negocios y organizaciones.</p>
       </div>
       <div class="grid two">
         <article class="card"><span class="tag demo">Demo</span><h3>Turnos online</h3><p>Reserva y gestión de citas para negocios de servicios, con agenda ordenada y menos idas y vueltas por mensaje.</p></article>
         <article class="card"><span class="tag demo">Demo</span><h3>Trazabilidad de unidades</h3><p>Seguimiento del uso y del estado de vehículos de demostración en una concesionaria, con registro de cada movimiento.</p></article>
-        <article class="card"><span class="tag prod">Capacitación</span> <span class="tag soon">Próximamente</span><h3>Academia SQL</h3><p>Capacitación completa en SQL de 6 semanas, con ejercicios, autoevaluaciones y un proyecto final. Aplicación para Windows que funciona sin conexión.</p></article>
-        <article class="card"><span class="tag prod">Capacitación</span> <span class="tag demo">Disponible</span><h3>Academia Python</h3><p>Curso de Python orientado a la automatización de datos, para pasar de cero a resolver tareas reales: 10 módulos con videos, ejercicios y proyecto final. App para Windows que funciona sin conexión. Probá una parte gratis.</p><div class="card-actions"><a class="btn btn-acento" href="/comprar/">Comprar el curso completo</a><a class="btn btn-line" href="/academia/">Probar gratis</a></div></article>
       </div>
       <p class="more">¿Tenés un proceso para mejorar? <a href="#contacto">Contanos y lo vemos juntos.</a></p>
     </div>
@@ -322,6 +380,24 @@ html[data-theme="dark"] .card { backdrop-filter: blur(6px); -webkit-backdrop-fil
     </div>
   </section>
 </main>
+
+  <section class="s" id="faq">
+    <div class="wrap">
+      <div class="s-head">
+        <div class="kicker">Preguntas frecuentes</div>
+        <h2>Lo que más nos preguntan.</h2>
+      </div>
+      <div class="faq">
+        <details><summary>¿Necesito internet para usar el curso?</summary><p>Solo para descargarlo. Una vez instalada la aplicación en Windows, funciona sin conexión.</p></details>
+        <details><summary>¿Es una suscripción?</summary><p>No. Pagás una sola vez y el curso es tuyo, sin mensualidades.</p></details>
+        <details><summary>¿Cómo recibo el curso?</summary><p>Cuando se acredita el pago, te llega un email con el enlace de descarga, válido por 7 días. Si no lo ves, revisá la carpeta de spam o escribinos a aditron.tech@gmail.com.</p></details>
+        <details><summary>¿Qué incluye la versión gratis?</summary><p>Los primeros módulos, con videos y ejercicios, para que pruebes cómo es antes de comprar. Funciona en el navegador, sin instalar nada.</p></details>
+        <details><summary>¿Puedo arrepentirme de la compra?</summary><p>Sí. Tenés 10 días corridos desde la compra para usar el <a href="/arrepentimiento/">botón de arrepentimiento</a>.</p></details>
+        <details><summary>¿Funciona en Mac o en el celular?</summary><p>La aplicación completa es para Windows. La versión gratuita web funciona en cualquier navegador.</p></details>
+        <details><summary>¿Hacen desarrollos a medida?</summary><p>Sí: software, automatizaciones y aplicaciones web para organizaciones. Contanos tu proyecto en la sección de contacto.</p></details>
+      </div>
+    </div>
+  </section>
 
 <footer class="dark contact" id="contacto">
   <div class="wrap">
