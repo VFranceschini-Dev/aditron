@@ -21,6 +21,7 @@
 .pkc h3{margin:0 0 4px;font-size:1.2rem}
 .pkc .pr{font-size:1.9rem;font-weight:800;letter-spacing:-.02em;margin:6px 0 2px}
 .pkc .pr small{font-size:.85rem;font-weight:600;color:var(--muted)}
+.pkc .ars{font-weight:700;color:var(--acc);margin:0 0 8px;min-height:1.5em}
 .pkc p.for{color:var(--muted);font-size:.95rem;margin:0 0 12px}
 .pkc ul{padding-left:20px;margin:0 0 16px;font-size:.96rem}
 .pkc{position:relative}.pkc.star{border:2px solid var(--acc)}
@@ -42,6 +43,7 @@
   <article class="pkc">
     <h3>Página de presentación</h3>
     <div class="pr"><small>desde</small> USD 150</div>
+    <div class="ars" data-usd="150"></div>
     <p class="for">Una sola página: quién sos, qué hacés y cómo contactarte.</p>
     <ul><li>Diseño a medida con tu marca</li><li>Adaptada a celular y computadora</li><li>Botón de WhatsApp y formulario de contacto</li><li>Publicada en tu dominio</li></ul>
     <a class="btn" href="mailto:aditron.tech@gmail.com?subject=Consulta%20p%C3%A1gina%20de%20presentaci%C3%B3n">Consultar</a>
@@ -50,6 +52,7 @@
     <span class="tag">Recomendado</span>
     <h3>Sitio institucional</h3>
     <div class="pr"><small>desde</small> USD 300</div>
+    <div class="ars" data-usd="300"></div>
     <p class="for">4 a 6 secciones para comercios, estudios y profesionales.</p>
     <ul><li>Inicio, servicios, nosotros, contacto y más</li><li>Diseño a medida y textos ordenados</li><li>Posicionamiento básico en Google</li><li>Mapa, redes y formulario de contacto</li><li>Capacitación para que cargues cambios chicos</li></ul>
     <a class="btn" href="mailto:aditron.tech@gmail.com?subject=Consulta%20sitio%20institucional">Consultar</a>
@@ -57,12 +60,13 @@
   <article class="pkc">
     <h3>Tienda o sitio con funciones</h3>
     <div class="pr"><small>desde</small> USD 600</div>
+    <div class="ars" data-usd="600"></div>
     <p class="for">Vender online, recibir pagos o reservar turnos.</p>
     <ul><li>Catálogo, carrito y cobro con Mercado Pago</li><li>Reservas, formularios y paneles a medida</li><li>Conexión con tus sistemas o planillas</li><li>Presupuesto según alcance</li></ul>
     <a class="btn" href="mailto:aditron.tech@gmail.com?subject=Consulta%20tienda%20o%20sitio%20con%20funciones">Consultar</a>
   </article>
 </div>
-<p class="nota">Precios de referencia en dólares, a convertir a pesos según la cotización del día de cada pago. El dominio y el hosting los paga el cliente y se informan aparte, sin recargo. El presupuesto final depende de lo que necesites: te lo enviamos por escrito antes de empezar.</p>
+<p class="nota" id="cotiz">Precios de referencia en dólares. Los pesos se calculan con el dólar oficial (venta) del día y se redondean a los mil pesos; el valor final es el de la cotización del día de cada pago. El dominio y el hosting los paga el cliente y se informan aparte, sin recargo. El presupuesto final depende de lo que necesites: te lo enviamos por escrito antes de empezar.</p>
 
 <h2>Cómo trabajamos</h2>
 <ol class="steps">
@@ -83,5 +87,17 @@
 
 <div class="box"><p style="margin:0 0 14px"><strong>¿Querés una página para tu negocio?</strong> Escribinos y coordinamos una charla.</p><a class="btn" href="mailto:aditron.tech@gmail.com?subject=Consulta%20p%C3%A1gina%20web">Pedir presupuesto</a></div>
 </div></main>
+<script>
+(function(){
+  var els=document.querySelectorAll(".ars"), nota=document.getElementById("cotiz");
+  function f(n){return n.toLocaleString("es-AR")}
+  fetch("https://dolarapi.com/v1/dolares/oficial").then(function(r){return r.json()}).then(function(d){
+    var v=Number(d.venta); if(!v||v<100) return;
+    els.forEach(function(e){var u=Number(e.getAttribute("data-usd")); e.textContent="≈ $ "+f(Math.round(u*v/1000)*1000)+" ARS"});
+    var fecha=""; try{fecha=new Date(d.fechaActualizacion).toLocaleDateString("es-AR")}catch(x){}
+    if(nota) nota.insertAdjacentHTML("afterbegin","<strong>Dólar oficial (venta) $ "+f(v)+(fecha?" al "+fecha:"")+".</strong> ");
+  }).catch(function(){});
+})();
+</script>
 </body>
 </html>
