@@ -45,7 +45,7 @@
     <div class="pr"><small>desde</small> USD 150</div>
     <div class="ars" data-usd="150"></div>
     <p class="for">Una sola página: quién sos, qué hacés y cómo contactarte.</p>
-    <ul><li>Diseño a medida con tu marca</li><li>Adaptada a celular y computadora</li><li>Botón de WhatsApp y formulario de contacto</li><li>Publicada en tu dominio</li><li>Soporte posterior opcional: se puede sumar con el abono de mantenimiento</li></ul>
+    <ul><li>Diseño a medida con tu marca</li><li>Adaptada a celular y computadora</li><li>Botón de WhatsApp y formulario de contacto</li><li>Publicada en tu dominio</li><li>Soporte posterior opcional con el abono de mantenimiento: <strong>USD 12/mes</strong> <span class="arsm" data-usd="12"></span></li></ul>
     <a class="btn" href="mailto:aditron.tech@gmail.com?subject=Consulta%20p%C3%A1gina%20de%20presentaci%C3%B3n">Consultar</a>
   </article>
   <article class="pkc star">
@@ -54,7 +54,7 @@
     <div class="pr"><small>desde</small> USD 300</div>
     <div class="ars" data-usd="300"></div>
     <p class="for">4 a 6 secciones para comercios, estudios y profesionales.</p>
-    <ul><li>Inicio, servicios, nosotros, contacto y más</li><li>Diseño a medida y textos ordenados</li><li>Posicionamiento básico en Google</li><li>Mapa, redes y formulario de contacto</li><li>Capacitación para que cargues cambios chicos</li><li>Soporte posterior opcional: se puede sumar con el abono de mantenimiento</li></ul>
+    <ul><li>Inicio, servicios, nosotros, contacto y más</li><li>Diseño a medida y textos ordenados</li><li>Posicionamiento básico en Google</li><li>Mapa, redes y formulario de contacto</li><li>Capacitación para que cargues cambios chicos</li><li>Soporte posterior opcional con el abono de mantenimiento: <strong>USD 25/mes</strong> <span class="arsm" data-usd="25"></span></li></ul>
     <a class="btn" href="mailto:aditron.tech@gmail.com?subject=Consulta%20sitio%20institucional">Consultar</a>
   </article>
   <article class="pkc">
@@ -62,7 +62,7 @@
     <div class="pr"><small>desde</small> USD 600</div>
     <div class="ars" data-usd="600"></div>
     <p class="for">Vender online, recibir pagos o reservar turnos.</p>
-    <ul><li>Catálogo, carrito y cobro con Mercado Pago</li><li>Reservas, formularios y paneles a medida</li><li>Conexión con tus sistemas o planillas</li><li>Presupuesto según alcance</li><li>Soporte posterior opcional: se puede sumar con el abono de mantenimiento</li></ul>
+    <ul><li>Catálogo, carrito y cobro con Mercado Pago</li><li>Reservas, formularios y paneles a medida</li><li>Conexión con tus sistemas o planillas</li><li>Presupuesto según alcance</li><li>Soporte posterior opcional con el abono de mantenimiento: <strong>USD 60/mes</strong> <span class="arsm" data-usd="60"></span></li></ul>
     <a class="btn" href="mailto:aditron.tech@gmail.com?subject=Consulta%20tienda%20o%20sitio%20con%20funciones">Consultar</a>
   </article>
 </div>
@@ -74,7 +74,7 @@
 <li><strong>Presupuesto por escrito.</strong> Alcance, plazo y precio cerrados. Se abona 50 % al empezar.</li>
 <li><strong>Diseño y desarrollo.</strong> Te mostramos avances y ajustamos con vos.</li>
 <li><strong>Entrega y publicación.</strong> Saldo del 50 % al entregar. Queda online con tu dominio.</li>
-<li><strong>Mantenimiento opcional.</strong> Abono mensual con hosting, respaldos y cambios chicos.</li>
+<li><strong>Mantenimiento opcional.</strong> Abono mensual desde USD 12 con hosting, respaldos y cambios chicos.</li>
 </ol>
 
 <h2>Preguntas frecuentes</h2>
@@ -89,11 +89,11 @@
 </div></main>
 <script>
 (function(){
-  var els=document.querySelectorAll(".ars"), nota=document.getElementById("cotiz");
+  var els=document.querySelectorAll(".ars,.arsm"), nota=document.getElementById("cotiz");
   function f(n){return n.toLocaleString("es-AR")}
   fetch("https://dolarapi.com/v1/dolares/oficial").then(function(r){return r.json()}).then(function(d){
     var v=Number(d.venta); if(!v||v<100) return;
-    els.forEach(function(e){var u=Number(e.getAttribute("data-usd")); e.textContent="≈ $ "+f(Math.round(u*v/1000)*1000)+" ARS"});
+    els.forEach(function(e){var u=Number(e.getAttribute("data-usd")); var t="≈ $ "+f(Math.round(u*v/1000)*1000)+" ARS"; e.textContent=e.classList.contains("arsm")?"("+t+")":t});
     var fecha=""; try{fecha=new Date(d.fechaActualizacion).toLocaleDateString("es-AR")}catch(x){}
     if(nota) nota.insertAdjacentHTML("afterbegin","<strong>Dólar oficial (venta) $ "+f(v)+(fecha?" al "+fecha:"")+".</strong> ");
   }).catch(function(){});
