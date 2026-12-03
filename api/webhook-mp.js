@@ -30,7 +30,7 @@ function armarEmail(prod, nombre, enlaces) {
   const sitio = siteUrl();
   const html = '<div style="font-family:Arial,sans-serif;max-width:560px;margin:auto;color:#0f172a;line-height:1.6">' +
     '<h2>¡Gracias por tu compra' + (nombre ? ', ' + esc(nombre) : '') + '!</h2>' +
-    '<p>Ya podés descargar <strong>' + esc(prod.nombre) + '</strong>: los 10 módulos' + (prod.sinVideos ? '' : ' con videos') + ', el proyecto final y todo el material.</p>' +
+    '<p>Ya podés descargar <strong>' + esc(prod.nombre) + '</strong>: los 10 módulos' + (prod.sinVideos ? ' y todo el material.</p>' : ' con videos, el proyecto final y todo el material.</p>') +
     enlaces.map(e => '<p><a href="' + esc(e.url) + '" style="display:inline-block;background:#10b981;color:#fff;text-decoration:none;font-weight:bold;padding:14px 26px;border-radius:10px">' + (varios ? 'Descargar ' + esc(e.corto) : 'Descargar el curso') + '</a></p>').join('') +
     '<p style="color:#55657a;font-size:14px">Este enlace es personal y vence en ' + DIAS_VALIDEZ + ' días. Si vence, escribinos y te mandamos otro.</p>' +
     '<h3>Cómo se instala</h3><ol><li>Si Windows bloquea el archivo: clic derecho sobre el zip &gt; Propiedades &gt; tildá “Desbloquear” &gt; Aceptar.</li><li>Descomprimí el zip (clic derecho &gt; Extraer todo).</li><li>Hacé doble clic en <em>Instalar-Icono.bat</em>.</li><li>Abrí el ícono “' + esc(prod.corto) + '” del escritorio.</li></ol>' +
