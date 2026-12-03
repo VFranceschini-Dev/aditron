@@ -1,0 +1,1024 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta name="robots" content="noindex,nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ADITRON · Academia Git y GitHub</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f1f5f9; --surface:#ffffff; --ink:#0f172a; --muted:#55657a; --line:#dde5ee;
+  --accent:#9333ea; --accent-ink:#ffffff; --soft:#f3e8ff; --warm:#c2410c; --ok:#059669; --ok-soft:#d9f5ea; --err:#b91c1c; --err-soft:#fde4e4;
+  --code-bg:#0f172a; --code-ink:#e2e8f0; --code-dim:#7b8aa3; --code-line:#1f2c47;
+  --f-body:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,"Cascadia Mono",Consolas,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0a1020; --surface:#141e36; --ink:#f1f5f9; --muted:#98a6bd; --line:#26324f;
+  --accent:#c084fc; --accent-ink:#0a1020; --soft:#2b1f47; --warm:#fb923c; --ok:#34d399; --ok-soft:#10372c; --err:#fca5a5; --err-soft:#3f1d22;
+  --code-bg:#070c18; --code-ink:#e2e8f0; --code-line:#1c2640; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0a1020; --surface:#141e36; --ink:#f1f5f9; --muted:#98a6bd; --line:#26324f;
+  --accent:#c084fc; --accent-ink:#0a1020; --soft:#2b1f47; --warm:#fb923c; --ok:#34d399; --ok-soft:#10372c; --err:#fca5a5; --err-soft:#3f1d22;
+  --code-bg:#070c18; --code-ink:#e2e8f0; --code-line:#1c2640; color-scheme:dark}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.6}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:6px}
+code{font-family:var(--f-mono);font-size:.86em;background:var(--soft);padding:.08em .38em;border-radius:4px}
+h1,h2,h3{line-height:1.2;margin:0;text-wrap:balance}
+
+/* Cabecera de marca */
+.top{position:sticky;top:0;z-index:20;background:#0f172a;color:#f1f5f9}
+.top::after{content:"";display:block;height:3px;background:linear-gradient(90deg,#10b981,#9333ea,#f97316)}
+.top-in{max-width:1600px;margin:0 auto;padding:8px 18px;display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.logo{height:40px;line-height:0;display:block}
+.logo svg{height:100%;width:auto}
+.course{font-weight:800;font-size:1.02rem;letter-spacing:-.01em;border-left:1px solid #2b3a5a;padding-left:16px}
+.prog{flex:1;min-width:170px;display:flex;align-items:center;gap:10px;font-size:.86rem;color:#b7c3d8}
+.bar{flex:1;max-width:280px;height:8px;border-radius:99px;background:#26324f;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#10b981,#9333ea);transition:width .35s}
+.tb{border:1px solid #2b3a5a;background:transparent;color:#d5deec;border-radius:8px;padding:4px 10px;font-size:.8rem}
+.tb:hover{border-color:#c084fc;color:#fff}
+
+/* Estructura */
+.app{max-width:1600px;margin:0 auto;padding:18px 18px 48px;display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
+nav.side{display:flex;flex-direction:row;gap:6px;overflow-x:auto;padding-bottom:4px}
+.nav-h{display:none}
+.mod{flex:none;display:flex;flex-direction:column;gap:2px}
+.mod-t{font-size:.74rem;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);font-weight:700;margin:2px 8px}
+.les{border:1px solid var(--line);background:var(--surface);border-radius:9px;padding:7px 11px;font-size:.9rem;font-weight:600;text-align:left;display:flex;gap:8px;align-items:center;white-space:nowrap;color:var(--ink)}
+.les:hover{border-color:var(--accent)}
+.les[aria-current="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.les .st{margin-left:auto;font-size:.76rem;font-variant-numeric:tabular-nums;opacity:.85}
+.les.done .st{color:var(--ok);font-weight:800}
+.les[aria-current="true"].done .st{color:var(--accent-ink)}
+.soon{flex:none;font-size:.86rem;color:var(--muted);padding:5px 10px;border:1px dashed var(--line);border-radius:9px;white-space:nowrap}
+
+.theory{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:22px 26px;min-width:0}
+.eyebrow{font-size:.76rem;text-transform:uppercase;letter-spacing:.08em;color:var(--warm);font-weight:700}
+.theory h1{font-size:clamp(1.5rem,2.6vw,2rem);font-weight:800;letter-spacing:-.02em;margin:4px 0 4px}
+.pasos{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:14px 0 0}
+.pasos .lab{font-size:.74rem;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);font-weight:700;margin-right:4px}
+.dot{width:32px;height:32px;border-radius:50%;border:1px solid var(--line);background:var(--surface);color:var(--muted);font-weight:700;font-size:.86rem}
+.dot.ok{background:var(--ok);border-color:var(--ok);color:#fff}
+.dot.cur{outline:2px solid var(--accent);outline-offset:2px;color:var(--ink)}
+.dot.ok.cur{color:#fff}
+.dot:disabled{opacity:.4;cursor:not-allowed}
+.ptitle{font-size:1.25rem;font-weight:800;margin:20px 0 8px}
+.theory p{margin:.6em 0;max-width:68ch}
+.tip{background:var(--soft);border-radius:10px;padding:10px 14px;max-width:68ch;font-size:.94rem;margin:12px 0}
+.turno{margin:18px 0 0;padding:12px 14px;border-left:4px solid var(--accent);background:var(--soft);border-radius:8px;max-width:68ch}
+.turno .lbl{display:block;font-size:.74rem;font-weight:800;text-transform:uppercase;letter-spacing:.08em;margin-bottom:3px}
+.ex{margin:14px 0;border-radius:10px;background:var(--code-bg);color:var(--code-ink);overflow:hidden}
+.ex pre{margin:0;padding:12px 16px;font-family:var(--f-mono);font-size:.86rem;line-height:1.6;overflow-x:auto}
+.ex .bar2{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 10px 6px 16px;border-top:1px solid var(--code-line);font-family:var(--f-mono);font-size:.72rem;color:var(--code-dim)}
+details.ref{margin-top:22px;border:1px solid var(--line);border-radius:12px;padding:10px 14px;background:var(--bg)}
+details.ref summary{cursor:pointer;font-weight:700;color:var(--muted)}
+details.ref p{margin:.5em 0}
+details.q{border:1px solid var(--line);border-radius:10px;margin:8px 0;background:var(--surface)}
+details.q summary{cursor:pointer;padding:9px 12px;font-weight:600}
+details.q div{padding:9px 12px;border-top:1px solid var(--line);color:var(--muted)}
+
+.btn{border:1px solid var(--line);background:var(--surface);color:var(--ink);padding:8px 14px;border-radius:9px;font-weight:700;font-size:.9rem;display:inline-flex;gap:6px;align-items:center}
+.btn:hover{border-color:var(--accent)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.btn.okb{background:var(--ok);border-color:var(--ok);color:#fff}
+.btn.dark{background:transparent;color:var(--code-ink);border-color:var(--code-line)}
+.btn.dark:hover{border-color:#c084fc;color:#c084fc}
+.btn.small{padding:3px 10px;font-size:.78rem;border-radius:7px}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+kbd{font-family:var(--f-mono);font-size:.7rem;border:1px solid currentColor;border-radius:4px;padding:0 4px;opacity:.75}
+
+/* Práctica: editor + consola siempre visibles */
+.work{min-width:0;display:flex;flex-direction:column}
+.task{background:var(--surface);border:1px solid var(--accent);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+.task-head{padding:14px 18px;border-bottom:1px solid var(--line);display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.task-head h2{font-size:1.05rem;font-weight:800}
+.pill{font-size:.74rem;font-weight:700;padding:3px 10px;border-radius:99px;background:var(--bg);color:var(--muted)}
+.pill.done{background:var(--ok-soft);color:var(--ok)}
+.editor{background:var(--code-bg);color:var(--code-ink)}
+#code{display:block;width:100%;font-family:var(--f-mono);font-size:.92rem;line-height:1.6;padding:14px 16px;border:0;background:transparent;color:inherit;resize:none;height:clamp(120px,20vh,220px);tab-size:2;white-space:pre;overflow:auto;caret-color:#c084fc}
+#code:focus{outline:none}
+.editor:focus-within{box-shadow:inset 0 0 0 2px #c084fc}
+.toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px 14px;background:var(--code-bg);border-top:1px solid var(--code-line)}
+.toolbar .hint{flex-basis:100%;order:9;font-size:.76rem;color:var(--code-dim)}
+.console{background:var(--bg);border-top:1px solid var(--line);padding:12px 16px 16px;min-height:150px}
+.console h3{display:flex;justify-content:space-between;gap:8px;align-items:center;margin:0 0 8px;font-size:.74rem;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);font-weight:700}
+.console h3 span{text-transform:none;letter-spacing:0;font-weight:600;font-family:var(--f-mono)}
+#out{max-height:34vh;overflow:auto}
+#out .muted{color:var(--muted);font-size:.9rem}
+#out .err{color:var(--err);font-family:var(--f-mono);font-size:.86rem;white-space:pre-wrap;word-break:break-word}
+#out .friendly{margin-top:6px;font-size:.9rem;color:var(--ink)}
+table.res{border-collapse:collapse;font-family:var(--f-mono);font-size:.82rem;width:max-content;min-width:100%;background:var(--surface);border:1px solid var(--line)}
+table.res th{position:sticky;top:0;background:var(--soft);text-align:left;padding:6px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
+table.res td{padding:5px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
+table.res td.null{color:var(--muted);font-style:italic}
+table.res td.num{text-align:right}
+.schema{margin-top:10px;border:1px solid var(--line);border-radius:10px;background:var(--surface);padding:10px 12px;max-height:34vh;overflow:auto;display:none}
+.schema.on{display:block}
+.schema .t{margin:0 0 8px;font-size:.84rem}
+.schema .t b{font-family:var(--f-mono);color:var(--accent)}
+.schema .t span{font-family:var(--f-mono);font-size:.78rem;color:var(--muted)}
+.verdict{padding:12px 16px;border-top:1px solid var(--line);display:flex;gap:10px;align-items:flex-start;flex-wrap:wrap;font-size:.94rem}
+.verdict.ok{background:var(--ok-soft);color:var(--ok)}
+.verdict.bad{background:var(--err-soft);color:var(--err)}
+.verdict.info{background:var(--soft);color:var(--ink)}
+.verdict .msg{flex:1;min-width:200px}
+.task.alt .editor,.task.alt .console,.task.alt #runBtn,.task.alt #restoreBtn,.task.alt #schemaBtn,.task.alt .toolbar .hint{display:none}
+.alt{padding:16px 18px;background:var(--surface)}
+.alt label{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border:1px solid var(--line);border-radius:10px;margin:0 0 8px;cursor:pointer;background:var(--bg)}
+.alt label:hover{border-color:var(--accent)}
+.alt input{margin-top:.3em;accent-color:var(--accent);width:18px;height:18px;flex:none}
+.alt pre{margin:0;font-family:var(--f-mono);font-size:.84rem;white-space:pre-wrap}
+.alt .q{font-weight:700;margin:0 0 10px}
+.ex.py pre{color:#fcd34d}
+.page{max-width:920px;margin:0 auto;padding:22px 18px 60px}
+.page .card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:22px 26px}
+.page h1{font-size:1.7rem;font-weight:800;margin-bottom:6px}
+.page h2{font-size:1.05rem;font-weight:800;margin:20px 0 4px}
+.page p,.page li{max-width:75ch}
+.legalnote{background:var(--soft);border-radius:10px;padding:10px 14px;font-size:.9rem;margin:12px 0}
+.eula{position:fixed;inset:0;z-index:100;background:rgba(7,12,24,.88);display:flex;align-items:center;justify-content:center;padding:16px}
+.eula[hidden]{display:none}
+.eula .box{background:var(--surface);border-radius:16px;max-width:680px;width:100%;max-height:92vh;display:flex;flex-direction:column;overflow:hidden;border:1px solid var(--line)}
+.eula .box h1{font-size:1.3rem;padding:18px 22px 0}
+.eula .legal{padding:6px 22px;overflow:auto;font-size:.9rem;border-block:1px solid var(--line);margin-top:12px;flex:1}
+.eula .foot{padding:14px 22px;display:flex;flex-direction:column;gap:10px}
+.eula label{display:flex;gap:10px;align-items:flex-start;cursor:pointer;font-weight:600}
+.eula input{margin-top:.3em;width:18px;height:18px;accent-color:var(--accent)}
+.locked-box{margin-top:20px;border:2px solid var(--accent);border-radius:14px;padding:18px 20px;background:var(--soft)}
+.locked-box a.buy{display:inline-block;margin-top:10px;background:#ea580c;color:#fff;font-weight:800;padding:10px 20px;border-radius:10px;text-decoration:none}
+.locked-list{columns:2;column-gap:28px;margin:10px 0 0;padding-left:1.1em;font-size:.94rem}
+.edchip{font-size:.74rem;font-weight:700;padding:3px 10px;border-radius:99px;background:#26324f;color:#d5deec}
+.app.locked .work{display:none}
+.app.locked .theory{grid-column:2 / -1}
+.certform{display:flex;flex-direction:column;gap:6px;max-width:460px;margin:12px 0}
+.certform label{font-weight:700;font-size:.92rem}
+.certform input{font:inherit;padding:9px 12px;border:1px solid var(--line);border-radius:9px;background:var(--bg);color:var(--ink)}
+.cert{margin:16px 0 0;background:#fff;color:#0f172a;border:1px solid #cfd8e3;border-radius:10px;overflow:hidden;box-shadow:0 10px 30px -18px rgba(10,20,50,.45);font-family:var(--f-body)}
+.cert .chead{background:#0f172a;padding:14px 26px;display:flex;align-items:center;justify-content:space-between}
+.cert .chead svg{height:42px;width:auto}
+.cert .gbar{height:4px;background:linear-gradient(90deg,#10b981,#9333ea,#f97316)}
+.cert .cbody{padding:28px 40px 24px;text-align:center}
+.cert .kick{font-size:.8rem;letter-spacing:.2em;text-transform:uppercase;color:#9333ea;font-weight:800}
+.cert h2{font-size:clamp(1.4rem,3vw,2.1rem);font-weight:800;margin:8px 0 14px}
+.cert .who{font-size:clamp(1.5rem,3.4vw,2.4rem);font-weight:800;border-bottom:2px solid #9333ea;display:inline-block;padding:0 24px 4px;min-width:60%}
+.cert p{margin:14px auto;max-width:62ch;color:#334155;font-size:.98rem}
+.cert .meta{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-family:var(--f-mono);font-size:.78rem;color:#55657a;margin-top:18px;text-align:left}
+.cert .disc{font-size:.74rem;color:#64748b;margin-top:12px}
+@media print{
+  @page{size:A4 landscape;margin:0}
+  body{background:#fff}
+  .top,.app,#viewLic,.eula,.no-print{display:none!important}
+  #viewCert{display:block!important;padding:0}
+  #viewCert .card{border:0;padding:0;margin:0;background:#fff}
+  .cert{width:297mm;height:210mm;border:0;box-shadow:none;border-radius:0;margin:0;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+.hintbox{padding:10px 16px;background:var(--soft);font-size:.9rem;border-top:1px solid var(--line)}
+.hintbox code{background:var(--surface)}
+
+@media (min-width:900px){
+  .app{grid-template-columns:230px minmax(0,1fr) minmax(0,1fr);align-items:start}
+  nav.side{flex-direction:column;overflow:visible;position:sticky;top:78px;max-height:calc(100vh - 96px);overflow-y:auto}
+  .mod{flex:none}
+  .les{white-space:normal}
+  .work{position:sticky;top:78px;max-height:calc(100vh - 96px);overflow:auto;padding-bottom:6px}
+  .nav-h{display:block;font-size:.72rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);font-weight:800;margin:0 8px 2px}
+}
+@media (max-width:640px){.course{display:none}.theory{padding:18px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+#out .ln{font-family:var(--f-mono);font-size:.88rem;white-space:pre-wrap;padding:1px 0}
+#prevBox{background:var(--bg);border-top:1px solid var(--line);padding:12px 16px 4px}
+#prevBox h3{margin:0 0 6px;font-size:.78rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+#prev{width:100%;height:190px;border:1px solid var(--line);border-radius:8px;background:#fff;display:block}
+#out .ln.cmd{color:#7dd3fc;margin-top:6px}#out .ln.er{color:#fca5a5}
+.repostate{margin-top:14px;border-top:1px dashed #334155;padding-top:8px}.repostate h4{margin:0 0 4px;font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;color:#94a3b8}.repostate pre{margin:0;white-space:pre-wrap;font:12.5px/1.5 var(--mono,monospace);color:#cbd5e1}
+.cmp{margin:6px 0;padding:8px 10px;background:var(--soft);border-radius:8px;font-family:var(--f-mono);font-size:.86rem;white-space:pre-wrap}
+</style>
+</head>
+<body>
+<style>.freebar2{position:sticky;top:0;z-index:50;background:#e8f8f1;border-bottom:1px solid #7dd3b0;color:#064e3b;padding:9px 16px;font:600 .9rem/1.4 system-ui,sans-serif;text-align:center}.freebar2 a{color:#c2410c;font-weight:800;margin-left:8px}</style>
+<div class="freebar2">Versión gratuita: los módulos 1 a 3 (primeros pasos, ciclo de trabajo y deshacer cambios). El curso completo con ramas, conflictos, GitHub y proyecto final está en <a href="/comprar/?curso=git">Comprar el curso completo</a> · <a href="/descargas/Academia-Git-App-Gratis-Windows.zip" download>Descargar la app gratis para Windows</a></div>
+
+<header class="top"><div class="top-in">
+  <a class="logo" href="#" aria-label="Aditron"><svg xmlns="http://www.w3.org/2000/svg" viewBox="30 240 1710 380" role="img" aria-label="Aditron, software, technology, innovation"> <defs> <linearGradient id="vlf-g1" x1="0" y1="1" x2="0.6" y2="0"><stop offset="0" stop-color="#0a8fb8"/><stop offset=".55" stop-color="#12c98a"/><stop offset="1" stop-color="#10d17f"/></linearGradient> <linearGradient id="vlf-g2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#b05cf0"/><stop offset="1" stop-color="#7a3fe0"/></linearGradient> <linearGradient id="vlf-g3" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#ff7a45"/><stop offset="1" stop-color="#ffa34d"/></linearGradient> </defs> <path d="M362 362 Q398 308 432 318 Q448 324 460 344 L540 466 Q470 392 362 362 Z" fill="url(#vlf-g2)"/> <path d="M50 516 Q92 480 170 474 L232 292 Q266 246 300 284 L392 398 Q330 380 302 370 L272 346 Q250 372 232 400 L190 462 Q150 492 50 516 Z" fill="url(#vlf-g1)"/> <path d="M272 346 Q290 316 316 312 Q340 312 352 344 L392 398 Q330 380 302 370 Z" fill="#0f8fa0" opacity=".85"/> <path d="M222 408 Q335 394 424 422 Q462 444 444 484 Q398 516 247 519 Q342 482 356 456 Q336 420 222 408 Z" fill="url(#vlf-g3)"/> <g fill="none" stroke="#f1f1f6" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"><path d="M594 472 L676 356 Q684 346 692 356 L770 472"/></g> <circle cx="683" cy="458" r="22" fill="#ff8a3d"/> <text x="810" y="480" font-family="Plus Jakarta Sans,Segoe UI,Helvetica Neue,Arial,sans-serif" font-weight="700" font-size="196" textLength="905" lengthAdjust="spacingAndGlyphs" fill="#f1f1f6">DITRON</text> <text x="105" y="596" font-family="Helvetica Neue,Arial,sans-serif" font-weight="500" font-size="50" textLength="1595" lengthAdjust="spacing" fill="#a4a9bd">SOFTWARE <tspan fill="#12c98a">●</tspan> TECHNOLOGY <tspan fill="#9a55f0">●</tspan> INNOVATION</text> </svg></a>
+  <div class="course">Academia Git y GitHub</div><span class="edchip" id="edchip"></span>
+  <div class="prog" role="group" aria-label="Progreso"><div class="bar"><i id="pbar"></i></div><span id="ptext"></span></div>
+  <a class="tb" href="#curso" style="text-decoration:none">Curso</a>
+  <a class="tb" href="#certificado" id="lnkCert" style="text-decoration:none">Certificado</a>
+  <a class="tb" href="#licencia" style="text-decoration:none">Licencia</a>
+  <button class="tb" id="themeBtn" type="button" aria-label="Cambiar tema claro u oscuro">◐ Tema</button>
+  <button class="tb" id="resetBtn" type="button">Reiniciar progreso</button>
+</div></header>
+
+<div class="app" id="viewCourse">
+  <nav class="side" id="nav" aria-label="Contenido del curso"></nav>
+  <article class="theory" id="theory"></article>
+  <section class="work" aria-label="Práctica">
+    <div class="task" id="taskBox">
+      <div class="task-head"><h2 id="taskTitle">Tu turno</h2><span class="pill" id="pill">Pendiente</span></div>
+      <div class="alt" id="altBox" hidden></div>
+      <div class="editor" id="edBox"><textarea id="code" placeholder="Escribí un comando por línea, por ejemplo: git status" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Terminal: un comando por línea"></textarea></div>
+      <div class="toolbar">
+        <button class="btn primary" id="runBtn" type="button">▶ Ejecutar <kbd>Ctrl+Enter</kbd></button>
+        <button class="btn okb" id="checkBtn" type="button">✓ Comprobar</button>
+        <button class="btn dark" id="hintBtn" type="button">💡 Pista</button>
+        <button class="btn dark" id="restoreBtn" type="button">Restaurar</button>
+        <span class="hint">Un comando por línea · las líneas con # son comentarios</span>
+      </div>
+      <div class="hintbox" id="hintbox" hidden></div>
+      <div id="prevBox" hidden><h3>Vista previa de la página</h3><iframe id="prev" sandbox="allow-scripts" title="Vista previa"></iframe></div>
+      <div class="console" id="conBox" aria-live="polite">
+        <h3>Terminal simulada <span id="meta"></span></h3>
+        <div id="out"><div class="muted">Escribí los comandos y tocá Ejecutar. Acá ves lo que respondería Git.</div></div>
+              </div>
+      <div class="verdict" id="verdict" hidden></div>
+    </div>
+  </section>
+</div>
+
+<main class="page" id="viewLic" hidden></main>
+<main class="page" id="viewCert" hidden></main>
+<div class="eula" id="eula" hidden role="dialog" aria-modal="true" aria-labelledby="eulaT"><div class="box">
+  <h1 id="eulaT">Licencia de uso y avisos</h1>
+  <div class="legal" id="eulaText"></div>
+  <div class="foot"><label><input type="checkbox" id="eulaChk"><span>Leí y acepto la licencia de uso y los avisos de esta aplicación.</span></label>
+  <button class="btn primary" id="eulaBtn" type="button" disabled>Aceptar y continuar</button></div>
+</div></div>
+<script>
+
+/* ============ MARCA Y EDICIÓN ============ */
+const BRAND={
+  empresa:"Aditron", producto:"ADITRON · Academia Git y GitHub", version:"1.0.0", anio:2026,
+  email:"aditron.tech@gmail.com", web:"aditron.com.ar",
+  jurisdiccion:"la provincia del Chaco, República Argentina",
+  titular:"[completar: nombre completo y CUIT del titular]",
+  domicilio:"[completar: domicilio legal del titular]",
+  comprarUrl:"https://aditron.com.ar/comprar/?curso=git"
+};
+const EDITION="gratis";   /* gratis | completa */
+const FREE_MODS=[1,2,3];
+const PILOT=false;
+
+/* ============ CONTENIDO ============ */
+const COURSE = [];
+COURSE.push({"n": 1, "title": "Primeros pasos con Git", "lessons": [{"id": "l1", "title": "Qué es Git", "steps": [{"id": "g1", "t": "Para qué sirve Git", "p": ["<b>Git</b> es un sistema de <b>control de versiones</b>: guarda la historia de tu proyecto como una serie de «fotos» llamadas <i>commits</i>. Podés volver a cualquier momento anterior, comparar cambios y probar ideas sin miedo a romper nada.", "Es <b>distribuido</b>: cada persona tiene en su computadora una copia completa del historial, y no depende de internet para trabajar."], "text": "Elegí la opción correcta.", "type": "choice", "question": "¿Cuál de estas frases describe mejor a Git?", "options": ["Un programa para escribir código", "Un sistema que guarda la historia de los cambios de un proyecto", "Una red social para programadores", "Un servicio para publicar páginas web"], "answer": 1, "why": "Git registra versiones de tus archivos. Las otras opciones describen un editor, GitHub y GitHub Pages.", "sol": ""}, {"id": "g2", "t": "Git no es GitHub", "p": ["<b>Git</b> es la herramienta que corre en tu computadora. <b>GitHub</b> es un sitio web que aloja repositorios de Git en la nube y agrega herramientas para colaborar: pull requests, issues, automatizaciones. Existen alternativas como GitLab o Bitbucket.", "Se pueden usar por separado: Git funciona sin GitHub, pero GitHub necesita Git."], "text": "Elegí la opción correcta.", "type": "choice", "question": "Trabajás sola en tu computadora y no querés subir nada a internet. ¿Podés usar Git?", "options": ["No, Git exige una cuenta de GitHub", "Sí, Git funciona localmente sin ninguna cuenta", "Solo si tenés conexión a internet", "Solo con permiso de un administrador"], "answer": 1, "why": "Git es local. GitHub es un servicio opcional para compartir y colaborar.", "sol": ""}, {"id": "g3", "t": "La terminal: pwd, ls y cd", "p": ["Git se usa desde la <b>terminal</b>, escribiendo comandos. En esta app es una terminal <b>simulada</b>: podés practicar sin riesgo.", "Tres comandos para moverte: <code>pwd</code> muestra en qué carpeta estás, <code>ls</code> lista su contenido y <code>cd carpeta</code> entra a una carpeta."], "text": "Hay una carpeta <code>proyecto</code>. Entrá con <code>cd</code> y confirmá dónde estás con <code>pwd</code>.", "starter": "# Escribí los comandos acá, uno por línea\n", "hint": "Primero <code>cd proyecto</code> y después <code>pwd</code>.", "sol": "cd proyecto\npwd", "ex": "ls\npwd", "test": "assert.equal(G.cwd(),'proyecto','Tenés que terminar dentro de la carpeta proyecto (cd proyecto)');\nassert.ok(CMDS.some(c=>/^pwd/.test(c)),'Falta ejecutar pwd');", "setup": "sh(\"mkdir proyecto\");"}, {"id": "g4", "t": "Crear carpetas con mkdir", "p": ["<code>mkdir nombre</code> crea una carpeta nueva. Un proyecto de Git suele vivir en su propia carpeta."], "text": "Creá una carpeta llamada <code>mi-web</code>, entrá en ella y mostrá dónde estás con <code>pwd</code>.", "starter": "# Escribí los comandos acá, uno por línea\n", "hint": "<code>mkdir mi-web</code>, luego <code>cd mi-web</code>.", "sol": "mkdir mi-web\ncd mi-web\npwd", "test": "assert.equal(G.cwd(),'mi-web','Tenés que terminar dentro de la carpeta mi-web');\nassert.ok(CMDS.some(c=>/^mkdir/.test(c)),'Falta crear la carpeta con mkdir');", "setup": ""}]}, {"id": "l2", "title": "Configurar y crear un repositorio", "steps": [{"id": "g5", "t": "git init: crear un repositorio", "p": ["Un <b>repositorio</b> es una carpeta que Git vigila. <code>git init</code> lo crea: agrega una carpeta oculta <code>.git</code> donde guarda toda la historia.", "Se hace una sola vez por proyecto."], "text": "Estás en la carpeta <code>proyecto</code>. Convertila en un repositorio de Git.", "starter": "# Escribí los comandos acá, uno por línea\n", "hint": "Alcanza con <code>git init</code>.", "sol": "git init", "test": "assert.ok(G.repo(),'Todavía no hay un repositorio: usá git init.');\nassert.equal(G.head(),'main','La rama inicial debería llamarse main');", "setup": "sh(\"mkdir proyecto\\ncd proyecto\");"}, {"id": "g6", "t": "Presentarte con git config", "p": ["Cada commit lleva el nombre y el email de quien lo hizo. Los configurás una vez con <code>git config</code>:", "<pre>git config --global user.name \"Tu Nombre\"\ngit config --global user.email \"tu@email.com\"</pre>", "<code>--global</code> lo guarda para todos tus proyectos."], "text": "Configurá el nombre <code>Ana Pérez</code> y el email <code>ana@ejemplo.com</code>.", "starter": "# Escribí los comandos acá, uno por línea\n", "hint": "Dos comandos: <code>git config --global user.name \"Ana Pérez\"</code> y otro igual para <code>user.email</code>.", "sol": "git config --global user.name \"Ana Pérez\"\ngit config --global user.email \"ana@ejemplo.com\"", "ex": "git config user.name", "test": "assert.equal(G.user().name,'Ana Pérez','user.name');\nassert.equal(G.user().email,'ana@ejemplo.com','user.email');", "setup": "S.user={};"}, {"id": "g7", "t": "git status: mirar el estado", "p": ["<code>git status</code> es el comando que más vas a usar: te dice en qué rama estás, qué archivos cambiaron y qué falta hacer. Ante la duda, ejecutalo."], "text": "En el repositorio vacío, ejecutá <code>git status</code> y leé el mensaje.", "starter": "# Escribí los comandos acá, uno por línea\n", "hint": "Solo <code>git status</code>.", "sol": "git status", "test": "assert.ok(CMDS.some(c=>/^git status/.test(c)),'Falta ejecutar git status');\nassert.ok(/On branch main/.test(OUT),'La salida debería indicar On branch main');", "setup": "sh(\"mkdir proyecto\\ncd proyecto\\ngit init\");"}]}, {"id": "l3", "title": "Tu primer commit", "steps": [{"id": "g8", "t": "Crear un archivo", "p": ["Podés crear un archivo con texto usando <code>echo</code> y el símbolo <code>&gt;</code>: <code>echo \"texto\" &gt; archivo.txt</code>. Con <code>&gt;&gt;</code> agregás una línea al final sin borrar lo que había.", "Git todavía no sabe nada del archivo nuevo: aparece como <b>untracked</b> (sin seguimiento)."], "text": "Creá <code>README.md</code> con el texto <code># Mi proyecto</code> y mirá el estado con <code>git status</code>.", "starter": "# Escribí los comandos acá, uno por línea\n", "hint": "<code>echo \"# Mi proyecto\" &gt; README.md</code> y después <code>git status</code>.", "sol": "echo \"# Mi proyecto\" > README.md\ngit status", "test": "assert.ok(G.exists('README.md'),'Falta crear README.md');\nassert.ok(G.untracked().includes('README.md'),'README.md debería figurar como sin seguimiento');\nassert.ok(CMDS.some(c=>/^git status/.test(c)),'Falta ejecutar git status');", "setup": "sh(\"mkdir proyecto\\ncd proyecto\\ngit init\");"}, {"id": "g9", "t": "git add: preparar el cambio", "p": ["Antes de guardar un commit hay que <b>preparar</b> (en inglés, <i>stage</i>) lo que va a incluir, con <code>git add archivo</code>. Es como elegir qué cosas entran en la foto.", "Con <code>git add .</code> preparás todos los cambios de la carpeta."], "text": "Preparé <code>README.md</code> para el commit y verificá con <code>git status</code>.", "starter": "# Escribí los comandos acá, uno por línea\n", "hint": "<code>git add README.md</code>, luego <code>git status</code>.", "sol": "git add README.md\ngit status", "test": "assert.ok(G.staged().includes('README.md'),'README.md debería estar preparado (staged)');\nassert.ok(CMDS.some(c=>/^git status/.test(c)),'Falta ejecutar git status para comprobarlo');", "setup": "sh(\"mkdir proyecto\\ncd proyecto\\ngit init\\necho \\\"# Mi proyecto\\\" > README.md\");"}, {"id": "g10", "t": "git commit: guardar la foto", "p": ["<code>git commit -m \"mensaje\"</code> guarda lo que preparaste como un <b>commit</b>, con un mensaje que explica qué hiciste. Cada commit tiene un identificador único (por ejemplo <code>a3f9c21</code>).", "El mensaje se escribe entre comillas y describe el cambio: «Agrego el README»."], "text": "Hacé el primer commit con el mensaje exacto <code>Primer commit</code>.", "starter": "# Escribí los comandos acá, uno por línea\n", "hint": "<code>git commit -m \"Primer commit\"</code>", "sol": "git commit -m \"Primer commit\"", "test": "assert.equal(G.count(),1,'Debería haber 1 commit');\nassert.equal(G.msgs()[0],'Primer commit','Mensaje del commit');", "setup": "sh(\"mkdir proyecto\\ncd proyecto\\ngit init\\necho \\\"# Mi proyecto\\\" > README.md\\ngit add README.md\");"}, {"id": "g11", "t": "git log: ver la historia", "p": ["<code>git log</code> muestra todos los commits, del más nuevo al más viejo. La versión corta es <code>git log --oneline</code>: una línea por commit, ideal para tener una vista rápida."], "text": "El repositorio ya tiene un commit. Mostrá su historia en formato corto.", "starter": "# Escribí los comandos acá, uno por línea\n", "hint": "<code>git log --oneline</code>", "sol": "git log --oneline", "test": "assert.ok(CMDS.some(c=>/^git log\\s+.*--oneline/.test(c)),'Usá git log --oneline');\nassert.ok(/Primer commit/.test(OUT),'La salida debería mostrar el commit');", "setup": "sh(\"mkdir proyecto\\ncd proyecto\\ngit init\\necho \\\"# Mi proyecto\\\" > README.md\\ngit add README.md\\ngit commit -m \\\"Primer commit\\\"\");"}, {"id": "g12", "t": "Las tres zonas de Git", "p": ["Git trabaja con tres zonas: el <b>directorio de trabajo</b> (tus archivos tal como están), el <b>área de preparación</b> o <i>staging</i> (lo que va a entrar en el próximo commit) y el <b>repositorio</b> (los commits ya guardados).", "<code>git add</code> mueve cambios del directorio de trabajo al área de preparación; <code>git commit</code> los pasa al repositorio."], "text": "Elegí la opción correcta.", "type": "choice", "question": "¿Qué hace <code>git add archivo.txt</code>?", "options": ["Guarda el archivo en el historial", "Lo prepara para que entre en el próximo commit", "Lo sube a GitHub", "Lo borra del proyecto"], "answer": 1, "why": "<code>add</code> solo prepara. Recién <code>commit</code> guarda en el historial.", "sol": ""}]}]});
+COURSE.push({"n": 2, "title": "El ciclo de trabajo diario", "lessons": [{"id": "l4", "title": "Cambios y diferencias", "steps": [{"id": "g13", "t": "Modificar un archivo y ver el cambio", "p": ["El día a día es siempre el mismo ciclo: <b>modificar → ver → preparar → commit</b>. Cuando cambiás un archivo que Git ya conoce, <code>git status</code> lo marca como <b>modified</b>."], "text": "Agregá la línea <code>Agrego una descripción</code> al final de <code>README.md</code> (con <code>&gt;&gt;</code>) y mirá el estado.", "starter": "# Escribí los comandos acá, uno por línea\n", "hint": "<code>echo \"Agrego una descripción\" &gt;&gt; README.md</code> (con dos &gt;&gt;).", "sol": "echo \"Agrego una descripción\" >> README.md\ngit status", "test": "assert.deepEqual(G.unstaged(),['README.md'],'README.md debería figurar como modificado');\nassert.ok(CMDS.some(c=>/^git status/.test(c)),'Falta ejecutar git status');", "setup": "sh(\"mkdir proyecto\\ncd proyecto\\ngit init\\necho \\\"# Mi proyecto\\\" > README.md\\ngit add README.md\\ngit commit -m \\\"Primer commit\\\"\");"}, {"id": "g14", "t": "git diff: qué cambió exactamente", "p": ["<code>git diff</code> muestra línea por línea qué cambió respecto de la última versión preparada. Las líneas con <code>+</code> son agregadas y las que empiezan con <code>-</code>, quitadas."], "text": "Agregá la línea <code>Agrego una descripción</code> a <code>README.md</code> y ejecutá <code>git diff</code> para verla.", "starter": "# Escribí los comandos acá, uno por línea\n", "hint": "Primero modificá el archivo con <code>echo ... &gt;&gt;</code> y después <code>git diff</code>.", "sol": "echo \"Agrego una descripción\" >> README.md\ngit diff", "test": "assert.ok(CMDS.some(c=>/^git diff/.test(c)),'Falta ejecutar git diff');\nassert.ok(OUT.includes('+Agrego una descripción'),'git diff debería mostrar la línea agregada con +');", "setup": "sh(\"mkdir proyecto\\ncd proyecto\\ngit init\\necho \\\"# Mi proyecto\\\" > README.md\\ngit add README.md\\ngit commit -m \\\"Primer commit\\\"\");"}, {"id": "g15", "t": "Otro commit", "p": ["Cada commit debería contar <b>una idea</b>. Repetí el ciclo: modificar, preparar, confirmar."], "text": "Agregá la línea <code>Agrego una descripción</code> a <code>README.md</code>, prepará el archivo y hacé un commit con el mensaje <code>Agrego una descripción</code>.", "starter": "# Escribí los comandos acá, uno por línea\n", "hint": "Tres comandos: <code>echo</code>, <code>git add</code> y <code>git commit -m</code>.", "sol": "echo \"Agrego una descripción\" >> README.md\ngit add README.md\ngit commit -m \"Agrego una descripción\"", "test": "assert.equal(G.count(),2,'Debería haber 2 commits');\nassert.equal(G.msgs()[0],'Agrego una descripción','Mensaje del último commit');\nassert.ok(G.clean(),'No deberían quedar cambios sin confirmar');", "setup": "sh(\"mkdir proyecto\\ncd proyecto\\ngit init\\necho \\\"# Mi proyecto\\\" > README.md\\ngit add README.md\\ngit commit -m \\\"Primer commit\\\"\");"}, {"id": "g16", "t": "git diff --staged", "p": ["<code>git diff</code> solo muestra los cambios <b>sin preparar</b>. Para ver lo que ya preparaste (y va a entrar en el commit) se usa <code>git diff --staged</code>. Conviene revisarlo antes de cada commit."], "text": "Modificá <code>README.md</code> agregando <code>Agrego una descripción</code>, prepará el cambio y mostralo con <code>git diff --staged</code>.", "starter": "# Escribí los comandos acá, uno por línea\n", "hint": "<code>git add README.md</code> y después <code>git diff --staged</code>.", "sol": "echo \"Agrego una descripción\" >> README.md\ngit add README.md\ngit diff --staged", "test": "assert.deepEqual(G.staged(),['README.md'],'El cambio debería estar preparado');\nassert.ok(CMDS.some(c=>/^git diff\\s+--(staged|cached)/.test(c)),'Usá git diff --staged');\nassert.ok(OUT.includes('+Agrego una descripción'),'La salida debería mostrar el cambio preparado');", "setup": "sh(\"mkdir proyecto\\ncd proyecto\\ngit init\\necho \\\"# Mi proyecto\\\" > README.md\\ngit add README.md\\ngit commit -m \\\"Primer commit\\\"\");"}]}, {"id": "l5", "title": "Revisar la historia", "steps": [{"id": "g17", "t": "git log completo", "p": ["Sin opciones, <code>git log</code> muestra para cada commit su identificador completo, autor, fecha y mensaje. Los identificadores largos se pueden abreviar a 7 caracteres."], "text": "El repositorio tiene tres commits. Mostrá la historia completa con <code>git log</code>.", "starter": "# Escribí los comandos acá, uno por línea\n", "hint": "Solo <code>git log</code>.", "sol": "git log", "test": "assert.ok(CMDS.some(c=>/^git log\\s*$/.test(c)),'Usá git log sin opciones');\nassert.ok(OUT.includes('Author: Ana Pérez'),'La salida debería mostrar el autor');", "setup": "sh(\"mkdir proyecto\\ncd proyecto\\ngit init\\necho \\\"# Mi proyecto\\\" > README.md\\ngit add README.md\\ngit commit -m \\\"Primer commit\\\"\\necho \\\"Segunda línea\\\" >> README.md\\ngit commit -am \\\"Segundo commit\\\"\\necho \\\"Tercera línea\\\" >> README.md\\ngit commit -am \\\"Tercer commit\\\"\");"}, {"id": "g18", "t": "Limitar el historial", "p": ["Con <code>-n</code> y un número limitás cuántos commits ver. Por ejemplo, <code>git log --oneline -n 2</code> muestra los dos últimos en formato corto."], "text": "Mostrá solo los <b>dos últimos</b> commits en formato corto.", "starter": "# Escribí los comandos acá, uno por línea\n", "hint": "<code>git log --oneline -n 2</code>", "sol": "git log --oneline -n 2", "test": "assert.ok(CMDS.some(c=>/^git log/.test(c)),'Falta git log');\nassert.ok(/Tercer commit/.test(OUT)&&/Segundo commit/.test(OUT),'Deberían verse el tercer y el segundo commit');\nassert.ok(!/Primer commit/.test(OUT),'No debería aparecer el primer commit: limitá a 2 con -n 2');", "setup": "sh(\"mkdir proyecto\\ncd proyecto\\ngit init\\necho \\\"# Mi proyecto\\\" > README.md\\ngit add README.md\\ngit commit -m \\\"Primer commit\\\"\\necho \\\"Segunda línea\\\" >> README.md\\ngit commit -am \\\"Segundo commit\\\"\\necho \\\"Tercera línea\\\" >> README.md\\ngit commit -am \\\"Tercer commit\\\"\");"}, {"id": "g19", "t": "git show: el detalle de un commit", "p": ["<code>git show</code> muestra el último commit completo: mensaje y cambios. Con un identificador, <code>git show a3f9c21</code>, ves cualquier otro."], "text": "Mostrá el detalle del último commit con <code>git show</code>.", "starter": "# Escribí los comandos acá, uno por línea\n", "hint": "<code>git show</code>", "sol": "git show", "test": "assert.ok(CMDS.some(c=>/^git show/.test(c)),'Falta git show');\nassert.ok(/Tercer commit/.test(OUT)&&OUT.includes('+Tercera línea'),'La salida debería mostrar el commit y su cambio');", "setup": "sh(\"mkdir proyecto\\ncd proyecto\\ngit init\\necho \\\"# Mi proyecto\\\" > README.md\\ngit add README.md\\ngit commit -m \\\"Primer commit\\\"\\necho \\\"Segunda línea\\\" >> README.md\\ngit commit -am \\\"Segundo commit\\\"\\necho \\\"Tercera línea\\\" >> README.md\\ngit commit -am \\\"Tercer commit\\\"\");"}, {"id": "g20", "t": "Atajo: commit -am", "p": ["Para archivos que Git <b>ya conoce</b>, <code>git commit -am \"mensaje\"</code> prepara y confirma en un solo paso. No incluye archivos nuevos: esos todavía necesitan <code>git add</code>."], "text": "Agregá la línea <code>Cuarta línea</code> a <code>README.md</code> y confirmala con un único <code>git commit -am</code> con el mensaje <code>Cuarto commit</code>.", "starter": "# Escribí los comandos acá, uno por línea\n", "hint": "<code>git commit -am \"Cuarto commit\"</code> después de modificar el archivo.", "sol": "echo \"Cuarta línea\" >> README.md\ngit commit -am \"Cuarto commit\"", "test": "assert.equal(G.count(),4,'Debería haber 4 commits');\nassert.equal(G.msgs()[0],'Cuarto commit','Mensaje');\nassert.ok(CMDS.some(c=>/^git commit\\s+-am/.test(c)),'Usá git commit -am');", "setup": "sh(\"mkdir proyecto\\ncd proyecto\\ngit init\\necho \\\"# Mi proyecto\\\" > README.md\\ngit add README.md\\ngit commit -m \\\"Primer commit\\\"\\necho \\\"Segunda línea\\\" >> README.md\\ngit commit -am \\\"Segundo commit\\\"\\necho \\\"Tercera línea\\\" >> README.md\\ngit commit -am \\\"Tercer commit\\\"\");"}, {"id": "g21", "t": "Buenos mensajes de commit", "p": ["Un buen mensaje explica <b>qué</b> cambió y por qué importa, en una línea clara y en presente: «Agrego validación de email». Evitá mensajes como «cambios», «arreglo» o «asdf»: dentro de seis meses nadie sabrá qué significan."], "text": "Elegí la opción correcta.", "type": "choice", "question": "¿Cuál es el mejor mensaje para un commit que corrige un error en el formulario de contacto?", "options": ["arreglos", "cambios varios", "Corrijo el envío del formulario de contacto", "asdf"], "answer": 2, "why": "Describe qué se hizo y dónde, y se entiende al leer el historial.", "sol": ""}]}, {"id": "l6", "title": "Ignorar archivos con .gitignore", "steps": [{"id": "g22", "t": "Archivos que no deben subirse", "p": ["Hay archivos que no conviene guardar en Git: carpetas de dependencias (<code>node_modules/</code>), archivos temporales, registros (<code>*.log</code>) y, sobre todo, <b>claves y contraseñas</b>.", "El archivo <code>.gitignore</code> lista patrones que Git debe ignorar. Una línea por patrón: <code>node_modules/</code> ignora una carpeta, <code>*.log</code> ignora todos los archivos con esa extensión."], "text": "Hay una carpeta <code>node_modules</code> con archivos. Creá <code>.gitignore</code> con la línea <code>node_modules/</code> y mirá el estado.", "starter": "# Escribí los comandos acá, uno por línea\n", "hint": "<code>echo \"node_modules/\" &gt; .gitignore</code>", "sol": "echo \"node_modules/\" > .gitignore\ngit status", "test": "assert.ok(G.exists('.gitignore'),'Falta crear .gitignore');\nassert.ok(!G.untracked().some(p=>p.indexOf('node_modules')===0),'node_modules todavía aparece como sin seguimiento');\nassert.ok(G.untracked().includes('.gitignore'),'.gitignore debería figurar para agregarlo');", "setup": "sh(\"mkdir proyecto\\ncd proyecto\\ngit init\\necho \\\"# Mi proyecto\\\" > README.md\\ngit add README.md\\ngit commit -m \\\"Primer commit\\\"\\nmkdir node_modules\\necho \\\"modulo\\\" > node_modules/lib.js\");"}, {"id": "g23", "t": "Ignorar por extensión", "p": ["Los asteriscos funcionan como comodines. <code>*.log</code> ignora cualquier archivo que termine en <code>.log</code>. Con <code>&gt;&gt;</code> podés ir sumando líneas al <code>.gitignore</code>."], "text": "Hay archivos <code>debug.log</code> y <code>error.log</code>. Creá <code>.gitignore</code> con <code>*.log</code> y verificá que ya no aparezcan en <code>git status</code>.", "starter": "# Escribí los comandos acá, uno por línea\n", "hint": "<code>echo \"*.log\" &gt; .gitignore</code>", "sol": "echo \"*.log\" > .gitignore\ngit status", "test": "assert.ok(!G.untracked().some(p=>/\\.log$/.test(p)),'Los .log todavía aparecen: revisá el patrón');\nassert.ok(CMDS.some(c=>/^git status/.test(c)),'Falta git status');", "setup": "sh(\"mkdir proyecto\\ncd proyecto\\ngit init\\necho \\\"# Mi proyecto\\\" > README.md\\ngit add README.md\\ngit commit -m \\\"Primer commit\\\"\\necho \\\"x\\\" > debug.log\\necho \\\"y\\\" > error.log\");"}, {"id": "g24", "t": "Guardar el .gitignore", "p": ["El propio <code>.gitignore</code> se guarda en el repositorio para que todo el equipo ignore lo mismo."], "text": "Creá <code>.gitignore</code> con <code>*.log</code>, agregalo y hacé un commit con el mensaje <code>Agrego .gitignore</code>. El archivo <code>debug.log</code> no debe quedar guardado.", "starter": "# Escribí los comandos acá, uno por línea\n", "hint": "Creá el archivo, <code>git add .gitignore</code> y <code>git commit -m</code>.", "sol": "echo \"*.log\" > .gitignore\ngit add .gitignore\ngit commit -m \"Agrego .gitignore\"", "test": "assert.equal(G.msgs()[0],'Agrego .gitignore','Mensaje del commit');\nassert.ok(G.committed().includes('.gitignore'),'.gitignore debería estar en el commit');\nassert.ok(!G.committed().includes('debug.log'),'debug.log no debería haberse guardado');", "setup": "sh(\"mkdir proyecto\\ncd proyecto\\ngit init\\necho \\\"# Mi proyecto\\\" > README.md\\ngit add README.md\\ngit commit -m \\\"Primer commit\\\"\\necho \\\"x\\\" > debug.log\");"}]}]});
+COURSE.push({"n": 3, "title": "Deshacer y recuperar", "lessons": [{"id": "l7", "title": "Antes del commit", "steps": [{"id": "g25", "t": "git restore: descartar cambios", "p": ["Si modificaste un archivo y querés volver a la última versión guardada, usás <code>git restore archivo</code>. <b>Cuidado:</b> los cambios descartados no se pueden recuperar."], "text": "Modificaste <code>README.md</code> por error. Descartá el cambio para que vuelva a su versión guardada.", "starter": "# Escribí los comandos acá, uno por línea\n", "hint": "<code>git restore README.md</code>", "sol": "git restore README.md", "test": "assert.deepEqual(G.unstaged(),[],'Todavía quedan cambios sin confirmar');\nassert.equal(G.file('README.md'),'# Mi proyecto\\n','README.md debería volver a su contenido original');", "setup": "sh(\"mkdir proyecto\\ncd proyecto\\ngit init\\necho \\\"# Mi proyecto\\\" > README.md\\ngit add README.md\\ngit commit -m \\\"Primer commit\\\"\\necho \\\"borrador por error\\\" >> README.md\");"}, {"id": "g26", "t": "Sacar un archivo del área de preparación", "p": ["¿Preparaste algo que no querías? <code>git restore --staged archivo</code> lo saca del área de preparación, <b>sin tocar</b> el contenido del archivo."], "text": "Preparaste <code>notas.txt</code> por error. Sacalo del área de preparación, sin borrar el archivo.", "starter": "# Escribí los comandos acá, uno por línea\n", "hint": "<code>git restore --staged notas.txt</code>", "sol": "git restore --staged notas.txt", "test": "assert.ok(!G.staged().includes('notas.txt'),'notas.txt sigue preparado');\nassert.ok(G.exists('notas.txt'),'El archivo debe seguir existiendo');", "setup": "sh(\"mkdir proyecto\\ncd proyecto\\ngit init\\necho \\\"# Mi proyecto\\\" > README.md\\ngit add README.md\\ngit commit -m \\\"Primer commit\\\"\\necho \\\"ideas\\\" > notas.txt\\ngit add notas.txt\");"}, {"id": "g27", "t": "¿Qué comando usar?", "p": ["Resumen: <code>git restore archivo</code> descarta cambios del directorio de trabajo (irreversible). <code>git restore --staged archivo</code> solo lo quita de la preparación. Antes de descartar, mirá con <code>git diff</code> qué vas a perder."], "text": "Elegí la opción correcta.", "type": "choice", "question": "Querés conservar tus cambios en el archivo pero que no entren en el próximo commit. ¿Qué usás?", "options": ["git restore archivo", "git restore --staged archivo", "git revert archivo", "Borrar el archivo"], "answer": 1, "why": "<code>--staged</code> solo saca el cambio de la preparación y deja el archivo como está.", "sol": ""}]}, {"id": "l8", "title": "Después del commit", "steps": [{"id": "g28", "t": "Corregir el último commit", "p": ["¿Te equivocaste en el mensaje del último commit? <code>git commit --amend -m \"nuevo mensaje\"</code> lo reemplaza. Úsalo <b>solo</b> con commits que todavía no compartiste, porque reescribe la historia."], "text": "El último commit dice <code>Segundo comit</code> (con error de tipeo). Corregilo para que diga <code>Segundo commit</code>.", "starter": "# Escribí los comandos acá, uno por línea\n", "hint": "<code>git commit --amend -m \"Segundo commit\"</code>", "sol": "git commit --amend -m \"Segundo commit\"", "test": "assert.equal(G.count(),2,'No deberían agregarse commits nuevos: --amend reemplaza el último');\nassert.equal(G.msgs()[0],'Segundo commit','Mensaje corregido');", "setup": "sh(\"mkdir proyecto\\ncd proyecto\\ngit init\\necho \\\"# Mi proyecto\\\" > README.md\\ngit add README.md\\ngit commit -m \\\"Primer commit\\\"\\necho \\\"otra\\\" >> README.md\\ngit commit -am \\\"Segundo comit\\\"\");"}, {"id": "g29", "t": "git revert: deshacer con un commit nuevo", "p": ["<code>git revert</code> crea un commit nuevo que <b>anula</b> los cambios de otro. La historia queda intacta, por eso es la forma segura de deshacer algo que ya compartiste.", "<code>git revert HEAD</code> anula el último commit. <code>HEAD</code> es el nombre del commit actual."], "text": "El último commit agregó una línea que no debía. Anulalo con <code>git revert HEAD</code>.", "starter": "# Escribí los comandos acá, uno por línea\n", "hint": "<code>git revert HEAD</code>", "sol": "git revert HEAD", "test": "assert.equal(G.count(),3,'Debería haber 3 commits: revert agrega uno nuevo');\nassert.equal(G.file('README.md'),'# Mi proyecto\\n','El archivo debería volver al contenido anterior');", "setup": "sh(\"mkdir proyecto\\ncd proyecto\\ngit init\\necho \\\"# Mi proyecto\\\" > README.md\\ngit add README.md\\ngit commit -m \\\"Primer commit\\\"\\necho \\\"línea equivocada\\\" >> README.md\\ngit commit -am \\\"Agrego algo equivocado\\\"\");"}, {"id": "g30", "t": "reset --soft: deshacer conservando los cambios", "p": ["<code>git reset --soft HEAD~1</code> mueve la rama un commit atrás pero deja los cambios <b>preparados</b>: sirve para rehacer un commit. <code>HEAD~1</code> significa «el commit anterior al actual».", "Como <code>reset</code> reescribe la historia, solo se usa en commits que no compartiste."], "text": "Hiciste un commit apurado. Deshacelo con <code>reset --soft</code> dejando los cambios preparados.", "starter": "# Escribí los comandos acá, uno por línea\n", "hint": "<code>git reset --soft HEAD~1</code>", "sol": "git reset --soft HEAD~1", "test": "assert.equal(G.count(),1,'Debería quedar 1 commit');\nassert.deepEqual(G.staged(),['README.md'],'El cambio debería seguir preparado');", "setup": "sh(\"mkdir proyecto\\ncd proyecto\\ngit init\\necho \\\"# Mi proyecto\\\" > README.md\\ngit add README.md\\ngit commit -m \\\"Primer commit\\\"\\necho \\\"cambio apurado\\\" >> README.md\\ngit commit -am \\\"Commit apurado\\\"\");"}, {"id": "g31", "t": "reset --hard: volver atrás del todo", "p": ["<code>git reset --hard HEAD~1</code> mueve la rama un commit atrás y <b>descarta</b> también los cambios. Es la opción más destructiva: usala con mucho cuidado."], "text": "Querés eliminar por completo el último commit y sus cambios. Usá <code>git reset --hard HEAD~1</code>.", "starter": "# Escribí los comandos acá, uno por línea\n", "hint": "<code>git reset --hard HEAD~1</code>", "sol": "git reset --hard HEAD~1", "test": "assert.equal(G.count(),2,'Deberían quedar 2 commits');\nassert.ok(!/Tercera línea/.test(G.file('README.md')),'El cambio del último commit debería haberse descartado');", "setup": "sh(\"mkdir proyecto\\ncd proyecto\\ngit init\\necho \\\"# Mi proyecto\\\" > README.md\\ngit add README.md\\ngit commit -m \\\"Primer commit\\\"\\necho \\\"Segunda línea\\\" >> README.md\\ngit commit -am \\\"Segundo commit\\\"\\necho \\\"Tercera línea\\\" >> README.md\\ngit commit -am \\\"Tercer commit\\\"\");"}, {"id": "g32", "t": "¿revert o reset?", "p": ["<b>revert</b> agrega un commit que anula a otro: no toca la historia, es seguro para el trabajo compartido. <b>reset</b> mueve la rama hacia atrás y reescribe la historia: solo para trabajo local."], "text": "Elegí la opción correcta.", "type": "choice", "question": "Un commit con un error ya está subido a GitHub y tu equipo lo descargó. ¿Cómo lo deshacés?", "options": ["git reset --hard", "git revert", "Borro la carpeta y vuelvo a empezar", "git commit --amend"], "answer": 1, "why": "<code>revert</code> no reescribe la historia, así que no rompe las copias de tus compañeros.", "sol": ""}, {"id": "g33", "t": "git stash: guardar trabajo a medias", "p": ["A veces tenés cambios sin terminar y necesitás un directorio limpio. <code>git stash</code> los guarda en un cajón temporal y deja el archivo como en el último commit; <code>git stash pop</code> los devuelve."], "text": "Tenés cambios sin terminar en <code>README.md</code>. Guardalos con <code>git stash</code> y recuperalos con <code>git stash pop</code>.", "starter": "# Escribí los comandos acá, uno por línea\n", "hint": "Dos comandos: <code>git stash</code> y <code>git stash pop</code>.", "sol": "git stash\ngit stash pop", "test": "assert.ok(CMDS.some(c=>/^git stash\\s*$/.test(c)),'Falta git stash');\nassert.ok(CMDS.some(c=>/^git stash pop/.test(c)),'Falta git stash pop');\nassert.equal(G.stashCount(),0,'El cajón debería quedar vacío después del pop');\nassert.ok(/trabajo a medias/.test(G.file('README.md')),'Los cambios deberían haber vuelto');\nassert.ok(/Saved working directory/.test(OUT),'git stash debería haber guardado los cambios');", "setup": "sh(\"mkdir proyecto\\ncd proyecto\\ngit init\\necho \\\"# Mi proyecto\\\" > README.md\\ngit add README.md\\ngit commit -m \\\"Primer commit\\\"\\necho \\\"trabajo a medias\\\" >> README.md\");"}]}]});
+COURSE.push({"n": 4, "title": "Ramas", "lessons": [{"id": "l9", "title": "Crear y cambiar de rama", "steps": [{"id": "g34", "t": "Qué es una rama", "p": ["Una <b>rama</b> es una línea independiente de commits. Te permite desarrollar una función nueva sin tocar la versión estable: la rama principal se llama <code>main</code>.", "Crear una rama es instantáneo y barato. Si la idea sale bien, la unís a <code>main</code>; si no, la descartás."], "text": "Elegí la opción correcta.", "type": "choice", "question": "¿Para qué se usan las ramas?", "options": ["Para hacer copias de seguridad en la nube", "Para trabajar en cambios nuevos sin afectar la versión principal", "Para ocultar archivos", "Para cambiar el nombre del proyecto"], "answer": 1, "why": "Cada rama aísla un conjunto de cambios hasta que decidas unirlo.", "sol": ""}, {"id": "g35", "t": "git branch: crear y listar", "p": ["<code>git branch</code> sin argumentos lista las ramas (la actual lleva un <code>*</code>). <code>git branch nombre</code> crea una rama nueva, pero <b>no te mueve</b> a ella."], "text": "Creá una rama llamada <code>desarrollo</code> y listá las ramas.", "starter": "# Escribí los comandos acá, uno por línea\n", "hint": "<code>git branch desarrollo</code> y después <code>git branch</code>.", "sol": "git branch desarrollo\ngit branch", "test": "assert.ok(G.branches().includes('desarrollo'),'Falta crear la rama desarrollo');\nassert.equal(G.head(),'main','Seguís en main: git branch no cambia de rama');\nassert.ok(CMDS.some(c=>/^git branch\\s*$/.test(c)),'Falta listar las ramas con git branch');", "setup": "sh(\"mkdir proyecto\\ncd proyecto\\ngit init\\necho \\\"# Mi proyecto\\\" > README.md\\ngit add README.md\\ngit commit -m \\\"Primer commit\\\"\");"}, {"id": "g36", "t": "git switch: cambiar de rama", "p": ["<code>git switch nombre</code> te mueve a otra rama. Los archivos de tu carpeta cambian para reflejar esa rama."], "text": "Existe la rama <code>desarrollo</code>. Pasate a ella.", "starter": "# Escribí los comandos acá, uno por línea\n", "hint": "<code>git switch desarrollo</code>", "sol": "git switch desarrollo", "test": "assert.equal(G.head(),'desarrollo','Deberías estar en la rama desarrollo');", "setup": "sh(\"mkdir proyecto\\ncd proyecto\\ngit init\\necho \\\"# Mi proyecto\\\" > README.md\\ngit add README.md\\ngit commit -m \\\"Primer commit\\\"\\ngit branch desarrollo\");"}, {"id": "g37", "t": "Crear y cambiar a la vez", "p": ["<code>git switch -c nombre</code> crea la rama y se mueve a ella en un solo paso. Es la forma habitual de empezar una función nueva. Un nombre descriptivo ayuda: <code>feature/login</code>, <code>fix/boton-enviar</code>."], "text": "Creá y pasate a la rama <code>feature/login</code> en un solo comando.", "starter": "# Escribí los comandos acá, uno por línea\n", "hint": "<code>git switch -c feature/login</code>", "sol": "git switch -c feature/login", "test": "assert.equal(G.head(),'feature/login','Deberías estar en feature/login');", "setup": "sh(\"mkdir proyecto\\ncd proyecto\\ngit init\\necho \\\"# Mi proyecto\\\" > README.md\\ngit add README.md\\ngit commit -m \\\"Primer commit\\\"\");"}, {"id": "g38", "t": "Commits en una rama", "p": ["Los commits que hacés en una rama no afectan a las demás. Mientras trabajás en <code>feature/login</code>, <code>main</code> queda exactamente igual."], "text": "Estás en <code>feature/login</code>. Creá <code>login.txt</code> con cualquier texto, prepará el archivo y hacé un commit con el mensaje <code>Agrego el login</code>.", "starter": "# Escribí los comandos acá, uno por línea\n", "hint": "Creá el archivo, <code>git add login.txt</code> y <code>git commit -m</code>.", "sol": "echo \"pantalla de login\" > login.txt\ngit add login.txt\ngit commit -m \"Agrego el login\"", "test": "assert.equal(G.head(),'feature/login','Seguí en la rama feature/login');\nassert.equal(G.msgs()[0],'Agrego el login','Mensaje del commit');\nassert.equal(G.count('main'),1,'main no debería haber cambiado: sigue con 1 commit');", "setup": "sh(\"mkdir proyecto\\ncd proyecto\\ngit init\\necho \\\"# Mi proyecto\\\" > README.md\\ngit add README.md\\ngit commit -m \\\"Primer commit\\\"\\ngit switch -c feature/login\");"}]}, {"id": "l10", "title": "Fusionar ramas", "steps": [{"id": "g39", "t": "Ver qué tiene cada rama", "p": ["<code>git log --oneline --all</code> muestra los commits de <b>todas</b> las ramas y dónde apunta cada una. <code>HEAD -&gt;</code> marca tu rama actual."], "text": "El repositorio tiene dos ramas. Mostrá la historia de todas con <code>git log --oneline --all</code>.", "starter": "# Escribí los comandos acá, uno por línea\n", "hint": "<code>git log --oneline --all</code>", "sol": "git log --oneline --all", "test": "assert.ok(CMDS.some(c=>/^git log\\s+.*--all/.test(c)),'Usá la opción --all');\nassert.ok(/Agrego el login/.test(OUT)&&/Primer commit/.test(OUT),'La salida debería mostrar los commits de ambas ramas');", "setup": "sh(\"mkdir proyecto\\ncd proyecto\\ngit init\\necho \\\"# Mi proyecto\\\" > README.md\\ngit add README.md\\ngit commit -m \\\"Primer commit\\\"\\ngit switch -c feature/login\\necho \\\"login\\\" > login.txt\\ngit add login.txt\\ngit commit -m \\\"Agrego el login\\\"\\ngit switch main\");"}, {"id": "g40", "t": "git merge: fusión rápida", "p": ["<code>git merge rama</code> trae a tu rama actual los commits de otra. Primero te parás en la rama que <b>recibe</b> (normalmente <code>main</code>).", "Si <code>main</code> no avanzó mientras trabajabas, Git simplemente adelanta el puntero: se llama <b>fast-forward</b>."], "text": "<code>feature/login</code> tiene un commit más que <code>main</code>. Pasate a <code>main</code> y fusioná <code>feature/login</code>.", "starter": "# Escribí los comandos acá, uno por línea\n", "hint": "<code>git switch main</code> y después <code>git merge feature/login</code>.", "sol": "git switch main\ngit merge feature/login", "test": "assert.equal(G.head(),'main','La fusión se hace estando en main');\nassert.ok(G.msgs().includes('Agrego el login'),'main debería incluir el commit del login');\nassert.ok(/Fast-forward/.test(OUT),'Debería haber sido una fusión fast-forward');", "setup": "sh(\"mkdir proyecto\\ncd proyecto\\ngit init\\necho \\\"# Mi proyecto\\\" > README.md\\ngit add README.md\\ngit commit -m \\\"Primer commit\\\"\\ngit switch -c feature/login\\necho \\\"login\\\" > login.txt\\ngit add login.txt\\ngit commit -m \\\"Agrego el login\\\"\");"}, {"id": "g41", "t": "Fusión con commit de merge", "p": ["Si las dos ramas avanzaron, Git crea un <b>commit de fusión</b> con dos padres. Si tocaron archivos distintos, lo hace solo, sin conflictos."], "text": "<code>main</code> y <code>feature/estilos</code> avanzaron por separado. Estando en <code>main</code>, fusioná <code>feature/estilos</code>.", "starter": "# Escribí los comandos acá, uno por línea\n", "hint": "Ya estás en <code>main</code>: <code>git merge feature/estilos</code>.", "sol": "git merge feature/estilos", "test": "assert.equal(G.head(),'main','Debés estar en main');\nassert.equal(G.parents(),2,'El commit de fusión debería tener 2 padres');\nassert.ok(G.exists('estilos.css')&&/Sobre el proyecto/.test(G.file('README.md')),'Deberían estar los cambios de las dos ramas');", "setup": "sh(\"mkdir proyecto\\ncd proyecto\\ngit init\\necho \\\"# Mi proyecto\\\" > README.md\\ngit add README.md\\ngit commit -m \\\"Primer commit\\\"\\ngit switch -c feature/estilos\\necho \\\"css\\\" > estilos.css\\ngit add estilos.css\\ngit commit -m \\\"Agrego estilos\\\"\\ngit switch main\\necho \\\"Sobre el proyecto\\\" >> README.md\\ngit commit -am \\\"Actualizo el README\\\"\");"}, {"id": "g42", "t": "Borrar una rama ya fusionada", "p": ["Cuando una rama ya se fusionó, se puede borrar: <code>git branch -d nombre</code>. Git se niega a borrar ramas con trabajo sin fusionar, para protegerte."], "text": "<code>feature/login</code> ya está fusionada en <code>main</code>. Borrala.", "starter": "# Escribí los comandos acá, uno por línea\n", "hint": "<code>git branch -d feature/login</code>", "sol": "git branch -d feature/login", "test": "assert.ok(!G.branches().includes('feature/login'),'La rama feature/login sigue existiendo');\nassert.ok(G.msgs().includes('Agrego el login'),'El commit debe seguir en main');", "setup": "sh(\"mkdir proyecto\\ncd proyecto\\ngit init\\necho \\\"# Mi proyecto\\\" > README.md\\ngit add README.md\\ngit commit -m \\\"Primer commit\\\"\\ngit switch -c feature/login\\necho \\\"login\\\" > login.txt\\ngit add login.txt\\ngit commit -m \\\"Agrego el login\\\"\\ngit switch main\\ngit merge feature/login\");"}, {"id": "g43", "t": "HEAD y la rama actual", "p": ["<code>HEAD</code> es un puntero que indica dónde estás parado: normalmente apunta a una rama, y esa rama apunta a su último commit. Cuando hacés un commit, la rama avanza y <code>HEAD</code> la acompaña.", "También existe <code>git checkout</code>, el comando clásico para cambiar de rama; <code>git switch</code> es la versión más clara."], "text": "Elegí la opción correcta.", "type": "choice", "question": "Estás en la rama <code>desarrollo</code> y hacés un commit. ¿Qué se mueve?", "options": ["La rama main", "La rama desarrollo avanza al nuevo commit", "Todas las ramas", "Ninguna"], "answer": 1, "why": "El commit se agrega a la rama actual, que avanza; las demás quedan donde estaban.", "sol": ""}]}]});
+COURSE.push({"n": 5, "title": "Conflictos de fusión", "lessons": [{"id": "l11", "title": "Resolver un conflicto", "steps": [{"id": "g44", "t": "Qué es un conflicto", "p": ["Un <b>conflicto</b> aparece cuando dos ramas cambiaron <b>las mismas líneas</b> del mismo archivo y Git no puede decidir cuál versión conservar. No es un error grave: es Git pidiéndote que decidas vos.", "Git marca el archivo con <code>&lt;&lt;&lt;&lt;&lt;&lt;&lt;</code>, <code>=======</code> y <code>&gt;&gt;&gt;&gt;&gt;&gt;&gt;</code>."], "text": "Elegí la opción correcta.", "type": "choice", "question": "¿Cuándo aparece un conflicto de fusión?", "options": ["Siempre que se fusionan dos ramas", "Cuando dos ramas modifican las mismas líneas de un archivo", "Cuando el repositorio es muy grande", "Cuando falta la conexión a internet"], "answer": 1, "why": "Si cada rama cambió partes distintas, Git combina solo. El conflicto surge cuando cambiaron lo mismo.", "sol": ""}, {"id": "g45", "t": "Provocar un conflicto", "p": ["Vas a ver uno en vivo. <code>main</code> y <code>feature/saludo</code> cambiaron la misma línea de <code>saludo.txt</code>. Al fusionar, Git avisa <code>CONFLICT</code> y deja la fusión a medias."], "text": "Estando en <code>main</code>, fusioná <code>feature/saludo</code> y mirá el aviso de conflicto.", "starter": "# Escribí los comandos acá, uno por línea\n", "hint": "<code>git merge feature/saludo</code> y después <code>git status</code>.", "sol": "git merge feature/saludo\ngit status", "test": "assert.ok(G.merging(),'La fusión debería haber quedado en curso con un conflicto');\nassert.deepEqual(G.conflicts(),['saludo.txt'],'saludo.txt debería estar en conflicto');\nassert.ok(/CONFLICT/.test(OUT),'La salida debería avisar CONFLICT');", "setup": "sh(\"mkdir proyecto\\ncd proyecto\\ngit init\\necho \\\"Hola\\\" > saludo.txt\\ngit add saludo.txt\\ngit commit -m \\\"Agrego saludo\\\"\\ngit switch -c feature/saludo\\necho \\\"Hola, mundo\\\" > saludo.txt\\ngit commit -am \\\"Saludo con mundo\\\"\\ngit switch main\\necho \\\"Buen día\\\" > saludo.txt\\ngit commit -am \\\"Saludo de día\\\"\");"}, {"id": "g46", "t": "Leer las marcas del conflicto", "p": ["Dentro del archivo, lo que está entre <code>&lt;&lt;&lt;&lt;&lt;&lt;&lt; HEAD</code> y <code>=======</code> es <b>tu versión</b> (la rama actual). Lo que está entre <code>=======</code> y <code>&gt;&gt;&gt;&gt;&gt;&gt;&gt;</code> es la versión de la <b>otra rama</b>."], "text": "La fusión quedó en conflicto. Mostrá el contenido de <code>saludo.txt</code> con <code>cat</code>.", "starter": "# Escribí los comandos acá, uno por línea\n", "hint": "<code>cat saludo.txt</code>", "sol": "cat saludo.txt", "test": "assert.ok(CMDS.some(c=>/^cat/.test(c)),'Falta mostrar el archivo con cat');\nassert.ok(OUT.includes('<<<<<<< HEAD')&&OUT.includes('======='),'La salida debería mostrar las marcas del conflicto');", "setup": "sh(\"mkdir proyecto\\ncd proyecto\\ngit init\\necho \\\"Hola\\\" > saludo.txt\\ngit add saludo.txt\\ngit commit -m \\\"Agrego saludo\\\"\\ngit switch -c feature/saludo\\necho \\\"Hola, mundo\\\" > saludo.txt\\ngit commit -am \\\"Saludo con mundo\\\"\\ngit switch main\\necho \\\"Buen día\\\" > saludo.txt\\ngit commit -am \\\"Saludo de día\\\"\\ngit merge feature/saludo\");"}, {"id": "g47", "t": "Resolver y terminar la fusión", "p": ["Para resolver: editás el archivo dejando el texto final (sin marcas), lo preparás con <code>git add</code> y confirmás con <code>git commit</code>. Ahí termina la fusión.", "Acá no hay editor, así que reescribimos el archivo con <code>echo \"texto\" &gt; saludo.txt</code>."], "text": "Resolvé el conflicto: dejá <code>saludo.txt</code> con el texto <code>Buen día, mundo</code>, prepará el archivo y confirmá con el mensaje <code>Resuelvo el conflicto</code>.", "starter": "# Escribí los comandos acá, uno por línea\n", "hint": "<code>echo \"Buen día, mundo\" &gt; saludo.txt</code>, <code>git add saludo.txt</code>, <code>git commit -m \"Resuelvo el conflicto\"</code>.", "sol": "echo \"Buen día, mundo\" > saludo.txt\ngit add saludo.txt\ngit commit -m \"Resuelvo el conflicto\"", "test": "assert.ok(!G.merging(),'La fusión todavía no terminó: falta git add y git commit');\nassert.equal(G.file('saludo.txt'),'Buen día, mundo\\n','Contenido final de saludo.txt');\nassert.equal(G.parents(),2,'El commit de fusión debería tener 2 padres');\nassert.equal(G.msgs()[0],'Resuelvo el conflicto','Mensaje del commit');", "setup": "sh(\"mkdir proyecto\\ncd proyecto\\ngit init\\necho \\\"Hola\\\" > saludo.txt\\ngit add saludo.txt\\ngit commit -m \\\"Agrego saludo\\\"\\ngit switch -c feature/saludo\\necho \\\"Hola, mundo\\\" > saludo.txt\\ngit commit -am \\\"Saludo con mundo\\\"\\ngit switch main\\necho \\\"Buen día\\\" > saludo.txt\\ngit commit -am \\\"Saludo de día\\\"\\ngit merge feature/saludo\");"}, {"id": "g48", "t": "Abortar una fusión", "p": ["Si el conflicto te supera, podés cancelar todo y volver al estado anterior con <code>git merge --abort</code>. Nada se pierde."], "text": "La fusión quedó en conflicto y no querés seguir. Cancelala.", "starter": "# Escribí los comandos acá, uno por línea\n", "hint": "<code>git merge --abort</code>", "sol": "git merge --abort", "test": "assert.ok(!G.merging(),'La fusión sigue en curso');\nassert.ok(G.clean(),'El repositorio debería quedar limpio');\nassert.equal(G.file('saludo.txt'),'Buen día\\n','El archivo debería volver a tu versión');", "setup": "sh(\"mkdir proyecto\\ncd proyecto\\ngit init\\necho \\\"Hola\\\" > saludo.txt\\ngit add saludo.txt\\ngit commit -m \\\"Agrego saludo\\\"\\ngit switch -c feature/saludo\\necho \\\"Hola, mundo\\\" > saludo.txt\\ngit commit -am \\\"Saludo con mundo\\\"\\ngit switch main\\necho \\\"Buen día\\\" > saludo.txt\\ngit commit -am \\\"Saludo de día\\\"\\ngit merge feature/saludo\");"}, {"id": "g49", "t": "Repaso de ramas y conflictos", "p": ["Repasá lo esencial antes de pasar a repositorios remotos."], "text": "Marcá cada punto cuando lo hayas entendido.", "type": "check", "items": ["Creo ramas con <code>git switch -c</code> y me muevo con <code>git switch</code>.", "Fusiono parado en la rama que recibe los cambios, con <code>git merge</code>.", "Un conflicto aparece cuando dos ramas cambian las mismas líneas.", "Resuelvo editando el archivo, <code>git add</code> y <code>git commit</code>; o cancelo con <code>git merge --abort</code>."], "why": "Con esto manejás el trabajo en ramas, la base de cualquier flujo de equipo.", "sol": ""}]}]});
+COURSE.push({"n": 6, "title": "Repositorios remotos", "lessons": [{"id": "l12", "title": "Conectar con un remoto", "steps": [{"id": "g50", "t": "Qué es un remoto", "p": ["Un <b>remoto</b> es una copia de tu repositorio alojada en otro lugar, normalmente GitHub. Por convención, el remoto principal se llama <code>origin</code>.", "Con <code>git push</code> enviás tus commits al remoto y con <code>git pull</code> traés los de otras personas."], "text": "Elegí la opción correcta.", "type": "choice", "question": "¿Qué hace <code>git push</code>?", "options": ["Descarga cambios del remoto", "Envía tus commits al repositorio remoto", "Crea una rama nueva", "Borra el historial local"], "answer": 1, "why": "<code>push</code> sube; <code>pull</code> baja.", "sol": ""}, {"id": "g51", "t": "git remote add", "p": ["Para conectar tu repositorio con GitHub: <code>git remote add origin URL</code>. Con <code>git remote -v</code> verificás la conexión."], "text": "Conectá el repositorio con <code>https://github.com/ana/mi-app.git</code> usando el nombre <code>origin</code> y verificá con <code>git remote -v</code>.", "starter": "# Escribí los comandos acá, uno por línea\n", "hint": "<code>git remote add origin https://github.com/ana/mi-app.git</code>", "sol": "git remote add origin https://github.com/ana/mi-app.git\ngit remote -v", "test": "assert.equal(G.remote('origin'),'https://github.com/ana/mi-app.git','URL de origin');\nassert.ok(CMDS.some(c=>/^git remote\\s+-v/.test(c)),'Falta git remote -v');", "setup": "sh(\"mkdir proyecto\\ncd proyecto\\ngit init\\necho \\\"# Mi proyecto\\\" > README.md\\ngit add README.md\\ngit commit -m \\\"Primer commit\\\"\");"}, {"id": "g52", "t": "Primer push", "p": ["La primera vez conviene usar <code>git push -u origin main</code>: sube la rama y recuerda la relación (<i>upstream</i>), así después alcanza con <code>git push</code> a secas."], "text": "Subí la rama <code>main</code> a <code>origin</code> dejando configurado el seguimiento.", "starter": "# Escribí los comandos acá, uno por línea\n", "hint": "<code>git push -u origin main</code>", "sol": "git push -u origin main", "test": "assert.equal(G.remoteBranch('https://github.com/ana/mi-app.git','main'),'Primer commit','El remoto debería tener el commit');\nassert.equal(G.upstream('main'),'origin/main','Falta -u para configurar el seguimiento');", "setup": "sh(\"mkdir proyecto\\ncd proyecto\\ngit init\\necho \\\"# Mi proyecto\\\" > README.md\\ngit add README.md\\ngit commit -m \\\"Primer commit\\\"\\ngit remote add origin https://github.com/ana/mi-app.git\");"}, {"id": "g53", "t": "git clone: copiar un repositorio", "p": ["<code>git clone URL</code> descarga un repositorio completo con su historia y deja configurado <code>origin</code>. Crea una carpeta con el nombre del proyecto."], "text": "Cloná <code>https://github.com/equipo/app.git</code> y entrá a la carpeta <code>app</code>.", "starter": "# Escribí los comandos acá, uno por línea\n", "hint": "<code>git clone https://github.com/equipo/app.git</code> y <code>cd app</code>.", "sol": "git clone https://github.com/equipo/app.git\ncd app", "test": "assert.ok(G.repo(),'Falta clonar el repositorio');\nassert.equal(G.cwd(),'app','Entrá a la carpeta app con cd');\nassert.equal(G.count(),2,'El clon debería traer los 2 commits');", "setup": "S.seedServer('https://github.com/equipo/app.git',[{msg:'Inicio',files:{'README.md':'# App\\n'}},{msg:'Agrego login',files:{'login.js':'// login\\n'}}]);"}]}, {"id": "l13", "title": "Sincronizar con el equipo", "steps": [{"id": "g54", "t": "git pull: traer cambios", "p": ["<code>git pull</code> descarga los commits nuevos del remoto y los integra en tu rama. Hacelo siempre antes de empezar a trabajar."], "text": "Una compañera subió un commit nuevo al remoto. Traelo a tu copia.", "starter": "# Escribí los comandos acá, uno por línea\n", "hint": "Solo <code>git pull</code>.", "sol": "git pull", "test": "assert.ok(G.msgs().includes('Agrego login'),'Todavía no tenés el commit de tu compañera');\nassert.ok(G.exists('login.js'),'El archivo login.js debería haber llegado');", "setup": "sh(\"mkdir proyecto\\ncd proyecto\");S.seedServer('https://github.com/equipo/app.git',[{msg:'Inicio',files:{'README.md':'# App\\n'}}]);sh('git clone https://github.com/equipo/app.git\\ncd app');S.serverCommit('https://github.com/equipo/app.git','main','Agrego login',{'login.js':'// login\\n'});"}, {"id": "g55", "t": "git fetch: mirar sin integrar", "p": ["<code>git fetch</code> descarga las novedades del remoto <b>sin tocar</b> tu trabajo. Después <code>git status</code> te dice si estás atrasada. <code>git pull</code> es, básicamente, <code>fetch</code> más <code>merge</code>."], "text": "Ejecutá <code>git fetch</code> y después <code>git status</code> para ver cuántos commits te faltan.", "starter": "# Escribí los comandos acá, uno por línea\n", "hint": "<code>git fetch</code> y luego <code>git status</code>.", "sol": "git fetch\ngit status", "test": "assert.ok(CMDS.some(c=>/^git fetch/.test(c)),'Falta git fetch');\nassert.ok(/behind/.test(OUT),'git status debería avisar que estás atrasada (behind)');\nassert.ok(!G.exists('login.js'),'fetch no debe modificar tus archivos');", "setup": "sh(\"mkdir proyecto\\ncd proyecto\");S.seedServer('https://github.com/equipo/app.git',[{msg:'Inicio',files:{'README.md':'# App\\n'}}]);sh('git clone https://github.com/equipo/app.git\\ncd app');S.serverCommit('https://github.com/equipo/app.git','main','Agrego login',{'login.js':'// login\\n'});"}, {"id": "g56", "t": "Push rechazado: primero pull", "p": ["Si alguien subió cambios antes que vos, Git rechaza tu <code>push</code> (<code>rejected</code>) para no pisar su trabajo. La solución: <code>git pull</code> para integrar lo nuevo y volver a hacer <code>git push</code>."], "text": "Hiciste un commit local, pero el remoto tiene otro. Integrá los cambios con <code>git pull</code> y subí tu trabajo con <code>git push</code>.", "starter": "# Escribí los comandos acá, uno por línea\n", "hint": "<code>git pull</code> y después <code>git push</code>.", "sol": "git pull\ngit push", "test": "assert.ok(CMDS.some(c=>/^git pull/.test(c)),'Falta git pull');\nconst sm=G.serverMsgs('https://github.com/equipo/app.git','main');\nassert.ok(sm.includes('Agrego notas'),'Tu commit todavía no llegó al remoto');\nassert.ok(sm.includes('Agrego login'),'El remoto debería conservar el commit de tu compañera');", "setup": "sh(\"mkdir proyecto\\ncd proyecto\");S.seedServer('https://github.com/equipo/app.git',[{msg:'Inicio',files:{'README.md':'# App\\n'}}]);sh('git clone https://github.com/equipo/app.git\\ncd app\\necho \"nota\" > notas.txt\\ngit add notas.txt\\ngit commit -m \"Agrego notas\"');S.serverCommit('https://github.com/equipo/app.git','main','Agrego login',{'login.js':'// login\\n'});"}, {"id": "g57", "t": "Subir una rama nueva", "p": ["Las ramas nuevas también se publican con <code>git push -u origin nombre</code>. Así tus compañeros pueden verla y abrir una pull request."], "text": "Estás en <code>feature/login</code>, que solo existe en tu computadora. Publicala en <code>origin</code>.", "starter": "# Escribí los comandos acá, uno por línea\n", "hint": "<code>git push -u origin feature/login</code>", "sol": "git push -u origin feature/login", "test": "assert.equal(G.remoteBranch('https://github.com/ana/mi-app.git','feature/login'),'Agrego el login','La rama debería existir en el remoto');\nassert.equal(G.upstream('feature/login'),'origin/feature/login','Configurá el seguimiento con -u');", "setup": "sh(\"mkdir proyecto\\ncd proyecto\\ngit init\\necho \\\"# Mi proyecto\\\" > README.md\\ngit add README.md\\ngit commit -m \\\"Primer commit\\\"\\ngit remote add origin https://github.com/ana/mi-app.git\\ngit push -u origin main\\ngit switch -c feature/login\\necho \\\"login\\\" > login.txt\\ngit add login.txt\\ngit commit -m \\\"Agrego el login\\\"\");"}]}]});
+COURSE.push({"n": 7, "title": "GitHub y trabajo en equipo", "lessons": [{"id": "l14", "title": "Pull requests", "steps": [{"id": "g58", "t": "Fork y clone", "p": ["Un <b>fork</b> es una copia de un repositorio ajeno en tu cuenta de GitHub: te permite proponer cambios en proyectos donde no tenés permiso de escritura. Un <b>clone</b> descarga un repositorio a tu computadora.", "El flujo típico en proyectos abiertos: fork → clone de tu fork → rama → commits → push → pull request al repositorio original."], "text": "Elegí la opción correcta.", "type": "choice", "question": "Querés colaborar con un proyecto de código abierto del que no sos integrante. ¿Qué hacés primero?", "options": ["Pedir la contraseña del dueño", "Hacer un fork en tu cuenta", "Borrar el repositorio", "Subir tus cambios directo a main"], "answer": 1, "why": "El fork te da una copia propia sobre la que sí podés escribir.", "sol": ""}, {"id": "g59", "t": "Qué es una pull request", "p": ["Una <b>pull request</b> (PR) es una propuesta de fusión: pedís que los commits de tu rama se integren a otra, normalmente <code>main</code>. En la PR el equipo revisa el código, comenta y aprueba antes de fusionar.", "Es el lugar donde se conversa sobre el cambio, no solo donde se acepta."], "text": "Elegí la opción correcta.", "type": "choice", "question": "¿Para qué sirve una pull request?", "options": ["Para descargar el repositorio", "Para proponer un cambio, revisarlo en equipo y fusionarlo", "Para crear una cuenta nueva", "Para borrar ramas viejas"], "answer": 1, "why": "Una PR junta la discusión y la revisión antes de fusionar.", "sol": ""}, {"id": "g60", "t": "Una buena revisión", "p": ["Las PR pequeñas se revisan mejor. Una buena PR tiene un título claro, una descripción de qué y por qué cambió, y cambios acotados a un solo tema. Quien revisa puede <i>aprobar</i>, <i>comentar</i> o <i>pedir cambios</i>."], "text": "Elegí la opción correcta.", "type": "choice", "question": "¿Qué hace más fácil que te revisen una PR?", "options": ["Que incluya cientos de archivos cambiados", "Que sea chica, con título y descripción claros", "Que no tenga descripción", "Que mezcle muchos temas distintos"], "answer": 1, "why": "Lo chico y bien explicado se revisa rápido y con más atención.", "sol": ""}, {"id": "g61", "t": "Issues y referencias", "p": ["Los <b>issues</b> son tareas, errores o ideas del proyecto. Si escribís <code>Closes #12</code> en una PR, GitHub cierra automáticamente el issue 12 cuando se fusiona."], "text": "Elegí la opción correcta.", "type": "choice", "question": "¿Qué pasa si una PR dice «Closes #12» y se fusiona?", "options": ["Se borra la rama", "Se cierra el issue número 12", "Se crea un issue nuevo", "No pasa nada"], "answer": 1, "why": "GitHub reconoce palabras como <code>Closes</code> o <code>Fixes</code> seguidas del número del issue.", "sol": ""}]}, {"id": "l15", "title": "Buenas prácticas de equipo", "steps": [{"id": "g62", "t": "Ramas y mensajes con criterio", "p": ["Nombres de rama descriptivos (<code>feature/carrito</code>, <code>fix/login-error</code>), commits pequeños y mensajes claros hacen que el historial sea una guía del proyecto y no un misterio.", "Nunca subas contraseñas, claves de API ni archivos <code>.env</code>: aunque los borres después, quedan en la historia."], "text": "Elegí la opción correcta.", "type": "choice", "question": "Subiste por error un archivo con una clave secreta a GitHub. ¿Qué es lo correcto?", "options": ["Borrarlo en el siguiente commit y listo", "Considerar la clave comprometida y generar una nueva", "Esperar a que nadie lo note", "Cambiar el nombre del archivo"], "answer": 1, "why": "La clave ya quedó en la historia y pudo ser copiada: hay que revocarla y crear otra.", "sol": ""}, {"id": "g63", "t": "Checklist de una pull request", "p": ["Antes de abrir una PR, repasá estos puntos."], "text": "Marcá cada punto cuando lo hayas entendido.", "type": "check", "items": ["La rama tiene un nombre descriptivo y parte de un <code>main</code> actualizado.", "Los commits son pequeños y con mensajes claros.", "La PR tiene título, descripción y enlaza el issue que resuelve.", "No hay secretos, claves ni archivos innecesarios en los cambios."], "why": "Con esta lista tus PR llegan más rápido a aprobarse.", "sol": ""}]}]});
+COURSE.push({"n": 8, "title": "Versiones y flujos de trabajo", "lessons": [{"id": "l16", "title": "Etiquetas y versiones", "steps": [{"id": "g64", "t": "git tag: marcar una versión", "p": ["Una <b>etiqueta</b> (<i>tag</i>) pone un nombre fijo a un commit, normalmente para marcar versiones publicadas: <code>v1.0.0</code>. <code>git tag v1.0.0</code> etiqueta el commit actual y <code>git tag</code> lista las etiquetas."], "text": "El proyecto está listo para publicar. Etiquetá el commit actual como <code>v1.0.0</code> y listá las etiquetas.", "starter": "# Escribí los comandos acá, uno por línea\n", "hint": "<code>git tag v1.0.0</code> y luego <code>git tag</code>.", "sol": "git tag v1.0.0\ngit tag", "test": "assert.deepEqual(G.tags(),['v1.0.0'],'Falta la etiqueta v1.0.0');\nassert.ok(CMDS.some(c=>/^git tag\\s*$/.test(c)),'Falta listar las etiquetas con git tag');", "setup": "sh(\"mkdir proyecto\\ncd proyecto\\ngit init\\necho \\\"# Mi proyecto\\\" > README.md\\ngit add README.md\\ngit commit -m \\\"Primer commit\\\"\\necho \\\"Segunda línea\\\" >> README.md\\ngit commit -am \\\"Segundo commit\\\"\\necho \\\"Tercera línea\\\" >> README.md\\ngit commit -am \\\"Tercer commit\\\"\");"}, {"id": "g65", "t": "Versionado semántico", "p": ["El <b>versionado semántico</b> numera las versiones como <code>MAYOR.MENOR.PARCHE</code>: se sube <b>PARCHE</b> al corregir errores (1.0.1), <b>MENOR</b> al agregar funciones compatibles (1.1.0) y <b>MAYOR</b> al introducir cambios que rompen compatibilidad (2.0.0)."], "text": "Elegí la opción correcta.", "type": "choice", "question": "Corregiste un error sin agregar funciones nuevas. Si la versión era 1.4.2, ¿cuál es la nueva?", "options": ["2.0.0", "1.5.0", "1.4.3", "1.4.2.1"], "answer": 2, "why": "Una corrección compatible sube el último número: el parche.", "sol": ""}]}, {"id": "l17", "title": "Flujos de trabajo", "steps": [{"id": "g66", "t": "GitHub Flow", "p": ["<b>GitHub Flow</b> es un flujo simple: <code>main</code> siempre está estable; cada cambio nace en una rama corta, se revisa en una pull request y se fusiona a <code>main</code>. Es el más usado en equipos pequeños y proyectos web."], "text": "Elegí la opción correcta.", "type": "choice", "question": "En GitHub Flow, ¿dónde se desarrolla una función nueva?", "options": ["Directamente en main", "En una rama corta que luego se fusiona mediante una PR", "En el repositorio de otra persona", "En una carpeta sin Git"], "answer": 1, "why": "Cada cambio vive en su propia rama hasta que se revisa y se fusiona.", "sol": ""}, {"id": "g67", "t": "Una función de principio a fin", "p": ["Practiquemos el ciclo completo: rama → cambio → commit → fusión → limpieza."], "text": "Creá la rama <code>feature/footer</code>, creá <code>footer.html</code> con cualquier texto, prepará el archivo y confirmá con el mensaje <code>Agrego el footer</code>. Volvé a <code>main</code>, fusioná la rama y borrala.", "starter": "# Escribí los comandos acá, uno por línea\n", "hint": "Siete comandos: <code>switch -c</code>, <code>echo</code>, <code>add</code>, <code>commit</code>, <code>switch main</code>, <code>merge</code> y <code>branch -d</code>.", "sol": "git switch -c feature/footer\necho \"<footer>Aditron</footer>\" > footer.html\ngit add footer.html\ngit commit -m \"Agrego el footer\"\ngit switch main\ngit merge feature/footer\ngit branch -d feature/footer", "test": "assert.equal(G.head(),'main','Terminá en main');\nassert.ok(G.msgs().includes('Agrego el footer'),'main debería tener el commit del footer');\nassert.ok(G.committed().includes('footer.html'),'footer.html debería estar guardado en main');\nassert.ok(!G.branches().includes('feature/footer'),'Falta borrar la rama feature/footer');", "setup": "sh(\"mkdir proyecto\\ncd proyecto\\ngit init\\necho \\\"# Mi proyecto\\\" > README.md\\ngit add README.md\\ngit commit -m \\\"Primer commit\\\"\");"}, {"id": "g68", "t": "Git Flow y trunk-based", "p": ["Otros flujos: <b>Git Flow</b> usa ramas fijas (<code>develop</code>, <code>release</code>, <code>hotfix</code>) y es útil con versiones planificadas. <b>Trunk-based</b> integra a <code>main</code> varias veces por día con ramas muy cortas, apoyándose en pruebas automáticas. No hay uno «mejor»: depende del equipo."], "text": "Elegí la opción correcta.", "type": "choice", "question": "Un equipo integra cambios pequeños a main varias veces por día y confía en pruebas automáticas. ¿Qué flujo usa?", "options": ["Git Flow", "Trunk-based development", "Ninguno", "Un fork por persona"], "answer": 1, "why": "Integrar seguido en la rama principal con ramas cortas es la base del trabajo trunk-based.", "sol": ""}]}]});
+COURSE.push({"n": 9, "title": "Automatización con GitHub", "lessons": [{"id": "l18", "title": "GitHub Actions", "steps": [{"id": "g69", "t": "Qué son las Actions", "p": ["<b>GitHub Actions</b> ejecuta tareas automáticas cuando pasa algo en el repositorio: correr pruebas en cada push, compilar, publicar. Se configuran con archivos YAML dentro de <code>.github/workflows/</code>.", "Se llama <i>integración continua</i> (CI) a probar automáticamente cada cambio."], "text": "Elegí la opción correcta.", "type": "choice", "question": "¿Dónde se guardan los flujos de trabajo de GitHub Actions?", "options": ["En .github/workflows/ dentro del repositorio", "En la configuración del navegador", "En un archivo llamado actions.exe", "En el perfil del usuario"], "answer": 0, "why": "Son archivos YAML versionados junto con el código, en <code>.github/workflows/</code>.", "sol": ""}, {"id": "g70", "t": "Leer un workflow", "p": ["Un workflow tiene un <b>disparador</b> (<code>on</code>), uno o más <b>jobs</b> y pasos (<code>steps</code>) que ejecutan comandos:", "<pre>name: Pruebas\non: [push]\njobs:\n  test:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/checkout@v4\n      - run: npm test</pre>"], "text": "Elegí la opción correcta.", "type": "choice", "question": "En el ejemplo, ¿cuándo se ejecuta el workflow?", "options": ["Cuando se abre el navegador", "Cada vez que alguien hace push", "Una vez por año", "Solo cuando se borra una rama"], "answer": 1, "why": "<code>on: [push]</code> lo dispara con cada push al repositorio.", "sol": ""}, {"id": "g71", "t": "Repaso de Actions", "p": ["Marcá lo que ya te quedó claro."], "text": "Marcá cada punto cuando lo hayas entendido.", "type": "check", "items": ["Un workflow es un archivo YAML en <code>.github/workflows/</code>.", "El disparador (<code>on</code>) define cuándo corre.", "Los jobs contienen pasos que ejecutan comandos o acciones reutilizables.", "La integración continua prueba cada cambio antes de fusionarlo."], "why": "Automatizar las pruebas evita que los errores lleguen a main.", "sol": ""}]}, {"id": "l19", "title": "GitHub Pages", "steps": [{"id": "g72", "t": "Publicar una web con Pages", "p": ["<b>GitHub Pages</b> publica gratis una página estática (HTML, CSS, JavaScript) directamente desde un repositorio. Se activa en <i>Settings → Pages</i> eligiendo la rama y la carpeta. La dirección queda como <code>https://usuario.github.io/repositorio/</code>."], "text": "Elegí la opción correcta.", "type": "choice", "question": "¿Qué tipo de sitios publica GitHub Pages?", "options": ["Sitios estáticos hechos con HTML, CSS y JavaScript", "Servidores con bases de datos", "Aplicaciones móviles", "Solo documentos de Word"], "answer": 0, "why": "Pages sirve archivos estáticos; no ejecuta código de servidor.", "sol": ""}, {"id": "g73", "t": "Publicar tu portfolio", "p": ["Pasos para publicar un sitio con Pages."], "text": "Marcá cada punto cuando lo hayas entendido.", "type": "check", "items": ["Subo mi proyecto (con <code>index.html</code>) a un repositorio de GitHub.", "En Settings → Pages elijo la rama <code>main</code> y la carpeta raíz.", "Espero un minuto y abro la dirección <code>usuario.github.io/repositorio</code>.", "Cada vez que hago push a esa rama, el sitio se actualiza solo."], "why": "Un portfolio publicado es la mejor carta de presentación para un empleo.", "sol": ""}]}]});
+COURSE.push({"n": 10, "title": "Proyecto final", "label": "Proyecto final", "lessons": [{"id": "l20", "title": "Tu repositorio de portfolio", "steps": [{"id": "g74", "t": "Planificá tu proyecto", "p": ["El proyecto final es un <b>repositorio de portfolio</b> bien cuidado: un <code>README.md</code> que explique qué hace, un <code>.gitignore</code>, una historia de commits clara, ramas para las funciones nuevas y todo publicado en GitHub."], "text": "Elegí la opción correcta.", "type": "choice", "question": "¿Qué hace que un repositorio sea bueno para mostrar en un portfolio?", "options": ["Que no tenga README", "Que tenga README claro, historia ordenada y .gitignore", "Que tenga un solo commit gigante", "Que incluya claves y contraseñas"], "answer": 1, "why": "Un README claro y una historia ordenada muestran profesionalismo.", "sol": ""}, {"id": "g75", "t": "Armá el repositorio local", "p": ["Armá el proyecto desde cero aplicando todo lo aprendido."], "text": "En la carpeta <code>portfolio</code>: inicializá el repositorio, creá <code>README.md</code> y <code>.gitignore</code> (con <code>node_modules/</code>), hacé un commit <code>Inicio del portfolio</code>; creá la rama <code>feature/proyectos</code>, agregá <code>proyectos.md</code>, confirmá con <code>Agrego la sección de proyectos</code> y fusioná a <code>main</code>.", "starter": "# Escribí los comandos acá, uno por línea\n", "hint": "Seguí el orden del enunciado: carpeta, <code>git init</code>, archivos, commit, rama, commit y <code>merge</code>.", "sol": "mkdir portfolio\ncd portfolio\ngit init\necho \"# Mi portfolio\" > README.md\necho \"node_modules/\" > .gitignore\ngit add .\ngit commit -m \"Inicio del portfolio\"\ngit switch -c feature/proyectos\necho \"- Proyecto 1\" > proyectos.md\ngit add proyectos.md\ngit commit -m \"Agrego la sección de proyectos\"\ngit switch main\ngit merge feature/proyectos", "test": "assert.equal(G.head(),'main','Terminá en main');\nassert.ok(G.committed().includes('README.md')&&G.committed().includes('.gitignore'),'README.md y .gitignore deberían estar guardados');\nassert.ok(G.committed().includes('proyectos.md'),'proyectos.md debería haberse fusionado a main');\nassert.ok(G.msgs().includes('Inicio del portfolio')&&G.msgs().includes('Agrego la sección de proyectos'),'Faltan commits con los mensajes pedidos');\nassert.equal(G.cwd(),'portfolio','Trabajá dentro de la carpeta portfolio');", "setup": ""}, {"id": "g76", "t": "Publicalo en GitHub", "p": ["Último paso técnico: conectar con GitHub y publicar."], "text": "El repositorio local ya está listo. Conectalo con <code>https://github.com/ana/portfolio.git</code> como <code>origin</code> y subí <code>main</code> dejando el seguimiento configurado.", "starter": "# Escribí los comandos acá, uno por línea\n", "hint": "<code>git remote add origin ...</code> y <code>git push -u origin main</code>.", "sol": "git remote add origin https://github.com/ana/portfolio.git\ngit push -u origin main", "test": "assert.equal(G.remote('origin'),'https://github.com/ana/portfolio.git','URL de origin');\nassert.equal(G.remoteBranch('https://github.com/ana/portfolio.git','main'),'Inicio del portfolio','main debería estar publicado');\nassert.equal(G.upstream('main'),'origin/main','Configurá el seguimiento con -u');", "setup": "sh(\"mkdir portfolio\\ncd portfolio\\ngit init\\necho \\\"# Mi portfolio\\\" > README.md\\ngit add .\\ngit commit -m \\\"Inicio del portfolio\\\"\");"}, {"id": "g77", "t": "Checklist final", "p": ["Revisá tu proyecto antes de compartirlo."], "text": "Marcá cada punto cuando lo hayas entendido.", "type": "check", "items": ["Tiene un <code>README.md</code> que explica qué es y cómo se usa.", "Tiene <code>.gitignore</code> y no hay claves ni archivos sobrantes.", "La historia de commits es clara y con mensajes descriptivos.", "Trabajé con ramas y fusioné con <code>merge</code> o una pull request.", "Está publicado en GitHub y, si es una web, en GitHub Pages."], "why": "¡Terminaste Academia Git y GitHub! Ya podés colaborar en equipo con confianza.", "sol": ""}]}]});
+
+COURSE.forEach(m=>m.lessons.forEach(l=>l.steps.forEach(s=>{(s.rules||[]).forEach(r=>{if(typeof r.re==="string"){const i=r.re.lastIndexOf("/");r.re=new RegExp(r.re.slice(0,i),r.re.slice(i+1));}});})));
+const STEPS = COURSE.flatMap(m=>m.lessons.flatMap(l=>l.steps.map((s,i)=>Object.assign(s,{lesson:l.id,idx:i,mod:m.n}))));
+const LESSONS = COURSE.flatMap(m=>m.lessons);
+const isLockedMod=n=>EDITION==="gratis"&&!FREE_MODS.includes(n);
+const isLocked=s=>isLockedMod(s.mod);
+const VISIBLE=STEPS.filter(s=>!isLocked(s));
+
+/* ============ ESTADO ============ */
+const KEY="aditron-academia-js-v1";
+let state={done:{},code:{},cur:"g1"};
+try{const s=JSON.parse(localStorage.getItem(KEY)||"null"); if(s&&s.done) state=Object.assign(state,s);}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(state));}catch(e){}}
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+/* ============ MOTOR JAVASCRIPT ============ */
+function EXEC_FACTORY(){
+  function q(v){return typeof v==="string"?"'"+v.replace(/\\/g,"\\\\").replace(/'/g,"\\'")+"'":fmt(v,1);}
+  function fmt(v,d){
+    d=d||0;
+    if(typeof v==="string") return d?q(v):v;
+    if(v===null) return "null"; if(v===undefined) return "undefined";
+    if(typeof v==="function") return "[Function: "+(v.name||"(anonymous)")+"]";
+    if(typeof v==="bigint") return v+"n";
+    if(Array.isArray(v)){ if(!v.length) return "[]"; if(d>2) return "[Array]"; return "[ "+v.map(x=>fmt(x,d+1)).join(", ")+" ]"; }
+    if(v instanceof Error) return v.name+": "+v.message;
+    if(v instanceof Date) return v.toISOString();
+    if(typeof v==="object"){ const k=Object.keys(v); if(!k.length) return "{}"; if(d>2) return "[Object]";
+      return "{ "+k.map(x=>(/^[A-Za-z_$][\w$]*$/.test(x)?x:q(x))+": "+fmt(v[x],d+1)).join(", ")+" }"; }
+    if(typeof v==="number"&&Object.is(v,-0)) return "-0";
+    return String(v);
+  }
+  function deep(a,b){
+    if(Object.is(a,b)) return true;
+    if(typeof a!=="object"||typeof b!=="object"||!a||!b) return false;
+    if(Array.isArray(a)!==Array.isArray(b)) return false;
+    const ka=Object.keys(a), kb=Object.keys(b); if(ka.length!==kb.length) return false;
+    return ka.every(k=>deep(a[k],b[k]));
+  }
+  function AErr(m){const e=new Error(m);e.__assert=true;return e;}
+  const assert={
+    ok(c,m){ if(!c) throw AErr(m||"La comprobación falló."); },
+    equal(a,b,m){ if(!deep(a,b)) throw AErr((m||"Resultado inesperado")+". Esperado: "+fmt(b,1)+" · obtuviste: "+fmt(a,1)); },
+    throws(f,m){ let t=false; try{f();}catch(e){t=true;} if(!t) throw AErr(m||"Se esperaba que lance un error."); }
+  };
+  return function exec(code,test){
+    const out=[]; const log=function(){ out.push(Array.prototype.map.call(arguments,x=>fmt(x,0)).join(" ")); };
+    const con={log:log,info:log,warn:log,error:log,table:log};
+    const body=code+"\n;"+(test?"\n"+test:"");
+    try{ new Function("console","assert",body)(con,assert); return {ok:true,out:out}; }
+    catch(e){ return {ok:false,out:out,error:{name:(e&&e.name)||"Error",message:String((e&&e.message)||e),assert:!!(e&&e.__assert)}}; }
+  };
+}
+const exec_local=EXEC_FACTORY();
+let WURL=null; try{ WURL=URL.createObjectURL(new Blob(["const exec=("+EXEC_FACTORY.toString()+")();self.onmessage=function(e){self.postMessage(exec(e.data.code,e.data.test));};"],{type:"text/javascript"})); }catch(e){}
+function runJS(code,test){
+  return new Promise(res=>{
+    let w=null; try{ if(WURL) w=new Worker(WURL); }catch(e){ w=null; }
+    if(!w){ res(exec_local(code,test)); return; }
+    const t=setTimeout(()=>{ w.terminate(); res({ok:false,out:[],error:{name:"Tiempo agotado",message:"Tu código tardó demasiado en terminar. ¿Hay un bucle que no se corta?",timeout:true}}); },3000);
+    w.onmessage=e=>{ clearTimeout(t); w.terminate(); res(e.data); };
+    w.onerror=()=>{ clearTimeout(t); w.terminate(); res(exec_local(code,test)); };
+    try{ w.postMessage({code:code,test:test||""}); }catch(e){ clearTimeout(t); w.terminate(); res(exec_local(code,test)); }
+  });
+}
+
+/* ===== DOM ===== */
+function guardLoops(code){
+  /* inserta __g() al inicio de cada for/while/do con llaves para cortar bucles infinitos */
+  let o="",i=0,n=code.length;
+  while(i<n){
+    const rest=code.slice(i);
+    let m=/^(?:for|while)\s*\(/.exec(rest);
+    if(m&&(i===0||!/[\w$.]/.test(code[i-1]))){
+      let j=i+m[0].length,d=1;
+      while(j<n&&d>0){const c=code[j]; if(c==="(")d++; else if(c===")")d--; j++;}
+      let k=j; while(k<n&&/\s/.test(code[k])) k++;
+      if(code[k]==="{"){ o+=code.slice(i,k+1)+"__g();"; i=k+1; continue; }
+      o+=code.slice(i,j); i=j; continue;
+    }
+    m=/^do\s*\{/.exec(rest);
+    if(m&&(i===0||!/[\w$.]/.test(code[i-1]))){ o+=m[0]+"__g();"; i+=m[0].length; continue; }
+    o+=code[i]; i++;
+  }
+  return o;
+}
+const DOM_CSS="body{font:15px/1.4 system-ui,Segoe UI,Arial,sans-serif;margin:12px;color:#0f172a}button,input,select,textarea{font:inherit}button{padding:4px 10px}ul{padding-left:20px}";
+function domDoc(html,code,test){
+  const j=x=>JSON.stringify(x).replace(/<\//g,"<\\/").replace(/\u2028/g,"\\u2028").replace(/\u2029/g,"\\u2029");
+  return '<!doctype html><html><head><meta charset="utf-8"><style>'+DOM_CSS+'</style></head><body>'+html+
+  '<script>(function(){var __n=0;window.__g=function(){if(++__n>1000000)throw new Error("Bucle infinito detectado");};'+
+  'window.__q=function(s){return document.querySelector(s)};window.__qa=function(s){return Array.prototype.slice.call(document.querySelectorAll(s))};'+
+  'window.__click=function(e){e.click()};'+
+  'window.__type=function(e,v){e.value=v;e.dispatchEvent(new Event("input",{bubbles:true}));e.dispatchEvent(new Event("change",{bubbles:true}))};'+
+  'window.__submit=function(f){f.dispatchEvent(new Event("submit",{bubbles:true,cancelable:true}))};'+
+  'var exec=('+EXEC_FACTORY.toString()+')();var r=exec('+j(guardLoops(code))+','+j(test||"")+');'+
+  'try{parent.postMessage({__dom:true,r:r},"*");}catch(e){}})();<\/script></body></html>';
+}
+function runDOM(s,code,test,visible){
+  return new Promise(res=>{
+    let f=visible?$("prev"):document.createElement("iframe"), done=false;
+    if(!visible){ f.setAttribute("sandbox","allow-scripts"); f.style.cssText="position:fixed;left:-9999px;width:10px;height:10px"; document.body.appendChild(f); }
+    const fin=r=>{ if(done) return; done=true; clearTimeout(t); window.removeEventListener("message",on); if(!visible) f.remove(); res(r); };
+    const on=e=>{ if(e.source!==f.contentWindow||!e.data||!e.data.__dom) return; const r=e.data.r;
+      if(r&&r.error&&/Bucle infinito/.test(r.error.message)) r.error={name:"Tiempo agotado",message:"Tu código tardó demasiado en terminar. ¿Hay un bucle que no se corta?",timeout:true};
+      fin(r); };
+    const t=setTimeout(()=>{ try{f.srcdoc="";}catch(e){} fin({ok:false,out:[],error:{name:"Tiempo agotado",message:"Tu código tardó demasiado en terminar. ¿Hay un bucle que no se corta?",timeout:true}}); },4000);
+    window.addEventListener("message",on);
+    f.srcdoc=domDoc(s.html||"",code,test);
+  });
+}
+/* GitSim: simulador de Git y de una terminal mínima, para Academia Git y GitHub (no usa el Git real). */
+(function(root){
+"use strict";
+function fnv(s){var h=2166136261;for(var i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)>>>0;}return h>>>0;}
+function hex40(seed){var o="";for(var i=0;i<5;i++)o+=fnv(seed+"|"+i).toString(16).padStart(8,"0");return o;}
+function lines(t){if(t==="")return [];var a=t.split("\n");if(a[a.length-1]==="")a.pop();return a;}
+function lcsDiff(a,b){var n=a.length,m=b.length,d=[],i,j;for(i=0;i<=n;i++){d.push(new Array(m+1).fill(0));}
+  for(i=n-1;i>=0;i--)for(j=m-1;j>=0;j--)d[i][j]=a[i]===b[j]?d[i+1][j+1]+1:Math.max(d[i+1][j],d[i][j+1]);
+  var ops=[];i=0;j=0;while(i<n&&j<m){if(a[i]===b[j]){ops.push([" ",a[i]]);i++;j++;}else if(d[i+1][j]>=d[i][j+1]){ops.push(["-",a[i]]);i++;}else{ops.push(["+",b[j]]);j++;}}
+  while(i<n){ops.push(["-",a[i++]]);}while(j<m){ops.push(["+",b[j++]]);}return ops;}
+function stat(a,b){var ops=lcsDiff(lines(a||""),lines(b||"")),p=0,m=0;ops.forEach(function(o){if(o[0]==="+")p++;else if(o[0]==="-")m++;});return {ins:p,del:m};}
+function merge3(base,ours,theirs,nameT){
+  if(ours===theirs)return {text:ours,conflict:false};
+  if(base===ours)return {text:theirs,conflict:false};
+  if(base===theirs)return {text:ours,conflict:false};
+  var B=lines(base||""),O=lines(ours),T=lines(theirs),res=[],conflict=false,i;
+  function block(o,t){conflict=true;res.push("<<<<<<< HEAD");o.forEach(function(x){res.push(x);});res.push("=======");t.forEach(function(x){res.push(x);});res.push(">>>>>>> "+nameT);}
+  if(B.length===O.length&&O.length===T.length){
+    var co=[],ct=[];
+    for(i=0;i<=B.length;i++){
+      var b=B[i],o=O[i],t=T[i],cf=false;
+      if(i<B.length){ if(o===t){flush();res.push(o);} else if(b===o){flush();res.push(t);} else if(b===t){flush();res.push(o);} else {co.push(o);ct.push(t);cf=true;} }
+      if(!cf)flush();
+    }
+    function flush(){if(co.length){block(co,ct);co=[];ct=[];}}
+    return {text:res.join("\n")+"\n",conflict:conflict};
+  }
+  block(O,T);return {text:res.join("\n")+"\n",conflict:true};
+}
+function tokenize(s){var toks=[],cur="",q=null,had=false,i,c;
+  for(i=0;i<s.length;i++){c=s[i];
+    if(q){if(c===q)q=null;else cur+=c;}
+    else if(c==='"'||c==="'"){q=c;had=true;}
+    else if(/\s/.test(c)){if(cur!==""||had){toks.push({t:cur,q:had});cur="";had=false;}}
+    else cur+=c;}
+  if(q)return null;if(cur!==""||had)toks.push({t:cur,q:had});return toks;}
+function globRe(p){var neg=false;var s=p.replace(/\/$/,"");var re=s.replace(/[.+^${}()|[\]\\]/g,"\\$&").replace(/\*/g,"[^/]*").replace(/\?/g,"[^/]");
+  if(s.indexOf("/")<0)return new RegExp("(^|/)"+re+"(/|$)");return new RegExp("^"+re.replace(/^\\?\//,"")+"(/|$)");}
+
+function GitSim(){this.files={};this.dirs={"":true};this.cwd="";this.repo=null;this.user={name:"Ana Pérez",email:"ana@ejemplo.com"};
+  this.commits={};this.servers={};this.clock=Date.UTC(2026,0,5,12,0,0);this.n=0;this.last=[];}
+var P=GitSim.prototype;
+
+/* ---------- sistema de archivos ---------- */
+P.abs=function(p){p=String(p);var base;if(p[0]==="/"){p=p.replace(/^\/home\/ana\/?/,"");base=[];}else if(p==="~"||p.indexOf("~/")===0){p=p.replace(/^~\/?/,"");base=[];}else base=this.cwd?this.cwd.split("/"):[];
+  p.split("/").forEach(function(x){if(x===""||x===".")return;if(x==="..")base.pop();else base.push(x);});return base.join("/");};
+P.isDir=function(a){return !!this.dirs[a];};
+P.write=function(a,c){var d=a.indexOf("/")<0?"":a.slice(0,a.lastIndexOf("/"));if(!this.dirs[d])return false;this.files[a]=c;return true;};
+P.listDir=function(a){var pre=a===""?"":a+"/",out={},k;for(k in this.files){if(k.indexOf(pre)===0){var r=k.slice(pre.length);if(r.indexOf("/")<0)out[r]=1;else out[r.split("/")[0]]=1;}}
+  for(k in this.dirs){if(k!==""&&k.indexOf(pre)===0){var r2=k.slice(pre.length);if(r2.indexOf("/")<0)out[r2]=1;else out[r2.split("/")[0]]=1;}}
+  return Object.keys(out).sort();};
+P.mkdirs=function(a){var parts=a.split("/"),cur="";for(var i=0;i<parts.length;i++){cur=cur?cur+"/"+parts[i]:parts[i];this.dirs[cur]=true;}};
+
+/* ---------- helpers de repo ---------- */
+P.rel=function(a){var r=this.repo.root;if(r==="")return a;if(a===r)return "";return a.indexOf(r+"/")===0?a.slice(r.length+1):null;};
+P.fromRel=function(p){var r=this.repo.root;return r===""?p:(p===""?r:r+"/"+p);};
+P.work=function(){var o={},self=this,k;for(k in this.files){var r=this.rel(k);if(r!==null&&r!==""&&!/^\.git(\/|$)/.test(r))o[r]=this.files[k];}return o;};
+P.ignored=function(path){var gi=this.files[this.fromRel(".gitignore")];if(gi===undefined)return false;var ig=false;
+  lines(gi).forEach(function(l){l=l.trim();if(!l||l[0]==="#")return;var neg=l[0]==="!";if(neg)l=l.slice(1);if(globRe(l).test(path))ig=!neg;});return ig;};
+P.headId=function(){var h=this.repo.HEAD;return h.type==="branch"?(this.repo.branches[h.name]||null):h.id;};
+P.headTree=function(){var id=this.headId();return id?this.commits[id].tree:{};};
+P.branchName=function(){return this.repo.HEAD.type==="branch"?this.repo.HEAD.name:null;};
+P.short=function(id){return id.slice(0,7);};
+P.need=function(){if(!this.repo){return "fatal: not a git repository (or any of the parent directories): .git";}return null;};
+P.ancestors=function(id){var seen={},st=[id];while(st.length){var x=st.pop();if(!x||seen[x])continue;seen[x]=1;this.commits[x].parents.forEach(function(p){st.push(p);});}return seen;};
+P.newCommit=function(msg,parents,tree){this.n++;this.clock+=3600000;var id=hex40(msg+"|"+parents.join(",")+"|"+JSON.stringify(tree)+"|"+this.n);
+  this.commits[id]={id:id,msg:msg,parents:parents,tree:tree,author:this.user.name+" <"+this.user.email+">",time:this.clock,n:this.n};return id;};
+P.fmtDate=function(t){var d=new Date(t),D=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"],M=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+  function z(n){return String(n).padStart(2,"0");}return D[d.getUTCDay()]+" "+M[d.getUTCMonth()]+" "+d.getUTCDate()+" "+z(d.getUTCHours())+":"+z(d.getUTCMinutes())+":"+z(d.getUTCSeconds())+" "+d.getUTCFullYear()+" -0300";};
+P.decor=function(id){var r=this.repo,d=[],self=this,h=r.HEAD;
+  if(h.type==="branch"&&r.branches[h.name]===id)d.push("HEAD -> "+h.name);else if(h.type==="detached"&&h.id===id)d.push("HEAD");
+  Object.keys(r.branches).sort().forEach(function(b){if(r.branches[b]===id&&!(h.type==="branch"&&h.name===b))d.push(b);});
+  Object.keys(r.remoteRefs).sort().forEach(function(b){if(r.remoteRefs[b]===id)d.push(b);});
+  Object.keys(r.tags).sort().forEach(function(t){if(r.tags[t]===id)d.push("tag: "+t);});return d.length?" ("+d.join(", ")+")":"";};
+P.mergeBase=function(a,b){var A=this.ancestors(a),q=[b],seen={};while(q.length){var x=q.shift();if(seen[x])continue;seen[x]=1;if(A[x])return x;q=q.concat(this.commits[x].parents);}return null;};
+P.isAnc=function(a,b){return !!this.ancestors(b)[a];};
+P.logIds=function(from,all){var self=this,seen={},list=[],st=[];
+  if(all){var r=this.repo;Object.keys(r.branches).forEach(function(b){st.push(r.branches[b]);});Object.keys(r.remoteRefs).forEach(function(b){st.push(r.remoteRefs[b]);});if(this.headId())st.push(this.headId());}
+  else if(from)st.push(from);
+  while(st.length){var x=st.pop();if(!x||seen[x])continue;seen[x]=1;list.push(x);this.commits[x].parents.forEach(function(p){st.push(p);});}
+  list.sort(function(a,b){return self.commits[b].n-self.commits[a].n;});return list;};
+P.resolveRef=function(s){var r=this.repo,m;if(!s)return null;if(s==="HEAD")return this.headId();
+  if((m=/^(HEAD|[\w\/.-]+)~(\d+)$/.exec(s))||(m=/^(HEAD)\^()$/.exec(s))){var base=this.resolveRef(m[1]);var n=m[2]===""?1:+m[2];while(base&&n--){base=this.commits[base].parents[0]||null;}return base;}
+  if(r.branches[s])return r.branches[s];if(r.remoteRefs[s])return r.remoteRefs[s];if(r.tags[s])return r.tags[s];
+  var hit=Object.keys(this.commits).filter(function(k){return s.length>=4&&k.indexOf(s)===0;});return hit.length===1?hit[0]:null;};
+
+/* ---------- estado ---------- */
+P.diffTrees=function(a,b){var o={},k;for(k in a){if(!(k in b))o[k]="D";else if(a[k]!==b[k])o[k]="M";}for(k in b){if(!(k in a))o[k]="A";}return o;};
+P.status=function(){var r=this.repo,idx=r.index,ht=this.headTree(),w=this.work(),self=this;
+  var staged=this.diffTrees(ht,idx),uns={},unt=[],k;
+  for(k in idx){if(r.merge&&r.merge.conflicts.indexOf(k)>=0)continue;if(!(k in w))uns[k]="D";else if(w[k]!==idx[k])uns[k]="M";}
+  for(k in w){if(!(k in idx)&&!self.ignored(k))unt.push(k);}unt.sort();
+  var conf=r.merge?r.merge.conflicts.slice():[];conf.forEach(function(c){delete staged[c];});
+  return {staged:staged,unstaged:uns,untracked:unt,conflicts:conf,clean:!Object.keys(staged).length&&!Object.keys(uns).length&&!unt.length&&!conf.length};};
+P.aheadBehind=function(){var r=this.repo,b=this.branchName();if(!b||!r.upstream[b])return null;var up=r.remoteRefs[r.upstream[b]],h=r.branches[b];if(!h&&!up)return null;
+  var A=h?this.ancestors(h):{},U=up?this.ancestors(up):{},ahead=0,behind=0,k;for(k in A)if(!U[k])ahead++;for(k in U)if(!A[k])behind++;return {up:r.upstream[b],ahead:ahead,behind:behind};};
+P.statusText=function(short){var s=this.status(),o=[],r=this.repo,names=function(o2){return Object.keys(o2).sort();};
+  if(short){var all={};names(s.staged).concat(names(s.unstaged)).forEach(function(k){all[k]=1;});Object.keys(all).sort().forEach(function(k){var x=s.staged[k]?{A:"A",M:"M",D:"D"}[s.staged[k]]:" ",y=s.unstaged[k]?{M:"M",D:"D"}[s.unstaged[k]]:" ";o.push(x+y+" "+k);});
+    s.conflicts.forEach(function(c){o.push("UU "+c);});s.untracked.forEach(function(k){o.push("?? "+k);});return o;}
+  var b=this.branchName();o.push(b?"On branch "+b:"HEAD detached at "+this.short(this.headId()));
+  var ab=this.aheadBehind();if(ab){if(!ab.ahead&&!ab.behind)o.push("Your branch is up to date with '"+ab.up+"'.");else if(ab.ahead&&!ab.behind)o.push("Your branch is ahead of '"+ab.up+"' by "+ab.ahead+" commit"+(ab.ahead>1?"s":"")+".\n  (use \"git push\" to publish your local commits)");
+    else if(!ab.ahead&&ab.behind)o.push("Your branch is behind '"+ab.up+"' by "+ab.behind+" commit"+(ab.behind>1?"s":"")+", and can be fast-forwarded.\n  (use \"git pull\" to update your local branch)");else o.push("Your branch and '"+ab.up+"' have diverged.");}
+  o.push("");if(!this.headId())o.push("No commits yet\n");
+  if(r.merge){o.push("You have unmerged paths.\n  (fix conflicts and run \"git commit\")\n  (use \"git merge --abort\" to abort the merge)\n");}
+  var st=names(s.staged);if(st.length){o.push("Changes to be committed:\n  (use \"git restore --staged <file>...\" to unstage)");st.forEach(function(k){o.push("\t"+({A:"new file:   ",M:"modified:   ",D:"deleted:    "}[s.staged[k]])+k);});o.push("");}
+  if(s.conflicts.length){o.push("Unmerged paths:\n  (use \"git add <file>...\" to mark resolution)");s.conflicts.forEach(function(c){o.push("\tboth modified:   "+c);});o.push("");}
+  var us=names(s.unstaged);if(us.length){o.push("Changes not staged for commit:\n  (use \"git add <file>...\" to update what will be committed)\n  (use \"git restore <file>...\" to discard changes in working directory)");us.forEach(function(k){o.push("\t"+(s.unstaged[k]==="D"?"deleted:    ":"modified:   ")+k);});o.push("");}
+  if(s.untracked.length){o.push("Untracked files:\n  (use \"git add <file>...\" to include in what will be committed)");s.untracked.forEach(function(k){o.push("\t"+k);});o.push("");}
+  if(s.clean)o.push(this.headId()?"nothing to commit, working tree clean":"nothing to commit (create/copy files and use \"git add\" to track)");
+  else if(!st.length&&!s.conflicts.length){o.push(us.length?"no changes added to commit (use \"git add\" and/or \"git commit -a\")":"nothing added to commit but untracked files present (use \"git add\" to track)");}
+  return o.join("\n").split("\n");};
+
+/* ---------- aplicar árbol al directorio de trabajo ---------- */
+P.checkoutTree=function(newTree,oldTree){var w=this.work(),self=this,k;
+  for(k in oldTree){if(!(k in newTree)&&k in w&&w[k]===oldTree[k]){delete this.files[this.fromRel(k)];}}
+  for(k in newTree){var a=this.fromRel(k);var d=a.indexOf("/")<0?"":a.slice(0,a.lastIndexOf("/"));if(d)this.mkdirs(d);this.files[a]=newTree[k];}
+  this.repo.index=Object.assign({},newTree);};
+P.dirtyConflict=function(newTree){var w=this.work(),ht=this.headTree(),idx=this.repo.index,bad=[],k;
+  var paths={};Object.keys(newTree).concat(Object.keys(ht)).forEach(function(p){paths[p]=1;});
+  for(k in paths){if(newTree[k]===ht[k])continue;var dirty=(k in w&&w[k]!==ht[k])||(!(k in w)&&k in ht)||(idx[k]!==ht[k]);if(dirty)bad.push(k);
+    if(!(k in ht)&&k in w&&newTree[k]!==w[k]&&!(k in idx))bad.push(k);}
+  return bad.sort().filter(function(x,i,a){return a.indexOf(x)===i;});};
+
+/* ---------- ejecución de líneas ---------- */
+P.run=function(line){var toks=tokenize(line);if(!toks)return {out:["bash: unexpected EOF while looking for matching quote"],ok:false};
+  var cmds=[[]];toks.forEach(function(t){if(!t.q&&t.t==="&&")cmds.push([]);else cmds[cmds.length-1].push(t);});
+  var out=[],ok=true;for(var i=0;i<cmds.length&&ok;i++){if(!cmds[i].length)continue;var r=this.runOne(cmds[i]);out=out.concat(r.out);ok=r.ok;}
+  return {out:out,ok:ok};};
+P.runOne=function(toks){var redir=null,args=[],i,t;
+  for(i=0;i<toks.length;i++){t=toks[i];if(!t.q&&(t.t===">"||t.t===">>")){redir={app:t.t===">>",f:toks[i+1]&&toks[i+1].t};i++;}
+    else if(!t.q&&/^>>?./.test(t.t)){var m=/^(>>?)(.*)$/.exec(t.t);redir={app:m[1]===">>",f:m[2]};}else args.push(t.t);}
+  var cmd=args.shift(),res;
+  try{res=this.dispatch(cmd,args,redir);}catch(e){res={out:["error interno: "+e.message],ok:false};}
+  if(redir&&res.ok&&res.text!==undefined){var a=this.abs(redir.f||"");if(!redir.f)return {out:["bash: syntax error near unexpected token `newline'"],ok:false};
+    var prev=redir.app&&this.files[a]!==undefined?this.files[a]:"";if(!this.write(a,prev+res.text))return {out:["bash: "+redir.f+": No such file or directory"],ok:false};return {out:[],ok:true};}
+  if(res.text!==undefined)res={out:lines(res.text),ok:res.ok};
+  return res;};
+P.fail=function(m){return {out:m.split("\n"),ok:false};};
+P.dispatch=function(cmd,a,redir){
+  switch(cmd){
+    case "git":return this.git(a);
+    case "pwd":return {out:["/home/ana"+(this.cwd?"/"+this.cwd:"")],ok:true};
+    case "echo":return {text:a.join(" ")+"\n",ok:true};
+    case "ls":{var all=a.indexOf("-a")>=0||a.indexOf("-la")>=0||a.indexOf("-al")>=0,tg=a.filter(function(x){return x[0]!=="-";})[0],p=this.abs(tg||"");
+      if(!this.isDir(p)){if(this.files[p]!==undefined)return {out:[tg],ok:true};return this.fail("ls: cannot access '"+(tg||"")+"': No such file or directory");}
+      var l=this.listDir(p).filter(function(x){return all||x[0]!==".";});if(all&&this.repo&&this.repo.root===p)l=[".git"].concat(l);
+      var self=this;l=l.map(function(x){return x;});if(a.some(function(x){return /^-.*l/.test(x);}))return {out:l,ok:true};return {out:l.length?[l.join("  ")]:[],ok:true};}
+    case "cd":{var d=this.abs(a[0]||"");if(!this.isDir(d))return this.fail("bash: cd: "+a[0]+": No such file or directory");this.cwd=d;return {out:[],ok:true};}
+    case "mkdir":{var ps=a.filter(function(x){return x[0]!=="-";}),pf=a.indexOf("-p")>=0,self2=this;if(!ps.length)return this.fail("mkdir: missing operand");
+      for(var i=0;i<ps.length;i++){var d2=this.abs(ps[i]);if(this.isDir(d2)&&!pf)return this.fail("mkdir: cannot create directory '"+ps[i]+"': File exists");
+        var par=d2.indexOf("/")<0?"":d2.slice(0,d2.lastIndexOf("/"));if(!pf&&!this.isDir(par))return this.fail("mkdir: cannot create directory '"+ps[i]+"': No such file or directory");this.mkdirs(d2);}return {out:[],ok:true};}
+    case "touch":{for(var j=0;j<a.length;j++){var f=this.abs(a[j]);if(this.files[f]===undefined&&!this.write(f,""))return this.fail("touch: cannot touch '"+a[j]+"': No such file or directory");}return {out:[],ok:true};}
+    case "cat":{var o=[];for(var k=0;k<a.length;k++){var c=this.files[this.abs(a[k])];if(c===undefined)return this.fail("cat: "+a[k]+": No such file or directory");o=o.concat(lines(c));}return {out:o,ok:true};}
+    case "rm":{var rr=a.some(function(x){return /^-.*[rR]/.test(x);}),ff=a.some(function(x){return /^-.*f/.test(x);}),tgs=a.filter(function(x){return x[0]!=="-";});
+      for(var m=0;m<tgs.length;m++){var q=this.abs(tgs[m]);if(this.files[q]!==undefined){delete this.files[q];}
+        else if(this.isDir(q)&&q!==""){if(!rr)return this.fail("rm: cannot remove '"+tgs[m]+"': Is a directory");this.removeDir(q);}
+        else if(!ff)return this.fail("rm: cannot remove '"+tgs[m]+"': No such file or directory");}return {out:[],ok:true};}
+    case "mv":case "cp":{if(a.length<2)return this.fail(cmd+": missing file operand");var src=this.abs(a[0]),dst=this.abs(a[1]);if(this.files[src]===undefined)return this.fail(cmd+": cannot stat '"+a[0]+"': No such file or directory");
+      if(this.isDir(dst))dst=(dst?dst+"/":"")+src.split("/").pop();if(!this.write(dst,this.files[src]))return this.fail(cmd+": cannot create '"+a[1]+"'");if(cmd==="mv")delete this.files[src];return {out:[],ok:true};}
+    case "clear":return {out:[],ok:true};
+    case "code":case "nano":case "vim":return this.fail("Este simulador no incluye editores: usá echo \"texto\" >> archivo para escribir en un archivo.");
+    case undefined:return {out:[],ok:true};
+    default:return this.fail("bash: "+cmd+": command not found");}};
+P.removeDir=function(d){var k;for(k in this.files)if(k.indexOf(d+"/")===0)delete this.files[k];for(k in this.dirs)if(k===d||k.indexOf(d+"/")===0)delete this.dirs[k];if(this.cwd===d||this.cwd.indexOf(d+"/")===0)this.cwd="";};
+
+/* ---------- git ---------- */
+P.pathspec=function(args){var self=this,r=this.repo;return args.map(function(x){return self.abs(x);});};
+P.matchSpec=function(specAbs,relPath){var a=this.fromRel(relPath);return specAbs===""||a===specAbs||a.indexOf(specAbs+"/")===0;};
+P.git=function(a){var cmd=a.shift(),r=this.repo,e;
+  if(cmd===undefined||cmd==="help"||cmd==="--help")return {out:["usage: git [--version] <command> [<args>]","","Comandos comunes: init, clone, add, status, commit, log, diff, branch, switch, merge, restore, push, pull"],ok:true};
+  if(cmd==="--version"||cmd==="version")return {out:["git version 2.43.0"],ok:true};
+  if(cmd==="init"){if(r)return {out:["Reinitialized existing Git repository in /home/ana/"+(r.root?r.root+"/":"")+".git/"],ok:true};
+    var bi=a.indexOf("-b"),name=bi>=0?a[bi+1]:"main",rest=a.filter(function(x,i){return x[0]!=="-"&&!(bi>=0&&i===bi+1);}),dir=rest[0]?this.abs(rest[0]):this.cwd;
+    if(rest[0]){this.mkdirs(dir);}this.repo={root:dir,branches:{},HEAD:{type:"branch",name:name},index:{},tags:{},stash:[],remotes:{},remoteRefs:{},upstream:{},merge:null};
+    return {out:["Initialized empty Git repository in /home/ana/"+(dir?dir+"/":"")+".git/"],ok:true};}
+  if(cmd==="clone")return this.clone(a);
+  if(cmd==="config"){var g=a.filter(function(x){return x!=="--global"&&x!=="--local";});
+    if(g[0]==="--list"||g[0]==="-l")return {out:["user.name="+(this.user.name||""),"user.email="+(this.user.email||"")].filter(function(x){return !/=$/.test(x);}),ok:true};
+    if(g[0]==="--get"){var v=this.user[(g[1]||"").replace("user.","")];return v?{out:[v],ok:!!v}:{out:[],ok:false};}
+    var key=g[0];if(key==="user.name"||key==="user.email"){if(g.length===1){var v2=this.user[key.slice(5)];return v2?{out:[v2],ok:true}:{out:[],ok:false};}this.user[key.slice(5)]=g[1];return {out:[],ok:true};}
+    if(key==="init.defaultBranch"||key==="core.editor"||key==="pull.rebase")return {out:[],ok:true};
+    return this.fail("error: clave no soportada por el simulador: "+key);}
+  if((e=this.need()))return this.fail(e);
+  var fn=this["g_"+cmd];if(!fn)return this.fail("git: '"+cmd+"' is not a git command. See 'git --help'.");return fn.call(this,a);};
+P.g_status=function(a){return {out:this.statusText(a.indexOf("-s")>=0||a.indexOf("--short")>=0||a.indexOf("-sb")>=0),ok:true};};
+P.g_add=function(a){var r=this.repo,all=a.indexOf("-A")>=0||a.indexOf("--all")>=0||a.indexOf("-u")>=0,sp=a.filter(function(x){return x[0]!=="-";});if(!sp.length&&!all)return {out:["Nothing specified, nothing added.","hint: Maybe you wanted to say 'git add .'?"],ok:true};
+  var w=this.work(),self=this,specs=all&&!sp.length?[this.abs(".")]:this.pathspec(sp),k,count=0;
+  for(var i=0;i<specs.length;i++){var sa=specs[i],hit=false;
+    for(k in w){if(this.matchSpec(sa,k)){hit=true;if(this.ignored(k)&&!(k in r.index)){if(sp.length&&this.files[sa]!==undefined){}continue;}r.index[k]=w[k];}}
+    for(k in r.index){if(this.matchSpec(sa,k)&&!(k in w)){hit=true;delete r.index[k];}}
+    if(!hit&&!this.isDir(sa))return this.fail("fatal: pathspec '"+sp[i]+"' did not match any files");}
+  if(r.merge){r.merge.conflicts=r.merge.conflicts.filter(function(c){return !specs.some(function(s){return self.matchSpec(s,c);});});}
+  return {out:[],ok:true};};
+P.g_commit=function(a){var r=this.repo,msg=null,am=false,amend=false,i;
+  for(i=0;i<a.length;i++){if(a[i]==="-m"||a[i]==="--message"){msg=a[++i];}else if(/^-[a-z]*m$/.test(a[i])&&a[i].length>2){am=a[i].indexOf("a")>=0;msg=a[++i];}else if(a[i]==="-a"||a[i]==="--all")am=true;else if(a[i]==="--amend")amend=true;else if(a[i]==="--no-edit"){}}
+  if(!this.user.name||!this.user.email)return this.fail("Author identity unknown\n\n*** Please tell me who you are.\n\nRun\n\n  git config --global user.email \"you@example.com\"\n  git config --global user.name \"Your Name\"\n\nto set your account's default identity.\nfatal: unable to auto-detect email address");
+  if(r.merge&&r.merge.conflicts.length)return this.fail("error: Committing is not possible because you have unmerged files.\nhint: Fix them up in the work tree, and then use 'git add/rm <file>'\nfatal: Exiting because of an unresolved conflict.");
+  if(am){var w=this.work(),k;for(k in r.index){if(!(k in w))delete r.index[k];else r.index[k]=w[k];}}
+  var ht=this.headTree(),diff=this.diffTrees(ht,r.index),b=this.branchName();
+  if(!amend&&!r.merge&&!Object.keys(diff).length){var s=this.status();return {out:this.statusText(false),ok:false};}
+  if(msg===null&&!amend&&!r.merge)return this.fail("Aborting commit due to empty commit message.\nhint: usá git commit -m \"mensaje\"");
+  var parents,mergeCommit=!!r.merge;
+  if(amend){var hc=this.commits[this.headId()];if(!hc)return this.fail("fatal: You have nothing to amend.");parents=hc.parents.slice();if(msg===null)msg=hc.msg;}
+  else{parents=this.headId()?[this.headId()]:[];if(r.merge)parents.push(r.merge.theirs);if(msg===null)msg=r.merge.msg;}
+  var id=this.newCommit(msg,parents,Object.assign({},r.index));
+  if(b)r.branches[b]=id;else r.HEAD={type:"detached",id:id};r.merge=null;
+  var files=Object.keys(diff).length,ins=0,del=0,self=this;Object.keys(diff).forEach(function(p){var s2=stat(ht[p],r.index[p]);ins+=s2.ins;del+=s2.del;});
+  var head="["+(b||"detached HEAD")+(parents.length?"":" (root-commit)")+" "+this.short(id)+"] "+msg;
+  var out=[head];if(files)out.push(" "+files+" file"+(files>1?"s":"")+" changed"+(ins?", "+ins+" insertion"+(ins>1?"s":"")+"(+)":"")+(del?", "+del+" deletion"+(del>1?"s":"")+"(-)":""));
+  Object.keys(diff).sort().forEach(function(p){if(diff[p]==="A")out.push(" create mode 100644 "+p);else if(diff[p]==="D")out.push(" delete mode 100644 "+p);});return {out:out,ok:true};};
+P.fmtDiff=function(p,from,to,newFile,delFile){var o=["diff --git a/"+p+" b/"+p];if(newFile)o.push("new file mode 100644");if(delFile)o.push("deleted file mode 100644");
+  o.push("--- "+(newFile?"/dev/null":"a/"+p),"+++ "+(delFile?"/dev/null":"b/"+p));var ops=lcsDiff(lines(from||""),lines(to||"")),n1=0,n2=0;ops.forEach(function(x){if(x[0]!=="+")n1++;if(x[0]!=="-")n2++;});
+  o.push("@@ -"+(n1?1:0)+(n1===1?"":","+n1)+" +"+(n2?1:0)+(n2===1?"":","+n2)+" @@");ops.forEach(function(x){o.push((x[0]===" "?" ":x[0])+x[1]);});return o;};
+P.g_diff=function(a){var r=this.repo,staged=a.indexOf("--staged")>=0||a.indexOf("--cached")>=0,sp=a.filter(function(x){return x[0]!=="-";}),specs=sp.length?this.pathspec(sp):null,self=this,out=[],from,to,k;
+  var fi=a.filter(function(x){return x[0]!=="-";});
+  if(fi.length===2&&!this.files[this.abs(fi[0])]&&this.resolveRef(fi[0])&&this.resolveRef(fi[1])){from=this.commits[this.resolveRef(fi[0])].tree;to=this.commits[this.resolveRef(fi[1])].tree;specs=null;}
+  else if(staged){from=this.headTree();to=r.index;}else{from=r.index;to=this.work();}
+  var keys={};Object.keys(from).concat(Object.keys(to)).forEach(function(x){keys[x]=1;});
+  Object.keys(keys).sort().forEach(function(p){if(specs&&!specs.some(function(s){return self.matchSpec(s,p);}))return;if(!staged&&!(p in from))return;if(!staged&&from===r.index&&self.ignored(p)&&!(p in r.index))return;
+    if(from[p]===to[p])return;if(r.merge&&r.merge.conflicts.indexOf(p)>=0)return;out=out.concat(self.fmtDiff(p,from[p],to[p],!(p in from),!(p in to)));});return {out:out,ok:true};};
+P.g_restore=function(a){var r=this.repo,staged=a.indexOf("--staged")>=0||a.indexOf("-S")>=0,wt=a.indexOf("--worktree")>=0||a.indexOf("-W")>=0||!staged,src=null,sp=[],self=this;
+  a.forEach(function(x){if(x.indexOf("--source=")===0)src=x.slice(9);else if(x[0]!=="-")sp.push(x);});if(!sp.length)return this.fail("fatal: you must specify path(s) to restore");
+  var specs=this.pathspec(sp),from=src?(this.resolveRef(src)?this.commits[this.resolveRef(src)].tree:null):null;if(src&&!from)return this.fail("fatal: could not resolve "+src);
+  var ht=from||this.headTree(),keys={};
+  if(staged){Object.keys(r.index).concat(Object.keys(ht)).forEach(function(k){keys[k]=1;});var hit=false;Object.keys(keys).forEach(function(k){if(!specs.some(function(s){return self.matchSpec(s,k);}))return;hit=true;if(k in ht)r.index[k]=ht[k];else delete r.index[k];});
+    if(!hit)return this.fail("error: pathspec '"+sp[0]+"' did not match any file(s) known to git");
+    if(wt&&a.indexOf("--worktree")>=0){}return {out:[],ok:true};}
+  var src2=from?ht:r.index,w=this.work(),hit2=false;Object.keys(src2).concat(Object.keys(w)).forEach(function(k){keys[k]=1;});
+  Object.keys(keys).forEach(function(k){if(!specs.some(function(s){return self.matchSpec(s,k);}))return;if(!(k in src2))return;hit2=true;var ab=self.fromRel(k);var d=ab.indexOf("/")<0?"":ab.slice(0,ab.lastIndexOf("/"));if(d)self.mkdirs(d);self.files[ab]=src2[k];if(from)r.index[k]=src2[k];});
+  if(!hit2)return this.fail("error: pathspec '"+sp[0]+"' did not match any file(s) known to git");return {out:[],ok:true};};
+P.g_reset=function(a){var r=this.repo,mode="mixed",target=null,sp=[],self=this;
+  a.forEach(function(x){if(x==="--soft")mode="soft";else if(x==="--hard")mode="hard";else if(x==="--mixed")mode="mixed";else if(x[0]!=="-"){if(target===null&&self.resolveRef(x)&&!self.files[self.abs(x)])target=x;else sp.push(x);}});
+  if(sp.length){var specs=this.pathspec(sp),ht=this.headTree(),keys={};Object.keys(r.index).concat(Object.keys(ht)).forEach(function(k){keys[k]=1;});Object.keys(keys).forEach(function(k){if(!specs.some(function(s){return self.matchSpec(s,k);}))return;if(k in ht)r.index[k]=ht[k];else delete r.index[k];});
+    return {out:["Unstaged changes after reset:"].concat(Object.keys(this.status().unstaged).sort().map(function(k){return "M\t"+k;})).filter(function(x,i,arr){return arr.length>1;}),ok:true};}
+  var id=target?this.resolveRef(target):this.headId();if(!id)return this.fail("fatal: ambiguous argument '"+target+"': unknown revision or path not in the working tree.");
+  var old=this.headTree(),b=this.branchName();if(b)r.branches[b]=id;else r.HEAD={type:"detached",id:id};r.merge=null;
+  if(mode==="soft")return {out:[],ok:true};
+  var nt=this.commits[id].tree;if(mode==="mixed"){r.index=Object.assign({},nt);return {out:this.unstagedAfter(),ok:true};}
+  var w=this.work(),k;for(k in w){if(k in old||k in r.index){if(!(k in nt))delete this.files[this.fromRel(k)];}}for(k in nt)this.files[this.fromRel(k)]=nt[k];r.index=Object.assign({},nt);
+  return {out:["HEAD is now at "+this.short(id)+" "+this.commits[id].msg],ok:true};};
+P.unstagedAfter=function(){var s=this.status(),k=Object.keys(s.unstaged).sort();return k.length?["Unstaged changes after reset:"].concat(k.map(function(x){return (s.unstaged[x]==="D"?"D":"M")+"\t"+x;})):[];};
+P.g_revert=function(a){var r=this.repo,t=a.filter(function(x){return x[0]!=="-";})[0],id=this.resolveRef(t||"HEAD");if(!id)return this.fail("fatal: bad revision '"+t+"'");
+  var c=this.commits[id],parent=c.parents[0]?this.commits[c.parents[0]].tree:{},ht=this.headTree(),nt=Object.assign({},ht),k,self=this;
+  if(!this.status().clean&&Object.keys(this.status().staged).length)return this.fail("error: your local changes would be overwritten by revert.");
+  var paths=Object.keys(this.diffTrees(parent,c.tree));
+  for(var i=0;i<paths.length;i++){k=paths[i];if(ht[k]!==c.tree[k])return this.fail("error: could not revert "+this.short(id)+"... "+c.msg+"\nhint: hay conflicto en "+k);if(k in parent)nt[k]=parent[k];else delete nt[k];}
+  var msg="Revert \""+c.msg+"\"\n\nThis reverts commit "+id+".";var nid=this.newCommit(msg,[this.headId()],nt),b=this.branchName();if(b)r.branches[b]=nid;else r.HEAD={type:"detached",id:nid};this.checkoutTree(nt,ht);
+  return {out:["["+(b||"detached HEAD")+" "+this.short(nid)+"] Revert \""+c.msg+"\"",""+" "+paths.length+" file"+(paths.length>1?"s":"")+" changed"],ok:true};};
+P.g_log=function(a){var r=this.repo,one=a.indexOf("--oneline")>=0,all=a.indexOf("--all")>=0,graph=a.indexOf("--graph")>=0,n=null,i,from=null,self=this,stat_=a.indexOf("--stat")>=0;
+  for(i=0;i<a.length;i++){if(a[i]==="-n")n=+a[++i];else if(/^-\d+$/.test(a[i]))n=-a[i];else if(a[i].indexOf("-n")===0&&/^\d+$/.test(a[i].slice(2)))n=+a[i].slice(2);else if(a[i][0]!=="-")from=a[i];}
+  if(!this.headId()&&!all)return this.fail("fatal: your current branch '"+(this.branchName()||"HEAD")+"' does not have any commits yet");
+  var start=from?this.resolveRef(from):this.headId();if(from&&!start)return this.fail("fatal: ambiguous argument '"+from+"': unknown revision or path not in the working tree.");
+  var ids=this.logIds(start,all);if(n!==null)ids=ids.slice(0,n);var out=[];
+  ids.forEach(function(id,ix){var c=self.commits[id],pre=graph?(c.parents.length>1?"*   ":"* "):"",pad=graph?"| ":"";
+    if(one){out.push(pre+self.short(id)+self.decor(id)+" "+c.msg.split("\n")[0]);return;}
+    out.push(pre+"commit "+id+self.decor(id));if(c.parents.length>1)out.push(pad+"Merge: "+c.parents.map(function(p){return self.short(p);}).join(" "));out.push(pad+"Author: "+c.author,pad+"Date:   "+self.fmtDate(c.time),pad.trim()?pad:"");
+    c.msg.split("\n").forEach(function(l){out.push((graph?pad:"")+"    "+l);});if(ix<ids.length-1&&!graph)out.push("");else if(ix<ids.length-1)out.push("|");});
+  return {out:out,ok:true};};
+P.g_show=function(a){var id=this.resolveRef(a[0]||"HEAD");if(!id)return this.fail("fatal: bad revision");var c=this.commits[id],self=this,out=["commit "+id+this.decor(id),"Author: "+c.author,"Date:   "+this.fmtDate(c.time),""].concat(c.msg.split("\n").map(function(l){return "    "+l;})),
+  par=c.parents[0]?this.commits[c.parents[0]].tree:{};Object.keys(this.diffTrees(par,c.tree)).sort().forEach(function(p){out.push("");out=out.concat(self.fmtDiff(p,par[p],c.tree[p],!(p in par),!(p in c.tree)));});return {out:out,ok:true};};
+P.g_branch=function(a){var r=this.repo,self=this,flags=a.filter(function(x){return x[0]==="-";}),names=a.filter(function(x){return x[0]!=="-";});
+  if(flags.indexOf("-d")>=0||flags.indexOf("-D")>=0||flags.indexOf("--delete")>=0){var force=flags.indexOf("-D")>=0;
+    for(var i=0;i<names.length;i++){var n=names[i];if(!r.branches[n])return this.fail("error: branch '"+n+"' not found.");if(this.branchName()===n)return this.fail("error: Cannot delete branch '"+n+"' checked out at '/home/ana/"+r.root+"'");
+      if(!force&&!this.isAnc(r.branches[n],this.headId()))return this.fail("error: the branch '"+n+"' is not fully merged.\nIf you are sure you want to delete it, run 'git branch -D "+n+"'.");var old=r.branches[n];delete r.branches[n];return {out:["Deleted branch "+n+" (was "+this.short(old)+")."],ok:true};}}
+  if(flags.indexOf("-m")>=0||flags.indexOf("-M")>=0){var from=names.length>1?names[0]:this.branchName(),to=names.length>1?names[1]:names[0];if(!from||!(from in r.branches)&&!(this.branchName()===from))return this.fail("error: refname refs/heads/"+from+" not found");
+    if(r.branches[to])return this.fail("fatal: a branch named '"+to+"' already exists");if(r.branches[from]!==undefined){r.branches[to]=r.branches[from];delete r.branches[from];}if(this.branchName()===from)r.HEAD={type:"branch",name:to};return {out:[],ok:true};}
+  if(names.length){var nm=names[0],start=names[1]?this.resolveRef(names[1]):this.headId();if(!this.headId())return this.fail("fatal: not a valid object name: '"+this.branchName()+"'.");if(r.branches[nm])return this.fail("fatal: a branch named '"+nm+"' already exists");if(!/^[\w\/.-]+$/.test(nm))return this.fail("fatal: '"+nm+"' is not a valid branch name");r.branches[nm]=start;return {out:[],ok:true};}
+  var list=Object.keys(r.branches).sort(),v=flags.indexOf("-v")>=0||flags.indexOf("-vv")>=0,cur=this.branchName(),o=[];
+  if(!list.length&&cur)return {out:[],ok:true};list.forEach(function(b){o.push((b===cur?"* ":"  ")+b+(v?" "+self.short(r.branches[b])+" "+self.commits[r.branches[b]].msg.split("\n")[0]:""));});
+  if(flags.indexOf("-a")>=0||flags.indexOf("-r")>=0){var rr=Object.keys(r.remoteRefs).sort().map(function(b){return "  remotes/"+b;});o=flags.indexOf("-r")>=0?rr.map(function(x){return x.replace("remotes/","");}):o.concat(rr);}
+  return {out:o,ok:true};};
+P.switchTo=function(target,create,start){var r=this.repo,self=this,id,cur=this.headId();
+  if(create){if(r.branches[target])return this.fail("fatal: a branch named '"+target+"' already exists");if(!/^[\w\/.-]+$/.test(target))return this.fail("fatal: '"+target+"' is not a valid branch name");id=start?this.resolveRef(start):cur;
+    r.branches[target]=id;r.HEAD={type:"branch",name:target};return {out:["Switched to a new branch '"+target+"'"],ok:true};}
+  if(r.branches[target]===undefined&&!(target in r.branches)){
+    if(r.remoteRefs["origin/"+target]){r.branches[target]=r.remoteRefs["origin/"+target];r.upstream[target]="origin/"+target;id=r.branches[target];var bad0=this.dirtyConflict(this.commits[id].tree);if(bad0.length)return this.fail("error: Your local changes to the following files would be overwritten by checkout:\n\t"+bad0.join("\n\t")+"\nPlease commit your changes or stash them before you switch branches.\nAborting");
+      var old0=this.headTree();r.HEAD={type:"branch",name:target};this.checkoutTree(this.commits[id].tree,old0);return {out:["branch '"+target+"' set up to track 'origin/"+target+"'.","Switched to a new branch '"+target+"'"],ok:true};}
+    var cid=this.resolveRef(target);if(cid&&!/^(HEAD|main|master)$/.test(target)){id=cid;var bad1=this.dirtyConflict(this.commits[id].tree);if(bad1.length)return this.fail("error: Your local changes would be overwritten by checkout.");var oldt=this.headTree();r.HEAD={type:"detached",id:id};this.checkoutTree(this.commits[id].tree,oldt);return {out:["Note: switching to '"+target+"'.","","You are in 'detached HEAD' state. You can look around, make experimental changes and commit them.","","HEAD is now at "+this.short(id)+" "+this.commits[id].msg],ok:true};}
+    return this.fail("fatal: invalid reference: "+target);}
+  if(this.branchName()===target)return {out:["Already on '"+target+"'"],ok:true};
+  id=r.branches[target];var tree=id?this.commits[id].tree:{},bad=this.dirtyConflict(tree);
+  if(bad.length)return this.fail("error: Your local changes to the following files would be overwritten by checkout:\n\t"+bad.join("\n\t")+"\nPlease commit your changes or stash them before you switch branches.\nAborting");
+  var old=this.headTree();r.HEAD={type:"branch",name:target};this.checkoutTree(tree,old);return {out:["Switched to branch '"+target+"'"],ok:true};};
+P.g_switch=function(a){var c=a.indexOf("-c")>=0||a.indexOf("--create")>=0||a.indexOf("-C")>=0,names=a.filter(function(x){return x[0]!=="-";});
+  if(a[0]==="-"){var pb=this.repo.prev;if(!pb)return this.fail("fatal: invalid reference: -");return this.switchTo(pb,false);}
+  if(!names.length)return this.fail("fatal: missing branch or commit argument");var prev=this.branchName();var res=this.switchTo(names[0],c,names[1]);if(res.ok&&prev)this.repo.prev=prev;return res;};
+P.g_checkout=function(a){var r=this.repo,b=a.indexOf("-b")>=0||a.indexOf("-B")>=0,dd=a.indexOf("--"),names=a.filter(function(x){return x[0]!=="-";});
+  if(dd>=0){var files=a.slice(dd+1);return this.g_restore(files);}
+  if(!names.length)return this.fail("fatal: missing branch or commit argument");
+  if(!b&&names.length===1&&!r.branches[names[0]]&&!this.resolveRef(names[0])&&!r.remoteRefs["origin/"+names[0]]&&this.files[this.abs(names[0])]!==undefined)return this.g_restore(names);
+  if(a[0]==="-"&&!b){return this.switchTo(r.prev||"",false);}var prev=this.branchName(),res=this.switchTo(names[0],b,names[1]);if(res.ok&&prev)r.prev=prev;return res;};
+P.g_merge=function(a){var r=this.repo,self=this,names=a.filter(function(x){return x[0]!=="-";}),noff=a.indexOf("--no-ff")>=0,mi=a.indexOf("-m"),mmsg=mi>=0?a[mi+1]:null;
+  if(a.indexOf("--abort")>=0){if(!r.merge)return this.fail("fatal: There is no merge to abort (MERGE_HEAD missing).");var ht=this.headTree();this.checkoutTree(ht,Object.assign({},ht));var w=this.work();Object.keys(w).forEach(function(k){if(!(k in ht)&&!(k in r.index)&&false)delete self.files[self.fromRel(k)];});r.merge=null;return {out:[],ok:true};}
+  if(!names.length)return this.fail("fatal: No remote for the current branch.");var nm=names[0];if(r.merge)return this.fail("fatal: You have not concluded your merge (MERGE_HEAD exists).\nPlease, commit your changes before you merge.");
+  var tid=r.branches[nm]||r.remoteRefs[nm]||this.resolveRef(nm);if(!tid)return this.fail("merge: "+nm+" - not something we can merge");var hid=this.headId();
+  if(!hid){return this.fail("fatal: no hay commits para fusionar todavía");}
+  if(this.isAnc(tid,hid))return {out:["Already up to date."],ok:true};
+  var from=this.commits[hid].tree,to=this.commits[tid].tree;
+  if(this.isAnc(hid,tid)&&!noff){var bad=this.dirtyConflict(to);if(bad.length)return this.fail("error: Your local changes to the following files would be overwritten by merge:\n\t"+bad.join("\n\t")+"\nPlease commit your changes or stash them before you merge.\nAborting");
+    var b=this.branchName(),old=this.headTree();if(b)r.branches[b]=tid;else r.HEAD={type:"detached",id:tid};this.checkoutTree(to,old);
+    var d=this.diffTrees(from,to),o=["Updating "+this.short(hid)+".."+this.short(tid),"Fast-forward"];Object.keys(d).sort().forEach(function(p){var s=stat(from[p],to[p]);o.push(" "+p+" | "+(s.ins+s.del)+" "+"+".repeat(Math.min(s.ins,10))+"-".repeat(Math.min(s.del,10)));});o.push(" "+Object.keys(d).length+" file"+(Object.keys(d).length>1?"s":"")+" changed");return {out:o,ok:true};}
+  var baseId=this.mergeBase(hid,tid),base=baseId?this.commits[baseId].tree:{},res=Object.assign({},from),conflicts=[],keys={},k,out=[];
+  Object.keys(from).concat(Object.keys(to),Object.keys(base)).forEach(function(x){keys[x]=1;});
+  var w2=this.work();for(k in keys){if(from[k]===to[k])continue;if(base[k]===from[k]&&k in to||base[k]===from[k]&&!(k in to)){if(w2[k]!==from[k]&&k in from)return this.fail("error: Your local changes to the following files would be overwritten by merge:\n\t"+k+"\nPlease commit your changes or stash them before you merge.\nAborting");}}
+  var workOut={};
+  for(k in keys){var B=base[k],O=from[k],T=to[k];if(O===T)continue;
+    if(B===O){if(T===undefined)delete res[k];else res[k]=T;continue;}if(B===T){continue;}
+    if(O===undefined||T===undefined){conflicts.push(k);var keep=O!==undefined?O:T;workOut[k]=keep;out.push("CONFLICT (modify/delete): "+k+" deleted in "+(O===undefined?"HEAD":nm)+" and modified in "+(O===undefined?nm:"HEAD")+".");continue;}
+    var m=merge3(B,O,T,nm);workOut[k]=m.text;if(m.conflict){conflicts.push(k);out.push((B===undefined?"CONFLICT (add/add): Merge conflict in ":"CONFLICT (content): Merge conflict in ")+k);}else res[k]=m.text;}
+  var msg=mmsg||("Merge branch '"+nm+"'");
+  if(!conflicts.length){var nid=this.newCommit(msg,[hid,tid],res),bb=this.branchName();if(bb)r.branches[bb]=nid;else r.HEAD={type:"detached",id:nid};var old2=this.headTree();
+    var ot={};this.checkoutTree(res,from);return {out:["Merge made by the 'ort' strategy."].concat(Object.keys(this.diffTrees(from,res)).sort().map(function(p){var s=stat(from[p],res[p]);return " "+p+" | "+(s.ins+s.del)+" "+"+".repeat(Math.min(s.ins,10))+"-".repeat(Math.min(s.del,10));})),ok:true};}
+  var idx=Object.assign({},res);conflicts.forEach(function(c){if(from[c]!==undefined)idx[c]=from[c];else delete idx[c];});
+  for(k in res){var ab=this.fromRel(k),dd=ab.indexOf("/")<0?"":ab.slice(0,ab.lastIndexOf("/"));if(dd)this.mkdirs(dd);this.files[ab]=res[k];}
+  for(k in keys){if(!(k in res)&&!(conflicts.indexOf(k)>=0)&&(k in from)){delete this.files[this.fromRel(k)];}}
+  conflicts.forEach(function(c){var ab=self.fromRel(c),dd=ab.indexOf("/")<0?"":ab.slice(0,ab.lastIndexOf("/"));if(dd)self.mkdirs(dd);self.files[ab]=workOut[c];});
+  r.index=idx;r.merge={theirs:tid,name:nm,conflicts:conflicts,msg:msg};out.push("Automatic merge failed; fix conflicts and then commit the result.");return {out:out,ok:false};};
+P.g_tag=function(a){var r=this.repo,names=a.filter(function(x,i){return x[0]!=="-"&&!(a[i-1]==="-m"||a[i-1]==="-a");}),self=this;
+  if(a.indexOf("-d")>=0){var n=names[0];if(!r.tags[n])return this.fail("error: tag '"+n+"' not found.");delete r.tags[n];return {out:["Deleted tag '"+n+"'"],ok:true};}
+  if(!names.length)return {out:Object.keys(r.tags).sort(),ok:true};if(!this.headId())return this.fail("fatal: Failed to resolve 'HEAD' as a valid ref.");if(r.tags[names[0]])return this.fail("fatal: tag '"+names[0]+"' already exists");
+  r.tags[names[0]]=names[1]?this.resolveRef(names[1]):this.headId();return {out:[],ok:true};};
+P.g_rm=function(a){var r=this.repo,cached=a.indexOf("--cached")>=0,sp=a.filter(function(x){return x[0]!=="-";}),self=this,specs=this.pathspec(sp);var hit=false;
+  Object.keys(r.index).forEach(function(k){if(specs.some(function(s){return self.matchSpec(s,k);})){hit=true;delete r.index[k];if(!cached)delete self.files[self.fromRel(k)];}});
+  if(!hit)return this.fail("fatal: pathspec '"+sp[0]+"' did not match any files");return {out:sp.map(function(x){return "rm '"+x+"'";}),ok:true};};
+P.g_mv=function(a){var r=this.repo,s=this.abs(a[0]),d=this.abs(a[1]),rs=this.rel(s),rd=this.rel(d);if(!(rs in r.index))return this.fail("fatal: not under version control, source="+a[0]+", destination="+a[1]);
+  if(this.isDir(d))d=d+"/"+s.split("/").pop(),rd=this.rel(d);this.write(d,this.files[s]);delete this.files[s];r.index[rd]=r.index[rs];delete r.index[rs];return {out:[],ok:true};};
+P.g_stash=function(a){var r=this.repo,sub=a[0]||"push",self=this;
+  if(sub==="list")return {out:r.stash.map(function(s,i){return "stash@{"+i+"}: WIP on "+s.branch+": "+s.base;}).reverse().map(function(x,i){return x.replace(/stash@\{\d+\}/,"stash@{"+i+"}");}),ok:true};
+  if(sub==="pop"||sub==="apply"){var s=sub==="pop"?r.stash[r.stash.length-1]:r.stash[r.stash.length-1];if(!s)return this.fail("No stash entries found.");
+    var ht=this.headTree();for(var k in s.work){if(ht[k]!==s.work[k]||!(k in ht)){var ab=this.fromRel(k),d=ab.indexOf("/")<0?"":ab.slice(0,ab.lastIndexOf("/"));if(d)this.mkdirs(d);this.files[ab]=s.work[k];}}
+    s.deleted.forEach(function(k){delete self.files[self.fromRel(k)];});if(sub==="pop")r.stash.pop();var st=this.statusText(false);return {out:st.concat(sub==="pop"?["Dropped refs/stash@{0} ("+this.short(hex40("stash"+r.stash.length))+")"]:[]),ok:true};}
+  if(sub==="drop"){if(!r.stash.length)return this.fail("No stash entries found.");r.stash.pop();return {out:["Dropped refs/stash@{0}"],ok:true};}
+  var s2=this.status(),ht2=this.headTree(),work={},deleted=[],w=this.work();
+  Object.keys(r.index).forEach(function(k){if(k in w&&(w[k]!==ht2[k]||r.index[k]!==ht2[k]))work[k]=w[k];else if(!(k in w)&&k in ht2)deleted.push(k);});
+  var untrackedToo=a.indexOf("-u")>=0;if(untrackedToo)s2.untracked.forEach(function(k){work[k]=w[k];});
+  if(!Object.keys(work).length&&!deleted.length)return {out:["No local changes to save"],ok:true};
+  r.stash.push({work:work,deleted:deleted,branch:this.branchName()||"HEAD",base:this.short(this.headId())+" "+this.commits[this.headId()].msg});
+  Object.keys(work).forEach(function(k){if(k in ht2)self.files[self.fromRel(k)]=ht2[k];else delete self.files[self.fromRel(k)];});deleted.forEach(function(k){self.files[self.fromRel(k)]=ht2[k];});r.index=Object.assign({},ht2);
+  return {out:["Saved working directory and index state WIP on "+(this.branchName()||"HEAD")+": "+this.short(this.headId())+" "+this.commits[this.headId()].msg],ok:true};};
+/* ---------- remotos ---------- */
+P.server=function(url){if(!this.servers[url])this.servers[url]={branches:{},head:"main"};return this.servers[url];};
+P.g_remote=function(a){var r=this.repo,sub=a[0];
+  if(sub==="add"){if(!a[1]||!a[2])return this.fail("usage: git remote add <name> <url>");if(r.remotes[a[1]])return this.fail("error: remote "+a[1]+" already exists.");r.remotes[a[1]]=a[2];return {out:[],ok:true};}
+  if(sub==="remove"||sub==="rm"){if(!r.remotes[a[1]])return this.fail("error: No such remote: '"+a[1]+"'");delete r.remotes[a[1]];Object.keys(r.remoteRefs).forEach(function(k){if(k.indexOf(a[1]+"/")===0)delete r.remoteRefs[k];});return {out:[],ok:true};}
+  if(sub==="set-url"){if(!r.remotes[a[1]])return this.fail("error: No such remote '"+a[1]+"'");r.remotes[a[1]]=a[2];return {out:[],ok:true};}
+  var names=Object.keys(r.remotes).sort();if(sub==="-v"||sub==="--verbose"){var o=[];names.forEach(function(n){o.push(n+"\t"+r.remotes[n]+" (fetch)",n+"\t"+r.remotes[n]+" (push)");});return {out:o,ok:true};}
+  return {out:names,ok:true};};
+P.fetchFrom=function(name){var r=this.repo,url=r.remotes[name];if(!url)return null;var sv=this.servers[url];if(!sv)return false;Object.keys(sv.branches).forEach(function(b){r.remoteRefs[name+"/"+b]=sv.branches[b];});return sv;};
+P.g_fetch=function(a){var name=a.filter(function(x){return x[0]!=="-";})[0]||"origin",r=this.repo;if(!r.remotes[name])return this.fail("fatal: '"+name+"' does not appear to be a git repository\nfatal: Could not read from remote repository.");
+  var before=Object.assign({},r.remoteRefs),sv=this.fetchFrom(name);if(sv===false)return this.fail("fatal: repository '"+r.remotes[name]+"' not found");var o=[];
+  Object.keys(r.remoteRefs).sort().forEach(function(k){if(k.indexOf(name+"/")===0&&before[k]!==r.remoteRefs[k])o.push(before[k]?"   "+before[k].slice(0,7)+".."+r.remoteRefs[k].slice(0,7)+"  "+k.slice(name.length+1)+" -> "+k:" * [new branch]      "+k.slice(name.length+1)+" -> "+k);});
+  return {out:o.length?["From "+r.remotes[name]].concat(o):[],ok:true};};
+P.g_pull=function(a){var r=this.repo,pos=a.filter(function(x){return x[0]!=="-";}),b=this.branchName(),name=pos[0]||(b&&r.upstream[b]?r.upstream[b].split("/")[0]:"origin"),br=pos[1]||(b&&r.upstream[b]?r.upstream[b].split("/").slice(1).join("/"):b);
+  if(!r.remotes[name])return this.fail("fatal: '"+name+"' does not appear to be a git repository\nfatal: Could not read from remote repository.");
+  if(!pos.length&&b&&!r.upstream[b])return this.fail("There is no tracking information for the current branch.\nPlease specify which branch you want to merge with.\n\n    git branch --set-upstream-to=origin/<branch> "+b);
+  var f=this.g_fetch([name]);if(!f.ok)return f;var id=r.remoteRefs[name+"/"+br];if(!id)return this.fail("fatal: couldn't find remote ref "+br);
+  var m=this.g_merge([name+"/"+br,"-m","Merge branch '"+br+"' of "+r.remotes[name]]);return {out:f.out.concat(m.out),ok:m.ok};};
+P.g_push=function(a){var r=this.repo,pos=a.filter(function(x){return x[0]!=="-";}),u=a.indexOf("-u")>=0||a.indexOf("--set-upstream")>=0,force=a.indexOf("-f")>=0||a.indexOf("--force")>=0,self=this,b=this.branchName();
+  var name=pos[0],br=pos[1];if(!name){if(!b)return this.fail("fatal: You are not currently on a branch.");if(r.upstream[b]){name=r.upstream[b].split("/")[0];br=r.upstream[b].split("/").slice(1).join("/");}
+    else if(Object.keys(r.remotes).length){return this.fail("fatal: The current branch "+b+" has no upstream branch.\nTo push the current branch and set the remote as upstream, use\n\n    git push --set-upstream origin "+b);}else return this.fail("fatal: No configured push destination.\nEither specify the URL from the command-line or configure a remote repository using\n\n    git remote add <name> <url>\n\nand then push using the remote name\n\n    git push <name>");}
+  if(!r.remotes[name])return this.fail("fatal: '"+name+"' does not appear to be a git repository\nfatal: Could not read from remote repository.\n\nPlease make sure you have the correct access rights\nand the repository exists.");
+  br=br||b;var src=r.branches[br];if(!src)return this.fail("error: src refspec "+br+" does not match any\nerror: failed to push some refs to '"+r.remotes[name]+"'");
+  var sv=this.server(r.remotes[name]),cur=sv.branches[br],o=["To "+r.remotes[name]];
+  if(cur&&cur===src){return {out:["Everything up-to-date"],ok:true};}
+  if(cur&&!this.isAnc(cur,src)&&!force)return this.fail("To "+r.remotes[name]+"\n ! [rejected]        "+br+" -> "+br+" (fetch first)\nerror: failed to push some refs to '"+r.remotes[name]+"'\nhint: Updates were rejected because the remote contains work that you do not\nhint: have locally. Integrate the remote changes (for example 'git pull ...')\nhint: before pushing again.");
+  sv.branches[br]=src;r.remoteRefs[name+"/"+br]=src;o.push(cur?"   "+cur.slice(0,7)+".."+src.slice(0,7)+"  "+br+" -> "+br:" * [new branch]      "+br+" -> "+br);
+  if(u){r.upstream[br]=name+"/"+br;o.push("branch '"+br+"' set up to track '"+name+"/"+br+"'.");}return {out:o,ok:true};};
+P.clone=function(a){var pos=a.filter(function(x){return x[0]!=="-";}),url=pos[0];if(!url)return this.fail("fatal: You must specify a repository to clone.");
+  var sv=this.servers[url];if(!sv)return this.fail("Cloning into '"+((pos[1]||url.split("/").pop().replace(/\.git$/,""))||"repo")+"'...\nfatal: repository '"+url+"' not found");
+  var dir=pos[1]||url.split("/").pop().replace(/\.git$/,""),d=this.abs(dir);if(this.isDir(d)&&this.listDir(d).length)return this.fail("fatal: destination path '"+dir+"' already exists and is not an empty directory.");
+  this.mkdirs(d);this.repo={root:d,branches:{},HEAD:{type:"branch",name:sv.head},index:{},tags:{},stash:[],remotes:{origin:url},remoteRefs:{},upstream:{},merge:null};var r=this.repo;this.cwd=this.cwd;
+  Object.keys(sv.branches).forEach(function(b){r.remoteRefs["origin/"+b]=sv.branches[b];});var tip=sv.branches[sv.head];if(tip){r.branches[sv.head]=tip;r.upstream[sv.head]="origin/"+sv.head;this.checkoutTree(this.commits[tip].tree,{});}
+  return {out:["Cloning into '"+dir+"'...","remote: Enumerating objects: done.","Receiving objects: 100%, done."],ok:true};};
+P.g_gc=function(){return {out:[],ok:true};};
+P.g_blame=function(a){return this.fail("git blame no está disponible en el simulador.");};
+
+/* ---------- API para el curso y las pruebas ---------- */
+P.setup=function(spec){/* utilidades de preparación de ejercicios */};
+P.sh=function(script){var self=this,res=[];script.split("\n").forEach(function(l){l=l.trim();if(!l||l[0]==="#")return;var r=self.run(l);if(!r.ok&&!/^git merge/.test(l)&&!/^git (pull|push)/.test(l)){throw new Error("preparación falló: "+l+" -> "+r.out.join(" / "));}});};
+P.seedServer=function(url,commitsSpec){/* commitsSpec: [{msg,files:{path:content},branch}] aplicado en un repo temporal */
+  var tmp=new GitSim();tmp.user={name:"Equipo",email:"equipo@ejemplo.com"};tmp.commits=this.commits;tmp.clock=this.clock;tmp.n=this.n;tmp.run("git init");
+  commitsSpec.forEach(function(c){if(c.branch&&c.branch!==tmp.branchName()){if(!tmp.repo.branches[c.branch]&&tmp.headId())tmp.run("git switch -c "+c.branch);else if(tmp.repo.branches[c.branch])tmp.run("git switch "+c.branch);}
+    Object.keys(c.files||{}).forEach(function(p){tmp.files[p]=c.files[p];});(c.remove||[]).forEach(function(p){delete tmp.files[p];});tmp.run("git add -A");var rr=tmp.run("git commit -m \""+c.msg+"\"");if(!rr.ok)throw new Error("seedServer: "+rr.out.join(" "));});
+  this.n=tmp.n;this.clock=tmp.clock;var sv=this.server(url);Object.keys(tmp.repo.branches).forEach(function(b){sv.branches[b]=tmp.repo.branches[b];});sv.head=sv.branches.main?"main":Object.keys(sv.branches)[0];return this;};
+P.serverCommit=function(url,branch,msg,files){var sv=this.server(url),tip=sv.branches[branch],tree=tip?Object.assign({},this.commits[tip].tree):{};Object.keys(files).forEach(function(p){tree[p]=files[p];});
+  var save=this.user;this.user={name:"Equipo",email:"equipo@ejemplo.com"};sv.branches[branch]=this.newCommit(msg,tip?[tip]:[],tree);this.user=save;return this;};
+/* consultas para las pruebas */
+P.G=function(){var self=this;return {
+  repo:function(){return !!self.repo;},head:function(){return self.repo?self.branchName():null;},detached:function(){return !!self.repo&&self.repo.HEAD.type==="detached";},
+  msgs:function(branch){if(!self.repo)return [];var id=branch?self.repo.branches[branch]:self.headId();if(!id)return [];var l=[],cur=id;while(cur){var c=self.commits[cur];l.push(c.msg.split("\n")[0]);cur=c.parents[0]||null;}return l;},
+  count:function(branch){return this.msgs(branch).length;},allCount:function(branch){if(!self.repo)return 0;var id=branch?self.repo.branches[branch]:self.headId();return id?Object.keys(self.ancestors(id)).length:0;},
+  branches:function(){return self.repo?Object.keys(self.repo.branches).sort():[];},tags:function(){return self.repo?Object.keys(self.repo.tags).sort():[];},
+  file:function(p){var v=self.files[self.abs(p)];return v===undefined?null:v;},exists:function(p){return self.files[self.abs(p)]!==undefined||self.isDir(self.abs(p));},cwd:function(){return self.cwd;},
+  tracked:function(){return self.repo?Object.keys(self.repo.index).sort():[];},committed:function(branch){if(!self.repo)return [];var id=branch?self.repo.branches[branch]:self.headId();return id?Object.keys(self.commits[id].tree).sort():[];},
+  committedFile:function(p,branch){var id=branch?self.repo.branches[branch]:self.headId();return id&&p in self.commits[id].tree?self.commits[id].tree[p]:null;},
+  staged:function(){return self.repo?Object.keys(self.status().staged).sort():[];},unstaged:function(){return self.repo?Object.keys(self.status().unstaged).sort():[];},untracked:function(){return self.repo?self.status().untracked:[];},
+  clean:function(){return self.repo?self.status().clean:false;},merging:function(){return !!(self.repo&&self.repo.merge);},conflicts:function(){return self.repo&&self.repo.merge?self.repo.merge.conflicts.slice():[];},
+  parents:function(branch){var id=branch?self.repo.branches[branch]:self.headId();return id?self.commits[id].parents.length:0;},
+  remote:function(n){return self.repo?(self.repo.remotes[n||"origin"]||null):null;},remoteBranch:function(url,b){var sv=self.servers[url];return sv&&sv.branches[b]?self.commits[sv.branches[b]].msg.split("\n")[0]:null;},
+  serverMsgs:function(url,b){var sv=self.servers[url];if(!sv||!sv.branches[b])return [];var l=[],seen={},q=[sv.branches[b]];while(q.length){var cur=q.shift();if(!cur||seen[cur])continue;seen[cur]=1;l.push(self.commits[cur].msg.split("\n")[0]);q=q.concat(self.commits[cur].parents||[]);}return l;},
+  upstream:function(b){return self.repo?(self.repo.upstream[b||self.branchName()]||null):null;},aheadBehind:function(){return self.repo?self.aheadBehind():null;},
+  user:function(){return {name:self.user.name||"",email:self.user.email||""};},stashCount:function(){return self.repo?self.repo.stash.length:0;},
+  isAncestor:function(a,b){var ia=self.repo.branches[a],ib=self.repo.branches[b];return !!ia&&!!ib&&self.isAnc(ia,ib);},
+  graph:function(){return self.graphLines();}};};
+P.graphLines=function(){if(!this.repo)return [];var r=this.repo,self=this,ids=this.logIds(null,true),o=[],names={};
+  var ws=this.status();ids.forEach(function(id){var c=self.commits[id];o.push((c.parents.length>1?"*   ":"* ")+self.short(id)+self.decor(id)+" "+c.msg.split("\n")[0]);});return o;};
+P.stateText=function(){if(!this.repo)return "";var o=[],w=this.work(),r=this.repo,self=this;
+  o.push("Rama actual: "+(this.branchName()||"(HEAD desacoplado)")+(r.merge?"  ·  fusión en curso":""));
+  var g=this.graphLines();o.push("Commits:"+(g.length?"":" (ninguno todavía)"));g.slice(0,12).forEach(function(l){o.push("  "+l);});if(g.length>12)o.push("  …");
+  var s=this.status();var parts=[];Object.keys(w).sort().forEach(function(k){var m=s.staged[k]?"[preparado]":(s.unstaged[k]?"[modificado]":(s.untracked.indexOf(k)>=0?"[sin seguimiento]":"[confirmado]"));if(r.merge&&r.merge.conflicts.indexOf(k)>=0)m="[en conflicto]";parts.push("  "+k+" "+m);});
+  o.push("Archivos:"+(parts.length?"":" (ninguno)"));return o.concat(parts).join("\n");};
+root.GitSim=GitSim;if(typeof module!=="undefined")module.exports=GitSim;
+})(typeof window!=="undefined"?window:globalThis);
+
+const ASSERT={ok(c,m){if(!c)throw new Error(m||"Falló una comprobación.");},deepEqual(a,b,m){return ASSERT.equal(a,b,m);},equal(a,b,m){if(JSON.stringify(a)!==JSON.stringify(b))throw new Error((m?m+": ":"")+"se esperaba "+JSON.stringify(b)+" y se obtuvo "+JSON.stringify(a)+".");}};
+async function runGit(s,code,test){
+  const sim=new GitSim(), out=[], cmds=[];
+  try{ if(s.setup){ new Function("S","sh",s.setup)(sim,l=>sim.sh(l)); } }catch(e){ return {ok:false,out:[],error:{assert:true,message:"No se pudo preparar el ejercicio: "+e.message}}; }
+  let n=0; for(const raw of String(code||"").split("\n")){ const l=raw.trim(); if(!l||l[0]==="#") continue; if(++n>200) break;
+    out.push("$ "+l); cmds.push(l); sim.run(l).out.forEach(x=>out.push(x)); }
+  const state=sim.stateText(), text=out.filter(x=>x.slice(0,2)!=="$ ").join("\n");
+  if(!test) return {ok:true,out,state,n};
+  try{ new Function("G","assert","OUT","CMDS","S",test)(sim.G(),ASSERT,text,cmds,sim); }
+  catch(e){ return {ok:false,out,state,n,error:{assert:true,message:e.message}}; }
+  return {ok:true,out,state,n};
+}
+const runFor=(s,code,test)=>runGit(s,code,test);
+
+function friendly(e){
+  const m=e.message||""; let x;
+  if(e.timeout) return "";
+  if(e.name==="SyntaxError") return "Error de sintaxis: revisá llaves <code>{ }</code>, paréntesis, comillas y punto y coma.";
+  if(x=m.match(/^(\S+) is not defined/)) return "<code>"+esc(x[1])+"</code> no existe: revisá cómo lo escribiste (mayúsculas y minúsculas importan) y que lo hayas declarado antes de usarlo.";
+  if(/Assignment to constant/.test(m)) return "Intentaste cambiar una variable <code>const</code>. Si el valor tiene que cambiar, declarala con <code>let</code>.";
+  if(x=m.match(/^(.+) is not a function/)) return "<code>"+esc(x[1])+"</code> no es una función. Revisá el nombre y los paréntesis.";
+  if(/Cannot read prop/.test(m)) return "Intentaste leer una propiedad de algo que es <code>undefined</code> o <code>null</code>.";
+  if(/before initialization/.test(m)) return "Usaste una variable antes de declararla.";
+  return "";
+}
+function errText(e){ return e.timeout?e.message:(e.name+": "+e.message); }
+function solResult(s){ return runGit(s,s.sol||"",s.test||""); }
+/* ============ RENDER ============ */
+function stepById(id){return STEPS.find(s=>s.id===id)}
+function lessonDone(l){return l.steps.every(s=>state.done[s.id])}
+function lessonCount(l){return l.steps.filter(s=>state.done[s.id]).length}
+function canOpen(s){return s.idx===0||state.done[LESSONS.find(l=>l.id===s.lesson).steps[s.idx-1].id]}
+
+function renderNav(){
+  let h="";
+  COURSE.forEach(m=>{
+    h+='<div class="mod"><div class="nav-h">'+(m.label||('Módulo '+m.n))+'</div><div class="mod-t">'+esc(m.title)+'</div>';
+    m.lessons.forEach(l=>{const cur=stepById(state.cur).lesson===l.id;
+      h+='<button class="les'+(!isLockedMod(m.n)&&lessonDone(l)?' done':'')+'" data-l="'+l.id+'" '+(cur?'aria-current="true"':'')+'><span>'+esc(l.title)+'</span><span class="st">'+(isLockedMod(m.n)?'🔒':(lessonDone(l)?'✓':lessonCount(l)+'/'+l.steps.length))+'</span></button>';});
+    h+='</div>';
+  });
+  $("nav").innerHTML=h;
+  $("nav").querySelectorAll("[data-l]").forEach(b=>b.onclick=()=>{
+    const l=LESSONS.find(x=>x.id===b.dataset.l); const first=l.steps.find(s=>!state.done[s.id])||l.steps[0]; go(first.id);});
+}
+function renderProgress(){
+  const n=VISIBLE.filter(s=>state.done[s.id]).length;
+  $("pbar").style.width=(n/VISIBLE.length*100)+"%";
+  $("ptext").textContent=n+" de "+VISIBLE.length+" pasos";
+}
+function renderTheory(){
+  if(isLocked(stepById(state.cur))) return renderLocked(stepById(state.cur));
+  const s=stepById(state.cur), l=LESSONS.find(x=>x.id===s.lesson), m=COURSE.find(x=>x.lessons.includes(l));
+  let h='<div class="eyebrow">'+(m.label||('Módulo '+m.n))+' · '+esc(m.title)+'</div><h1>'+esc(l.title)+'</h1>';
+  h+='<div class="pasos"><span class="lab">Pasos</span>';
+  l.steps.forEach((st,i)=>{h+='<button class="dot'+(state.done[st.id]?' ok':'')+(st.id===s.id?' cur':'')+'" data-s="'+st.id+'" '+(canOpen(st)?'':'disabled')+' aria-label="Paso '+(i+1)+(state.done[st.id]?' completado':'')+'">'+(state.done[st.id]?'✓':(i+1))+'</button>';});
+  h+='</div><h2 class="ptitle">'+esc(s.t)+'</h2>';
+  s.p.forEach(p=>h+='<p>'+p+'</p>');
+  if(s.ex&&s.exLang) h+='<div class="ex py"><pre>'+esc(s.ex)+'</pre><div class="bar2"><span>'+esc(s.exLang)+' · ejemplo de lectura</span></div></div>';
+  else if(s.ex) h+='<div class="ex"><pre>'+esc(s.ex)+'</pre><div class="bar2"><span>ejemplo</span><span><button class="btn dark small" data-ex="probar">▶ Probar</button> <button class="btn dark small" data-ex="copiar">Copiar al editor</button></span></div></div>';
+  if(s.tip) h+='<div class="tip">'+s.tip+'</div>';
+  h+='<div class="turno"><span class="lbl">Tu turno</span>'+s.text+'</div>';
+  if(s.extraHtml) h+=s.extraHtml;
+  $("theory").innerHTML=h;
+  $("theory").querySelectorAll(".dot").forEach(b=>b.onclick=()=>go(b.dataset.s));
+  const pr=$("theory").querySelector('[data-ex="probar"]'), cp=$("theory").querySelector('[data-ex="copiar"]');
+  if(pr) pr.onclick=async()=>show(await runFor(s,s.ex,""),"Ejemplo");
+  if(cp) cp.onclick=()=>{$("code").value=s.ex;persist();$("code").focus();};
+}
+function renderResult(r,label){
+  const out=$("out"), meta=$("meta"); let h="";
+  (r.out||[]).forEach(l=>{ const cls=l.slice(0,2)==="$ "?" cmd":(/^(fatal:|error:|bash:|CONFLICT|git: |Author identity)/.test(l)?" er":""); h+='<div class="ln'+cls+'">'+(l===""?"&nbsp;":esc(l))+'</div>'; });
+  if(!h) h='<div class="muted">Todavía no ejecutaste ningún comando.</div>';
+  if(r.state) h+='<div class="repostate"><h4>Estado del repositorio</h4><pre>'+esc(r.state)+'</pre></div>';
+  out.innerHTML=h; meta.textContent=(label?label+" · ":"")+(r.n||0)+((r.n||0)===1?" comando":" comandos");
+}
+function show(r,label){renderResult(r,label);}
+function setVerdict(kind,html,extra){
+  const v=$("verdict"); v.hidden=false; v.className="verdict "+kind; v.innerHTML='<span class="msg">'+html+'</span>'+(extra||"");
+}
+function renderAlt(s){
+  const box=$("altBox"); let h="";
+  if(s.type==="choice"){
+    h+='<p class="q">'+s.question+'</p>';
+    s.options.forEach((o,i)=>{h+='<label><input type="radio" name="opt" value="'+i+'"><span>'+(o.startsWith("<pre>")?o:esc(o))+'</span></label>';});
+  } else if(s.type==="check"){
+    s.items.forEach((o,i)=>{h+='<label><input type="checkbox" value="'+i+'"><span>'+o+'</span></label>';});
+  }
+  box.innerHTML=h;
+}
+function renderStep(){
+  const s=stepById(state.cur);
+  $("viewCourse").classList.toggle("locked",isLocked(s)); if(isLocked(s)) return;
+  $("prevBox").hidden=true;
+  const alt=!!s.type; $("taskBox").classList.toggle("alt",alt); $("altBox").hidden=!alt; if(alt) renderAlt(s);
+  $("code").value=(state.code[s.id]!==undefined)?state.code[s.id]:s.starter||"";
+  $("pill").textContent=state.done[s.id]?"Completado":"Pendiente"; $("pill").className="pill"+(state.done[s.id]?" done":"");
+  $("hintbox").hidden=true; $("verdict").hidden=true;
+  $("meta").textContent=""; $("out").innerHTML='<div class="muted">Escribí los comandos y tocá Ejecutar. Acá ves lo que respondería Git.</div>';
+  if(!alt) runGit(s,"","").then(r=>{ if(state.cur!==s.id) return; $("out").innerHTML='<div class="muted">Así empieza el ejercicio. Escribí los comandos y tocá Ejecutar.</div>'+(r.state?'<div class="repostate"><h4>Estado inicial del repositorio</h4><pre>'+esc(r.state)+'</pre></div>':""); });
+  if(state.done[s.id]) afterPass(s,true);
+}
+function renderAll(){renderNav();renderProgress();renderTheory();renderStep();}
+function go(id){state.cur=id;save();renderAll();window.scrollTo({top:0});}
+
+/* ============ COMPROBAR ============ */
+const sameLines=(a,b)=>a.length===b.length&&a.every((x,i)=>String(x).trimEnd()===String(b[i]).trimEnd());
+async function check(s,code){
+  const r=await runFor(s,code,s.test||"");
+  if(!r.ok){
+    if(r.error.assert) return {pass:false,r,msg:esc(r.error.message)};
+    return {pass:false,r,msg:"Tu código tiene un error: <code>"+esc(errText(r.error))+"</code>"+(friendly(r.error)?"<br>"+friendly(r.error):"")};
+  }
+  if(s.expected){
+    if(!sameLines(r.out,s.expected)) return {pass:false,r,msg:"La consola debería mostrar:<pre class=\"cmp\">"+esc(s.expected.join("\n"))+"</pre>y mostró:<pre class=\"cmp\">"+(r.out.length?esc(r.out.join("\n")):"(nada)")+"</pre>"};
+  }
+  for(const ru of (s.rules||[])){ if(ru.re.test(code)!==ru.must) return {pass:false,r,msg:ru.msg}; }
+  return {pass:true,r};
+}
+function afterPass(s,silent,extra){
+  const i=STEPS.indexOf(s), nxt=STEPS[i+1], l=LESSONS.find(x=>x.id===s.lesson), last=s.idx===l.steps.length-1;
+  let btn="";
+  if(nxt) btn='<button class="btn primary" id="nextBtn" type="button">'+(isLocked(nxt)?"Ver el curso completo →":(last?"Siguiente lección →":"Siguiente paso →"))+'</button>';
+  const mod=COURSE.find(m=>m.lessons.includes(l)), modDone=mod.lessons.every(lessonDone), all=VISIBLE.every(x=>state.done[x.id]);
+  const nm=mod.label?mod.label.toLowerCase():"módulo "+mod.n;
+  setVerdict("ok",(all?(EDITION==="gratis"?"<b>🎉 ¡Completaste la edición gratuita!</b> Seguí con el curso completo.":"<b>🎉 ¡Completaste Academia Git y GitHub!</b> Ya podés generar tu constancia en la sección Certificado."):(modDone&&last&&mod.lessons[mod.lessons.length-1]===l?"<b>🎉 ¡Completaste el "+nm+"!</b>":"<b>¡Correcto!</b> Pasaste este paso."))+(extra?"<br>"+extra:""),btn);
+  if(nxt) $("nextBtn").onclick=()=>go(nxt.id);
+}
+function persist(){const s=stepById(state.cur);state.code[s.id]=$("code").value;save();}
+
+async function doRun(){ if(!window.__ready) return; const s=stepById(state.cur); persist(); show(await runFor(s,$("code").value,"")); }
+function markDone(s,extra){ state.done[s.id]=true; save(); $("pill").textContent="Completado"; $("pill").className="pill done"; renderNav(); renderProgress(); renderTheory(); afterPass(s,false,extra); }
+async function doCheck(){
+  if(!window.__ready) return; const s=stepById(state.cur);
+  if(s.type==="choice"){ const sel=document.querySelector("#altBox input:checked");
+    if(!sel){setVerdict("info","Elegí una opción y volvé a tocar Comprobar.");return;}
+    if(+sel.value===s.answer) markDone(s,s.why||""); else setVerdict("bad","<b>Todavía no.</b> "+(s.wrong||"Esa no es la correcta. Releé la teoría y probá de nuevo.")); return; }
+  if(s.type==="check"){ const n=document.querySelectorAll("#altBox input:checked").length;
+    if(n<s.items.length){setVerdict("bad","<b>Todavía no.</b> Te faltan "+(s.items.length-n)+" punto(s) por marcar.");return;} markDone(s,s.why||""); return; }
+  persist(); const code=$("code").value;
+  if(!code.split("\n").some(l=>l.trim()&&l.trim()[0]!=="#")){setVerdict("info","Escribí al menos un comando.");return;}
+  setVerdict("info","Comprobando…");
+  const c=await check(s,code); show(c.r);
+  if(c.pass){ markDone(s); }
+  else setVerdict("bad","<b>Todavía no.</b> "+c.msg);
+}
+
+/* ============ EVENTOS ============ */
+$("runBtn").onclick=doRun; $("checkBtn").onclick=doCheck;
+$("restoreBtn").onclick=()=>{const s=stepById(state.cur);$("code").value=s.starter;persist();};
+$("hintBtn").onclick=()=>{const s=stepById(state.cur),b=$("hintbox");b.hidden=!b.hidden;b.innerHTML="💡 "+(s.hint||"Releé la teoría de la izquierda: ahí está la respuesta.");};
+$("code").addEventListener("input",persist);
+$("code").addEventListener("keydown",e=>{
+  if((e.ctrlKey||e.metaKey)&&e.key==="Enter"){e.preventDefault();doRun();}
+  else if(e.key==="Tab"&&!e.shiftKey&&!e.__esc){const t=e.target;if(t._esc){t._esc=false;return;}e.preventDefault();const a=t.selectionStart;t.value=t.value.slice(0,a)+"  "+t.value.slice(t.selectionEnd);t.selectionStart=t.selectionEnd=a+2;persist();}
+  else if(e.key==="Escape"){e.target._esc=true;}
+});
+$("themeBtn").onclick=()=>{const r=document.documentElement,dark=(r.dataset.theme==="dark")||(!r.dataset.theme&&matchMedia("(prefers-color-scheme:dark)").matches);r.dataset.theme=dark?"light":"dark";};
+$("resetBtn").onclick=()=>{if(confirm("¿Borrar todo tu progreso de Academia Git y GitHub?")){state={done:{},code:{},cur:"g1"};save();renderAll();}};
+
+/* ============ LICENCIA, CERTIFICADO Y ACEPTACIÓN ============ */
+function licenseHTML(){
+  const B=BRAND;
+  return '<p class="legalnote">Texto modelo de licencia y avisos. No constituye asesoramiento legal: conviene que lo revise un profesional antes de comercializar.</p>'
+  +'<h2>1. Titular y producto</h2><p>'+esc(B.producto)+' (versión '+B.version+') es un programa de capacitación de '+B.titular+', domicilio '+B.domicilio+', marca '+esc(B.empresa)+' ('+B.web+'). Contacto: '+B.email+'.</p>'
+  +'<h2>2. Licencia de uso</h2><p>Se otorga una licencia personal, no exclusiva, intransferible y revocable para usar esta aplicación con fines de estudio. La edición gratuita incluye solo una parte del contenido; la edición completa se obtiene mediante compra.</p>'
+  +'<h2>3. Restricciones</h2><p>No está permitido copiar, redistribuir, revender, publicar, sublicenciar ni descompilar la aplicación o su contenido sin autorización escrita del titular.</p>'
+  +'<h2>4. Propiedad intelectual</h2><p>Los textos, ejercicios, diseño, marca y logotipo son de '+esc(B.empresa)+' y están protegidos por la Ley 11.723 de Propiedad Intelectual de la República Argentina. Los datos de ejemplo son ficticios y su esquema se inspira en la base de ejemplo Chinook.</p>'
+  +'<h2>5. Fines educativos y sin garantía de resultados</h2><p>El contenido es educativo y se entrega «tal cual». No se garantiza la obtención de empleo, ingresos ni resultados específicos.</p>'
+  +'<h2>6. Datos y privacidad</h2><p>El progreso, el código escrito y el nombre del certificado se guardan solo en tu navegador o equipo; la aplicación no los envía a ningún servidor. Podés borrarlos con «Reiniciar progreso» o limpiando los datos del navegador. La edición en línea carga tipografías desde un servicio externo (Google Fonts).</p>'
+  +'<h2>7. Certificado</h2><p>El certificado es una <b>constancia de autoestudio</b> emitida por la propia aplicación. No constituye título oficial, no está respaldado por una institución educativa y no habilita para el ejercicio de ninguna profesión.</p>'
+  +'<h2>8. Compra y derecho de revocación</h2><p>Quien adquiere la edición completa a distancia puede ejercer el derecho de revocación previsto en el art. 34 de la Ley 24.240 de Defensa del Consumidor, dentro del plazo legal, escribiendo a '+B.email+'. [completar: confirmar con un profesional el alcance para contenidos digitales y el procedimiento de reembolso]</p>'
+  +'<h2>9. Limitación de responsabilidad</h2><p>En la medida permitida por la ley, el titular no responde por daños indirectos derivados del uso de la aplicación, ni por la pérdida del progreso guardado localmente.</p>'
+  +'<h2>10. Ley aplicable y jurisdicción</h2><p>Se aplican las leyes de la República Argentina. Para cualquier controversia serán competentes los tribunales ordinarios de '+esc(B.jurisdiccion)+'. [completar: ciudad o circunscripción judicial]</p>'
+  +'<h2>11. Licencias de terceros</h2><ul><li>Los ejercicios usan un simulador de Git incluido en la app: no modifica archivos ni repositorios reales de tu equipo.</li><li>Plus Jakarta Sans e IBM Plex Mono: SIL Open Font License 1.1.</li></ul>'
+  +'<p>© '+B.anio+' '+esc(B.empresa)+'. Todos los derechos reservados.</p>';
+}
+function renderLic(){ $("viewLic").innerHTML='<div class="card"><h1>Licencia y avisos</h1>'+licenseHTML()+'</div>'; }
+function renderLocked(s){
+  const mod=COURSE.find(m=>m.n===s.mod); let h='<div class="eyebrow">Edición gratuita · parte del curso completo</div><h1>'+(mod.label||"Módulo "+mod.n)+': '+esc(mod.title)+'</h1><p>Este contenido forma parte de la edición completa de Academia Git y GitHub. Esto es lo que vas a aprender:</p><ul class="locked-list" style="columns:1">';
+  mod.lessons.forEach(l=>{h+='<li><b>'+esc(l.title)+'</b>: '+l.steps.map(x=>esc(x.t)).join(" · ")+'</li>';});
+  h+='</ul><div class="locked-box"><b>Academia Git y GitHub completa</b><p style="margin:6px 0 0">'+COURSE.length+' bloques de contenido (10 módulos y proyecto final), '+STEPS.length+' pasos con corrección automática y constancia de autoestudio.</p><a class="buy" href="'+BRAND.comprarUrl+'" target="_blank" rel="noopener">Conseguir el curso completo</a></div>';
+  $("theory").innerHTML=h;
+}
+function fnv(str){let h=0x811c9dc5;for(let i=0;i<str.length;i++){h^=str.charCodeAt(i);h=Math.imul(h,0x01000193)>>>0;}return h>>>0;}
+function certCode(name){const h=fnv("GIT|"+name.trim().toUpperCase()).toString(16).toUpperCase().padStart(8,"0");return "ADT-GIT-"+h.slice(0,4)+"-"+h.slice(4);}
+function certFigure(){
+  const nm=(state.name||"").trim(), logo=document.querySelector(".logo").innerHTML;
+  return '<figure class="cert" id="certFig"><div class="chead">'+logo+'</div><div class="gbar"></div><div class="cbody"><div class="kick">Constancia de autoestudio</div><h2>'+esc(BRAND.producto)+'</h2><p>Se deja constancia de que</p><div class="who">'+(nm?esc(nm):"[tu nombre]")+'</div><p>completó los '+STEPS.length+' pasos del curso <b>Academia Git y GitHub</b> (10 módulos y proyecto final) mediante autoestudio, con ejercicios corregidos automáticamente.</p><div class="meta"><span>Fecha: '+esc(state.certDate||"")+'</span><span>Código: '+(nm?certCode(nm):"—")+'</span></div><div class="disc">Constancia de autoestudio emitida por la propia plataforma. No constituye título oficial ni está respaldada por una institución educativa.</div></div></figure>';
+}
+function renderCert(){
+  const v=$("viewCert"), total=STEPS.length, done=STEPS.filter(x=>state.done[x.id]).length;
+  const box=(t,b)=>'<div class="card"><h1>'+t+'</h1>'+b+'</div>';
+  if(EDITION!=="completa"){ v.innerHTML=box("Certificado","<p>La constancia de autoestudio es parte de la edición completa.</p><a class=\"buy\" style=\"display:inline-block;background:#ea580c;color:#fff;font-weight:800;padding:10px 20px;border-radius:10px;text-decoration:none\" href=\""+BRAND.comprarUrl+"\" target=\"_blank\" rel=\"noopener\">Conseguir el curso completo</a>"); return; }
+  if(done<total){ v.innerHTML=box("Certificado 🔒","<p>Se desbloquea al completar todos los pasos del curso. Llevás <b>"+done+" de "+total+"</b>.</p>"); return; }
+  if(!state.certDate){ state.certDate=new Date().toLocaleDateString("es-AR",{day:"numeric",month:"long",year:"numeric"}); save(); }
+  v.innerHTML='<div class="card"><h1>Tu certificado</h1><p class="no-print">¡Terminaste el curso! Escribí tu nombre como querés que figure y guardá la constancia.</p><div class="certform no-print"><label for="certName">Nombre y apellido</label><input id="certName" type="text" autocomplete="name" value="'+esc(state.name||"")+'"></div>'+certFigure()+'<p class="no-print" style="margin-top:14px"><button class="btn primary" id="printBtn" type="button">🖨 Imprimir o guardar como PDF</button> <span class="hint" id="printMsg" style="font-size:.85rem;color:var(--muted)"></span></p></div>';
+  $("certName").oninput=e=>{state.name=e.target.value;save();$("certFig").outerHTML=certFigure();};
+  $("printBtn").onclick=()=>{try{window.print();}catch(e){} $("printMsg").textContent="Si no se abrió el diálogo de impresión, usá Ctrl+P (en la app de escritorio).";};
+}
+function route(){
+  let h=(location.hash||"").replace("#",""); if(PILOT&&h==="certificado") h="";
+  $("viewCourse").style.display=(h==="licencia"||h==="certificado")?"none":"";
+  $("viewLic").hidden=h!=="licencia"; $("viewCert").hidden=h!=="certificado";
+  if(h==="licencia") renderLic(); if(h==="certificado") renderCert();
+  window.scrollTo({top:0});
+}
+window.addEventListener("hashchange",route);
+let accepted=false; const EKEY="aditron-academia-js-eula-v1"; try{accepted=localStorage.getItem(EKEY)==="1";}catch(e){}
+function showEula(){ if(accepted) return; $("eulaText").innerHTML=licenseHTML(); $("eula").hidden=false;
+  $("eulaChk").onchange=()=>{$("eulaBtn").disabled=!$("eulaChk").checked;};
+  $("eulaBtn").onclick=()=>{accepted=true;try{localStorage.setItem(EKEY,"1");}catch(e){} $("eula").hidden=true;}; }
+$("edchip").textContent=PILOT?"Piloto":(EDITION==="gratis"?"Edición gratuita":"Edición completa"); if(PILOT) $("lnkCert").style.display="none";
+
+renderAll(); route(); showEula();
+window.__ready=true;
+</script>
+</body>
+</html>
