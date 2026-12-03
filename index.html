@@ -175,6 +175,11 @@ html[data-theme="dark"] .ico.c1 { color: #34d399; background: rgba(16, 185, 129,
 .courses .card .btn-line { border-color: rgba(255, 255, 255, .38); color: var(--blanco); }
 .courses .card .btn-line:hover { border-color: var(--blanco); }
 .courses .card:hover { border-color: rgba(255, 255, 255, .22); box-shadow: 0 18px 40px rgba(15, 23, 42, .28); }
+.precio { display: flex; align-items: baseline; flex-wrap: wrap; gap: 8px; margin-top: 16px; min-height: 1.8rem; }
+.precio b { font-size: 1.45rem; font-weight: 800; letter-spacing: -.01em; }
+.precio s { opacity: .55; font-size: .95rem; }
+.precio small { opacity: .75; font-size: .8rem; }
+.precio + .card-actions, .precio + .sc-actions { margin-top: 12px; padding-top: 0; }
 .card-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
 .card-actions .btn { padding: 11px 20px; }
 .btn-line { border-color: var(--line-h); color: var(--text); }
@@ -688,6 +693,27 @@ a.addEventListener("play",on);
 a.addEventListener("pause",function(){if(!a.ended)off("Dale play para seguir escuchando")});
 a.addEventListener("ended",function(){off("Dale play para escuchar de nuevo");prog.style.width="0"});
 a.addEventListener("timeupdate",function(){if(a.duration)prog.style.width=(a.currentTime/a.duration*100)+"%"});})();
+</script>
+<script>
+(function(){
+  var fmt=function(n){return "$"+Number(n).toLocaleString("es-AR")};
+  var boxes={};
+  document.querySelectorAll('.card-actions a[href^="/comprar/"], .sc-actions a[href^="/comprar/"]').forEach(function(a){
+    var q=(a.getAttribute("href").split("curso=")[1]||"python").toLowerCase();
+    var k=q==="javascript"?"js":q;
+    var wrap=a.parentNode, div=document.createElement("div");
+    div.className="precio"; div.setAttribute("aria-live","polite");
+    wrap.parentNode.insertBefore(div,wrap);
+    (boxes[k]=boxes[k]||[]).push(div);
+  });
+  Object.keys(boxes).forEach(function(k){
+    fetch("/api/producto?curso="+k).then(function(r){return r.json()}).then(function(d){
+      if(!d||!d.precio)return;
+      var h="<b>"+fmt(d.precio)+"</b>"+(d.regular?"<s>"+fmt(d.regular)+"</s>":"")+"<small>pago único</small>";
+      boxes[k].forEach(function(el){el.innerHTML=h});
+    }).catch(function(){});
+  });
+})();
 </script>
 </body>
 </html>
