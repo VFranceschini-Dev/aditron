@@ -6,7 +6,7 @@ const crypto = require("crypto");
 const PRODUCTOS = {
   python: { clave: "python", id: "academia-python", nombre: "Academia Python (curso completo)", corto: "Academia Python", prefijo: "ap_", precioEnv: "PRECIO_ARS", regularEnv: "PRECIO_REGULAR_ARS", archivoEnv: "ARCHIVO_URL" },
   sql: { clave: "sql", id: "academia-sql", nombre: "Academia SQL (curso completo)", corto: "Academia SQL", prefijo: "as_", precioEnv: "PRECIO_SQL_ARS", regularEnv: "PRECIO_REGULAR_SQL_ARS", archivoEnv: "ARCHIVO_URL_SQL" }
-  ,da: { clave: "da", id: "academia-data-analyst", nombre: "Academia Data Analyst (curso completo)", corto: "Academia Data Analyst", prefijo: "ad_", precioEnv: "PRECIO_DA_ARS", regularEnv: "PRECIO_REGULAR_DA_ARS", archivoEnv: "ARCHIVO_URL_DA", regularDefecto: 97900 }
+  ,da: { clave: "da", id: "academia-data-analyst", nombre: "Academia Data Analyst (curso completo)", corto: "Academia Data Analyst", prefijo: "ad_", precioEnv: "PRECIO_DA_ARS", regularEnv: "PRECIO_REGULAR_DA_ARS", archivoEnv: "ARCHIVO_URL_DA", regularDefecto: 97900, sinVideos: true }
 
   ,qa: { clave: "qa", id: "academia-testing-qa", nombre: "Academia Testing QA (curso completo)", corto: "Academia Testing QA", prefijo: "aq_", precioEnv: "PRECIO_QA_ARS", regularEnv: "PRECIO_REGULAR_QA_ARS", archivoEnv: "ARCHIVO_URL_QA", regularDefecto: 97900 }
   ,bi: { clave: "bi", id: "academia-power-bi", nombre: "Academia Power BI (curso completo)", corto: "Academia Power BI", prefijo: "ab_", precioEnv: "PRECIO_BI_ARS", regularEnv: "PRECIO_REGULAR_BI_ARS", archivoEnv: "ARCHIVO_URL_BI", regularDefecto: 97900 }
