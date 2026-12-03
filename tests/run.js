@@ -91,5 +91,12 @@ const run = async (h, extra) => { const x = mk(extra); await require(h)(x.req, x
   conEmail = false; monto = 34900; enviados.length = 0; r = await run("../api/webhook-mp", { method: "POST", query: { type: "order", "data.id": "127" } }); assert.equal(r.statusCode, 200); assert.equal(enviados.length, 1); assert(enviados[0].b.subject.startsWith("Venta sin email")); conEmail = true;
   process.env.MP_WEBHOOK_SECRET = "s"; r = await run("../api/webhook-mp", { method: "POST", query: { type: "order", "data.id": "126" }, headers: {} }); assert.equal(r.statusCode, 401);
   delete process.env.MP_WEBHOOK_SECRET; delete process.env.PRECIO_ARS; r = await run("../api/producto"); assert.equal(r.statusCode, 503);
+  // Contador de descargas gratuitas (Supabase simulado)
+  { const llamadas = []; const f0 = global.fetch; global.fetch = async (u, o) => { llamadas.push([String(u), o && o.body]); return { ok: true, text: async () => "null" }; };
+    r = await run("../api/gratis", { query: { curso: "qa" } }); assert.equal(r.statusCode, 302); assert.match(r.headers.Location || r.headers.location, /Academia-TestingQA-Gratis-Windows\.zip$/); assert.equal(llamadas.length, 1); assert.match(llamadas[0][0], /rpc\/registrar_descarga$/); assert.match(llamadas[0][1], /"qa"/);
+    r = await run("../api/gratis", { query: { curso: "otro" } }); assert.equal(r.statusCode, 404); assert.equal(llamadas.length, 1);
+    global.fetch = async () => { throw new Error("caído"); }; r = await run("../api/gratis", { query: { curso: "git" } }); assert.equal(r.statusCode, 302);
+    r = await run("../api/admin-descargas", { headers: {} }); assert.equal(r.statusCode, 401);
+    global.fetch = f0; }
   console.log("OK: todas las pruebas pasaron");
 })().catch(e => { console.error("FALLÓ", e); process.exit(1); });
