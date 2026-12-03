@@ -396,7 +396,7 @@ function ctaBox(title) {
     '<p class="note" style="margin:10px 0 0">Si comprás a distancia, tenés 10 días para arrepentirte.</p></aside>';
 }
 function freeBar() {
-  return '<div class="freebar">Versión gratuita: los módulos 1 a 3 completos, con videos. Los módulos 4 a 10 y el proyecto final son de la versión completa.' + (location.protocol.indexOf('http') === 0 ? ' <a href="/descargas/Academia-SQL-Gratis-Windows.zip" download>Descargar la app gratis para Windows</a>' : '') + '</div>';
+  return '<div class="freebar">Versión gratuita: los módulos 1 a 3 completos, con videos. Los módulos 4 a 10 y el proyecto final son de la versión completa.' + (location.protocol.indexOf('http') === 0 ? ' <a href="/descargas/Academia-SQL-Gratis-Windows.zip" download>Descargar la app gratis para Windows</a> (nueva versión con editor y corrección automática: módulos 1 y 2)' : '') + '</div>';
 }
 function viewLocked(m) {
   const prev = MODS[m.n - 2], next = MODS[m.n];
