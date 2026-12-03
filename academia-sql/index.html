@@ -371,7 +371,7 @@ function leiaVid(k) {
   return '<section class="blk"><h2>Leia te presenta el curso</h2><video class="leiavid" controls preload="metadata" src="' + src + '#t=0.5" onerror="this.parentNode.style.display=\'none\'"></video></section>';
 }
 function viewPlan() {
-  return freeBar() + '<div class="eyebrow">Programa de 6 semanas</div><h1>Capacitación completa en SQL: de cero a analista de datos</h1>' +
+  return freeBar() + '<div style="margin:0 0 14px;padding:12px 16px;border:1px solid #9333ea;border-radius:12px;background:#f3e8ff;color:#0f172a"><b>Practicá SQL online gratis:</b> escribí consultas y recibí corrección automática. <a href="/academia-sql-practica/" style="color:#9333ea;font-weight:700">Abrir la práctica →</a></div><div class="eyebrow">Programa de 6 semanas</div><h1>Capacitación completa en SQL: de cero a analista de datos</h1>' +
     '<p class="lead">En 6 semanas, con 6 horas diarias, pasás de escribir tu primer <code>SELECT</code> a diseñar bases de datos, escribir consultas analíticas avanzadas y conectar SQL con Python y Metabase. Todo se practica con datos públicos, sin usar información real de tu trabajo.</p>' +
     leiaVid("sql") + '<div class="stats"><div class="stat"><b>6</b><span>semanas</span></div><div class="stat"><b>180</b><span>horas de estudio</span></div><div class="stat"><b>10</b><span>módulos</span></div><div class="stat"><b>86</b><span>ejercicios</span></div></div>' +
     sec("Perfil de salida", "<p>Al terminar vas a poder:</p>" + ul(PERFIL)) +
