@@ -191,7 +191,7 @@ html[data-theme="dark"] .ico.c1 { color: #34d399; background: rgba(16, 185, 129,
 .sc .tag.demo { color: #34d399; } .sc .tag.prod { color: #c084fc; } .sc .tag.soon { color: #fb923c; }
 .sc-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
 .sc-actions .btn { padding: 11px 20px; }
-.sc-link { display: inline-block; margin-top: 14px; font-weight: 600; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; text-decoration-color: var(--naranja); }
+.sc-link { position: relative; z-index: 2; display: inline-block; margin-top: 14px; font-weight: 600; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; text-decoration-color: var(--naranja); }
 /* Cómo funciona */
 .steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
 .step { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 28px; }
@@ -369,7 +369,7 @@ html[data-theme="dark"] .card { backdrop-filter: blur(6px); -webkit-backdrop-fil
           <p>De cero a analista de datos: 10 módulos con video, más de 80 ejercicios y un proyecto final. App para Windows.</p>
           <div class="sc-actions"><a class="btn btn-acento" href="/comprar/?curso=sql">Comprar el curso</a><a class="btn btn-outline-d" href="/academia-sql-practica/">Probar gratis</a></div>
         </article>
-        <a class="sc-link" href="#cursos">Ver los 6 cursos ↓</a>
+        <a class="sc-link" href="#cursos">Ver los 8 cursos ↓</a>
       </div>
     </div>
   </section>
@@ -394,6 +394,18 @@ html[data-theme="dark"] .card { backdrop-filter: blur(6px); -webkit-backdrop-fil
           <h3>Academia SQL</h3>
           <p>De cero a analista de datos: 10 módulos con video, más de 80 ejercicios y un proyecto final. App para Windows.</p>
           <div class="card-actions"><a class="btn btn-acento" href="/comprar/?curso=sql">Comprar el curso</a><a class="btn btn-line" href="/academia-sql-practica/">Probar gratis</a></div>
+        </article>
+        <article class="card">
+          <div><span class="tag prod">Capacitación</span><span class="tag demo">Nuevo</span></div>
+          <h3>Academia JavaScript</h3>
+          <p>Fundamentos, funciones, arrays, DOM, eventos, asincronía y proyecto final: 10 módulos con 96 pasos cortos, editor y corrección automática. App para Windows.</p>
+          <div class="card-actions"><a class="btn btn-acento" href="/comprar/?curso=javascript">Comprar el curso</a><a class="btn btn-line" href="/academia-javascript/">Probar gratis</a></div>
+        </article>
+        <article class="card">
+          <div><span class="tag prod">Capacitación</span><span class="tag demo">Nuevo</span></div>
+          <h3>Academia Git y GitHub</h3>
+          <p>Repositorios, ramas, conflictos, remotos, pull requests y Actions: 10 módulos con 77 pasos, terminal simulada y corrección automática. App para Windows.</p>
+          <div class="card-actions"><a class="btn btn-acento" href="/comprar/?curso=git">Comprar el curso</a><a class="btn btn-line" href="/academia-git/">Probar gratis</a></div>
         </article>
       </div>
       <h3 class="group-title">Análisis de datos</h3>
