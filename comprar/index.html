@@ -49,13 +49,20 @@ code{background:var(--alt);padding:2px 7px;border-radius:6px}
 <script>
 (function(){
   var $=function(i){return document.getElementById(i)};
-  var q=(new URLSearchParams(location.search).get("curso")||"").toLowerCase(), curso=q==="sql"||q==="da"||q==="qa"||q==="bi"||q==="xl"?q:"python";
+  var q=(new URLSearchParams(location.search).get("curso")||"").toLowerCase(), curso=q==="javascript"?"js":q==="sql"||q==="js"||q==="da"||q==="qa"||q==="bi"||q==="xl"?q:"python";
   if(curso==="sql"){
     document.title="Comprar Academia SQL | Aditron";
     document.querySelector("h1").textContent="Academia SQL: curso completo";
     document.querySelectorAll("li").forEach(function(li){if(li.textContent.indexOf("portfolio en GitHub")>-1)li.textContent="Proyecto final con una base de datos completa para tu portfolio";});
     var md=document.querySelector('meta[name="description"]'); if(md)md.setAttribute("content","Comprá el curso completo de SQL, de cero a analista de datos: 10 módulos con videos y proyecto final.");
     var mt=document.querySelector('a[href^="mailto:aditron.tech@gmail.com?subject=Comprobante"]'); if(mt)mt.href="mailto:aditron.tech@gmail.com?subject=Comprobante%20Academia%20SQL";
+  }
+  if(curso==="js"){
+    document.title="Comprar Academia JavaScript | Aditron";
+    document.querySelector("h1").textContent="Academia JavaScript: curso completo";
+    var mdj=document.querySelector('meta[name="description"]'); if(mdj)mdj.setAttribute("content","Curso completo de JavaScript: fundamentos, funciones, arrays, objetos, DOM, eventos, asincronía y proyecto final. 10 módulos con ejercicios corregidos automáticamente y certificado.");
+    var ulj=document.querySelector(".box ul"); if(ulj)ulj.innerHTML="<li>10 módulos: fundamentos, funciones, arrays y objetos, DOM y eventos, asincronía y APIs, herramientas y proyecto final</li><li>96 pasos cortos con editor en la app y corrección automática</li><li>Proyecto final y certificado de finalización (constancia de autoestudio)</li><li>App para Windows que funciona sin internet</li>";
+    var mtj=document.querySelector('a[href^="mailto:aditron.tech@gmail.com?subject=Comprobante"]'); if(mtj)mtj.href="mailto:aditron.tech@gmail.com?subject=Comprobante%20Academia%20JavaScript";
   }
   if(curso==="da"){
     document.title="Comprar Academia Data Analyst | Aditron";

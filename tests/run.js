@@ -1,6 +1,6 @@
 // Pruebas con Mercado Pago y Resend simulados. Uso: node tests/run.js
 process.env.SIGNING_SECRET = "secreto-de-prueba"; process.env.MP_ACCESS_TOKEN = "TEST-x"; process.env.RESEND_API_KEY = "re_x";
-process.env.ARCHIVO_URL = "https://ejemplo.test/archivo.zip"; process.env.PRECIO_ARS = "34900"; process.env.PRECIO_SQL_ARS = "29900"; process.env.PRECIO_PACK_ARS = "49900"; process.env.PRECIO_DA_ARS = "39900"; process.env.ARCHIVO_URL_DA = "https://ejemplo.test/da.zip"; process.env.PRECIO_QA_ARS = "39900"; process.env.ARCHIVO_URL_QA = "https://ejemplo.test/qa.zip"; process.env.PRECIO_BI_ARS = "39900"; process.env.ARCHIVO_URL_BI = "https://ejemplo.test/bi.zip"; process.env.PRECIO_XL_ARS = "39900"; process.env.ARCHIVO_URL_XL = "https://ejemplo.test/xl.zip"; process.env.ARCHIVO_URL_SQL = "https://ejemplo.test/sql.zip";
+process.env.ARCHIVO_URL = "https://ejemplo.test/archivo.zip"; process.env.PRECIO_ARS = "34900"; process.env.PRECIO_SQL_ARS = "29900"; process.env.PRECIO_JS_ARS = "34900"; process.env.ARCHIVO_URL_JS = "https://ejemplo.test/js.zip"; process.env.PRECIO_PACK_ARS = "49900"; process.env.PRECIO_DA_ARS = "39900"; process.env.ARCHIVO_URL_DA = "https://ejemplo.test/da.zip"; process.env.PRECIO_QA_ARS = "39900"; process.env.ARCHIVO_URL_QA = "https://ejemplo.test/qa.zip"; process.env.PRECIO_BI_ARS = "39900"; process.env.ARCHIVO_URL_BI = "https://ejemplo.test/bi.zip"; process.env.PRECIO_XL_ARS = "39900"; process.env.ARCHIVO_URL_XL = "https://ejemplo.test/xl.zip"; process.env.ARCHIVO_URL_SQL = "https://ejemplo.test/sql.zip";
 const assert = require("assert");
 const enviados = []; let estadoPago = "processed", detalle = "accredited", monto = 34900, conEmail = true, refOrden = null, ultimaOrden = null;
 global.fetch = async (url, o) => {
@@ -33,6 +33,14 @@ const run = async (h, extra) => { const x = mk(extra); await require(h)(x.req, x
   assert.match(enviados[0].b.subject, /SQL/); const t2 = decodeURIComponent(enviados[0].b.text.match(/https:\/\/aditron\.com\.ar\/api\/descargar\?t=\S+/)[0].split("t=")[1]);
   r = await run("../api/descargar", { query: { t: t2 } }); assert.equal(r.statusCode, 302); assert.equal(r.headers.Location, "https://ejemplo.test/sql.zip");
   monto = 100; enviados.length = 0; r = await run("../api/webhook-mp", { method: "POST", query: { type: "order", "data.id": "201" } }); assert.equal(enviados.length, 0);
+  // Curso JavaScript: referencia "aj_" y archivo propio
+  r = await run("../api/producto", { query: { curso: "js" } }); assert.equal(JSON.parse(r.body).precio, 34900); assert.match(JSON.parse(r.body).nombre, /JavaScript/);
+  global.modoSql = true; r = await run("../api/crear-pago", { method: "POST", body: { curso: "js", nombre: "Ana", email: "ana@ejemplo.com", acepto: true } }); global.modoSql = false;
+  assert.equal(r.statusCode, 200); assert.equal(ultimaOrden.total_amount, "34900.00"); assert.equal(ultimaOrden.items[0].external_code, "academia-javascript"); assert(/^aj_[A-Za-z0-9_-]+$/.test(ultimaOrden.external_reference));
+  refOrden = "aj_" + Buffer.from("ana@ejemplo.com").toString("base64url"); monto = 34900; enviados.length = 0;
+  r = await run("../api/webhook-mp", { method: "POST", query: { type: "order", "data.id": "300" } }); assert.equal(r.statusCode, 200); assert.equal(enviados.length, 1); assert.match(enviados[0].b.subject, /JavaScript/); assert(!/con videos/.test(enviados[0].b.html));
+  const tj = decodeURIComponent(enviados[0].b.text.match(/https:\/\/aditron\.com\.ar\/api\/descargar\?t=\S+/)[0].split("t=")[1]);
+  r = await run("../api/descargar", { query: { t: tj } }); assert.equal(r.statusCode, 302); assert.equal(r.headers.Location, "https://ejemplo.test/js.zip");
   // Pack Python + SQL: precio propio, referencia "ak_", un enlace por curso
   r = await run("../api/producto", { query: { curso: "pack" } }); assert.equal(JSON.parse(r.body).precio, 49900); assert.match(JSON.parse(r.body).nombre, /Pack/);
   global.modoSql = true; r = await run("../api/crear-pago", { method: "POST", body: { curso: "pack", nombre: "Ana", email: "ana@ejemplo.com", acepto: true } }); global.modoSql = false;

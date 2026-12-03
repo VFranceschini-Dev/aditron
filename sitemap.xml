@@ -45,4 +45,8 @@
     <loc>https://aditron.com.ar/academia-python/</loc>
     <priority>0.7</priority>
   </url>
+  <url>
+    <loc>https://aditron.com.ar/academia-javascript/</loc>
+    <priority>0.7</priority>
+  </url>
 </urlset>
