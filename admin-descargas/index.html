@@ -10,17 +10,20 @@ button{background:#9333ea;border-color:#9333ea;font-weight:700;cursor:pointer}
 table{width:100%;border-collapse:collapse}th,td{padding:7px 8px;border-bottom:1px solid #26324f;text-align:right}th:first-child,td:first-child{text-align:left}
 .tot{font-size:2rem;font-weight:800}.err{color:#fca5a5}
 </style></head><body><main>
-<h1>Descargas de versiones gratuitas</h1><div class="m">Solo se guarda el curso y la fecha de cada descarga. Panel privado.</div>
+<h1>Descargas de versiones gratuitas</h1><div class="m">Se guarda el curso, la fecha, la provincia aproximada y el sitio de origen de cada descarga (nunca la IP). Panel privado.</div>
 <div class="card" id="login"><label>Clave de administración<br><input id="tok" type="password" autocomplete="off" style="width:min(380px,100%)"></label> <button id="go" type="button">Ver</button><div class="err" id="err"></div></div>
 <div id="datos" hidden>
 <div class="card"><div class="m">Total de descargas</div><div class="tot" id="total">0</div></div>
 <div class="card"><h2 style="margin:0 0 8px;font-size:1.1rem">Por curso</h2><table><thead><tr><th>Curso</th><th>Total</th><th>7 días</th><th>24 h</th></tr></thead><tbody id="cursos"></tbody></table></div>
 <div class="card"><h2 style="margin:0 0 8px;font-size:1.1rem">Últimos 30 días</h2><table><thead><tr><th>Día</th><th>Curso</th><th>Descargas</th></tr></thead><tbody id="dias"></tbody></table></div>
+<div class="card"><h2 style="margin:0 0 8px;font-size:1.1rem">Por provincia / región</h2><table><thead><tr><th>País · Región</th><th>Descargas</th></tr></thead><tbody id="regs"></tbody></table></div>
+<div class="card"><h2 style="margin:0 0 8px;font-size:1.1rem">Desde dónde llegaron</h2><table><thead><tr><th>Origen</th><th>Descargas</th></tr></thead><tbody id="orig"></tbody></table></div>
 <button id="out" type="button" style="background:transparent">Cerrar sesión</button>
 </div></main>
 <script>
 var N={python:"Python",sql:"SQL",da:"Data Analyst",qa:"Testing QA",bi:"Power BI",xl:"Excel",js:"JavaScript",git:"Git y GitHub"};
 function $(i){return document.getElementById(i)}
+function esc(t){return String(t).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c]})}
 function guardar(t){try{sessionStorage.setItem("adm",t)}catch(e){}}
 function leer(){try{return sessionStorage.getItem("adm")||""}catch(e){return ""}}
 function ver(t){
@@ -30,6 +33,8 @@ function ver(t){
     guardar(t);$("login").hidden=true;$("datos").hidden=false;$("total").textContent=x.j.total;
     $("cursos").innerHTML=x.j.por_curso.map(function(c){return"<tr><td>"+(N[c.curso]||c.curso)+"</td><td>"+c.total+"</td><td>"+c.ultimos_7+"</td><td>"+c.ultimas_24h+"</td></tr>"}).join("")||"<tr><td colspan=4>Todavía no hay descargas.</td></tr>";
     $("dias").innerHTML=x.j.por_dia.map(function(d){return"<tr><td>"+d.dia+"</td><td>"+(N[d.curso]||d.curso)+"</td><td>"+d.total+"</td></tr>"}).join("");
+    $("regs").innerHTML=(x.j.por_region||[]).map(function(g){return"<tr><td>"+esc(g.pais+" · "+g.region)+"</td><td>"+g.total+"</td></tr>"}).join("");
+    $("orig").innerHTML=(x.j.por_origen||[]).map(function(g){return"<tr><td>"+esc(g.origen)+"</td><td>"+g.total+"</td></tr>"}).join("");
   }).catch(function(){$("err").textContent="No se pudo conectar."});
 }
 $("go").onclick=function(){ver($("tok").value.trim())};
