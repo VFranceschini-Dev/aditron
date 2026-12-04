@@ -18,7 +18,7 @@ module.exports = async (req, res) => {
   const h = req.headers || {};
   const dec = v => { try { return decodeURIComponent(String(v || "")); } catch (e) { return String(v || ""); } };
   let origen = ""; try { origen = h.referer ? new URL(h.referer).hostname.replace(/^www\./, "") : ""; } catch (e) {}
-  try { await rpc("registrar_descarga", { p_curso: curso, p_pais: dec(h["x-vercel-ip-country"]), p_region: dec(h["x-vercel-ip-country-region"]), p_origen: origen }, 2500); } catch (e) { /* el contador nunca debe impedir la descarga */ }
+  try { await rpc("registrar_descarga", { p_curso: curso, p_pais: dec(h["x-vercel-ip-country"]), p_region: dec(h["x-vercel-ip-country-region"]), p_ciudad: dec(h["x-vercel-ip-city"]), p_origen: origen }, 2500); } catch (e) { /* el contador nunca debe impedir la descarga */ }
   res.statusCode = 302;
   res.setHeader("Cache-Control", "no-store");
   res.setHeader("Location", "/descargas/" + archivo);
