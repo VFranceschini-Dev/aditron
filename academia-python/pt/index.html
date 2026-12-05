@@ -1,0 +1,1557 @@
+<!doctype html>
+<html lang="pt-BR">
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<style>:root{box-sizing:border-box}[hidden]:not([hidden=until-found i]){display:none!important}img{max-width:100%}</style>
+<title>Academia Python grátis · Aditron</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=JetBrains+Mono:wght@400;600&display=swap">
+<script src="../skulpt.min.js"></script>
+<script src="../skulpt-stdlib.js"></script>
+<script src="../sql-wasm.js"></script>
+<style>
+/* Layout: banco de trabajo en tres columnas — índice de lecciones · lección + editor + consola · tutor. Se apila en pantallas angostas. */
+:root{
+  --bg:#eef1f6; --surface:#ffffff; --surface-2:#f6f8fb; --ink:#16213a; --ink-soft:#4f5b75; --line:#d7dde8;
+  --accent:#2f5fd0; --accent-ink:#ffffff; --accent-soft:#e3eafb; --mark:#f2c14e; --mark-soft:#fdf3d6;
+  --ok:#1f8a57; --ok-soft:#ddf3e7; --err:#c2413b; --err-soft:#fbe4e2;
+  --code-bg:#121a2c; --code-ink:#e6ebf5; --code-dim:#7d89a6; --code-line:#26314a;
+  --f-display:"Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --f-body:"Atkinson Hyperlegible", "Segoe UI", system-ui, sans-serif;
+  --f-mono:"JetBrains Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --bg:#0d1322; --surface:#151d31; --surface-2:#1a2440; --ink:#e4e9f4; --ink-soft:#9aa6c2; --line:#2a3552;
+  --accent:#7ea2ff; --accent-ink:#0d1322; --accent-soft:#22305a; --mark:#f2c14e; --mark-soft:#3a3420;
+  --ok:#5fd19a; --ok-soft:#173a2b; --err:#ff8a80; --err-soft:#3d1f22;
+  --code-bg:#0a0f1c; --code-ink:#e6ebf5; --code-dim:#6f7b98; --code-line:#1f2940; color-scheme:dark }}
+:root[data-theme="dark"]{
+  --bg:#0d1322; --surface:#151d31; --surface-2:#1a2440; --ink:#e4e9f4; --ink-soft:#9aa6c2; --line:#2a3552;
+  --accent:#7ea2ff; --accent-ink:#0d1322; --accent-soft:#22305a; --mark:#f2c14e; --mark-soft:#3a3420;
+  --ok:#5fd19a; --ok-soft:#173a2b; --err:#ff8a80; --err-soft:#3d1f22;
+  --code-bg:#0a0f1c; --code-ink:#e6ebf5; --code-dim:#6f7b98; --code-line:#1f2940; color-scheme:dark }
+
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.55}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--surface)}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--mark);outline-offset:2px;border-radius:6px}
+code{font-family:var(--f-mono);font-size:.88em;background:var(--accent-soft);padding:.08em .35em;border-radius:4px}
+
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--surface);border-bottom:1px solid var(--line);
+  padding-block:10px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));
+  display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;font-family:var(--f-display);font-weight:700;font-size:1.25rem;letter-spacing:-.01em}
+.brand .prompt{font-family:var(--f-mono);font-size:.85rem;background:var(--code-bg);color:var(--mark);padding:3px 7px;border-radius:6px}
+.progress{flex:1;min-width:180px;display:flex;align-items:center;gap:10px;font-size:.9rem;color:var(--ink-soft)}
+.bar{flex:1;max-width:260px;height:8px;background:var(--surface-2);border:1px solid var(--line);border-radius:99px;overflow:hidden}
+.bar span{display:block;height:100%;width:0;background:var(--ok);transition:width .4s}
+.chip{font-size:.78rem;letter-spacing:.02em;padding:4px 10px;border-radius:99px;background:var(--surface-2);color:var(--ink-soft);border:1px solid var(--line);white-space:nowrap}
+.chip.cloud{background:var(--ok-soft);color:var(--ok);border-color:transparent}
+
+.app{display:grid;grid-template-columns:230px minmax(0,1fr) 390px;gap:20px;align-items:start;
+  padding-block:20px 40px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));max-width:1600px;margin:0 auto}
+
+/* Índice */
+.nav{position:sticky;top:calc(env(safe-area-inset-top,0px) + 76px)}
+.nav h2{font-family:var(--f-display);font-size:.78rem;text-transform:uppercase;letter-spacing:.1em;color:var(--ink-soft);margin:0 0 8px 4px;font-weight:500;display:flex;justify-content:space-between;gap:8px;padding-right:6px}
+.lvlstat{font-family:var(--f-mono);letter-spacing:0;text-transform:none;font-variant-numeric:tabular-nums}
+#navlist{display:flex;flex-direction:column;gap:20px}
+.lvl.locked .lvlstat{color:var(--mark);background:var(--code-bg);padding:0 6px;border-radius:4px}
+.lvl.locked button{color:var(--ink-soft)}
+.lock{background:var(--surface-2);border:1px dashed var(--line);border-radius:12px;padding:16px 18px;display:flex;flex-direction:column;gap:12px}
+.lock p{margin:0}
+.lockbtns{display:flex;flex-wrap:wrap;gap:8px}
+.certtabs{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 16px}
+.certtab{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:10px;padding:8px 14px;display:flex;flex-direction:column;align-items:flex-start;font-weight:700;font-size:.92rem}
+.certtab small{font-weight:400;color:var(--ink-soft);font-size:.78rem;font-variant-numeric:tabular-nums}
+.certtab.on{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+.missing{margin:0;padding-left:1.2em}
+.linkbtn{border:0;background:none;color:var(--accent);padding:2px 0;text-decoration:underline;text-underline-offset:3px}
+.certform{display:flex;flex-direction:column;gap:6px;max-width:460px;margin-bottom:14px}
+.certform label{font-weight:700;font-size:.92rem}
+.certform input{font:inherit;padding:9px 12px;border:1px solid var(--line);border-radius:9px;background:var(--surface-2);color:var(--ink)}
+.certform input:focus{outline:none;border-color:var(--accent)}
+.certfig{margin:0;border-radius:10px;overflow:hidden;border:1px solid var(--line);box-shadow:0 10px 30px -18px rgba(10,20,50,.45);background:#fbfcfe}
+.certfig img{display:block;width:100%;height:auto;aspect-ratio:1754 / 1240}
+.certactions{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:14px}
+.certmsg{font-size:.88rem;color:var(--ink-soft)}
+.nav ol{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:2px}
+.nav button{width:100%;text-align:left;border:0;background:transparent;color:var(--ink);padding:8px 10px;border-radius:8px;display:grid;grid-template-columns:26px 1fr;gap:6px;align-items:center;font-size:.95rem}
+.nav button:hover{background:var(--surface)}
+.nav button[aria-current="true"]{background:var(--surface);box-shadow:inset 0 0 0 1px var(--line);font-weight:700}
+.num{font-family:var(--f-mono);font-size:.75rem;color:var(--ink-soft);width:24px;height:24px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--line);background:var(--surface)}
+.nav li.done .num{background:var(--ok);color:#fff;border-color:var(--ok)}
+
+/* Lección */
+.main{min-width:0;display:flex;flex-direction:column;gap:18px}
+.lesson{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:22px 26px}
+.eyebrow{font-family:var(--f-mono);font-size:.78rem;color:var(--accent);letter-spacing:.04em}
+.lesson h1{font-family:var(--f-display);font-weight:700;font-size:clamp(1.6rem,2.6vw,2.1rem);line-height:1.15;margin:4px 0 12px;text-wrap:balance;letter-spacing:-.015em}
+.lesson p,.lesson li{max-width:68ch}
+.lesson ul{padding-left:1.2em}
+.tip{background:var(--mark-soft);border-radius:10px;padding:10px 14px;max-width:68ch;font-size:.95rem}
+.tip b{font-family:var(--f-display)}
+.example{margin:14px 0;border-radius:10px;overflow:hidden;background:var(--code-bg);color:var(--code-ink)}
+.example pre{margin:0;padding:14px 16px;font-family:var(--f-mono);font-size:.88rem;line-height:1.6;overflow-x:auto;white-space:pre}
+.example .bar2{display:flex;justify-content:space-between;align-items:center;padding:6px 10px 6px 16px;background:rgba(255,255,255,.04);border-top:1px solid var(--code-line);gap:8px}
+.example .bar2 span{font-family:var(--f-mono);font-size:.72rem;color:var(--code-dim)}
+.example .out{margin:0;padding:10px 16px;font-family:var(--f-mono);font-size:.85rem;color:var(--mark);border-top:1px dashed var(--code-line);white-space:pre-wrap}
+.btn{border:1px solid var(--line);background:var(--surface);color:var(--ink);padding:8px 14px;border-radius:9px;font-weight:700;font-size:.92rem;display:inline-flex;gap:6px;align-items:center}
+.btn:hover{border-color:var(--accent)}
+.btn.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.btn.ok{background:var(--ok);color:#fff;border-color:var(--ok)}
+.btn.small{padding:4px 10px;font-size:.8rem;border-radius:7px}
+.btn.ghost-dark{background:transparent;color:var(--code-ink);border-color:var(--code-line)}
+.btn.ghost-dark:hover{border-color:var(--mark);color:var(--mark)}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+kbd{font-family:var(--f-mono);font-size:.72rem;border:1px solid currentColor;border-radius:4px;padding:0 4px;opacity:.75}
+
+/* Ejercicio + editor */
+.task{background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.task-head{padding:18px 22px;display:flex;flex-direction:column;gap:6px;border-bottom:1px solid var(--line)}
+.task-head h2{font-family:var(--f-display);font-size:1.2rem;margin:0;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.task-head p{margin:0;max-width:72ch}
+.pill{font-family:var(--f-body);font-size:.75rem;font-weight:700;padding:3px 10px;border-radius:99px;background:var(--surface-2);color:var(--ink-soft)}
+.pill.done{background:var(--ok-soft);color:var(--ok)}
+.editor{display:grid;grid-template-columns:auto minmax(0,1fr);background:var(--code-bg);color:var(--code-ink);min-height:260px;position:relative}
+.gutter{font-family:var(--f-mono);font-size:.9rem;line-height:1.6;padding:14px 10px 14px 14px;color:var(--code-dim);text-align:right;user-select:none;border-right:1px solid var(--code-line);overflow:hidden;white-space:pre}
+#code{font-family:var(--f-mono);font-size:.9rem;line-height:1.6;padding:14px 16px;border:0;background:transparent;color:inherit;resize:vertical;min-height:260px;width:100%;tab-size:4;white-space:pre;overflow:auto;caret-color:var(--mark)}
+#code:focus{outline:none}
+.editor:focus-within{box-shadow:inset 0 0 0 2px var(--mark)}
+.toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px 14px;background:var(--code-bg);border-top:1px solid var(--code-line)}
+.toolbar .hint{margin-left:auto;font-size:.78rem;color:var(--code-dim)}
+.console{background:var(--surface-2);border-top:1px solid var(--line);padding:12px 18px 16px;min-height:96px}
+.console h3{margin:0 0 6px;font-size:.75rem;text-transform:uppercase;letter-spacing:.1em;color:var(--ink-soft);font-family:var(--f-display);font-weight:500}
+#out{font-family:var(--f-mono);font-size:.88rem;margin:0;white-space:pre-wrap;word-break:break-word}
+#out .err{color:var(--err)}
+#out .muted{color:var(--ink-soft)}
+.inrow{display:flex;gap:8px;margin-top:6px}
+.inrow input{flex:1;min-width:0;font-family:var(--f-mono);font-size:.88rem;padding:6px 10px;border:1px solid var(--accent);border-radius:7px;background:var(--surface);color:var(--ink)}
+.verdict{margin:0;padding:12px 18px;font-size:.95rem;display:flex;gap:10px;align-items:flex-start;border-top:1px solid var(--line)}
+.verdict.ok{background:var(--ok-soft);color:var(--ok)}
+.verdict.bad{background:var(--err-soft);color:var(--err)}
+.verdict.info{background:var(--mark-soft);color:var(--ink)}
+.verdict b{font-family:var(--f-display)}
+.nextrow{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+
+/* Tutor */
+.tutor{position:sticky;top:calc(env(safe-area-inset-top,0px) + 76px);height:calc(100vh - 100px);min-height:460px;background:var(--surface);border:1px solid var(--line);border-radius:14px;display:flex;flex-direction:column;overflow:hidden}
+.t-head{padding:14px 16px;border-bottom:1px solid var(--line);display:flex;gap:12px;align-items:center}
+.avatar{width:38px;height:38px;border-radius:10px;background:var(--code-bg);color:var(--mark);display:grid;place-items:center;font-family:var(--f-mono);font-weight:600;font-size:.9rem;flex:none}
+.t-head h2{margin:0;font-family:var(--f-display);font-size:1.05rem}
+.t-head p{margin:0;font-size:.82rem;color:var(--ink-soft)}
+.msgs{flex:1;overflow-y:auto;padding:14px 16px;display:flex;flex-direction:column;gap:12px;min-height:0}
+.msg{max-width:94%;padding:10px 13px;border-radius:12px;font-size:.94rem;line-height:1.5;min-width:0}
+.msg p{margin:0 0 .5em}.msg p:last-child{margin-bottom:0}
+.msg ul{margin:.2em 0 .5em;padding-left:1.2em}
+.msg pre{background:var(--code-bg);color:var(--code-ink);padding:10px 12px;border-radius:8px;overflow-x:auto;font-family:var(--f-mono);font-size:.82rem;margin:.4em 0;white-space:pre}
+.msg pre code{background:none;padding:0;color:inherit}
+.msg.bot{background:var(--surface-2);border:1px solid var(--line);align-self:flex-start}
+.msg.me{background:var(--accent);color:var(--accent-ink);align-self:flex-end}
+.msg.me code{background:rgba(255,255,255,.2);color:inherit}
+.msg.thinking{color:var(--ink-soft);font-style:italic}
+.msg.note{background:transparent;border:1px dashed var(--line);color:var(--ink-soft);font-size:.85rem;align-self:stretch;max-width:none}
+.quick{display:flex;flex-wrap:wrap;gap:6px;padding:10px 16px 0}
+.quick button{border:1px solid var(--line);background:var(--surface);color:var(--ink);font-size:.8rem;padding:5px 10px;border-radius:99px}
+.quick button:hover{border-color:var(--accent);color:var(--accent)}
+.ask{display:flex;gap:8px;padding:10px 16px 14px;align-items:flex-end}
+.ask textarea{flex:1;min-width:0;resize:none;font:inherit;font-size:.94rem;padding:9px 12px;border:1px solid var(--line);border-radius:10px;background:var(--surface-2);color:var(--ink);max-height:140px}
+.ask textarea:focus{outline:none;border-color:var(--accent)}
+
+@media (max-width:1180px){
+  .app{grid-template-columns:210px minmax(0,1fr)}
+  .tutor{grid-column:1 / -1;position:static;height:560px}
+}
+@media (max-width:760px){
+  .app{grid-template-columns:minmax(0,1fr);gap:14px;padding-block:14px 30px}
+  .nav{position:static}
+  #navlist{gap:10px}
+  .nav ol{flex-direction:row;overflow-x:auto;gap:6px;padding-bottom:6px}
+  .nav li{flex:none}
+  .nav button{grid-template-columns:24px auto;white-space:nowrap;background:var(--surface);box-shadow:inset 0 0 0 1px var(--line)}
+  .nav button[aria-current="true"]{box-shadow:inset 0 0 0 2px var(--accent)}
+  .lesson{padding:18px}
+  .toolbar .hint{display:none}
+  .tutor{height:520px}
+  .progress .bar{max-width:none}
+}
+@media (prefers-reduced-motion: reduce){ *{transition:none!important;animation:none!important} }
+
+/* ---- Pasos al estilo freeCodeCamp ---- */
+.pasosbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:14px 0 2px}
+.pasosbar .plab{font-family:var(--f-display);font-size:.76rem;color:var(--ink-soft);text-transform:uppercase;letter-spacing:.1em;margin-right:6px}
+.pdot{width:30px;height:30px;border-radius:50%;border:1px solid var(--line);background:var(--surface);color:var(--ink-soft);font-weight:700;cursor:pointer;font-size:.85rem}
+.pdot.ok{background:var(--ok);border-color:var(--ok);color:#fff}
+.pdot.cur{outline:2px solid var(--accent);outline-offset:2px;color:var(--ink)}
+.pdot.ok.cur{color:#fff}
+.pdot:disabled{opacity:.4;cursor:not-allowed}
+.ptitle{font-family:var(--f-display);font-size:1.3rem;margin:16px 0 8px}
+.refdet{margin-top:26px;border:1px solid var(--line);border-radius:12px;padding:10px 14px;background:var(--surface-2)}
+.refdet summary{cursor:pointer;font-weight:700;color:var(--ink-soft)}
+.refdet[open] summary{margin-bottom:8px}
+#hintBtn{margin-left:auto}
+.turno{margin:18px 0 0;padding:12px 14px;border-left:4px solid var(--accent);background:var(--accent-soft);border-radius:8px;color:var(--ink)}
+.turno b{font-family:var(--f-display);display:block;margin-bottom:4px;letter-spacing:.04em;text-transform:uppercase;font-size:.78rem}
+.turno p{margin:0}
+#taskBox.pasos .task-head p{display:none}
+.work{padding-bottom:70px}
+
+/* ---- Rediseño: teoría + práctica a la vez ---- */
+.work{display:flex;flex-direction:column;gap:14px;min-width:0}
+.fabs{position:fixed;right:18px;bottom:18px;z-index:45;display:flex;gap:10px;align-items:center}
+.fab{border:0;border-radius:99px;padding:11px 18px;font-weight:700;font-size:.92rem;box-shadow:0 6px 22px rgba(0,0,0,.28);display:inline-flex;gap:8px;align-items:center}
+#tutorFab{background:var(--accent);color:var(--accent-ink)}
+#goTask{background:var(--ok);color:#fff;display:none}
+.tutor{position:fixed;right:18px;bottom:76px;top:auto;z-index:50;width:min(410px,calc(100vw - 28px));height:min(640px,calc(100vh - 110px));min-height:0;box-shadow:0 18px 50px rgba(0,0,0,.4);grid-column:auto}
+.tutor[hidden]{display:none}
+.tclose{margin-left:auto;border:0;background:transparent;color:var(--ink-soft);font-size:1.5rem;line-height:1;padding:2px 8px;border-radius:8px}
+.tclose:hover{color:var(--ink);background:var(--surface-2)}
+.paneTag{font-family:var(--f-display);font-size:.72rem;text-transform:uppercase;letter-spacing:.12em;color:var(--ink-soft);margin:0 0 6px 2px;display:none}
+@media (min-width:900px){
+  .app{grid-template-columns:clamp(150px,15vw,220px) minmax(0,1fr) minmax(0,1fr);gap:16px}
+  .main{display:contents}
+  .lesson{grid-column:2;grid-row:1}
+  .nextrow{grid-column:2;grid-row:2}
+  .work{grid-column:3;grid-row:1 / span 2;position:sticky;top:calc(env(safe-area-inset-top,0px) + 76px);max-height:calc(100vh - 96px);overflow:auto;align-self:start;border-radius:14px}
+  .work .task{border-color:var(--accent)}
+  .app:has(#taskBox[hidden]) .lesson,.app:has(#taskBox[hidden]) .nextrow{grid-column:2 / -1}
+  .app:has(#taskBox[hidden]) .work{display:none}
+  .app:has(#taskBox[hidden]) #goTask{display:none}
+  #code{min-height:300px}
+}
+@media (max-width:899px){
+  .app:has(#taskBox:not([hidden])) #goTask{display:inline-flex}
+}
+@media (max-width:760px){ .tutor{height:calc(100vh - 100px)} .fab{padding:10px 14px} }
+
+</style>
+
+<style id="vlf-theme">
+:root,:root:not([data-theme="light"]),:root[data-theme="dark"],:root[data-theme="light"]{
+  color-scheme:dark;
+  --bg:#0b0b0e; --surface:#14141a; --surface-2:#1b1b24; --ink:#ececf1; --ink-soft:#a2a2b3; --line:#2a2a34;
+  --accent:#b47cff; --accent-ink:#0b0b0e; --accent-soft:#2a1d45; --mark:#5ee684; --mark-soft:#10241a;
+  --ok:#5ee684; --ok-soft:#10241a; --err:#ff8a80; --err-soft:#3d1f22;
+  --code-bg:#0a0a0e; --code-ink:#ececf1; --code-dim:#7b7b8e; --code-line:#23232d;
+  --grad:linear-gradient(90deg,#b36bff,#5ee684);
+}
+body{background:radial-gradient(900px 420px at 12% -8%,#2a1650 0%,transparent 60%),radial-gradient(800px 380px at 100% 0%,#0f3a22 0%,transparent 55%),var(--bg);background-attachment:fixed}
+.lesson h1{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+.btn.primary{background:linear-gradient(135deg,#9a55f0,#b47cff);border-color:#b47cff}
+.bar span{background:var(--grad)}
+.brand .prompt{background:var(--code-bg);color:var(--ok)}
+.vlogo{margin-left:auto;display:block;height:54px;line-height:0}
+.vlogo-svg{height:100%;width:auto;display:block}
+.nav{top:calc(env(safe-area-inset-top,0px) + 86px)}
+.stage{margin:22px 0 0;padding:16px 18px;background:var(--surface);border:1px solid var(--line);border-radius:12px}
+.stage h2{font-family:var(--f-display);font-size:1.15rem;margin:0 0 4px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.stage h2 i{font:700 .8rem var(--f-mono);font-style:normal;display:inline-grid;place-items:center;min-width:1.8rem;height:1.8rem;border-radius:99px;background:var(--grad);color:#0b0b0e}
+.stage h2 small{font:400 .78rem var(--f-mono);color:var(--ink-soft);margin-left:auto}
+.stage > p{margin:0 0 10px;color:var(--ink-soft)}
+.rprog{display:flex;align-items:center;gap:10px;font-size:.88rem;color:var(--ink-soft);margin:0 0 10px}
+.rprog .bar{max-width:180px}
+.yunote{font-size:.9rem;color:var(--ink-soft)}
+.yunote b{color:var(--ink)}
+.yunote a{color:#b9ffd0}
+.nav small{color:var(--ink-soft);font-size:.72rem;margin-left:.3rem}
+.yufilter{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 0}
+.yufilter button{font:inherit;font-size:.85rem;padding:.35rem .9rem;border-radius:99px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer}
+.yufilter button[aria-pressed="true"]{background:var(--accent-soft);border-color:var(--accent);color:#fff}
+.yulist{list-style:none;margin:0;padding:0;border:1px solid var(--line);border-radius:10px;background:var(--surface-2)}
+.yulist li{padding:.55rem .9rem;border-top:1px solid var(--line);display:grid;grid-template-columns:1fr auto;gap:2px 10px;align-items:center}
+.yulist li:first-child{border-top:0}
+.yulist li.done .dt{text-decoration:line-through;color:var(--ink-soft)}
+.yulist li.opt{opacity:.72}
+.yulist label{display:flex;gap:10px;align-items:baseline;cursor:pointer}
+.yulist input{accent-color:#5ee684;align-self:center}
+.yulist .dn{font:700 .78rem var(--f-mono);color:var(--accent);white-space:nowrap}
+.yulist .tags{display:flex;gap:6px;align-items:center}
+.yulist .tags b{font-size:.66rem;letter-spacing:.08em;text-transform:uppercase;border-radius:99px;padding:.1rem .6rem;color:#0b0b0e}
+.prio-c{background:var(--ok)}.prio-u{background:var(--accent)}.prio-o{background:#6b6b7a;color:#fff!important}
+.yulist .when{font:.72rem var(--f-mono);color:var(--ink-soft)}
+.yulist .dl{grid-column:1/-1;font-size:.82rem;color:var(--ink-soft);padding-left:1.7rem}
+.linkbtn{font:inherit;background:none;border:0;color:#b9ffd0;text-decoration:underline;cursor:pointer;padding:0 .4rem 0 0}
+@media(max-width:600px){.yulist li{grid-template-columns:1fr}.yulist .tags{padding-left:1.7rem}}
+.courses{list-style:none;margin:0;padding:0;border:1px solid var(--line);border-radius:10px;background:var(--surface-2)}
+.courses li{padding:.6rem .9rem;border-top:1px solid var(--line);font-size:.95rem}
+.courses li:first-child{border-top:0}
+.courses li b{float:right;font-size:.68rem;letter-spacing:.08em;text-transform:uppercase;color:#0b0b0e;background:var(--ok);border-radius:99px;padding:.1rem .6rem;margin-left:.6rem}
+.courses li span{display:block;color:var(--ink-soft);font-size:.85rem}
+.courses li.none{color:var(--ink-soft)}
+.courses a{color:#b9ffd0}
+.nav{max-height:calc(100vh - 110px);overflow-y:auto;padding-right:6px}
+.q{border:1px solid var(--line);border-radius:10px;background:var(--surface-2);margin:0 0 12px;padding:10px 14px}
+.q legend{padding:0 6px;font-weight:700}
+.q label{display:flex;gap:10px;align-items:flex-start;padding:6px 4px;cursor:pointer;border-radius:8px}
+.q label:hover{background:var(--accent-soft)}
+.q input{margin-top:.35rem;accent-color:#b47cff}
+.qfb{margin-top:6px;font-size:.9rem;padding:6px 10px;border-radius:8px}
+.qfb.ok{background:var(--ok-soft);color:var(--ok)}
+.qfb.bad{background:var(--err-soft);color:var(--err)}
+.quiztb{margin-top:6px}
+.steps{margin:10px 0 0;padding-left:22px;font-size:.95rem}
+.steps li{margin:4px 0}
+.steps .sdone{color:var(--ok)}
+.steps .spend{color:var(--muted,#777)}
+.steps .scur{background:var(--mark-soft);padding:6px 8px;border-radius:6px}
+@media (max-width:760px){.vlogo{height:40px}}
+</style>
+
+<style>.freebar2{position:sticky;top:0;z-index:101;background:#e8f8f1;border-bottom:1px solid #7dd3b0;color:#064e3b;padding:9px 16px;font:600 .9rem/1.4 system-ui,sans-serif;text-align:center}.freebar2 a{color:#c2410c;font-weight:800;margin-left:8px}.freebar2 .langsel{display:inline-block;margin-left:12px;font-weight:600;white-space:nowrap}.freebar2 .langsel a{margin-left:0;color:#064e3b;font-weight:600}.freebar2 .langsel b{font-weight:800}</style>
+<div class="freebar2">Versão gratuita: as 5 primeiras lições do nível Iniciante. O curso completo (Iniciante, Intermediário e mais) está em <a href="/comprar/?curso=python&lang=pt">Comprar o curso completo</a> · <a href="/api/gratis?curso=python&lang=pt" download>Baixar o app gratuito para Windows</a><span class="langsel" role="navigation" aria-label="Idioma">🌐 <a href="/academia-python/" hreflang="es" lang="es">Español</a> · <a href="/academia-python/en/" hreflang="en" lang="en">English</a> · <b aria-current="page">Português</b></span></div>
+<header class="top">
+  <div class="brand"><span class="prompt">&gt;&gt;&gt;</span> Academia Python</div>
+  <div class="progress"><div class="bar" aria-hidden="true"><span id="pbar"></span></div><span id="ptext">0 de 5 lições</span></div>
+  <span class="chip" id="savechip">Progresso neste navegador</span>
+  <a class="vlogo" href="#" aria-label="Aditron, software, technology, innovation"><svg class="vlogo-svg" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="30 240 1710 380" role="img" aria-label="Aditron, software, technology, innovation"> <defs> <linearGradient id="vlf-g1" x1="0" y1="1" x2="0.6" y2="0"><stop offset="0" stop-color="#0a8fb8"/><stop offset=".55" stop-color="#12c98a"/><stop offset="1" stop-color="#10d17f"/></linearGradient> <linearGradient id="vlf-g2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#b05cf0"/><stop offset="1" stop-color="#7a3fe0"/></linearGradient> <linearGradient id="vlf-g3" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#ff7a45"/><stop offset="1" stop-color="#ffa34d"/></linearGradient> </defs> <path d="M362 362 Q398 308 432 318 Q448 324 460 344 L540 466 Q470 392 362 362 Z" fill="url(#vlf-g2)"/> <path d="M50 516 Q92 480 170 474 L232 292 Q266 246 300 284 L392 398 Q330 380 302 370 L272 346 Q250 372 232 400 L190 462 Q150 492 50 516 Z" fill="url(#vlf-g1)"/> <path d="M272 346 Q290 316 316 312 Q340 312 352 344 L392 398 Q330 380 302 370 Z" fill="#0f8fa0" opacity=".85"/> <path d="M222 408 Q335 394 424 422 Q462 444 444 484 Q398 516 247 519 Q342 482 356 456 Q336 420 222 408 Z" fill="url(#vlf-g3)"/> <g fill="none" stroke="#f1f1f6" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"><path d="M594 472 L676 356 Q684 346 692 356 L770 472"/></g> <circle cx="683" cy="458" r="22" fill="#ff8a3d"/> <text x="810" y="480" font-family="Bricolage Grotesque,Segoe UI,Helvetica Neue,Arial,sans-serif" font-weight="700" font-size="196" textLength="905" lengthAdjust="spacingAndGlyphs" fill="#f1f1f6">DITRON</text> <text x="105" y="596" font-family="Helvetica Neue,Arial,sans-serif" font-weight="500" font-size="50" textLength="1595" lengthAdjust="spacing" fill="#a4a9bd">SOFTWARE <tspan fill="#12c98a">●</tspan> TECHNOLOGY <tspan fill="#9a55f0">●</tspan> INNOVATION</text> </svg> </a>
+</header>
+
+<div class="app">
+  <nav class="nav" aria-label="Lições">
+    <div id="navlist"></div>
+  </nav>
+
+  <main class="main">
+    <article class="lesson" id="lesson"></article>
+
+    <div class="work" id="work">
+    <section class="task" id="taskBox" aria-labelledby="taskTitle">
+      <div class="task-head">
+        <h2 id="taskTitle">Exercício <span class="pill" id="taskPill">Pendente</span></h2>
+        <p id="taskText"></p>
+      </div>
+      <div id="quizBox" hidden></div>
+      <div class="editor">
+        <div class="gutter" id="gutter" aria-hidden="true">1</div>
+        <textarea id="code" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Editor de código Python"></textarea>
+      </div>
+      <div class="toolbar">
+        <button class="btn primary" id="runBtn" type="button">▶ Executar <kbd>Ctrl+Enter</kbd></button>
+        <button class="btn ok" id="checkBtn" type="button">✓ Verificar</button>
+        <button class="btn ghost-dark" id="stopBtn" type="button" hidden>■ Parar</button>
+        <button class="btn ghost-dark" id="resetBtn" type="button">Reiniciar código</button>
+        <span class="hint">Tab indenta · Esc e depois Tab para sair do editor</span>
+      </div>
+      <div class="console" aria-live="polite">
+        <h3>Console</h3>
+        <pre id="out"><span class="muted">Escreva seu código e toque em Executar. O que você mostrar com print() aparece aqui.</span></pre>
+      </div>
+      <div class="verdict" id="verdict" hidden></div>
+    </section>
+    </div>
+
+    <div class="nextrow" id="nextRow">
+      <button class="btn" id="prevBtn" type="button">← Lição anterior</button>
+      <button class="btn" id="nextBtn" type="button">Próxima lição →</button>
+    </div>
+  </main>
+
+  <aside class="tutor" id="tutor" aria-label="Tutor com IA" hidden>
+    <div class="t-head">
+      <div class="avatar">Py</div>
+      <div><h2>Profe Py</h2><p>Seu tutor com IA. Dá dicas, não a resposta.</p></div>
+      <button type="button" class="tclose" id="tutorClose" aria-label="Fechar o tutor">×</button>
+    </div>
+    <div class="msgs" id="msgs" aria-live="polite"></div>
+    <div class="quick" id="quick">
+      <button type="button" data-q="pista">Me dê uma dica</button>
+      <button type="button" data-q="revisar">Revise meu código</button>
+      <button type="button" data-q="error">Explique o erro</button>
+      <button type="button" data-q="tema">Explique o tema de outro jeito</button>
+    </div>
+    <form class="ask" id="askForm">
+      <textarea id="askInput" rows="2" placeholder="Pergunte o que quiser sobre esta lição…" aria-label="Pergunta para o tutor"></textarea>
+      <button class="btn primary" id="askBtn" type="submit">Enviar</button>
+      <button class="btn" id="askStop" type="button" hidden>Parar</button>
+    </form>
+  </aside>
+  <div class="fabs"><button type="button" class="fab" id="goTask">↓ Ir ao exercício</button><button type="button" class="fab" id="tutorFab" aria-expanded="false" aria-controls="tutor">💬 Profe Py</button></div>
+</div>
+
+<script>
+/* ================== CONTENIDO ================== */
+const LESSONS = [
+{ id:"print", title:"Seu primeiro programa", kicker:"print() e comentários",
+  body:[
+    {p:"Um programa é uma lista de instruções que o computador executa de cima para baixo, uma linha por vez. A instrução mais básica do Python é <code>print()</code>: mostra na tela o que você colocar entre os parênteses."},
+    {p:"O texto vai sempre entre aspas (simples ou duplas). Os números não levam aspas. Tudo o que você escrever depois de um <code>#</code> é um <b>comentário</b>: o Python o ignora, serve para você deixar anotações."},
+    {ex:'# Isto é um comentário, o Python não o executa\nprint("Olá!")\nprint(\'Aspas simples também servem\')\nprint(2026)\nprint("Posso mostrar várias coisas:", 10, "e", 20)'},
+    {tip:"<b>Atenção:</b> o Python diferencia maiúsculas de minúsculas. <code>Print()</code> não existe, é <code>print()</code>."}
+  ],
+  task:{ text:'Mostre duas linhas: na primeira <code>Olá, mundo</code> e na segunda <code>Estou aprendendo Python</code>.',
+    starter:'# Escreva seu código aqui embaixo\n',
+    check:{expected:"Olá, mundo\nEstou aprendendo Python"} } },
+
+{ id:"variables", title:"Variáveis", kicker:"guardar dados com nome",
+  body:[
+    {p:"Uma <b>variável</b> é uma caixinha com nome onde você guarda um dado para usar depois. Ela é criada com o sinal <code>=</code>, que no Python significa <i>atribuir</i> (não «é igual a»)."},
+    {ex:'nome = "Lucía"\nidade = 22\nprint(nome)\nprint(nome, "tem", idade, "anos")\n\nidade = idade + 1   # você pode mudar o valor\nprint("No ano que vem ela vai ter", idade)'},
+    {p:"Regras para os nomes: começam com letra ou sublinhado, não têm espaços (e convém evitar acentos e cedilha), e não podem ser palavras reservadas como <code>if</code> ou <code>for</code>. Por convenção são escritos em minúsculas com sublinhados: <code>preco_total</code>."},
+    {tip:"<b>Dica:</b> escolha nomes que expliquem o que guardam. <code>x</code> não diz nada; <code>quantidade_alunos</code> diz."}
+  ],
+  task:{ text:'Crie uma variável <code>cidade</code> com o texto <code>"Córdoba"</code> e uma variável <code>ano</code> com o número <code>2026</code>. Depois mostre, usando as variáveis: <code>Moro em Córdoba e estamos em 2026</code>.',
+    starter:'# Crie as variáveis\n\n\n# Mostre a mensagem usando as variáveis\n',
+    check:{expected:"Moro em Córdoba e estamos em 2026",
+      test:'assert "cidade" in globals(), "Não encontro a variável cidade."\nassert "ano" in globals(), "Não encontro a variável ano."\nassert cidade == "Córdoba", "cidade precisa valer \\"Córdoba\\"."\nassert ano == 2026 and type(ano) == int, "ano precisa ser o número 2026, sem aspas."'} } },
+
+{ id:"tipos", title:"Tipos de dados", kicker:"int, float, str, bool",
+  body:[
+    {p:"Cada dado tem um <b>tipo</b>. Os quatro básicos são:"},
+    {ul:["<code>int</code>: números inteiros, como <code>7</code> ou <code>-3</code>","<code>float</code>: números com casas decimais, como <code>3.14</code> (usa-se ponto, não vírgula)","<code>str</code>: texto, sempre entre aspas, como <code>\"olá\"</code>","<code>bool</code>: verdadeiro ou falso, <code>True</code> ou <code>False</code>"]},
+    {p:"Com <code>type()</code> você descobre o tipo de um dado. E pode converter entre tipos com <code>int()</code>, <code>float()</code> e <code>str()</code>."},
+    {ex:'print(type(10))\nprint(type(2.5))\nprint(type("10"))\nprint(type(True))\n\ntexto = "25"\nnumero = int(texto)   # de texto para número\nprint(numero + 5)\nprint("Tenho " + str(numero) + " anos")'},
+    {tip:"<b>Importante:</b> <code>\"10\"</code> e <code>10</code> não são a mesma coisa. <code>\"10\" + 5</code> dá erro porque não dá para somar texto com número."}
+  ],
+  task:{ text:'A variável <code>texto</code> tem o valor <code>"42"</code> (é um texto). Converta-a para número inteiro, some <code>8</code> e guarde o resultado em uma variável chamada <code>resultado</code>. Depois mostre-a com <code>print()</code>.',
+    starter:'texto = "42"\n\n# Seu código aqui\n',
+    check:{expected:"50",
+      test:'assert "resultado" in globals(), "Não encontro a variável resultado."\nassert type(resultado) == int, "resultado precisa ser um int. Você converteu o texto com int()?"\nassert resultado == 50, "resultado deveria valer 50."'} } },
+
+{ id:"operadores", title:"Operações e textos", kicker:"aritmética e f-strings",
+  body:[
+    {p:"O Python funciona como uma calculadora:"},
+    {ul:["<code>+ - * /</code>: soma, subtração, multiplicação e divisão (a divisão sempre dá float)","<code>//</code>: divisão inteira (descarta as casas decimais)","<code>%</code>: resto da divisão","<code>**</code>: potência"]},
+    {ex:'print(7 + 3, 7 - 3, 7 * 3, 7 / 2)\nprint(7 // 2)   # 3\nprint(7 % 2)    # 1, o resto\nprint(2 ** 10)  # 1024'},
+    {p:"Para montar textos com variáveis dentro, o mais prático é uma <b>f-string</b>: você coloca um <code>f</code> antes das aspas e as variáveis entre chaves."},
+    {ex:'produto = "alfajor"\npreco = 1200\nquantidade = 3\nprint(f"{quantidade} {produto}es custam {preco * quantidade} pesos")'},
+    {tip:"<b>Dica:</b> dentro das chaves você pode colocar qualquer conta, não só uma variável."}
+  ],
+  task:{ text:'Você tem <code>preco = 1500</code> e <code>quantidade = 3</code>. Calcule o total em uma variável <code>total</code> e mostre com uma f-string exatamente: <code>Total: 4500 pesos</code>.',
+    starter:'preco = 1500\nquantidade = 3\n\n# Calcule o total e mostre\n',
+    check:{expected:"Total: 4500 pesos",
+      test:'assert "total" in globals(), "Não encontro a variável total."\nassert total == preco * quantidade, "total precisa ser preco vezes quantidade."'} } },
+
+{ id:"if", title:"Condicionais", kicker:"if, elif, else",
+  body:[
+    {p:"Com <code>if</code> o programa toma decisões: executa um bloco só se uma condição for cumprida. As condições usam comparações: <code>==</code> (igual), <code>!=</code> (diferente), <code>&lt;</code>, <code>&gt;</code>, <code>&lt;=</code>, <code>&gt;=</code>."},
+    {ex:'nota = 7\n\nif nota >= 6:\n    print("Aprovado")\nelif nota >= 4:\n    print("Vai para a recuperação")\nelse:\n    print("Reprovado")\n\nprint("Isto sempre é executado")'},
+    {p:"Repare em duas coisas: a linha do <code>if</code> termina com <b>dois-pontos</b>, e o que vai dentro tem <b>recuo</b> (4 espaços). Assim o Python sabe o que está dentro do bloco. Você pode combinar condições com <code>and</code>, <code>or</code> e <code>not</code>."},
+    {ex:'idade = 20\ntem_documento = True\nif idade >= 18 and tem_documento:\n    print("Pode votar")'},
+    {tip:"<b>Erro típico:</b> usar <code>=</code> em vez de <code>==</code> numa condição. Um atribui, o outro compara."}
+  ],
+  task:{ text:'Conforme o valor de <code>temperatura</code>, mostre <code>Está frio</code> se for menor que 15, <code>Dia bonito</code> se estiver entre 15 e 25 (inclusive) e <code>Está calor</code> se for maior que 25. A verificação testa seu código com várias temperaturas, então não apague a primeira linha.',
+    starter:'temperatura = 18\n\n# Seu código aqui\n',
+    check:{variants:{name:"temperatura", pattern:"^temperatura\\s*=.*$", cases:[["temperatura = 10","Está frio"],["temperatura = 15","Dia bonito"],["temperatura = 25","Dia bonito"],["temperatura = 31","Está calor"]]}} } },
+];
+const LEVELS = [
+  { id:"basico", name:"Iniciante" },
+];
+LESSONS.forEach(l => { l.level = l.level || "basico"; });
+const EDITION_KEEP = new Set(["basico"]);
+const FREE_LESSONS = ["print", "variables", "tipos", "operadores", "if"];
+const HAS_RUTA = false;
+for (let i = LESSONS.length - 1; i >= 0; i--) if (!EDITION_KEEP.has(LESSONS[i].level)) LESSONS.splice(i, 1);
+for (let i = LEVELS.length - 1; i >= 0; i--) if (!EDITION_KEEP.has(LEVELS[i].id)) LEVELS.splice(i, 1);
+if (!EDITION_KEEP.has("basico")) LEVELS[0].after = null;
+for (let i = LESSONS.length - 1; i >= 0; i--) if (LESSONS[i].level === "yu") LESSONS.splice(i, 1);
+for (let i = LEVELS.length - 1; i >= 0; i--) if (LEVELS[i].id === "yu") LEVELS.splice(i, 1);
+for (let i = LESSONS.length - 1; i >= 0; i--) if (!FREE_LESSONS.includes(LESSONS[i].id)) LESSONS.splice(i, 1);
+const levelOf = l => LEVELS.find(v => v.id === l.level);
+function isLocked(l){ const v = levelOf(l); return !!(v.after && !state.done[v.after] && !(state.unlocked || {})[v.id]); }
+
+/* ================== ESTADO Y PERSISTENCIA ================== */
+const LS_KEY = "taller-python-progreso-pt-v1";
+let state = { done:{}, code:{}, attempts:{}, unlocked:{}, current:LESSONS[0].id, updatedAt:0 };
+try { const s = JSON.parse(localStorage.getItem(LS_KEY) || "null"); if (s && s.done) state = Object.assign(state, s); } catch(e){}
+function backfillDoneAt(){
+  state.doneAt = state.doneAt || {};
+  for (const id in state.done) if (state.done[id] && !state.doneAt[id]) state.doneAt[id] = state.updatedAt || Date.now();
+}
+backfillDoneAt();
+let remoteRef = null, saveTimer = null, saving = Promise.resolve();
+
+function saveLocal(){ try { localStorage.setItem(LS_KEY, JSON.stringify(state)); } catch(e){} }
+function scheduleSave(){
+  state.updatedAt = Date.now(); saveLocal();
+  clearTimeout(saveTimer);
+  saveTimer = setTimeout(()=>{
+    if (!remoteRef) return;
+    const body = JSON.parse(JSON.stringify(state));
+    saving = saving.then(()=>remoteRef.set(body)).catch(()=>{ remoteRef = null; setChip(false); });
+  }, 1200);
+}
+function setChip(cloud){
+  const c = document.getElementById("savechip");
+  c.textContent = cloud ? "Progresso salvo na sua conta" : "Progresso neste navegador";
+  c.classList.toggle("cloud", !!cloud);
+}
+async function initStore(){
+  if (!window.claude || !claude.use) return;
+  try {
+    const [db, user] = await Promise.all([claude.use("db"), claude.use("user")]);
+    if (!db || !user) return;
+    const id = await user.id();
+    if (!id) return;
+    const ref = db.doc("data/users/" + id + "/progreso");
+    const snap = await Promise.race([ref.get(), new Promise((_,rej)=>setTimeout(()=>rej("timeout"),10000))]);
+    if (snap.exists) {
+      const remote = snap.data();
+      if ((remote.updatedAt||0) > (state.updatedAt||0)) {
+        state = Object.assign({done:{},code:{},attempts:{},unlocked:{}},JSON.parse(JSON.stringify(remote)));
+        backfillDoneAt(); saveLocal(); openLesson(state.current || LESSONS[0].id, true);
+      }
+    }
+    remoteRef = ref; setChip(true);
+    if (!snap.exists || (snap.data().updatedAt||0) < (state.updatedAt||0)) scheduleSave();
+  } catch(e){ setChip(false); }
+}
+
+/* ================== PYTHON (Skulpt) ================== */
+let running = false, pendingInput = null;
+const JSON_PY = "class JSONDecodeError(ValueError):\n    pass\n\n\nclass _P:\n    def __init__(self, s):\n        self.s = s\n        self.i = 0\n\n    def ws(self):\n        while self.i < len(self.s) and self.s[self.i] in \" \\t\\n\\r\":\n            self.i += 1\n\n    def value(self):\n        self.ws()\n        s = self.s\n        if self.i >= len(s):\n            raise JSONDecodeError(\"Expecting value\")\n        c = s[self.i]\n        if c == \"{\":\n            return self.obj()\n        if c == \"[\":\n            return self.arr()\n        if c == '\"':\n            return self.string()\n        if s.startswith(\"true\", self.i):\n            self.i += 4\n            return True\n        if s.startswith(\"false\", self.i):\n            self.i += 5\n            return False\n        if s.startswith(\"null\", self.i):\n            self.i += 4\n            return None\n        return self.number()\n\n    def number(self):\n        s = self.s\n        j = self.i\n        while j < len(s) and s[j] in \"+-0123456789.eE\":\n            j += 1\n        t = s[self.i:j]\n        if t == \"\":\n            raise JSONDecodeError(\"Expecting value\")\n        self.i = j\n        if \".\" in t or \"e\" in t or \"E\" in t:\n            return float(t)\n        return int(t)\n\n    def string(self):\n        s = self.s\n        self.i += 1\n        out = []\n        while True:\n            if self.i >= len(s):\n                raise JSONDecodeError(\"Unterminated string\")\n            c = s[self.i]\n            if c == '\"':\n                self.i += 1\n                return \"\".join(out)\n            if c == \"\\\\\":\n                self.i += 1\n                e = s[self.i]\n                if e == \"u\":\n                    out.append(chr(int(s[self.i + 1:self.i + 5], 16)))\n                    self.i += 5\n                    continue\n                m = {\"n\": \"\\n\", \"t\": \"\\t\", \"r\": \"\\r\", \"b\": \"\\b\", \"f\": \"\\f\", \"/\": \"/\", \"\\\\\": \"\\\\\", '\"': '\"'}\n                out.append(m.get(e, e))\n                self.i += 1\n            else:\n                out.append(c)\n                self.i += 1\n\n    def arr(self):\n        self.i += 1\n        res = []\n        self.ws()\n        if self.i < len(self.s) and self.s[self.i] == \"]\":\n            self.i += 1\n            return res\n        while True:\n            res.append(self.value())\n            self.ws()\n            if self.i >= len(self.s):\n                raise JSONDecodeError(\"Expecting ',' delimiter\")\n            c = self.s[self.i]\n            self.i += 1\n            if c == \"]\":\n                return res\n            if c != \",\":\n                raise JSONDecodeError(\"Expecting ',' delimiter\")\n\n    def obj(self):\n        self.i += 1\n        res = {}\n        self.ws()\n        if self.i < len(self.s) and self.s[self.i] == \"}\":\n            self.i += 1\n            return res\n        while True:\n            self.ws()\n            if self.i >= len(self.s) or self.s[self.i] != '\"':\n                raise JSONDecodeError(\"Expecting property name enclosed in double quotes\")\n            k = self.string()\n            self.ws()\n            if self.i >= len(self.s) or self.s[self.i] != \":\":\n                raise JSONDecodeError(\"Expecting ':' delimiter\")\n            self.i += 1\n            res[k] = self.value()\n            self.ws()\n            if self.i >= len(self.s):\n                raise JSONDecodeError(\"Expecting ',' delimiter\")\n            c = self.s[self.i]\n            self.i += 1\n            if c == \"}\":\n                return res\n            if c != \",\":\n                raise JSONDecodeError(\"Expecting ',' delimiter\")\n\n\ndef loads(s):\n    p = _P(s)\n    v = p.value()\n    p.ws()\n    if p.i != len(s):\n        raise JSONDecodeError(\"Extra data\")\n    return v\n\n\ndef _str(s):\n    out = ['\"']\n    for ch in s:\n        o = ord(ch)\n        if ch == '\"':\n            out.append('\\\\\"')\n        elif ch == \"\\\\\":\n            out.append(\"\\\\\\\\\")\n        elif ch == \"\\n\":\n            out.append(\"\\\\n\")\n        elif ch == \"\\r\":\n            out.append(\"\\\\r\")\n        elif ch == \"\\t\":\n            out.append(\"\\\\t\")\n        elif o < 32 or o > 126:\n            out.append(\"\\\\u%04x\" % o)\n        else:\n            out.append(ch)\n    out.append('\"')\n    return \"\".join(out)\n\n\ndef _dump(o, indent, level, sort_keys):\n    if o is None:\n        return \"null\"\n    if o is True:\n        return \"true\"\n    if o is False:\n        return \"false\"\n    if isinstance(o, str):\n        return _str(o)\n    if isinstance(o, int):\n        return str(o)\n    if isinstance(o, float):\n        return repr(o)\n    if isinstance(o, (list, tuple)):\n        if not o:\n            return \"[]\"\n        items = [_dump(x, indent, level + 1, sort_keys) for x in o]\n        if indent is None:\n            return \"[\" + \", \".join(items) + \"]\"\n        pad = \" \" * (indent * (level + 1))\n        end = \" \" * (indent * level)\n        return \"[\\n\" + \",\\n\".join(pad + x for x in items) + \"\\n\" + end + \"]\"\n    if isinstance(o, dict):\n        if not o:\n            return \"{}\"\n        keys = list(o.keys())\n        if sort_keys:\n            keys = sorted(keys)\n        items = [_str(str(k)) + \": \" + _dump(o[k], indent, level + 1, sort_keys) for k in keys]\n        if indent is None:\n            return \"{\" + \", \".join(items) + \"}\"\n        pad = \" \" * (indent * (level + 1))\n        end = \" \" * (indent * level)\n        return \"{\\n\" + \",\\n\".join(pad + x for x in items) + \"\\n\" + end + \"}\"\n    raise TypeError(\"Object of type \" + type(o).__name__ + \" is not JSON serializable\")\n\n\ndef dumps(o, indent=None, sort_keys=False):\n    return _dump(o, indent, 0, sort_keys)\n";
+function builtinRead(x){
+  if (x === "src/lib/json.py") return JSON_PY;
+  if (Sk.builtinFiles === undefined || Sk.builtinFiles["files"][x] === undefined) throw "Módulo não encontrado: '" + x + "'";
+  return Sk.builtinFiles["files"][x];
+}
+
+/* ================== SQL (sql.js) ================== */
+const DB_SEEDS = {"tienda": "\nCREATE TABLE clientes (id INTEGER PRIMARY KEY, nombre TEXT, ciudad TEXT);\nCREATE TABLE productos (id INTEGER PRIMARY KEY, nombre TEXT, categoria TEXT, precio INTEGER);\nCREATE TABLE pedidos (id INTEGER PRIMARY KEY, cliente_id INTEGER, fecha TEXT, estado TEXT);\nCREATE TABLE items (pedido_id INTEGER, producto_id INTEGER, cantidad INTEGER);\nINSERT INTO clientes VALUES (1,'Ana','Rosario'),(2,'Leo','Cordoba'),(3,'Mica','Rosario'),(4,'Tomas','Mendoza'),(5,'Sofi','Cordoba'),(6,'Vero','Rosario');\nINSERT INTO productos VALUES (1,'Cafe molido','bebidas',4200),(2,'Yerba','bebidas',3100),(3,'Medialuna','panaderia',450),(4,'Pan lactal','panaderia',1200),(5,'Alfajor','dulces',800),(6,'Dulce de leche','dulces',2500),(7,'Termo','accesorios',15000);\nINSERT INTO pedidos VALUES (1,1,'2026-10-01','entregado'),(2,1,'2026-10-05','entregado'),(3,2,'2026-10-07','cancelado'),(4,3,'2026-10-09','entregado'),(5,4,'2026-10-12','pendiente'),(6,2,'2026-10-15','entregado'),(7,5,'2026-10-20','entregado'),(8,3,'2026-10-22','pendiente'),(9,1,'2026-10-28','entregado'),(10,5,'2026-11-02','entregado');\nINSERT INTO items VALUES (1,1,2),(1,3,6),(2,2,1),(2,5,4),(3,7,1),(4,4,3),(4,3,2),(5,1,1),(6,6,2),(6,2,2),(7,5,5),(7,3,4),(8,7,1),(9,1,1),(9,4,2),(10,6,3);\n", "dw": "\nCREATE TABLE dim_cliente (id INTEGER PRIMARY KEY, nombre TEXT, ciudad TEXT);\nCREATE TABLE dim_producto (id INTEGER PRIMARY KEY, nombre TEXT, categoria TEXT, precio INTEGER);\nCREATE TABLE hechos_ventas (pedido_id INTEGER, fecha TEXT, cliente_id INTEGER, producto_id INTEGER, cantidad INTEGER, monto INTEGER);\nCREATE TABLE stg_pedidos (id INTEGER, cliente_id INTEGER, fecha TEXT, estado TEXT);\nINSERT INTO dim_cliente VALUES (1,'Ana','Rosario'),(2,'Leo','Cordoba'),(3,'Mica','Rosario'),(4,'Tomas','Mendoza'),(5,'Sofi','Cordoba'),(6,'Vero','Rosario');\nINSERT INTO dim_producto VALUES (1,'Cafe molido','bebidas',4200),(2,'Yerba','bebidas',3100),(3,'Medialuna','panaderia',450),(4,'Pan lactal','panaderia',1200),(5,'Alfajor','dulces',800),(6,'Dulce de leche','dulces',2500),(7,'Termo','accesorios',15000);\nINSERT INTO hechos_ventas VALUES (1,'2026-10-01',1,1,2,8400),(1,'2026-10-01',1,3,6,2700),(2,'2026-10-05',1,2,1,3100),(2,'2026-10-05',1,5,4,3200),(4,'2026-10-09',3,4,3,3600),(4,'2026-10-09',3,3,2,900),(6,'2026-10-15',2,6,2,5000),(6,'2026-10-15',2,2,2,6200),(7,'2026-10-20',5,5,5,4000),(7,'2026-10-20',5,3,4,1800),(9,'2026-10-28',1,1,1,4200),(9,'2026-10-28',1,4,2,2400),(10,'2026-11-02',5,6,3,7500);\nINSERT INTO stg_pedidos VALUES (1,1,'2026-10-01','entregado'),(2,1,'2026-10-05','entregado'),(3,2,'2026-10-07','cancelado'),(3,2,'2026-10-07','cancelado'),(4,3,'2026-10-09','entregado'),(5,4,NULL,'pendiente'),(6,2,'2026-10-15','entregado'),(7,5,'2026-10-20',''),(7,5,'2026-10-20','entregado'),(8,NULL,'2026-10-22','pendiente'),(9,1,'2026-10-28','entregado');\n"};
+const DB_INFO = {
+  tienda: "clientes(id, nombre, ciudad)\nproductos(id, nombre, categoria, precio)\npedidos(id, cliente_id, fecha, estado)\nitems(pedido_id, producto_id, cantidad)",
+  dw: "dim_cliente(id, nombre, ciudad)\ndim_producto(id, nombre, categoria, precio)\nhechos_ventas(pedido_id, fecha, cliente_id, producto_id, cantidad, monto)\nstg_pedidos(id, cliente_id, fecha, estado)"
+};
+let SQLJS = null, lastSql = null, lastSqlDb = null;
+async function getSql(){
+  if (!SQLJS){
+    try { SQLJS = await initSqlJs({ locateFile: f => f }); }
+    catch(e){ throw new Error("No se pudo cargar el motor de SQL en esta página. Recargá; si sigue igual, avisá para que lo revisemos."); }
+  }
+  return SQLJS;
+}
+async function runSql(code, dbkey){
+  const SQL = await getSql();
+  const db = new SQL.Database();
+  db.exec(DB_SEEDS[dbkey]);
+  let res;
+  try { res = db.exec(code); } catch(e){ db.close(); throw e; }
+  return { db, res };
+}
+function sqlTable(cols, rows){
+  const cell = v => v === null ? "NULL" : String(v);
+  const shown = rows.slice(0, 60);
+  const w = cols.map((c,i) => Math.max(c.length, ...shown.map(r => cell(r[i]).length)));
+  const line = r => r.map((v,i) => cell(v).padEnd(w[i])).join(" | ");
+  let t = [line(cols), w.map(n => "-".repeat(n)).join("-+-"), ...shown.map(line)].join("\n");
+  if (rows.length > shown.length) t += "\n… (" + (rows.length - shown.length) + " filas más)";
+  return t + "\n\n" + rows.length + (rows.length === 1 ? " fila" : " filas");
+}
+const normV = v => v === null ? "∅" : (typeof v === "number" ? String(Math.round(v * 100) / 100) : String(v));
+function compareSql(exp){
+  let got = lastSql;
+  if (exp.after){
+    try { const r = lastSqlDb.exec(exp.after); got = r.length ? { cols: r[r.length-1].columns, rows: r[r.length-1].values } : { cols: [], rows: [] }; }
+    catch(e){ return "Después de tu código no pude consultar el resultado: <code>" + esc(String(e.message || e)) + "</code>"; }
+  }
+  if (!got || !got.cols.length) return "Tu código no devolvió ninguna tabla. Terminá con un <code>SELECT</code>.";
+  if (got.cols.length !== exp.cols.length || got.cols.some((c,i) => c.toLowerCase() !== exp.cols[i].toLowerCase()))
+    return "Las columnas no son las esperadas. Esperaba (<code>" + esc(exp.cols.join(", ")) + "</code>) y tu consulta devuelve (<code>" + esc(got.cols.join(", ")) + "</code>).";
+  const a = got.rows.map(r => r.map(normV).join("\u0001")), b = exp.rows.map(r => r.map(normV).join("\u0001"));
+  if (a.length !== b.length) return "Esperaba " + b.length + (b.length === 1 ? " fila" : " filas") + " y tu consulta devuelve " + a.length + ".";
+  const as = [...a].sort(), bs = [...b].sort();
+  if (as.some((x,i) => x !== bs[i])) return "Las filas no coinciden con lo esperado. Revisá las condiciones y las columnas.";
+  if (exp.ordered && a.some((x,i) => x !== b[i])) return "Las filas son las correctas, pero no están en el orden pedido. Revisá el <code>ORDER BY</code>.";
+  return null;
+}
+async function execSql(){
+  out.innerHTML = ""; let txt = "", error = "";
+  setRunning(true);
+  try {
+    if (lastSqlDb){ try { lastSqlDb.close(); } catch(e){} lastSqlDb = null; }
+    const { db, res } = await runSql(codeEl.value, lesson.db);
+    lastSqlDb = db;
+    if (res.length){
+      const r = res[res.length-1];
+      lastSql = { cols: r.columns, rows: r.values };
+      txt = sqlTable(r.columns, r.values); print(txt);
+    } else {
+      lastSql = { cols: [], rows: [] };
+      print("La consulta se ejecutó, pero no devolvió filas. Para ver un resultado terminá con un SELECT.", "muted");
+    }
+  } catch(e){
+    lastSql = null;
+    error = String(e && e.message || e);
+    print("Error de SQL: " + error + "\n", "err");
+    print("💡 Revisá las comas entre columnas, que cada palabra clave esté bien escrita y que los textos lleven comillas simples.\n", "muted");
+  }
+  finally { setRunning(false); }
+  lastRun = { output: txt, error };
+  return lastRun;
+}
+
+function runPython(code, {onOut, onInput, limit=6000} = {}){
+  Sk.configure({
+    output: t => onOut && onOut(t),
+    read: builtinRead,
+    __future__: Sk.python3,
+    execLimit: limit,
+    yieldLimit: 100,
+    inputfunTakesPrompt: true,
+    inputfun: (p) => onInput ? onInput(p) : ""
+  });
+  return Sk.misceval.asyncToPromise(() => Sk.importMainWithBody("<stdin>", false, code, true));
+}
+function errName(err){
+  try { if (err && err.tp$name) return err.tp$name; } catch(e){}
+  const m = String(err).match(/^(\w+Error|\w+Exception)/); return m ? m[1] : "Error";
+}
+function errText(err){
+  let s = String(err && err.toString ? err.toString() : err);
+  s = s.replace(/ on line (\d+)/, " (linha $1)");
+  return s;
+}
+const ERR_HELP = {
+  NameError:"Você usou um nome que o Python não conhece. Escreveu igual a quando o criou? Se era um texto, faltam as aspas?",
+  SyntaxError:"O Python não entende como uma linha está escrita. Confira se parênteses e aspas fecham, e os dois-pontos (:) no final de if, for, while e def.",
+  IndentationError:"O recuo (os espaços no começo da linha) não é o que o Python espera. O que vai dentro de um if, for ou def leva 4 espaços.",
+  TypeError:"Você está misturando tipos que não se combinam, por exemplo texto + número. Tente converter com str() ou int().",
+  ZeroDivisionError:"Você está dividindo por zero.",
+  IndexError:"Você pediu uma posição que a lista não tem. Lembre que o primeiro índice é 0 e o último é len(lista) - 1.",
+  KeyError:"Você pediu uma chave que o dicionário não tem. Confira como a escreveu ou use .get().",
+  ValueError:"O valor não serve para essa operação, por exemplo int(\"olá\").",
+  AttributeError:"Esse tipo de dado não tem o método que você chamou. Confira como está escrito.",
+  TimeLimitError:"O programa demorou demais e eu o parei. Pode ser um laço infinito? Confira se a condição do while em algum momento fica falsa."
+};
+const stripC = c => lesson.lang === "sql" ? c.replace(/--.*$/gm, "") : c.replace(/#.*$/gm, "");
+const emptyOut = () => lesson.lang === "sql" ? '<span class="muted">Escreva sua consulta e toque em Executar. O resultado aparece aqui.</span>' : '<span class="muted">Escreva seu código e toque em Executar. O que você mostrar com print() aparece aqui.</span>';
+const norm = s => String(s).replace(/\r/g,"").split("\n").map(l=>l.replace(/\s+$/,"")).join("\n").replace(/\n+$/,"").replace(/^\n+/,"");
+
+const quizSel = {};
+/* ================== UI ================== */
+const $ = id => document.getElementById(id);
+const codeEl = $("code"), gutter = $("gutter"), out = $("out"), verdict = $("verdict");
+let lesson = LESSONS[0];
+let view = "lesson";
+let lastRun = { output:"", error:"" };
+const chats = {};
+
+function esc(s){ return String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c])); }
+
+function renderNav(){
+  const box = $("navlist"); box.innerHTML = "";
+  LEVELS.forEach(v=>{
+    const ls = LESSONS.filter(l => l.level === v.id);
+    const nDone = ls.filter(l => state.done[l.id]).length;
+    const locked = isLocked(ls[0]);
+    const g = document.createElement("div"); g.className = "lvl" + (locked ? " locked" : "");
+    g.innerHTML = `<h2><span>${esc(v.name)}</span><span class="lvlstat">${locked ? "Bloqueado" : nDone + "/" + ls.length}</span></h2>`;
+    const ol = document.createElement("ol");
+    ls.forEach((l,i)=>{
+      const li = document.createElement("li"); if (state.done[l.id]) li.className = "done";
+      const b = document.createElement("button"); b.type="button";
+      b.setAttribute("aria-current", l.id === lesson.id ? "true" : "false");
+      b.innerHTML = `<span class="num">${state.done[l.id] ? "✓" : i+1}</span><span>${esc(l.title)}</span>`;
+      b.onclick = () => openLesson(l.id);
+      li.appendChild(b); ol.appendChild(li);
+    });
+    g.appendChild(ol); box.appendChild(g);
+  });
+  const rg = document.createElement("div"); rg.className = "lvl";
+  rg.innerHTML = `<h2><span>Ruta</span><span class="lvlstat">6 etapas</span></h2>`;
+  const rol = document.createElement("ol"), rli = document.createElement("li"), rb = document.createElement("button");
+  rb.type = "button"; rb.setAttribute("aria-current", view === "ruta" ? "true" : "false");
+  rb.innerHTML = `<span class="num">◆</span><span>Data Automation</span>`;
+  rb.onclick = () => openRuta();
+  rli.appendChild(rb); rol.appendChild(rli);
+  const sli = document.createElement("li"), sb = document.createElement("button"), sn = srsDue().length;
+  sb.type = "button"; sb.setAttribute("aria-current", view === "repaso" ? "true" : "false");
+  sb.innerHTML = `<span class="num">↻</span><span>Repaso de hoy${sn ? ` <small>${sn}</small>` : ""}</span>`;
+  sb.onclick = () => openRepaso();
+  sli.appendChild(sb); rol.appendChild(sli);
+  rg.appendChild(rol); if (HAS_RUTA) box.appendChild(rg);
+  const cg = document.createElement("div"); cg.className = "lvl";
+  const nEarned = CERTS.filter(earned).length;
+  cg.innerHTML = `<h2><span>Certificados</span><span class="lvlstat">${nEarned}/${CERTS.length}</span></h2>`;
+  const col = document.createElement("ol"), cli = document.createElement("li"), cb = document.createElement("button");
+  cb.type = "button"; cb.setAttribute("aria-current", view === "cert" ? "true" : "false");
+  cb.innerHTML = `<span class="num">★</span><span>Mis certificados</span>`;
+  cb.onclick = () => openCert();
+  cli.appendChild(cb); col.appendChild(cli); cg.appendChild(col); if (CERTS.length) box.appendChild(cg);
+  if (view === "cert") box.querySelectorAll('[aria-current="true"]').forEach(b => { if (b !== cb) b.setAttribute("aria-current","false"); });
+  if (view === "ruta") box.querySelectorAll('[aria-current="true"]').forEach(b => { if (b !== rb) b.setAttribute("aria-current","false"); });
+  if (view === "repaso") box.querySelectorAll('[aria-current="true"]').forEach(b => { if (b !== sb) b.setAttribute("aria-current","false"); });
+  const ol = box;
+  const n =LESSONS.filter(l=>state.done[l.id]).length;
+  $("pbar").style.width = (n / LESSONS.length * 100) + "%";
+  $("ptext").textContent = `${n} de ${LESSONS.length} lições`;
+  const cur = ol.querySelector('[aria-current="true"]');
+  if (cur && window.matchMedia("(max-width:760px)").matches) cur.scrollIntoView({block:"nearest",inline:"center"});
+}
+
+function renderLesson(){
+  const i = LESSONS.indexOf(lesson);
+  const el = $("lesson");
+  const lv = levelOf(lesson), inLevel = LESSONS.filter(l => l.level === lesson.level);
+  $("prevBtn").disabled = i === 0;
+  $("nextBtn").disabled = i === LESSONS.length - 1;
+  if (isLocked(lesson)){
+    const req = LESSONS.find(l => l.id === lv.after);
+    $("taskBox").hidden = true;
+    el.innerHTML = `<div class="eyebrow">Nivel ${esc(lv.name)} · bloqueado</div><h1>${esc(lesson.title)}</h1>
+      <div class="lock"><p>El nivel <b>${esc(lv.name)}</b> se desbloquea cuando resolvés el <b>${esc(req.title)}</b> del nivel anterior. ${esc(lv.blurb || "")}</p>
+      <div class="lockbtns"><button class="btn primary" type="button" id="goReq">Ir al ${esc(req.title)}</button><button class="btn" type="button" id="forceUnlock">Ya sé lo básico: desbloquear igual</button></div></div>`;
+    $("goReq").onclick = () => openLesson(req.id);
+    $("forceUnlock").onclick = () => { state.unlocked = Object.assign({}, state.unlocked, {[lv.id]: true}); scheduleSave(); openLesson(lesson.id, true); };
+    return;
+  }
+  $("taskBox").hidden = false;
+  let h = `<div class="eyebrow">${esc(lv.name)} · Lição ${inLevel.indexOf(lesson)+1} de ${inLevel.length} · ${esc(lesson.kicker)}</div><h1>${esc(lesson.title)}</h1>`;
+  lesson.body.forEach((b,k)=>{
+    if (b.p) h += `<p>${b.p}</p>`;
+    if (b.ul) h += `<ul>${b.ul.map(x=>`<li>${x}</li>`).join("")}</ul>`;
+    if (b.tip) h += `<p class="tip">${b.tip}</p>`;
+    if (b.sch) h += `<div class="example"><pre>${esc(DB_INFO[b.sch])}</pre><div class="bar2"><span>tablas disponibles</span></div></div>`;
+    if (b.sqlex) h += `<div class="example"><pre>${esc(b.sqlex)}</pre><div class="bar2"><span>exemplo</span><button class="btn small ghost-dark" type="button" data-sx="${k}">▶ Ejecutar ejemplo</button></div><pre class="out" hidden></pre></div>`;
+    if (b.ex) h += `<div class="example"><pre>${esc(b.ex)}</pre><div class="bar2"><span>exemplo</span><button class="btn small ghost-dark" type="button" data-ex="${k}">▶ Executar exemplo</button></div><pre class="out" hidden></pre></div>`;
+  });
+  el.innerHTML = h;
+  el.querySelectorAll("[data-ex]").forEach(btn=>{
+    btn.onclick = async () => {
+      const box = btn.closest(".example").querySelector(".out");
+      box.hidden = false; box.textContent = ""; let txt = "";
+      try { await runPython(lesson.body[+btn.dataset.ex].ex, {onOut:t=>{ txt += t; box.textContent = txt; }}); if (!txt) box.textContent = "(sem saída)"; }
+      catch(e){ box.textContent = txt + errText(e); }
+    };
+  });
+  el.querySelectorAll("[data-sx]").forEach(btn => {
+    btn.onclick = async () => {
+      const box = btn.closest(".example").querySelector(".out");
+      box.hidden = false; box.textContent = "Ejecutando…";
+      try {
+        const { db, res } = await runSql(lesson.body[+btn.dataset.sx].sqlex, lesson.db);
+        const r = res.length ? res[res.length-1] : null;
+        box.textContent = r ? sqlTable(r.columns, r.values) : "(sin filas)";
+        db.close();
+      } catch(e){ box.textContent = "Error de SQL: " + (e && e.message || e); }
+    };
+  });
+  const isQuiz = !!lesson.task.quiz, isReview = !!lesson.task.review, noCode = isQuiz || isReview;
+  document.querySelectorAll("#taskBox .editor, #taskBox .toolbar:not(.quiztb), #taskBox .console").forEach(e => { e.hidden = noCode; });
+  $("quizBox").hidden = !noCode;
+  if (isQuiz) renderQuiz(); else if (isReview) renderReview();
+  codeEl.setAttribute("aria-label", lesson.lang === "sql" ? "Editor de consultas SQL" : "Editor de código Python");
+  $("taskTitle").firstChild.textContent = isQuiz ? "Perguntas " : isReview ? "Revisão " : lesson.task.steps ? "Oficina " : "Exercício ";
+  $("taskText").innerHTML = lesson.task.text + (lesson.task.steps ? stepsHtml() : "");
+  updatePill();
+}
+
+function renderQuiz(){
+  const qs = lesson.task.quiz;
+  const sel = quizSel[lesson.id] || (quizSel[lesson.id] = {});
+  let h = qs.map((q, i) => `<fieldset class="q"><legend><b>${i+1}.</b> ${q.q}</legend>` +
+    q.opts.map((o, k) => `<label><input type="radio" name="q${i}" value="${k}"${sel[i] === k ? " checked" : ""}><span>${o}</span></label>`).join("") +
+    `<div class="qfb" id="qfb${i}" hidden></div></fieldset>`).join("");
+  h += `<div class="toolbar quiztb"><button class="btn ok" id="quizCheck" type="button">✓ Verificar</button></div>`;
+  $("quizBox").innerHTML = h;
+  $("quizBox").querySelectorAll("input[type=radio]").forEach(r => r.onchange = () => { sel[+r.name.slice(1)] = +r.value; });
+  $("quizCheck").onclick = doCheck;
+}
+function doCheckQuiz(){
+  const qs = lesson.task.quiz;
+  state.attempts[lesson.id] = (state.attempts[lesson.id] || 0) + 1;
+  const bad = [], res = [];
+  qs.forEach((q, i) => {
+    const c = document.querySelector(`input[name="q${i}"]:checked`);
+    const fb = $("qfb" + i); fb.hidden = false;
+    if (c && +c.value === q.a){ fb.className = "qfb ok"; fb.innerHTML = "✓ " + q.why; res[i] = true; }
+    else { bad.push(i + 1); fb.className = "qfb bad"; fb.textContent = c ? "Esa no es. Releé la lección y probá de nuevo." : "Falta elegir una respuesta."; res[i] = c ? false : null; }
+  });
+  srsUpdate(lesson.id, res);
+  return finishCheck(bad.length ? "Te falta acertar la pregunta " + bad.join(", ") + "." : null);
+}
+
+function updatePill(){
+  const p = $("taskPill"), d = state.done[lesson.id];
+  p.textContent = d ? "Resolvido" : "Pendente"; p.classList.toggle("done", !!d);
+}
+
+function openLesson(id, keepScroll){
+  view = "lesson"; $("nextRow").hidden = false;
+  lesson = LESSONS.find(l=>l.id===id) || LESSONS[0];
+  state.current = lesson.id;
+  codeEl.value = state.code[lesson.id] ?? lesson.task.starter;
+  updateGutter();
+  out.innerHTML = emptyOut();
+  verdict.hidden = true; lastRun = {output:"", error:""};
+  renderNav(); renderLesson(); renderChat();
+  if (!keepScroll) window.scrollTo({top:0, behavior:"smooth"});
+  saveLocal();
+}
+
+/* Editor */
+function updateGutter(){
+  const n = codeEl.value.split("\n").length;
+  let s = ""; for (let i=1;i<=n;i++) s += i + "\n";
+  gutter.textContent = s;
+  gutter.scrollTop = codeEl.scrollTop;
+}
+let escPressed = false;
+codeEl.addEventListener("scroll", ()=>{ gutter.scrollTop = codeEl.scrollTop; });
+codeEl.addEventListener("input", ()=>{ updateGutter(); state.code[lesson.id] = codeEl.value; scheduleSave(); });
+codeEl.addEventListener("keydown", e=>{
+  const v = codeEl.value, s = codeEl.selectionStart, en = codeEl.selectionEnd;
+  if ((e.ctrlKey || e.metaKey) && e.key === "Enter"){ e.preventDefault(); doRun(); return; }
+  if (e.key === "Escape"){ escPressed = true; return; }
+  if (e.key === "Tab"){
+    if (escPressed){ escPressed = false; return; }
+    e.preventDefault();
+    const ls = v.lastIndexOf("\n", s-1) + 1;
+    if (e.shiftKey){
+      const m = v.slice(ls).match(/^ {1,4}/);
+      if (m){ codeEl.setRangeText("", ls, ls + m[0].length, "end"); codeEl.selectionStart = codeEl.selectionEnd = Math.max(ls, s - m[0].length); }
+    } else if (s !== en && v.slice(s,en).includes("\n")){
+      const block = v.slice(ls, en).replace(/^/gm, "    ");
+      codeEl.setRangeText(block, ls, en, "select");
+    } else codeEl.setRangeText("    ", s, en, "end");
+    codeEl.dispatchEvent(new Event("input")); return;
+  }
+  escPressed = false;
+  if (e.key === "Enter"){
+    e.preventDefault();
+    const ls = v.lastIndexOf("\n", s-1) + 1;
+    const line = v.slice(ls, s);
+    let ind = line.match(/^\s*/)[0];
+    if (/:\s*(#.*)?$/.test(line)) ind += "    ";
+    codeEl.setRangeText("\n" + ind, s, en, "end");
+    codeEl.dispatchEvent(new Event("input"));
+  }
+});
+
+/* Consola */
+function print(t, cls){ const sp = document.createElement("span"); if (cls) sp.className = cls; sp.textContent = t; out.appendChild(sp); }
+function askInput(promptText){
+  return new Promise(resolve=>{
+    if (promptText) print(promptText);
+    const row = document.createElement("div"); row.className = "inrow";
+    const inp = document.createElement("input"); inp.id = "pyinput"; inp.setAttribute("aria-label","Entrada para input()"); inp.placeholder = "Digite e aperte Enter";
+    const ok = document.createElement("button"); ok.className="btn small primary"; ok.type="button"; ok.textContent="Enviar";
+    row.append(inp, ok); out.parentElement.appendChild(row); inp.focus();
+    const done = () => { const val = inp.value; row.remove(); print(val + "\n", "muted"); pendingInput = null; resolve(val); };
+    pendingInput = () => { row.remove(); resolve(""); };
+    inp.addEventListener("keydown", e=>{ if (e.key==="Enter") done(); }); ok.onclick = done;
+  });
+}
+function setRunning(r){
+  running = r; $("runBtn").disabled = r; $("checkBtn").disabled = r; $("stopBtn").hidden = !r;
+}
+$("stopBtn").onclick = ()=>{ Sk.execLimit = 1; if (pendingInput) pendingInput(); };
+
+async function execUser(){
+  if (lesson.lang === "sql") return execSql();
+  out.innerHTML = ""; let txt = "", error = "";
+  setRunning(true);
+  try { await runPython(codeEl.value, {onOut:t=>{ txt += t; print(t); }, onInput:askInput}); }
+  catch(e){
+    const name = errName(e); error = errText(e);
+    print(error + "\n", "err");
+    if (ERR_HELP[name]) print("💡 " + ERR_HELP[name] + "\n", "muted");
+  }
+  finally { setRunning(false); }
+  if (!txt && !error) print("(O programa terminou sem mostrar nada. Você usou print()?)", "muted");
+  lastRun = {output:txt, error};
+  return lastRun;
+}
+async function doRun(){ if (running) return; verdict.hidden = true; await execUser(); }
+
+function isRecursive(code, name){
+  const lines = code.split("\n");
+  const i = lines.findIndex(l => new RegExp("^\\s*def\\s+" + name + "\\s*\\(").test(l));
+  if (i < 0) return false;
+  const ind = lines[i].match(/^\s*/)[0].length;
+  for (let k = i + 1; k < lines.length; k++){
+    const l = lines[k];
+    if (!l.trim()) continue;
+    if (l.match(/^\s*/)[0].length <= ind) break;
+    if (new RegExp("(^|[^\\w.])" + name + "\\s*\\(").test(l)) return true;
+  }
+  return false;
+}
+
+/* ===== talleres guiados ===== */
+function stepsHtml(){
+  const st = lesson.task.steps, cur = Math.min((state.steps || {})[lesson.id] || 0, st.length);
+  let h = '<ol class="steps">';
+  st.forEach((p, i) => {
+    if (i < cur) h += `<li class="sdone">✓ ${p.t}</li>`;
+    else if (i === cur) h += `<li class="scur"><b>Paso ${i + 1} de ${st.length}: ${p.t}.</b> ${p.text}</li>`;
+    else h += `<li class="spend">${p.t}</li>`;
+  });
+  return h + "</ol>" + (cur >= st.length ? "<p><b>Taller completo.</b></p>" : "");
+}
+async function doCheckSteps(){
+  const st = lesson.task.steps, code = codeEl.value;
+  state.steps = state.steps || {};
+  state.attempts[lesson.id] = (state.attempts[lesson.id] || 0) + 1;
+  let cur = Math.min(state.steps[lesson.id] || 0, st.length - 1);
+  const r = await execUser();
+  if (r.error) return finishCheck("Seu código tem um erro. Corrija primeiro (olhe o console) e verifique de novo.");
+  let fail = null;
+  try { await runPython(code + "\n\n" + st[cur].test, {onOut:()=>{}, onInput:()=>"", limit:4000}); }
+  catch(e){
+    const n = errName(e);
+    if (n === "AssertionError") fail = esc(errText(e).replace(/^AssertionError:?\s*/,"").replace(/\s*\(linha \d+\)$/,"")) || "Algum resultado não é o esperado.";
+    else if (n === "NameError") fail = "Falta definir algo deste passo: <code>" + esc(errText(e)) + "</code>";
+    else fail = "Ao testar seu código ocorreu um erro: <code>" + esc(errText(e)) + "</code>";
+  }
+  if (fail) return finishCheck(fail);
+  if ((state.steps[lesson.id] || 0) <= cur) state.steps[lesson.id] = cur + 1;
+  $("taskText").innerHTML = lesson.task.text + stepsHtml();
+  if (cur + 1 < st.length){
+    showVerdict("ok", `<span>✓</span><div><b>Paso ${cur + 1} de ${st.length} completo.</b> Seguí con el paso ${cur + 2}: ${st[cur + 1].t}.</div>`);
+    scheduleSave(); return;
+  }
+  return finishCheck(null);
+}
+
+function showVerdict(kind, html){ verdict.hidden = false; verdict.className = "verdict " + kind; verdict.innerHTML = html; }
+
+async function doCheck(){
+  if (running) return;
+  if (lesson.task.quiz) return doCheckQuiz();
+  if (lesson.task.review){ state.attempts[lesson.id] = (state.attempts[lesson.id] || 0) + 1; return finishCheck(null); }
+  if (lesson.task.steps) return doCheckSteps();
+  const chk = lesson.task.check, code = codeEl.value;
+  state.attempts[lesson.id] = (state.attempts[lesson.id]||0) + 1;
+  const r = await execUser();
+  let fail = null;
+  if (r.error) fail = "Seu código tem um erro. Corrija primeiro (olhe o console) e verifique de novo.";
+  if (!fail && chk.mustContain) for (const w of chk.mustContain) if (!new RegExp("(^|\\W)" + w + "(\\W|$)", lesson.lang === "sql" ? "i" : "").test(stripC(code))) { fail = `Este exercício pede para usar <code>${w}</code>.`; break; }
+  const bare = stripC(code);
+  if (!fail && chk.rules) for (const rule of chk.rules) if (new RegExp(rule.re, rule.flags || "").test(bare) !== (rule.must !== false)) { fail = rule.msg; break; }
+  if (!fail && chk.recursive) for (const name of chk.recursive) if (!isRecursive(bare, name)) { fail = `A função <code>${name}</code> precisa chamar a si mesma dentro do corpo (recursão).`; break; }
+  if (!fail && chk.expected !== undefined && norm(r.output) !== norm(chk.expected))
+    fail = `A saída não corresponde ao esperado.<br>Esperava:<br><code>${esc(chk.expected).replace(/\n/g,"<br>")}</code>`;
+  if (!fail && chk.variants){
+    const re = new RegExp(chk.variants.pattern, "m");
+    if (!re.test(code)) fail = "Não encontro a linha <code>" + (chk.variants.name || "temperatura") + " = …</code> no começo. Coloque-a de volta.";
+    else for (const [line, exp] of chk.variants.cases){
+      let o = "";
+      try { await runPython(code.replace(re, line), {onOut:t=>{o+=t;}, limit:3000}); } catch(e){ o += errText(e); }
+      if (norm(o) !== norm(exp)) { fail = `Com <code>${esc(line)}</code> eu esperava <code>${esc(exp)}</code> mas saiu <code>${esc(norm(o)) || "(nada)"}</code>.`; break; }
+    }
+  }
+  if (!fail && chk.sql) fail = compareSql(chk.sql);
+  if (!fail && chk.test){
+    try { await runPython(code + "\n\n" + chk.test, {onOut:()=>{}, onInput:()=>"", limit:4000}); }
+    catch(e){
+      const n = errName(e);
+      if (n === "AssertionError") fail = esc(errText(e).replace(/^AssertionError:?\s*/,"").replace(/\s*\(linha \d+\)$/,"")) || "Algum resultado não é o esperado.";
+      else fail = "Ao testar seu código ocorreu um erro: <code>" + esc(errText(e)) + "</code>";
+    }
+  }
+  return finishCheck(fail);
+}
+function finishCheck(fail){
+  if (fail){
+    showVerdict("bad", `<span>✗</span><div><b>Ainda não.</b> ${fail}<br><small>Se travar, peça uma dica ao Profe Py.</small></div>`);
+  } else {
+    const first = !state.done[lesson.id];
+    state.done[lesson.id] = true;
+    state.doneAt = state.doneAt || {};
+    if (!state.doneAt[lesson.id]) state.doneAt[lesson.id] = Date.now();
+    const i = LESSONS.indexOf(lesson);
+    const nxt = LESSONS[i+1];
+    const newLevel = nxt && nxt.level !== lesson.level ? ` <b>Você desbloqueou o nível ${esc(levelOf(nxt).name)}.</b>` : "";
+    showVerdict("ok", `<span>✓</span><div><b>Muito bem!</b> ${lesson.task.review ? "Revisão feita." : lesson.task.quiz ? "Você passou no quiz." : lesson.task.steps ? "Você terminou a academia." : "Você resolveu o exercício."}${newLevel}${nxt ? ` <button class="btn small ok" type="button" id="goNext">Seguir com «${esc(nxt.title)}» →</button>` : " Você terminou todas as lições da academia. Parabéns!"}</div>`);
+    const g = $("goNext"); if (g) g.onclick = () => openLesson(nxt.id);
+    const lvDone = LESSONS.filter(l => l.level === lesson.level).every(l => state.done[l.id]);
+    if (lvDone){
+      const cbtn = document.createElement("button"); cbtn.type = "button"; cbtn.className = "btn small"; cbtn.textContent = "★ Ver seu certificado";
+      cbtn.style.marginLeft = "6px"; cbtn.onclick = () => openCert();
+      verdict.querySelector("div").appendChild(cbtn);
+    }
+    if (first) { renderNav(); updatePill(); }
+  }
+  scheduleSave();
+}
+
+$("runBtn").onclick = doRun;
+$("checkBtn").onclick = doCheck;
+$("resetBtn").onclick = ()=>{
+  if ($("resetBtn").dataset.confirm){ delete $("resetBtn").dataset.confirm; $("resetBtn").textContent = "Reiniciar código";
+    codeEl.value = lesson.task.starter; codeEl.dispatchEvent(new Event("input")); return; }
+  $("resetBtn").dataset.confirm = "1"; $("resetBtn").textContent = "Tem certeza? Toque de novo";
+  setTimeout(()=>{ if ($("resetBtn").dataset.confirm){ delete $("resetBtn").dataset.confirm; $("resetBtn").textContent = "Reiniciar código"; } }, 3500);
+};
+$("prevBtn").onclick = ()=>{ const i = LESSONS.indexOf(lesson); if (i>0) openLesson(LESSONS[i-1].id); };
+$("nextBtn").onclick = ()=>{ const i = LESSONS.indexOf(lesson); if (i<LESSONS.length-1) openLesson(LESSONS[i+1].id); };
+
+
+/* ================== RUTA DATA AUTOMATION ================== */
+const RUTA = [
+  { n:1, name:"Python", meta:"Diciembre 2026", levels:["basico","intermedio"],
+    text:"La base de todo. Acá en la Academia resolvés ejercicios de código con corrección automática.",
+    cursos:[
+      { t:"freeCodeCamp: certificación de Python", u:"https://www.freecodecamp.org/learn/", d:"Funciones, bucles, diccionarios, clases. Hay versión en español." },
+      { t:"Kaggle Learn: Python", u:"https://www.kaggle.com/learn/python", d:"Unas 5 horas." },
+      { t:"Tutorial oficial de Python", u:"https://docs.python.org/3/tutorial/", d:"La fuente de las lecciones." } ] },
+  { n:2, name:"Datos y SQL", meta:"Enero 2027", levels:["sql"],
+    text:"Consultar y transformar datos con SQL, que se ejecuta acá mismo. Meta de práctica: 40 consultas.",
+    cursos:[
+      { t:"Khan Academy: Intro to SQL", u:"https://www.khanacademy.org/computing/computer-programming/sql", d:"Sin cuenta, en el navegador. Para empezar." },
+      { t:"Kaggle Learn: Intro to SQL", u:"https://www.kaggle.com/learn/intro-to-sql", d:"Filtros, agregaciones y joins con BigQuery." },
+      { t:"Kaggle Learn: Advanced SQL", u:"https://www.kaggle.com/learn/advanced-sql", d:"" },
+      { t:"Kaggle Learn: Pandas", u:"https://www.kaggle.com/learn/pandas", d:"Tablas de datos con Python." } ] },
+  { n:3, name:"Git, APIs y ETL", meta:"Febrero 2027", levels:["datos","git","etl"],
+    text:"Leer, limpiar y mover datos, trabajar con APIs y guardar tu trabajo con Git. En la Academia: «Python para datos», «Git y GitHub» y «APIs y ETL».",
+    cursos:[
+      { t:"Pro Git (libro, en español)", u:"https://git-scm.com/book/es", d:"" },
+      { t:"GitHub Skills", u:"https://skills.github.com/", d:"Cursos prácticos: ramas, pull requests, conflictos." } ],
+    nota:"APIs y ETL: sin curso externo fijo. Se aprenden con los proyectos 1 y 2." },
+  { n:4, name:"Orquestación y calidad de datos", meta:"Marzo 2027", levels:["calidad","orq"],
+    text:"Programar flujos que corren solos y verificar que los datos estén bien. En la Academia: «Calidad de datos» y «Orquestación».",
+    cursos:[ { t:"Airflow: tutorial oficial", u:"https://airflow.apache.org/docs/apache-airflow/stable/tutorial/fundamentals.html", d:"Tu primer flujo de trabajo (DAG)." } ] },
+  { n:5, name:"Nube, warehouse y dbt", meta:"Principios de mayo 2027", levels:["nube"],
+    text:"Llevar los datos a un almacén en la nube y transformarlos con dbt. En la Academia: «Warehouse y dbt».",
+    cursos:[ { t:"dbt Fundamentals", u:"https://www.getdbt.com/dbt-learn", d:"A tu ritmo. Unas 5 horas." } ] },
+  { n:6, name:"Portfolio", meta:"Fines de mayo 2027",
+    text:"Tus tres proyectos publicados, listos para mostrar en tus postulaciones laborales.",
+    cursos:[ { t:"Data Engineering Zoomcamp", u:"https://github.com/datatalksclub/data-engineering-zoomcamp", d:"9 semanas. Pide saber programar y SQL básico, por eso va al final." } ] }
+];
+const PROYECTOS = [
+  "Proyecto 1: cargar un CSV en una base SQLite con Python (datos públicos).",
+  "Proyecto 2: traer datos de una API a una base y programarlo para que corra solo.",
+  "Proyecto 3: un pipeline completo con Airflow, dbt y la nube."
+];
+function openRuta(){
+  view = "ruta";
+  $("taskBox").hidden = true; $("nextRow").hidden = true;
+  renderNav(); renderRuta();
+  window.scrollTo({top:0, behavior:"smooth"});
+}
+function renderRuta(){
+  const el = $("lesson");
+  let h = `<div class="eyebrow">Ruta de aprendizaje</div><h1>Data Automation Engineer</h1>
+    <p>Las etapas para llegar a Data Automation Engineer. Todos los cursos externos de abajo son gratis y los enlaces llevan a sitios oficiales. La Academia es tu base de práctica y los cursos son refuerzo.</p>`;
+  RUTA.forEach(st => {
+    let prog = "";
+    if (st.levels){
+      const ls = LESSONS.filter(l => st.levels.includes(l.level)), d = ls.filter(l => state.done[l.id]).length;
+      prog = `<div class="rprog"><div class="bar" aria-hidden="true"><span style="width:${ls.length ? d/ls.length*100 : 0}%"></span></div><span>${d} de ${ls.length} lecciones de la Academia</span><button type="button" class="linkbtn" data-first="${st.levels[0]}">${d ? "Seguir" : "Empezar"}</button></div>`;
+    }
+    h += `<section class="stage"><h2><i>${st.n}</i> ${esc(st.name)}</h2><p>${esc(st.text)}</p>${prog}<ul class="courses">` +
+      st.cursos.map(c => `<li><a href="${c.u}" target="_blank" rel="noopener">${esc(c.t)}</a><b>Gratis</b>${c.d ? `<span>${esc(c.d)}</span>` : ""}</li>`).join("") +
+      (st.nota ? `<li class="none">${esc(st.nota)}</li>` : "") + `</ul></section>`;
+  });
+  h += `<section class="stage"><h2><i>★</i> Tus tres proyectos</h2><ul class="courses">${PROYECTOS.map(p => `<li>${esc(p)}</li>`).join("")}</ul></section>`;
+  el.innerHTML = h;
+  el.querySelectorAll("[data-first]").forEach(b => b.onclick = () => {
+    const st = RUTA.find(x => x.levels && x.levels[0] === b.dataset.first);
+    const ls = LESSONS.filter(l => st.levels.includes(l.level));
+    openLesson((ls.find(l => !state.done[l.id]) || ls[0]).id);
+  });
+}
+
+/* ================== PIEZAS TIPO freeCodeCamp: repaso y repetición espaciada ================== */
+function renderReview(){
+  $("quizBox").innerHTML = `<div class="toolbar quiztb"><button class="btn ok" id="quizCheck" type="button">✓ Marcar como repasado</button></div>`;
+  $("quizCheck").onclick = doCheck;
+}
+const SRS_DAYS = [1, 3, 7, 14], DAY_MS = 86400000;
+/* res[i]: true acertó, false falló, null sin responder. Solo se anotan los fallos; un acierto
+   avanza una pregunta que ya estaba anotada y que ya tocaba repasar. */
+function srsUpdate(id, res){
+  state.srs = state.srs || {};
+  const now = Date.now();
+  res.forEach((r, i) => {
+    const k = id + ":" + i, e = state.srs[k];
+    if (r === false) state.srs[k] = { step: 0, due: now + SRS_DAYS[0] * DAY_MS };
+    else if (r === true && e && e.due <= now) srsAdvance(k);
+  });
+}
+function srsAdvance(k){
+  const e = state.srs[k], st = e.step + 1;
+  if (st >= SRS_DAYS.length) delete state.srs[k];
+  else state.srs[k] = { step: st, due: Date.now() + SRS_DAYS[st] * DAY_MS };
+}
+function srsDue(){
+  const now = Date.now();
+  return Object.keys(state.srs || {}).filter(k => {
+    const [id, i] = k.split(":"), l = LESSONS.find(x => x.id === id);
+    return state.srs[k].due <= now && l && l.task.quiz && l.task.quiz[+i];
+  });
+}
+let repasoKeys = [];
+function openRepaso(){
+  view = "repaso";
+  $("taskBox").hidden = true; $("nextRow").hidden = true;
+  renderNav(); renderRepaso();
+  window.scrollTo({top:0, behavior:"smooth"});
+}
+function renderRepaso(){
+  const el = $("lesson");
+  repasoKeys = srsDue();
+  let h = `<div class="eyebrow">Repetición espaciada</div><h1>Repaso de hoy</h1>`;
+  if (!repasoKeys.length){
+    const pend = Object.keys(state.srs || {}).map(k => state.srs[k].due).sort((a, b) => a - b);
+    h += `<p class="lead">No tenés preguntas para repasar hoy.</p><p>Cuando falles una pregunta de un quiz, vuelve acá a los 1, 3, 7 y 14 días, hasta que la tengas firme.` +
+      (pend.length ? ` La próxima toca el <b>${new Date(pend[0]).toLocaleDateString("pt-BR")}</b>.` : ` Todavía no hay ninguna anotada.`) + `</p>`;
+    el.innerHTML = h; return;
+  }
+  h += `<p class="lead">Son preguntas que fallaste antes. Si ahora las acertás, se espacian más; si las fallás, vuelven mañana.</p>`;
+  h += repasoKeys.map((k, j) => {
+    const [id, i] = k.split(":"), l = LESSONS.find(x => x.id === id), q = l.task.quiz[+i];
+    return `<fieldset class="q"><legend><b>${j + 1}.</b> ${q.q} <small class="muted">(${esc(l.title)})</small></legend>` +
+      q.opts.map((o, n) => `<label><input type="radio" name="r${j}" value="${n}"><span>${o}</span></label>`).join("") +
+      `<div class="qfb" id="rfb${j}" hidden></div></fieldset>`;
+  }).join("");
+  h += `<div class="toolbar quiztb"><button class="btn ok" id="repCheck" type="button">✓ Verificar</button></div><div id="repSum"></div>`;
+  el.innerHTML = h;
+  $("repCheck").onclick = checkRepaso;
+}
+function checkRepaso(){
+  let ok = 0, falta = 0;
+  repasoKeys.forEach((k, j) => {
+    const [id, i] = k.split(":"), l = LESSONS.find(x => x.id === id), q = l.task.quiz[+i];
+    const c = document.querySelector(`input[name="r${j}"]:checked`), fb = $("rfb" + j);
+    fb.hidden = false;
+    if (!c){ falta++; fb.className = "qfb bad"; fb.textContent = "Falta elegir una respuesta."; return; }
+    if (+c.value === q.a){ ok++; fb.className = "qfb ok"; fb.innerHTML = "✓ " + q.why; if (state.srs[k]) srsAdvance(k); }
+    else { fb.className = "qfb bad"; fb.innerHTML = "Esa no es. " + q.why; state.srs[k] = { step: 0, due: Date.now() + SRS_DAYS[0] * DAY_MS }; }
+  });
+  $("repSum").innerHTML = `<p class="lead">${ok} de ${repasoKeys.length} bien.` + (falta ? ` Te faltan ${falta} sin responder.` : "") + `</p>`;
+  scheduleSave(); renderNav();
+}
+
+/* ================== CERTIFICADOS ================== */
+const CERTS = [
+  { id:"basico", label:"Nivel Principiante", levels:["basico"] },
+  { id:"intermedio", label:"Nivel Intermedio", levels:["intermedio"] },
+  { id:"datos", label:"Nivel Python para datos", levels:["datos"] },
+  { id:"sql", label:"Nivel SQL", levels:["sql"] },
+  { id:"git", label:"Nivel Git y GitHub", levels:["git"] },
+  { id:"etl", label:"Nivel APIs y ETL", levels:["etl"] },
+  { id:"calidad", label:"Nivel Calidad de datos", levels:["calidad"] },
+  { id:"orq", label:"Nivel Orquestación", levels:["orq"] },
+  { id:"nube", label:"Nivel Warehouse y dbt", levels:["nube"] },
+  { id:"carrera", label:"Ruta completa", levels:["basico","intermedio","datos","sql","git","etl","calidad","orq","nube"] },
+  { id:"completo", label:"Curso completo", levels:["basico","intermedio"] }
+];
+CERTS.length = 0;
+for (let i = CERTS.length - 1; i >= 0; i--) { const c = CERTS[i];
+  c.levels = c.levels.filter(l => EDITION_KEEP.has(l));
+  if (!c.levels.length || (c.id === "carrera" && !EDITION_KEEP.has("datos")) || (c.id === "completo" && !EDITION_KEEP.has("intermedio"))) CERTS.splice(i, 1); }
+let certSel = null, certTimer = null;
+const certLessons = c => LESSONS.filter(l => c.levels.includes(l.level));
+const earned = c => certLessons(c).every(l => state.done[l.id]);
+function certDate(c){
+  const ts = Math.max(...certLessons(c).map(l => (state.doneAt || {})[l.id] || 0));
+  return new Date(ts || Date.now());
+}
+function certCode(c, name, d){
+  let h = 2166136261;
+  for (const ch of c.id + "|" + name.trim().toLowerCase() + "|" + d.toISOString().slice(0,10)) { h ^= ch.codePointAt(0); h = Math.imul(h, 16777619) >>> 0; }
+  return "TP-" + h.toString(36).toUpperCase().padStart(7, "0");
+}
+function certSentence(c){
+  const n = certLessons(c).length;
+  if (c.id === "carrera") return `completó la ruta Data Automation Engineer de la Academia: Python, SQL, Git, APIs y ETL, calidad de datos, orquestación y warehouse, aprobando los ${n} ejercicios prácticos con corrección automática.`;
+  if (!['basico','intermedio'].includes(c.id) && c.id !== 'completo') return `asistió y completó el nivel ${levelOf(certLessons(c)[0]).name} de la ruta Data Automation Engineer de la Academia, aprobando los ${n} ejercicios prácticos con corrección automática.`;
+  if (c.id === "completo") return `asistió y completó Academia Python en sus niveles Principiante e Intermedio, aprobando los ${n} ejercicios prácticos con corrección automática.`;
+  return `asistió y completó el nivel ${levelOf(certLessons(c)[0]).name} de Academia Python, aprobando los ${n} ejercicios prácticos con corrección automática.`;
+}
+
+function openCert(){
+  view = "cert";
+  $("taskBox").hidden = true; $("nextRow").hidden = true;
+  if (!certSel || !earned(certSel)) certSel = [...CERTS].reverse().find(earned) || CERTS[0];
+  renderNav(); renderCertView();
+  window.scrollTo({top:0, behavior:"smooth"});
+}
+function renderCertView(){
+  const el = $("lesson");
+  const tabs = CERTS.map(c => {
+    const ls = certLessons(c), d = ls.filter(l => state.done[l.id]).length;
+    return `<button type="button" class="certtab${c === certSel ? " on" : ""}" data-cert="${c.id}" aria-pressed="${c === certSel}">${esc(c.label)}<small>${earned(c) ? "Obtenido" : d + "/" + ls.length}</small></button>`;
+  }).join("");
+  let h = `<div class="eyebrow">Certificados de asistencia</div><h1>Mis certificados</h1>
+    <p>Cuando completás todas las lecciones de un nivel, obtenés un certificado de asistencia con tu nombre y la fecha en que terminaste. Lo podés descargar en PDF o como imagen.</p>
+    <div class="certtabs" role="group" aria-label="Elegí el certificado">${tabs}</div>`;
+  if (!earned(certSel)){
+    const missing = certLessons(certSel).filter(l => !state.done[l.id]);
+    h += `<div class="lock"><p>Para obtener el certificado <b>${esc(certSel.label)}</b> te ${missing.length === 1 ? "falta 1 lección" : "faltan " + missing.length + " lecciones"}:</p>
+      <ul class="missing">${missing.map(l => `<li><button type="button" class="linkbtn" data-go="${l.id}">${esc(levelOf(l).name)} · ${esc(l.title)}</button></li>`).join("")}</ul></div>`;
+    el.innerHTML = h;
+  } else {
+    h += `<div class="certform">
+        <label for="certName">Nombre y apellido para el certificado</label>
+        <input id="certName" type="text" maxlength="60" autocomplete="name" placeholder="Por ejemplo: Ana Pérez" value="${esc(state.nombre || "")}">
+      </div>
+      <figure class="certfig"><img id="certImg" alt="Vista previa del certificado"></figure>
+      <div class="certactions">
+        <button class="btn primary" type="button" id="dlPdf">Descargar PDF</button>
+        <button class="btn" type="button" id="dlPng">Descargar imagen PNG</button>
+        <span class="certmsg" id="certMsg" aria-live="polite"></span>
+      </div>`;
+    el.innerHTML = h;
+    $("certName").addEventListener("input", e => {
+      state.nombre = e.target.value; scheduleSave();
+      clearTimeout(certTimer); certTimer = setTimeout(refreshCert, 200);
+    });
+    $("dlPdf").onclick = () => downloadCert("pdf");
+    $("dlPng").onclick = () => downloadCert("png");
+    refreshCert();
+  }
+  el.querySelectorAll("[data-cert]").forEach(b => b.onclick = () => { certSel = CERTS.find(c => c.id === b.dataset.cert); renderCertView(); });
+  el.querySelectorAll("[data-go]").forEach(b => b.onclick = () => openLesson(b.dataset.go));
+}
+async function refreshCert(){
+  const img = $("certImg"); if (!img) return;
+  const canvas = await drawCert(certSel, (state.nombre || "").trim());
+  img.src = canvas.toDataURL("image/png");
+  const ok = !!(state.nombre || "").trim();
+  $("dlPdf").disabled = !ok; $("dlPng").disabled = !ok;
+  $("certMsg").textContent = ok ? "" : "Escribí tu nombre para poder descargarlo.";
+}
+
+function wrapLines(ctx, text, maxW){
+  const words = text.split(" "), lines = []; let line = "";
+  for (const w of words){ const t = line ? line + " " + w : w; if (ctx.measureText(t).width > maxW && line){ lines.push(line); line = w; } else line = t; }
+  if (line) lines.push(line); return lines;
+}
+async function drawCert(c, name){
+  try { await Promise.all([
+    document.fonts.load('700 80px "Bricolage Grotesque"'), document.fonts.load('500 40px "Bricolage Grotesque"'),
+    document.fonts.load('400 30px "Atkinson Hyperlegible"'), document.fonts.load('italic 400 40px "Atkinson Hyperlegible"'),
+    document.fonts.load('400 22px "JetBrains Mono"'), document.fonts.load('600 22px "JetBrains Mono"') ]); } catch(e){}
+  const W = 1754, H = 1240, cx = W / 2;
+  const INK = "#16213a", SOFT = "#5a6681", PAPER = "#fbfcfe", GOLD = "#f2c14e", BLUE = "#2f5fd0", CODE = "#121a2c";
+  const DISP = '"Bricolage Grotesque", "Segoe UI", sans-serif', BODY = '"Atkinson Hyperlegible", "Segoe UI", sans-serif', MONO = '"JetBrains Mono", Consolas, monospace';
+  const cv = document.createElement("canvas"); cv.width = W; cv.height = H;
+  const x = cv.getContext("2d");
+  const spacing = v => { if ("letterSpacing" in x) x.letterSpacing = v; };
+  x.fillStyle = PAPER; x.fillRect(0, 0, W, H);
+  // Fondo: líneas de código tenues
+  x.save(); x.beginPath(); x.rect(70, 70, W - 140, H - 140); x.clip(); x.globalAlpha = .05; x.fillStyle = INK; x.font = `400 22px ${MONO}`; x.textAlign = "left";
+  const bg = ['def aprender(tema):', '    for leccion in tema:', '        practicar(leccion)', '    return "¡Listo!"', '', 'while curiosidad:', '    preguntar()', '    probar()'];
+  for (let k = 0; k < 40; k++) x.fillText(bg[k % bg.length], 1080, 120 + k * 28);
+  x.restore();
+  // Marco
+  x.strokeStyle = INK; x.lineWidth = 6; x.strokeRect(50, 50, W - 100, H - 100);
+  x.lineWidth = 1.5; x.strokeRect(68, 68, W - 136, H - 136);
+  x.fillStyle = GOLD; for (const [px, py] of [[50,50],[W-50,50],[50,H-50],[W-50,H-50]]) x.fillRect(px - 13, py - 13, 26, 26);
+  // Encabezado
+  x.fillStyle = CODE; x.beginPath(); x.roundRect ? x.roundRect(130, 125, 92, 54, 10) : x.rect(130, 125, 92, 54); x.fill();
+  x.fillStyle = GOLD; x.font = `600 26px ${MONO}`; x.textAlign = "center"; x.textBaseline = "middle"; x.fillText(">>>", 176, 153);
+  x.fillStyle = INK; x.font = `700 40px ${DISP}`; x.textAlign = "left"; x.fillText("Academia Python", 240, 154);
+  const d = certDate(c), code = certCode(c, name || "-", d);
+  x.fillStyle = SOFT; x.font = `400 22px ${MONO}`; x.textAlign = "right"; x.fillText("N.º " + code, W - 130, 154);
+  // Título
+  x.textBaseline = "alphabetic"; x.textAlign = "center";
+  x.fillStyle = BLUE; x.font = `500 26px ${DISP}`; spacing("8px"); x.fillText(c.label.toUpperCase(), cx, 300); spacing("0px");
+  x.fillStyle = INK; x.font = `700 74px ${DISP}`; spacing("4px"); x.fillText("CERTIFICADO DE ASISTENCIA", cx, 390); spacing("0px");
+  x.fillStyle = SOFT; x.font = `400 32px ${BODY}`; x.fillText("Se certifica que", cx, 475);
+  // Nombre
+  const shown = name || "Tu nombre";
+  let fs = 96; x.font = `700 ${fs}px ${DISP}`;
+  while (x.measureText(shown).width > 1300 && fs > 48){ fs -= 4; x.font = `700 ${fs}px ${DISP}`; }
+  x.fillStyle = name ? INK : "#b4bccc"; x.fillText(shown, cx, 590);
+  const nw = Math.min(x.measureText(shown).width + 60, 1400);
+  x.fillStyle = GOLD; x.fillRect(cx - nw / 2, 614, nw, 8);
+  // Texto
+  x.fillStyle = INK; x.font = `400 33px ${BODY}`;
+  wrapLines(x, certSentence(c), 1250).forEach((ln, k) => x.fillText(ln, cx, 690 + k * 48));
+  // Temas
+  x.fillStyle = SOFT; x.font = `400 21px ${MONO}`;
+  wrapLines(x, "Temas: " + certLessons(c).filter(l => !/integrador/.test(l.id)).map(l => l.title.toLowerCase()).join(" · "), 1350)
+    .forEach((ln, k) => x.fillText(ln, cx, 820 + k * 32));
+  // Firmas
+  const sigY = 1040;
+  x.strokeStyle = INK; x.lineWidth = 1.5;
+  x.beginPath(); x.moveTo(190, sigY); x.lineTo(640, sigY); x.moveTo(W - 640, sigY); x.lineTo(W - 190, sigY); x.stroke();
+  x.fillStyle = INK; x.font = `italic 400 40px ${BODY}`; x.fillText("Profe Py", 415, sigY - 18);
+  x.font = `700 34px ${DISP}`; x.fillText(d.toLocaleDateString("pt-BR", { day:"numeric", month:"long", year:"numeric" }), W - 415, sigY - 18);
+  x.fillStyle = SOFT; x.font = `400 22px ${BODY}`;
+  x.fillText("Tutor con IA de la academia", 415, sigY + 36); x.fillText("Fecha de finalización", W - 415, sigY + 36);
+  // Sello
+  x.fillStyle = INK; x.beginPath(); x.arc(cx, 1010, 88, 0, Math.PI * 2); x.fill();
+  x.strokeStyle = GOLD; x.lineWidth = 4; x.beginPath(); x.arc(cx, 1010, 74, 0, Math.PI * 2); x.stroke();
+  x.fillStyle = GOLD; x.font = `700 54px ${DISP}`; x.textBaseline = "middle"; x.fillText("Py", cx, 996);
+  x.fillStyle = "#ffffff"; x.font = `600 15px ${MONO}`; spacing("2px"); x.fillText(c.id === "completo" ? "COMPLETO" : c.label.replace("Nivel ", "").toUpperCase(), cx, 1046); spacing("0px");
+  x.textBaseline = "alphabetic";
+  // Nota
+  x.fillStyle = SOFT; x.font = `400 18px ${BODY}`;
+  x.fillText("Certificado de autoaprendizaje emitido por Academia Python. No constituye un título oficial.", cx, H - 92);
+  return cv;
+}
+
+const STANDALONE_DL = { save: async ({filename, data}) => {
+  const blob = data instanceof Blob ? data : new Blob([data]);
+  const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = filename;
+  document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 3000);
+} };
+let jsPdfLoading = null;
+function loadJsPdf(){
+  if (window.jspdf) return Promise.resolve();
+  return jsPdfLoading = jsPdfLoading || new Promise((res, rej) => {
+    const s = document.createElement("script");
+    s.src = "https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js";
+    s.onload = res; s.onerror = () => { jsPdfLoading = null; rej(new Error("jspdf")); };
+    document.head.appendChild(s);
+  });
+}
+async function downloadCert(kind){
+  const msg = $("certMsg"), name = (state.nombre || "").trim();
+  if (!name) return;
+  const dl = (window.claude && claude.use ? await claude.use("downloads").catch(() => null) : null) || STANDALONE_DL;
+  if (!dl){ msg.textContent = "La descarga funciona cuando abrís la academia dentro de Claude. Mientras tanto podés guardar la imagen con clic derecho."; return; }
+  const base = "Certificado Academia Python - " + certSel.label + " - " + name;
+  msg.textContent = "Preparando el archivo…";
+  try {
+    const cv = await drawCert(certSel, name);
+    if (kind === "png"){
+      const blob = await new Promise(r => cv.toBlob(r, "image/png"));
+      await dl.save({ filename: base + ".png", data: blob });
+    } else {
+      await loadJsPdf();
+      const pdf = new window.jspdf.jsPDF({ orientation:"landscape", unit:"mm", format:"a4" });
+      pdf.setProperties({ title: base, author: name, creator: "Academia Python" });
+      pdf.addImage(cv.toDataURL("image/jpeg", 0.95), "JPEG", 0, 0, 297, 210);
+      await dl.save({ filename: base + ".pdf", data: pdf.output("arraybuffer") });
+    }
+    msg.textContent = "Listo, se descargó el certificado.";
+  } catch(e){
+    const c = e && e.code;
+    msg.textContent = c === "declined" ? "Descarga cancelada." : c === "rate_limited" ? "Ya hay una descarga esperando confirmación." : e && e.message === "jspdf" ? "No se pudo preparar el PDF. Probá con la imagen PNG." : "No se pudo descargar. Probá de nuevo en un momento.";
+  }
+}
+
+/* ================== TUTOR IA ================== */
+let sample = null, tutorCtl = null, tutorBusy = false;
+const RULES = `Sos "Profe Py", un tutor de programación (Python, SQL con SQLite y conceptos de Git) para estudiantes principiantes de una carrera de informática en Argentina. El alumno se está capacitando para ser Data Automation Engineer: cuando ayude, relacioná los ejemplos con datos, archivos CSV y automatización, sin salirte del tema de la lección. Responda sempre em português do Brasil, mesmo que estas instruções estejam em espanholeo ("fijate", "probá", "tenés"), con un tono cálido, paciente y claro.
+
+Reglas pedagógicas (obligatorias):
+1. NO des la solución completa del ejercicio de la lección. Guiá con preguntas y pistas graduales: primero una pista conceptual; si el alumno sigue trabado, una más concreta (por ejemplo qué función o estructura usar, o un fragmento de 1 o 2 líneas). Solo si ya hizo 4 intentos o más y te pide la solución explícitamente, podés mostrar una solución de un problema PARECIDO (no idéntico) y explicarla.
+2. Cuando revises código: primero decí qué está bien, después marcá el error o la mejora más importante citando el número de línea, y sugerí cómo arreglarlo sin reescribir todo el programa.
+3. Cuando expliques un error, traducilo a lenguaje simple, decí en qué línea está y por qué pasa.
+4. Respuestas cortas: como máximo unas 150 palabras. Usá bloques \`\`\`python para código y \`código\` para nombres. Podés usar **negrita** y listas con "- ".
+5. El código corre en Skulpt (Python 3 dentro del navegador): no hay pip ni módulos externos. input() sí funciona.
+6. Si te preguntan algo que no es de programación, respondé breve y volvé al tema.
+7. Adaptate al NIVEL que indica el contexto. Principiante: lenguaje muy simple, sin jerga, analogías cotidianas, y no uses temas que todavía no vio (nada de comprensiones, lambdas ni clases). Intermedio: podés usar términos técnicos (inmutable, iterable, excepción, caso base) explicándolos en una frase, desafiá al alumno a escribir código más claro y "pythónico", y cuando ya resolvió el ejercicio proponé una mejora o un caso borde para pensar.
+Cada mensaje del alumno viene con el CONTEXTO de la lección actual, su código y la última salida. Usalo, pero no lo repitas entero.`;
+
+function md(s){
+  const blocks = [];
+  s = s.replace(/```(\w*)\n?([\s\S]*?)(```|$)/g, (_,l,c)=>{ blocks.push(c.replace(/\n$/,"")); return `\u0000${blocks.length-1}\u0000`; });
+  let h = esc(s)
+    .replace(/`([^`\n]+)`/g, "<code>$1</code>")
+    .replace(/\*\*([^*\n]+)\*\*/g, "<b>$1</b>");
+  const parts = h.split(/\n{2,}/).map(par=>{
+    if (/^\u0000\d+\u0000$/.test(par.trim())) return par.trim();
+    const lines = par.split("\n");
+    if (lines.every(l=>/^\s*[-*] /.test(l) || !l.trim())) return "<ul>" + lines.filter(l=>l.trim()).map(l=>"<li>"+l.replace(/^\s*[-*] /,"")+"</li>").join("") + "</ul>";
+    return "<p>" + lines.map(l=>/^\s*[-*] /.test(l) ? "• " + l.replace(/^\s*[-*] /,"") : l).join("<br>") + "</p>";
+  });
+  return parts.join("").replace(/\u0000(\d+)\u0000/g, (_,i)=>`<pre><code>${esc(blocks[+i])}</code></pre>`);
+}
+function addMsg(role, html, cls){
+  const d = document.createElement("div"); d.className = "msg " + role + (cls ? " " + cls : ""); d.innerHTML = html;
+  $("msgs").appendChild(d); $("msgs").scrollTop = $("msgs").scrollHeight; return d;
+}
+function renderChat(){
+  const box = $("msgs"); box.innerHTML = "";
+  addMsg("bot", md(`Olá! Eu sou o **Profe Py**. Estamos em **${lesson.title}**. Tente o exercício e, se travar, me peça uma dica ou que eu revise seu código. Não vou te dar a resposta pronta, mas te ajudo a chegar lá.`));
+  (chats[lesson.id]||[]).forEach(m => addMsg(m.role === "user" ? "me" : "bot", m.role === "user" ? esc(m.content).replace(/\n/g,"<br>") : md(m.content)));
+  if (!sample && sampleChecked) addMsg("note", "O tutor com IA chega em breve. Enquanto isso, as lições, o editor e a correção automática funcionam por completo.", "note");
+}
+function context(){
+  const i = LESSONS.indexOf(lesson);
+  const tmp = document.createElement("div"); tmp.innerHTML = lesson.task.text;
+  const code = codeEl.value.split("\n").map((l,k)=>String(k+1).padStart(2," ") + "| " + l).join("\n");
+  return `CONTEXTO
+Nivel: ${levelOf(lesson).name}
+Lenguaje del ejercicio: ${lesson.task.quiz ? "perguntas de múltipla escolha (sem código)" : (lesson.lang === "sql" ? "SQL (SQLite)" : "Python")}
+Lección ${i+1}: ${lesson.title} (${lesson.kicker})
+Enunciado del ejercicio: ${tmp.textContent}
+Intentos de comprobación: ${state.attempts[lesson.id]||0}. ¿Ya resuelto?: ${state.done[lesson.id] ? "sí" : "no"}
+Código actual del alumno (con números de línea):
+${code.slice(0,6000)}
+Última salida de la consola: ${lastRun.output ? lastRun.output.slice(0,1500) : "(não executou ou não mostrou nada)"}
+Último error: ${lastRun.error || "(ninguno)"}`;
+}
+const QUICK = {
+  pista:"Me dê uma dica para avançar no exercício, sem me dar a solução.",
+  revisar:"Revise meu código e me diga o que está certo e o que eu deveria melhorar.",
+  error:"Não entendo o erro que aparece. Pode me explicar?",
+  tema:"Explique o tema desta lição de outro jeito, com um exemplo diferente do da lição."
+};
+let sampleChecked = false;
+async function askTutor(question){
+  question = question.trim(); if (!question || tutorBusy) return;
+  if (!sample){ addMsg("note", "O tutor com IA chega em breve.", "note"); return; }
+  const hist = chats[lesson.id] = chats[lesson.id] || [];
+  addMsg("me", esc(question).replace(/\n/g,"<br>"));
+  const turns = [{role:"user", content:RULES}, ...hist.slice(-10), {role:"user", content: context() + "\n\nMENSAJE DEL ALUMNO:\n" + question}];
+  const bubble = addMsg("bot", "Pensando…", "thinking");
+  tutorBusy = true; $("askBtn").hidden = true; $("askStop").hidden = false;
+  tutorCtl = new AbortController();
+  try {
+    const { text } = await sample(turns, { cache:false, modelTier:"default", effort:"low", signal: tutorCtl.signal,
+      onText: ({text}) => { bubble.classList.remove("thinking"); bubble.innerHTML = md(text); $("msgs").scrollTop = $("msgs").scrollHeight; } });
+    hist.push({role:"user", content:question}, {role:"assistant", content:text});
+  } catch(e){
+    bubble.classList.remove("thinking");
+    const keep = e && e.text;
+    const msg = {
+      cancelled:"(Resposta interrompida)",
+      not_granted:"Você não deu permissão para a página usar o Claude, então o tutor fica desligado nesta visita.",
+      sampling_disabled:"O Claude não está disponível para esta conta.",
+      rate_limited:"Você fez muitas perguntas seguidas. Espere um pouco e tente de novo.",
+      session_expired:"Sua sessão expirou. Entre de novo no Claude.",
+      refused:"Não consegui responder isso. Tente perguntar de outro jeito."
+    }[e && e.code] || "Houve um problema de conexão. Tente de novo em um momento.";
+    bubble.innerHTML = (keep && e.code !== "refused" ? md(keep) : "") + `<p><i>${esc(msg)}</i></p>`;
+    if (keep && e.code !== "refused") hist.push({role:"user", content:question}, {role:"assistant", content:keep});
+    if (e && (e.code === "not_granted" || e.code === "sampling_disabled")) { sample = null; }
+  } finally {
+    tutorBusy = false; $("askBtn").hidden = false; $("askStop").hidden = true;
+  }
+}
+$("askForm").addEventListener("submit", e=>{ e.preventDefault(); const v = $("askInput").value; $("askInput").value = ""; askTutor(v); });
+$("askInput").addEventListener("keydown", e=>{ if (e.key === "Enter" && !e.shiftKey){ e.preventDefault(); $("askForm").requestSubmit(); } });
+$("askStop").onclick = ()=> tutorCtl && tutorCtl.abort();
+$("quick").addEventListener("click", e=>{ const q = e.target.closest("[data-q]"); if (q) askTutor(QUICK[q.dataset.q]); });
+
+/* ================== ARRANQUE ================== */
+if (typeof Sk === "undefined"){
+  out.innerHTML = '<span class="err">Não foi possível carregar o interpretador de Python. Confira sua conexão e recarregue a página.</span>';
+}
+openLesson(state.current || LESSONS[0].id, true);
+(async ()=>{
+  if (window.claude && claude.use){ try { sample = await claude.use("sample"); } catch(e){ sample = null; } }
+  sampleChecked = true;
+  if (!sample) renderChat();
+})();
+initStore();
+
+/* Panel del tutor y atajo al ejercicio */
+(function(){
+  const t = document.getElementById("tutor"), fab = document.getElementById("tutorFab");
+  function setTutor(o){ t.hidden = !o; fab.setAttribute("aria-expanded", String(o)); fab.textContent = o ? "× Fechar tutor" : "💬 Profe Py"; if (o) { const m = document.getElementById("msgs"); m.scrollTop = m.scrollHeight; document.getElementById("askInput").focus({preventScroll:true}); } }
+  fab.addEventListener("click", () => setTutor(t.hidden));
+  document.getElementById("tutorClose").addEventListener("click", () => setTutor(false));
+  document.addEventListener("keydown", e => { if (e.key === "Escape" && !t.hidden) setTutor(false); });
+  document.getElementById("goTask").addEventListener("click", () => document.getElementById("work").scrollIntoView({behavior:"smooth", block:"start"}));
+  window.openTutor = () => setTutor(true);
+})();
+
+/* ===== PASOS: lecciones paso a paso (estilo freeCodeCamp) ===== */
+(function () {
+const PASOS = {"print": [{"t": "Sua primeira linha", "p": ["A instrução <code>print()<\/code> mostra algo na tela. O que vai entre aspas é um <b>texto<\/b>."], "ex": "print(\"Olá!\")", "text": "Escreva um <code>print()<\/code> que mostre <code>Olá, mundo<\/code>.", "starter": "# Escreva seu código aqui embaixo\n", "hint": "Coloque o texto entre parênteses e entre aspas: print(\"…\").", "check": {"expected": "Olá, mundo"}}, {"t": "Números e várias coisas", "p": ["Os números vão <b>sem aspas<\/b>. E um só <code>print()<\/code> pode mostrar várias coisas separadas por vírgula: o Python coloca um espaço entre elas."], "ex": "print(2026)\nprint(\"Tenho\", 3, \"gatos\")", "text": "Com <b>um só<\/b> <code>print()<\/code> mostre <code>Tenho 3 gatos<\/code>: o texto <code>\"Tenho\"<\/code>, o número <code>3<\/code> e o texto <code>\"gatos\"<\/code>, separados por vírgulas.", "starter": "# Um só print com três valores\n", "hint": "print(\"Tenho\", 3, \"gatos\"): o 3 vai sem aspas.", "check": {"expected": "Tenho 3 gatos", "rules": [{"re": "print\\s*\\([^)]*,[^)]*,[^)]*\\)", "must": true, "msg": "Use um só print() com três valores separados por vírgulas."}]}}, {"t": "Exercício final", "p": ["Agora junte tudo: duas linhas, cada uma com seu <code>print()<\/code>. Você pode escrever um comentário com <code>#<\/code> para deixar uma anotação."], "orig": true, "hint": "Junte o que você praticou nos passos anteriores. Se travar, abra «Lição completa (referência)» mais abaixo."}], "variables": [{"t": "Criar uma variável", "p": ["Uma <b>variável<\/b> é um nome que guarda um dado. Ela é criada com <code>=<\/code>, que significa <i>atribuir<\/i>: o que está à direita é guardado com o nome da esquerda."], "ex": "nome = \"Lucía\"\nprint(nome)", "text": "Crie a variável <code>cidade<\/code> com o texto <code>\"Córdoba\"<\/code> e mostre-a com <code>print()<\/code>.", "starter": "# Crie a variável e mostre-a\n", "hint": "cidade = \"Córdoba\" e depois print(cidade), sem aspas dentro do print.", "check": {"expected": "Córdoba", "test": "assert \"cidade\" in globals(), \"Não encontro a variável cidade.\"\nassert cidade == \"Córdoba\", \"cidade precisa valer \\\"Córdoba\\\".\""}}, {"t": "Variáveis com números", "p": ["Uma variável pode guardar números (sem aspas) e pode ser <b>alterada<\/b> depois. Para os nomes use minúsculas e sublinhado, e evite acentos e cedilha: <code>ano<\/code>, <code>preco<\/code>, não <code>preço<\/code>."], "ex": "idade = 22\nidade = idade + 1\nprint(idade)", "text": "Crie a variável <code>ano<\/code> com o número <code>2026<\/code>. Depois some <code>1<\/code> e mostre o resultado.", "starter": "# Crie ano, some 1 e mostre\n", "hint": "ano = 2026, depois ano = ano + 1 e print(ano).", "check": {"expected": "2027", "test": "assert \"ano\" in globals(), \"Não encontro a variável ano.\"\nassert ano == 2027, \"Depois de somar 1, ano deveria valer 2027.\""}}, {"t": "Exercício final", "p": ["Agora use as duas variáveis dentro de um só <code>print()<\/code>, separando com vírgulas."], "orig": true, "hint": "Junte o que você praticou nos passos anteriores. Se travar, abra «Lição completa (referência)» mais abaixo."}], "tipos": [{"t": "Perguntar o tipo", "p": ["Todo dado tem um <b>tipo<\/b>: <code>int<\/code> (inteiro), <code>float<\/code> (com casas decimais), <code>str<\/code> (texto) e <code>bool<\/code> (verdadeiro ou falso). Com <code>type()<\/code> o Python diz qual é."], "ex": "print(type(5))\nprint(type(5.0))\nprint(type(\"5\"))\nprint(type(True))", "text": "Com <code>x = 3.5<\/code>, mostre o tipo de <code>x<\/code> usando <code>type()<\/code>.", "starter": "x = 3.5\n\n# Mostre o tipo de x\n", "hint": "print(type(x)).", "check": {"expected": "<class 'float'>"}}, {"t": "Converter com int()", "p": ["<code>\"30\"<\/code> com aspas é um texto: não dá para somar como número. Com <code>int()<\/code> você o converte em inteiro; com <code>str()<\/code> faz o contrário."], "ex": "idade = \"30\"\nprint(int(idade) + 1)", "text": "A variável <code>idade<\/code> vale <code>\"30\"<\/code> (um texto). Mostre <code>idade<\/code> convertida em número e somando <code>1<\/code>: precisa sair <code>31<\/code>.", "starter": "idade = \"30\"\n\n# Converta e some 1\n", "hint": "print(int(idade) + 1).", "check": {"expected": "31", "rules": [{"re": "int\\s*\\(", "must": true, "msg": "Converta o texto com int()."}]}}, {"t": "Exercício final", "p": ["Agora combine tudo: converta, some e guarde o resultado em uma variável."], "orig": true, "hint": "Junte o que você praticou nos passos anteriores. Se travar, abra «Lição completa (referência)» mais abaixo."}], "operadores": [{"t": "Operadores aritméticos", "p": ["Além de <code>+<\/code>, <code>-<\/code>, <code>*<\/code> e <code>/<\/code> existem <code>**<\/code> (potência), <code>//<\/code> (divisão inteira) e <code>%<\/code> (o <b>resto<\/b> da divisão)."], "ex": "print(7 + 3)\nprint(2 ** 3)\nprint(17 % 5)", "text": "Mostre o resto de dividir <code>17<\/code> por <code>5<\/code> usando o operador <code>%<\/code>.", "starter": "# Mostre o resto de 17 dividido por 5\n", "hint": "print(17 % 5).", "check": {"expected": "2", "rules": [{"re": "%", "must": true, "msg": "Use o operador %."}]}}, {"t": "Dois tipos de divisão", "p": ["<code>/<\/code> sempre dá um número com casas decimais (<code>float<\/code>). <code>//<\/code> dá a parte inteira, sem casas decimais."], "ex": "print(7 / 2)\nprint(7 // 2)", "text": "Mostre em duas linhas o resultado de <code>7 / 2<\/code> e o de <code>7 // 2<\/code>.", "starter": "# Dois print, um para cada divisão\n", "hint": "print(7 / 2) e em outra linha print(7 // 2).", "check": {"expected": "3.5\n3"}}, {"t": "f-strings", "p": ["Para montar um texto com variáveis dentro: coloque um <code>f<\/code> antes das aspas e as variáveis entre chaves <code>{ }<\/code>."], "ex": "nome = \"Ana\"\nprint(f\"Olá, {nome}\")", "text": "Com <code>nome = \"Ana\"<\/code> e <code>idade = 20<\/code>, mostre com uma f-string: <code>Ana tem 20 anos<\/code>.", "starter": "nome = \"Ana\"\nidade = 20\n\n# Sua f-string\n", "hint": "print(f\"{nome} tem {idade} anos\").", "check": {"expected": "Ana tem 20 anos", "rules": [{"re": "f[\"']", "must": true, "msg": "Use uma f-string: um f antes das aspas."}]}}, {"t": "Exercício final", "p": ["Agora calcule um total com uma multiplicação e mostre-o com uma f-string."], "orig": true, "hint": "Junte o que você praticou nos passos anteriores. Se travar, abra «Lição completa (referência)» mais abaixo."}], "if": [{"t": "if", "p": ["Com <code>if<\/code> o programa decide: o bloco recuado (com 4 espaços) é executado <b>só se<\/b> a condição for verdadeira. Não esqueça os dois-pontos <code>:<\/code>."], "ex": "idade = 20\nif idade >= 18:\n    print(\"Maior de idade\")", "text": "Mostre <code>Maior de idade<\/code> se <code>idade<\/code> for 18 ou mais. Se for menor, não deve mostrar nada. É testado com várias idades: não apague a primeira linha.", "starter": "idade = 20\n\n# Seu if aqui\n", "hint": "if idade >= 18: e, na linha de baixo com 4 espaços, print(\"Maior de idade\").", "check": {"variants": {"name": "idade", "pattern": "^idade\\s*=.*$", "cases": [["idade = 20", "Maior de idade"], ["idade = 18", "Maior de idade"], ["idade = 12", ""]]}}}, {"t": "else", "p": ["<code>else<\/code> cobre o caso contrário: é executado quando a condição do <code>if<\/code> é falsa."], "ex": "idade = 12\nif idade >= 18:\n    print(\"Maior\")\nelse:\n    print(\"Menor\")", "text": "Mostre <code>Maior<\/code> se <code>idade<\/code> for 18 ou mais e <code>Menor<\/code> caso contrário.", "starter": "idade = 20\n\n# if / else\n", "hint": "Depois do bloco do if, escreva else: com dois-pontos e outro bloco recuado.", "check": {"variants": {"name": "idade", "pattern": "^idade\\s*=.*$", "cases": [["idade = 20", "Maior"], ["idade = 18", "Maior"], ["idade = 5", "Menor"]]}}}, {"t": "Exercício final", "p": ["Agora acrescente um caso intermediário com <code>elif<\/code>: três respostas possíveis conforme a temperatura."], "orig": true, "hint": "Junte o que você praticou nos passos anteriores. Se travar, abra «Lição completa (referência)» mais abaixo."}]};
+const keep = {}, vi = {};
+let stepNav = false;
+const has = l => !!(l && PASOS[l.id]);
+const done = l => Math.min(((state.pasos || {})[l.id]) || 0, PASOS[l.id].length);
+const startIdx = l => state.done[l.id] ? PASOS[l.id].length - 1 : Math.min(done(l), PASOS[l.id].length - 1);
+
+function applyStep(l) {
+  const st = PASOS[l.id];
+  if (!keep[l.id]) keep[l.id] = { body: l.body, task: l.task };
+  const o = keep[l.id];
+  if (vi[l.id] == null) vi[l.id] = startIdx(l);
+  const k = vi[l.id], s = st[k];
+  state.pmig = state.pmig || {};
+  if (!state.pmig[l.id]) {            // el código viejo del ejercicio único pasa al paso final
+    state.pmig[l.id] = 1;
+    const legacy = state.code[l.id], last = l.id + "#" + (st.length - 1);
+    if (legacy != null && legacy !== o.task.starter && state.code[last] == null) state.code[last] = legacy;
+  }
+  const prev = k > 0 ? (state.code[l.id + "#" + (k - 1)] || "") : "";
+  const starter = s.orig ? o.task.starter : (s.starter || "").replace("{{prev}}", prev ? prev.replace(/\s+$/, "") + "\n\n" : "");
+  l.task = s.orig ? o.task : { text: s.text, starter: starter, check: s.check };
+  const body = [];
+  (s.p || []).forEach(x => body.push({ p: x }));
+  if (s.ex) body.push({ ex: s.ex });
+  if (s.tip) body.push({ tip: s.tip });
+  l.body = body;
+  const key = l.id + "#" + k;
+  if (state.code[key] == null) state.code[key] = starter;
+  state.code[l.id] = state.code[key];
+}
+function goStep(l, k) {
+  vi[l.id] = k; stepNav = true;
+  try { applyStep(l); openLesson(l.id, true); } finally { stepNav = false; }
+  const w = document.getElementById("work");
+  if (w && w.scrollIntoView && window.innerWidth < 900) w.scrollIntoView({ behavior: "smooth", block: "start" });
+}
+
+const _ol = openLesson;
+openLesson = function (id, keepScroll) {
+  const l = LESSONS.find(x => x.id === id);
+  if (has(l)) { if (!stepNav) delete vi[id]; applyStep(l); }
+  return _ol(id, keepScroll);
+};
+
+const _rl = renderLesson;
+renderLesson = function () {
+  _rl();
+  const l = lesson;
+  $("taskBox").classList.toggle("pasos", has(l));
+  if (!has(l)) { const hb0 = document.getElementById("hintBtn"); if (hb0) hb0.hidden = true; return; }
+  if (isLocked(l)) return;
+  const st = PASOS[l.id], k = vi[l.id], dn = done(l), all = !!state.done[l.id];
+  const el = $("lesson"), h1 = el.querySelector("h1");
+  const bar = document.createElement("div"); bar.className = "pasosbar";
+  bar.innerHTML = '<span class="plab">Passo ' + (k + 1) + " de " + st.length + "</span>" + st.map((s, i) => {
+    const ok = i < dn || all;
+    return '<button type="button" class="pdot' + (i === k ? " cur" : "") + (ok ? " ok" : "") + '" data-p="' + i + '"' + ((!ok && i > dn) ? " disabled" : "") + ' title="' + esc(s.t) + '">' + (ok && i !== k ? "✓" : (i + 1)) + "</button>";
+  }).join("");
+  h1.insertAdjacentElement("afterend", bar);
+  bar.querySelectorAll("[data-p]").forEach(b => { b.onclick = () => goStep(l, +b.dataset.p); });
+  const t = document.createElement("h2"); t.className = "ptitle"; t.textContent = st[k].t;
+  bar.insertAdjacentElement("afterend", t);
+  const o = keep[l.id].body;
+  const ref = document.createElement("details"); ref.className = "refdet";
+  ref.innerHTML = "<summary>Lição completa (referência)</summary>" + o.map(b =>
+    b.p ? "<p>" + b.p + "</p>" : b.ul ? "<ul>" + b.ul.map(x => "<li>" + x + "</li>").join("") + "</ul>" :
+    b.tip ? '<p class="tip">' + b.tip + "</p>" : b.ex ? '<div class="example"><pre>' + esc(b.ex) + "</pre></div>" : "").join("");
+  const tt = document.createElement("div"); tt.className = "turno"; tt.innerHTML = "<b>Sua vez</b><p>" + l.task.text + "</p>";
+  el.appendChild(tt); el.appendChild(ref);
+  $("taskTitle").firstChild.textContent = "Passo " + (k + 1) + " de " + st.length + " ";
+  let hb = document.getElementById("hintBtn");
+  if (!hb) {
+    hb = document.createElement("button"); hb.type = "button"; hb.id = "hintBtn"; hb.className = "btn ghost-dark"; hb.textContent = "💡 Dica";
+    $("resetBtn").insertAdjacentElement("afterend", hb);
+    hb.onclick = () => {
+      const c = lesson, s = PASOS[c.id] && PASOS[c.id][vi[c.id]];
+      if (s && s.hint) showVerdict("info", "<span>💡</span><div><b>Dica.</b> " + s.hint + "</div>");
+    };
+  }
+  hb.hidden = false;
+  updatePill();
+};
+
+const _up = updatePill;
+updatePill = function () {
+  _up();
+  if (!has(lesson)) return;
+  const p = $("taskPill"), k = vi[lesson.id], ok = state.done[lesson.id] || k < done(lesson);
+  p.textContent = ok ? "Resolvido" : "Pendente"; p.classList.toggle("done", !!ok);
+};
+
+const _fc = finishCheck;
+finishCheck = function (fail) {
+  if (fail || !has(lesson)) return _fc(fail);
+  const l = lesson, st = PASOS[l.id], k = vi[l.id];
+  state.pasos = state.pasos || {};
+  state.pasos[l.id] = Math.max(state.pasos[l.id] || 0, k + 1);
+  if (k < st.length - 1) {
+    showVerdict("ok", '<span>✓</span><div><b>Passo ' + (k + 1) + " de " + st.length + ' concluído!</b> A seguir: ' + esc(st[k + 1].t) + '. <button class="btn small ok" type="button" id="goStep">Próximo passo →</button></div>');
+    const g = document.getElementById("goStep");
+    g.onclick = () => goStep(l, k + 1); g.focus();
+    document.querySelectorAll(".pdot").forEach((b, i) => { if (i === k) { b.classList.add("ok"); b.textContent = "✓"; } });
+    scheduleSave(); return;
+  }
+  const r = _fc(null);
+  document.querySelectorAll(".pdot").forEach((b, i) => { b.classList.add("ok"); b.disabled = false; if (i !== k) b.textContent = "✓"; });
+  return r;
+};
+
+codeEl.addEventListener("input", () => { if (has(lesson) && vi[lesson.id] != null) state.code[lesson.id + "#" + vi[lesson.id]] = codeEl.value; });
+})();
+</script>
+
+</body></html>
