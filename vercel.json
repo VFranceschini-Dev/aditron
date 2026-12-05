@@ -6,6 +6,116 @@
   },
   "redirects": [
     {
+      "source": "/en",
+      "has": [
+        {
+          "type": "host",
+          "value": "cursos.aditron.com.ar"
+        }
+      ],
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/en/",
+      "has": [
+        {
+          "type": "host",
+          "value": "cursos.aditron.com.ar"
+        }
+      ],
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/pt",
+      "has": [
+        {
+          "type": "host",
+          "value": "cursos.aditron.com.ar"
+        }
+      ],
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/pt/",
+      "has": [
+        {
+          "type": "host",
+          "value": "cursos.aditron.com.ar"
+        }
+      ],
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/pricing",
+      "has": [
+        {
+          "type": "host",
+          "value": "cursos.aditron.com.ar"
+        }
+      ],
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/pricing/",
+      "has": [
+        {
+          "type": "host",
+          "value": "cursos.aditron.com.ar"
+        }
+      ],
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/paginas-web/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "cursos.aditron.com.ar"
+        }
+      ],
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/en/paginas-web/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "cursos.aditron.com.ar"
+        }
+      ],
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/pt/paginas-web/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "cursos.aditron.com.ar"
+        }
+      ],
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/tienda/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "cursos.aditron.com.ar"
+        }
+      ],
+      "destination": "/",
+      "permanent": false
+    },
+    {
       "source": "/comprar/",
       "has": [
         {
@@ -56,22 +166,118 @@
     {
       "source": "/pricing",
       "destination": "/en/pricing/",
-      "permanent": false
+      "permanent": false,
+      "missing": [
+        {
+          "type": "host",
+          "value": "cursos.aditron.com.ar"
+        }
+      ]
     },
     {
       "source": "/terms",
       "destination": "/en/terminos/",
-      "permanent": false
+      "permanent": false,
+      "missing": [
+        {
+          "type": "host",
+          "value": "cursos.aditron.com.ar"
+        }
+      ]
     },
     {
       "source": "/privacy",
       "destination": "/en/privacidad/",
-      "permanent": false
+      "permanent": false,
+      "missing": [
+        {
+          "type": "host",
+          "value": "cursos.aditron.com.ar"
+        }
+      ]
     },
     {
       "source": "/refunds",
       "destination": "/en/refunds/",
-      "permanent": false
+      "permanent": false,
+      "missing": [
+        {
+          "type": "host",
+          "value": "cursos.aditron.com.ar"
+        }
+      ]
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "host",
+          "value": "cursos.aditron.com.ar"
+        }
+      ],
+      "destination": "/tienda/"
+    },
+    {
+      "source": "/terms",
+      "has": [
+        {
+          "type": "host",
+          "value": "cursos.aditron.com.ar"
+        }
+      ],
+      "destination": "/tienda/terms/"
+    },
+    {
+      "source": "/terms/",
+      "has": [
+        {
+          "type": "host",
+          "value": "cursos.aditron.com.ar"
+        }
+      ],
+      "destination": "/tienda/terms/"
+    },
+    {
+      "source": "/privacy",
+      "has": [
+        {
+          "type": "host",
+          "value": "cursos.aditron.com.ar"
+        }
+      ],
+      "destination": "/tienda/privacy/"
+    },
+    {
+      "source": "/privacy/",
+      "has": [
+        {
+          "type": "host",
+          "value": "cursos.aditron.com.ar"
+        }
+      ],
+      "destination": "/tienda/privacy/"
+    },
+    {
+      "source": "/refunds",
+      "has": [
+        {
+          "type": "host",
+          "value": "cursos.aditron.com.ar"
+        }
+      ],
+      "destination": "/tienda/refunds/"
+    },
+    {
+      "source": "/refunds/",
+      "has": [
+        {
+          "type": "host",
+          "value": "cursos.aditron.com.ar"
+        }
+      ],
+      "destination": "/tienda/refunds/"
     }
   ]
 }
