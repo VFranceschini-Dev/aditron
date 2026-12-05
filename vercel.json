@@ -61,28 +61,6 @@
       "permanent": false
     },
     {
-      "source": "/pricing",
-      "has": [
-        {
-          "type": "host",
-          "value": "cursos.aditron.com.ar"
-        }
-      ],
-      "destination": "/courses/",
-      "permanent": false
-    },
-    {
-      "source": "/pricing/",
-      "has": [
-        {
-          "type": "host",
-          "value": "cursos.aditron.com.ar"
-        }
-      ],
-      "destination": "/courses/",
-      "permanent": false
-    },
-    {
       "source": "/paginas-web/:path*",
       "has": [
         {
@@ -209,6 +187,26 @@
     }
   ],
   "rewrites": [
+    {
+      "source": "/pricing",
+      "has": [
+        {
+          "type": "host",
+          "value": "cursos.aditron.com.ar"
+        }
+      ],
+      "destination": "/courses/"
+    },
+    {
+      "source": "/pricing/",
+      "has": [
+        {
+          "type": "host",
+          "value": "cursos.aditron.com.ar"
+        }
+      ],
+      "destination": "/courses/"
+    },
     {
       "source": "/terms",
       "has": [
