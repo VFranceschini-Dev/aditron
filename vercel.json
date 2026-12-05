@@ -6,6 +6,17 @@
   },
   "redirects": [
     {
+      "source": "/",
+      "has": [
+        {
+          "type": "host",
+          "value": "cursos.aditron.com.ar"
+        }
+      ],
+      "destination": "/courses/",
+      "permanent": false
+    },
+    {
       "source": "/en",
       "has": [
         {
@@ -13,7 +24,7 @@
           "value": "cursos.aditron.com.ar"
         }
       ],
-      "destination": "/",
+      "destination": "/courses/",
       "permanent": false
     },
     {
@@ -24,7 +35,7 @@
           "value": "cursos.aditron.com.ar"
         }
       ],
-      "destination": "/",
+      "destination": "/courses/",
       "permanent": false
     },
     {
@@ -35,7 +46,7 @@
           "value": "cursos.aditron.com.ar"
         }
       ],
-      "destination": "/",
+      "destination": "/courses/",
       "permanent": false
     },
     {
@@ -46,7 +57,7 @@
           "value": "cursos.aditron.com.ar"
         }
       ],
-      "destination": "/",
+      "destination": "/courses/",
       "permanent": false
     },
     {
@@ -57,7 +68,7 @@
           "value": "cursos.aditron.com.ar"
         }
       ],
-      "destination": "/",
+      "destination": "/courses/",
       "permanent": false
     },
     {
@@ -68,7 +79,7 @@
           "value": "cursos.aditron.com.ar"
         }
       ],
-      "destination": "/",
+      "destination": "/courses/",
       "permanent": false
     },
     {
@@ -79,7 +90,7 @@
           "value": "cursos.aditron.com.ar"
         }
       ],
-      "destination": "/",
+      "destination": "/courses/",
       "permanent": false
     },
     {
@@ -90,7 +101,7 @@
           "value": "cursos.aditron.com.ar"
         }
       ],
-      "destination": "/",
+      "destination": "/courses/",
       "permanent": false
     },
     {
@@ -101,18 +112,7 @@
           "value": "cursos.aditron.com.ar"
         }
       ],
-      "destination": "/",
-      "permanent": false
-    },
-    {
-      "source": "/tienda/:path*",
-      "has": [
-        {
-          "type": "host",
-          "value": "cursos.aditron.com.ar"
-        }
-      ],
-      "destination": "/",
+      "destination": "/courses/",
       "permanent": false
     },
     {
@@ -210,16 +210,6 @@
   ],
   "rewrites": [
     {
-      "source": "/",
-      "has": [
-        {
-          "type": "host",
-          "value": "cursos.aditron.com.ar"
-        }
-      ],
-      "destination": "/tienda/"
-    },
-    {
       "source": "/terms",
       "has": [
         {
@@ -227,7 +217,7 @@
           "value": "cursos.aditron.com.ar"
         }
       ],
-      "destination": "/tienda/terms/"
+      "destination": "/courses/terms/"
     },
     {
       "source": "/terms/",
@@ -237,7 +227,7 @@
           "value": "cursos.aditron.com.ar"
         }
       ],
-      "destination": "/tienda/terms/"
+      "destination": "/courses/terms/"
     },
     {
       "source": "/privacy",
@@ -247,7 +237,7 @@
           "value": "cursos.aditron.com.ar"
         }
       ],
-      "destination": "/tienda/privacy/"
+      "destination": "/courses/privacy/"
     },
     {
       "source": "/privacy/",
@@ -257,7 +247,7 @@
           "value": "cursos.aditron.com.ar"
         }
       ],
-      "destination": "/tienda/privacy/"
+      "destination": "/courses/privacy/"
     },
     {
       "source": "/refunds",
@@ -267,7 +257,7 @@
           "value": "cursos.aditron.com.ar"
         }
       ],
-      "destination": "/tienda/refunds/"
+      "destination": "/courses/refunds/"
     },
     {
       "source": "/refunds/",
@@ -277,7 +267,7 @@
           "value": "cursos.aditron.com.ar"
         }
       ],
-      "destination": "/tienda/refunds/"
+      "destination": "/courses/refunds/"
     }
   ]
 }
