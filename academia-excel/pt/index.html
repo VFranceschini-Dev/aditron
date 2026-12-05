@@ -1,0 +1,800 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ADITRON · Academia Excel</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f1f5f9; --surface:#ffffff; --ink:#0f172a; --muted:#55657a; --line:#dde5ee;
+  --accent:#9333ea; --accent-ink:#ffffff; --soft:#f3e8ff; --warm:#c2410c; --ok:#059669; --ok-soft:#d9f5ea; --err:#b91c1c; --err-soft:#fde4e4;
+  --code-bg:#0f172a; --code-ink:#e2e8f0; --code-dim:#7b8aa3; --code-line:#1f2c47;
+  --f-body:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,"Cascadia Mono",Consolas,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0a1020; --surface:#141e36; --ink:#f1f5f9; --muted:#98a6bd; --line:#26324f;
+  --accent:#c084fc; --accent-ink:#0a1020; --soft:#2b1f47; --warm:#fb923c; --ok:#34d399; --ok-soft:#10372c; --err:#fca5a5; --err-soft:#3f1d22;
+  --code-bg:#070c18; --code-ink:#e2e8f0; --code-line:#1c2640; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0a1020; --surface:#141e36; --ink:#f1f5f9; --muted:#98a6bd; --line:#26324f;
+  --accent:#c084fc; --accent-ink:#0a1020; --soft:#2b1f47; --warm:#fb923c; --ok:#34d399; --ok-soft:#10372c; --err:#fca5a5; --err-soft:#3f1d22;
+  --code-bg:#070c18; --code-ink:#e2e8f0; --code-line:#1c2640; color-scheme:dark}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.6}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:6px}
+code{font-family:var(--f-mono);font-size:.86em;background:var(--soft);padding:.08em .38em;border-radius:4px}
+h1,h2,h3{line-height:1.2;margin:0;text-wrap:balance}
+
+/* Cabecera de marca */
+.top{position:sticky;top:0;z-index:20;background:#0f172a;color:#f1f5f9}
+.top::after{content:"";display:block;height:3px;background:linear-gradient(90deg,#10b981,#9333ea,#f97316)}
+.top-in{max-width:1600px;margin:0 auto;padding:8px 18px;display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.logo{height:40px;line-height:0;display:block}
+.logo svg{height:100%;width:auto}
+.course{font-weight:800;font-size:1.02rem;letter-spacing:-.01em;border-left:1px solid #2b3a5a;padding-left:16px}
+.prog{flex:1;min-width:170px;display:flex;align-items:center;gap:10px;font-size:.86rem;color:#b7c3d8}
+.bar{flex:1;max-width:280px;height:8px;border-radius:99px;background:#26324f;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#10b981,#9333ea);transition:width .35s}
+.tb{border:1px solid #2b3a5a;background:transparent;color:#d5deec;border-radius:8px;padding:4px 10px;font-size:.8rem}
+.tb:hover{border-color:#c084fc;color:#fff}
+
+/* Estructura */
+.app{max-width:1600px;margin:0 auto;padding:18px 18px 48px;display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
+nav.side{display:flex;flex-direction:row;gap:6px;overflow-x:auto;padding-bottom:4px}
+.nav-h{display:none}
+.mod{flex:none;display:flex;flex-direction:column;gap:2px}
+.mod-t{font-size:.74rem;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);font-weight:700;margin:2px 8px}
+.les{border:1px solid var(--line);background:var(--surface);border-radius:9px;padding:7px 11px;font-size:.9rem;font-weight:600;text-align:left;display:flex;gap:8px;align-items:center;white-space:nowrap;color:var(--ink)}
+.les:hover{border-color:var(--accent)}
+.les[aria-current="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.les .st{margin-left:auto;font-size:.76rem;font-variant-numeric:tabular-nums;opacity:.85}
+.les.done .st{color:var(--ok);font-weight:800}
+.les[aria-current="true"].done .st{color:var(--accent-ink)}
+.soon{flex:none;font-size:.86rem;color:var(--muted);padding:5px 10px;border:1px dashed var(--line);border-radius:9px;white-space:nowrap}
+
+.theory{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:22px 26px;min-width:0}
+.eyebrow{font-size:.76rem;text-transform:uppercase;letter-spacing:.08em;color:var(--warm);font-weight:700}
+.theory h1{font-size:clamp(1.5rem,2.6vw,2rem);font-weight:800;letter-spacing:-.02em;margin:4px 0 4px}
+.pasos{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:14px 0 0}
+.pasos .lab{font-size:.74rem;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);font-weight:700;margin-right:4px}
+.dot{width:32px;height:32px;border-radius:50%;border:1px solid var(--line);background:var(--surface);color:var(--muted);font-weight:700;font-size:.86rem}
+.dot.ok{background:var(--ok);border-color:var(--ok);color:#fff}
+.dot.cur{outline:2px solid var(--accent);outline-offset:2px;color:var(--ink)}
+.dot.ok.cur{color:#fff}
+.dot:disabled{opacity:.4;cursor:not-allowed}
+.ptitle{font-size:1.25rem;font-weight:800;margin:20px 0 8px}
+.theory p{margin:.6em 0;max-width:68ch}
+.tip{background:var(--soft);border-radius:10px;padding:10px 14px;max-width:68ch;font-size:.94rem;margin:12px 0}
+.turno{margin:18px 0 0;padding:12px 14px;border-left:4px solid var(--accent);background:var(--soft);border-radius:8px;max-width:68ch}
+.turno .lbl{display:block;font-size:.74rem;font-weight:800;text-transform:uppercase;letter-spacing:.08em;margin-bottom:3px}
+.ex{margin:14px 0;border-radius:10px;background:var(--code-bg);color:var(--code-ink);overflow:hidden}
+.ex pre{margin:0;padding:12px 16px;font-family:var(--f-mono);font-size:.86rem;line-height:1.6;overflow-x:auto}
+.ex .bar2{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 10px 6px 16px;border-top:1px solid var(--code-line);font-family:var(--f-mono);font-size:.72rem;color:var(--code-dim)}
+details.ref{margin-top:22px;border:1px solid var(--line);border-radius:12px;padding:10px 14px;background:var(--bg)}
+details.ref summary{cursor:pointer;font-weight:700;color:var(--muted)}
+details.ref p{margin:.5em 0}
+details.q{border:1px solid var(--line);border-radius:10px;margin:8px 0;background:var(--surface)}
+details.q summary{cursor:pointer;padding:9px 12px;font-weight:600}
+details.q div{padding:9px 12px;border-top:1px solid var(--line);color:var(--muted)}
+
+.btn{border:1px solid var(--line);background:var(--surface);color:var(--ink);padding:8px 14px;border-radius:9px;font-weight:700;font-size:.9rem;display:inline-flex;gap:6px;align-items:center}
+.btn:hover{border-color:var(--accent)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.btn.okb{background:var(--ok);border-color:var(--ok);color:#fff}
+.btn.dark{background:transparent;color:var(--code-ink);border-color:var(--code-line)}
+.btn.dark:hover{border-color:#c084fc;color:#c084fc}
+.btn.small{padding:3px 10px;font-size:.78rem;border-radius:7px}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+kbd{font-family:var(--f-mono);font-size:.7rem;border:1px solid currentColor;border-radius:4px;padding:0 4px;opacity:.75}
+
+/* Práctica: editor + consola siempre visibles */
+.work{min-width:0;display:flex;flex-direction:column}
+.task{background:var(--surface);border:1px solid var(--accent);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+.task-head{padding:14px 18px;border-bottom:1px solid var(--line);display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.task-head h2{font-size:1.05rem;font-weight:800}
+.pill{font-size:.74rem;font-weight:700;padding:3px 10px;border-radius:99px;background:var(--bg);color:var(--muted)}
+.pill.done{background:var(--ok-soft);color:var(--ok)}
+.editor{background:var(--code-bg);color:var(--code-ink)}
+#code{display:block;width:100%;font-family:var(--f-mono);font-size:.92rem;line-height:1.6;padding:14px 16px;border:0;background:transparent;color:inherit;resize:none;height:clamp(120px,20vh,220px);tab-size:2;white-space:pre;overflow:auto;caret-color:#c084fc}
+#code:focus{outline:none}
+.editor:focus-within{box-shadow:inset 0 0 0 2px #c084fc}
+.toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px 14px;background:var(--code-bg);border-top:1px solid var(--code-line)}
+.toolbar .hint{flex-basis:100%;order:9;font-size:.76rem;color:var(--code-dim)}
+.console{background:var(--bg);border-top:1px solid var(--line);padding:12px 16px 16px;min-height:150px}
+.console h3{display:flex;justify-content:space-between;gap:8px;align-items:center;margin:0 0 8px;font-size:.74rem;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);font-weight:700}
+.console h3 span{text-transform:none;letter-spacing:0;font-weight:600;font-family:var(--f-mono)}
+#out{max-height:34vh;overflow:auto}
+#out .muted{color:var(--muted);font-size:.9rem}
+#out .err{color:var(--err);font-family:var(--f-mono);font-size:.86rem;white-space:pre-wrap;word-break:break-word}
+#out .friendly{margin-top:6px;font-size:.9rem;color:var(--ink)}
+table.res{border-collapse:collapse;font-family:var(--f-mono);font-size:.82rem;width:max-content;min-width:100%;background:var(--surface);border:1px solid var(--line)}
+table.res th{position:sticky;top:0;background:var(--soft);text-align:left;padding:6px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
+table.res td{padding:5px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
+table.res td.null{color:var(--muted);font-style:italic}
+table.res td.num{text-align:right}
+.schema{margin-top:10px;border:1px solid var(--line);border-radius:10px;background:var(--surface);padding:10px 12px;max-height:34vh;overflow:auto;display:none}
+.schema.on{display:block}
+.schema .t{margin:0 0 8px;font-size:.84rem}
+.schema .t b{font-family:var(--f-mono);color:var(--accent)}
+.schema .t span{font-family:var(--f-mono);font-size:.78rem;color:var(--muted)}
+.verdict{padding:12px 16px;border-top:1px solid var(--line);display:flex;gap:10px;align-items:flex-start;flex-wrap:wrap;font-size:.94rem}
+.verdict.ok{background:var(--ok-soft);color:var(--ok)}
+.verdict.bad{background:var(--err-soft);color:var(--err)}
+.verdict.info{background:var(--soft);color:var(--ink)}
+.verdict .msg{flex:1;min-width:200px}
+.task.alt .editor,.task.alt .console,.task.alt #runBtn,.task.alt #restoreBtn,.task.alt #schemaBtn,.task.alt .toolbar .hint{display:none}
+.alt{padding:16px 18px;background:var(--surface)}
+.alt label{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border:1px solid var(--line);border-radius:10px;margin:0 0 8px;cursor:pointer;background:var(--bg)}
+.alt label:hover{border-color:var(--accent)}
+.alt input{margin-top:.3em;accent-color:var(--accent);width:18px;height:18px;flex:none}
+.alt pre{margin:0;font-family:var(--f-mono);font-size:.84rem;white-space:pre-wrap}
+.alt .q{font-weight:700;margin:0 0 10px}
+.ex.py pre{color:#fcd34d}
+.page{max-width:920px;margin:0 auto;padding:22px 18px 60px}
+.page .card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:22px 26px}
+.page h1{font-size:1.7rem;font-weight:800;margin-bottom:6px}
+.page h2{font-size:1.05rem;font-weight:800;margin:20px 0 4px}
+.page p,.page li{max-width:75ch}
+.legalnote{background:var(--soft);border-radius:10px;padding:10px 14px;font-size:.9rem;margin:12px 0}
+.eula{position:fixed;inset:0;z-index:100;background:rgba(7,12,24,.88);display:flex;align-items:center;justify-content:center;padding:16px}
+.eula[hidden]{display:none}
+.eula .box{background:var(--surface);border-radius:16px;max-width:680px;width:100%;max-height:92vh;display:flex;flex-direction:column;overflow:hidden;border:1px solid var(--line)}
+.eula .box h1{font-size:1.3rem;padding:18px 22px 0}
+.eula .legal{padding:6px 22px;overflow:auto;font-size:.9rem;border-block:1px solid var(--line);margin-top:12px;flex:1}
+.eula .foot{padding:14px 22px;display:flex;flex-direction:column;gap:10px}
+.eula label{display:flex;gap:10px;align-items:flex-start;cursor:pointer;font-weight:600}
+.eula input{margin-top:.3em;width:18px;height:18px;accent-color:var(--accent)}
+.locked-box{margin-top:20px;border:2px solid var(--accent);border-radius:14px;padding:18px 20px;background:var(--soft)}
+.locked-box a.buy{display:inline-block;margin-top:10px;background:#ea580c;color:#fff;font-weight:800;padding:10px 20px;border-radius:10px;text-decoration:none}
+.locked-list{columns:2;column-gap:28px;margin:10px 0 0;padding-left:1.1em;font-size:.94rem}
+.edchip{font-size:.74rem;font-weight:700;padding:3px 10px;border-radius:99px;background:#26324f;color:#d5deec}
+.app.locked .work{display:none}
+.app.locked .theory{grid-column:2 / -1}
+.certform{display:flex;flex-direction:column;gap:6px;max-width:460px;margin:12px 0}
+.certform label{font-weight:700;font-size:.92rem}
+.certform input{font:inherit;padding:9px 12px;border:1px solid var(--line);border-radius:9px;background:var(--bg);color:var(--ink)}
+.cert{margin:16px 0 0;background:#fff;color:#0f172a;border:1px solid #cfd8e3;border-radius:10px;overflow:hidden;box-shadow:0 10px 30px -18px rgba(10,20,50,.45);font-family:var(--f-body)}
+.cert .chead{background:#0f172a;padding:14px 26px;display:flex;align-items:center;justify-content:space-between}
+.cert .chead svg{height:42px;width:auto}
+.cert .gbar{height:4px;background:linear-gradient(90deg,#10b981,#9333ea,#f97316)}
+.cert .cbody{padding:28px 40px 24px;text-align:center}
+.cert .kick{font-size:.8rem;letter-spacing:.2em;text-transform:uppercase;color:#9333ea;font-weight:800}
+.cert h2{font-size:clamp(1.4rem,3vw,2.1rem);font-weight:800;margin:8px 0 14px}
+.cert .who{font-size:clamp(1.5rem,3.4vw,2.4rem);font-weight:800;border-bottom:2px solid #9333ea;display:inline-block;padding:0 24px 4px;min-width:60%}
+.cert p{margin:14px auto;max-width:62ch;color:#334155;font-size:.98rem}
+.cert .meta{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-family:var(--f-mono);font-size:.78rem;color:#55657a;margin-top:18px;text-align:left}
+.cert .disc{font-size:.74rem;color:#64748b;margin-top:12px}
+@media print{
+  @page{size:A4 landscape;margin:0}
+  body{background:#fff}
+  .top,.app,#viewLic,.eula,.no-print{display:none!important}
+  #viewCert{display:block!important;padding:0}
+  #viewCert .card{border:0;padding:0;margin:0;background:#fff}
+  .cert{width:297mm;height:210mm;border:0;box-shadow:none;border-radius:0;margin:0;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+.hintbox{padding:10px 16px;background:var(--soft);font-size:.9rem;border-top:1px solid var(--line)}
+.hintbox code{background:var(--surface)}
+
+@media (min-width:900px){
+  .app{grid-template-columns:230px minmax(0,1fr) minmax(0,1fr);align-items:start}
+  nav.side{flex-direction:column;overflow:visible;position:sticky;top:78px;max-height:calc(100vh - 96px);overflow-y:auto}
+  .mod{flex:none}
+  .les{white-space:normal}
+  .work{position:sticky;top:78px;max-height:calc(100vh - 96px);overflow:auto;padding-bottom:6px}
+  .nav-h{display:block;font-size:.72rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);font-weight:800;margin:0 8px 2px}
+}
+@media (max-width:640px){.course{display:none}.theory{padding:18px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+#out .tblwrap{overflow:auto;max-height:30vh;border:1px solid var(--line);border-radius:8px;background:var(--surface)}
+table.rs{border-collapse:collapse;width:100%;font:12.5px/1.45 var(--f-mono)}table.rs th{position:sticky;top:0;background:var(--soft,#f3e8ff);color:var(--ink);text-align:left;padding:5px 9px;border-bottom:1px solid var(--line);white-space:nowrap}table.rs td{padding:4px 9px;border-bottom:1px solid var(--line);white-space:nowrap}table.rs td.n{text-align:right}table.rs .nul{color:var(--muted);font-style:italic}
+#out .fr{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:baseline;padding:5px 0;border-bottom:1px dashed var(--line);font-size:.88rem}#out .fr code{font-family:var(--f-mono);color:var(--muted);word-break:break-all}#out .fr .eq{color:var(--muted)}#out .fr b{font-family:var(--f-mono)}#out .fr.er b{color:var(--err)}
+textarea#code.prose{font-family:var(--f-sans,inherit);font-size:1rem;line-height:1.55}
+#out .ln{font-family:var(--f-mono);font-size:.88rem;white-space:pre-wrap;padding:1px 0}
+#prevBox{background:var(--bg);border-top:1px solid var(--line);padding:12px 16px 4px}
+#prevBox h3{margin:0 0 6px;font-size:.78rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+#prev{width:100%;height:190px;border:1px solid var(--line);border-radius:8px;background:#fff;display:block}
+.cmp{margin:6px 0;padding:8px 10px;background:var(--soft);border-radius:8px;font-family:var(--f-mono);font-size:.86rem;white-space:pre-wrap}
+</style>
+</head>
+<body>
+<style>.freebar2{position:sticky;top:0;z-index:101;background:#e8f8f1;border-bottom:1px solid #7dd3b0;color:#064e3b;padding:9px 16px;font:600 .9rem/1.4 system-ui,sans-serif;text-align:center}.freebar2 a{color:#c2410c;font-weight:800;margin-left:8px}.freebar2 .langsel{display:inline-block;margin-left:12px;font-weight:600;white-space:nowrap}.freebar2 .langsel a{margin-left:0;color:#064e3b;font-weight:600}.freebar2 .langsel b{font-weight:800}</style>
+<div class="freebar2">Edição gratuita: os módulos 1 a 3 (ambiente, dados e tipos de dado, fórmulas e referências). O curso completo, com funções lógicas, PROCX, tabelas dinâmicas, gráficos, Power Query e painel, está em <a href="/comprar/?curso=xl&lang=pt">Comprar o curso completo</a> · <a href="/api/gratis?curso=xl&lang=pt" download>Baixar o app gratuito para Windows</a><span class="langsel" role="navigation" aria-label="Idioma">🌐 <a href="/academia-excel/" hreflang="es" lang="es">Español</a> · <a href="/academia-excel/en/" hreflang="en" lang="en">English</a> · <b aria-current="page">Português</b></span></div>
+<header class="top"><div class="top-in">
+  <a class="logo" href="#" aria-label="Aditron"><svg xmlns="http://www.w3.org/2000/svg" viewBox="30 240 1710 380" role="img" aria-label="Aditron, software, technology, innovation"> <defs> <linearGradient id="vlf-g1" x1="0" y1="1" x2="0.6" y2="0"><stop offset="0" stop-color="#0a8fb8"/><stop offset=".55" stop-color="#12c98a"/><stop offset="1" stop-color="#10d17f"/></linearGradient> <linearGradient id="vlf-g2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#b05cf0"/><stop offset="1" stop-color="#7a3fe0"/></linearGradient> <linearGradient id="vlf-g3" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#ff7a45"/><stop offset="1" stop-color="#ffa34d"/></linearGradient> </defs> <path d="M362 362 Q398 308 432 318 Q448 324 460 344 L540 466 Q470 392 362 362 Z" fill="url(#vlf-g2)"/> <path d="M50 516 Q92 480 170 474 L232 292 Q266 246 300 284 L392 398 Q330 380 302 370 L272 346 Q250 372 232 400 L190 462 Q150 492 50 516 Z" fill="url(#vlf-g1)"/> <path d="M272 346 Q290 316 316 312 Q340 312 352 344 L392 398 Q330 380 302 370 Z" fill="#0f8fa0" opacity=".85"/> <path d="M222 408 Q335 394 424 422 Q462 444 444 484 Q398 516 247 519 Q342 482 356 456 Q336 420 222 408 Z" fill="url(#vlf-g3)"/> <g fill="none" stroke="#f1f1f6" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"><path d="M594 472 L676 356 Q684 346 692 356 L770 472"/></g> <circle cx="683" cy="458" r="22" fill="#ff8a3d"/> <text x="810" y="480" font-family="Plus Jakarta Sans,Segoe UI,Helvetica Neue,Arial,sans-serif" font-weight="700" font-size="196" textLength="905" lengthAdjust="spacingAndGlyphs" fill="#f1f1f6">DITRON</text> <text x="105" y="596" font-family="Helvetica Neue,Arial,sans-serif" font-weight="500" font-size="50" textLength="1595" lengthAdjust="spacing" fill="#a4a9bd">SOFTWARE <tspan fill="#12c98a">●</tspan> TECHNOLOGY <tspan fill="#9a55f0">●</tspan> INNOVATION</text> </svg></a>
+  <div class="course">Academia Excel</div><span class="edchip" id="edchip"></span>
+  <div class="prog" role="group" aria-label="Progresso"><div class="bar"><i id="pbar"></i></div><span id="ptext"></span></div>
+  <a class="tb" href="#curso" style="text-decoration:none">Curso</a>
+  <a class="tb" href="#certificado" id="lnkCert" style="text-decoration:none">Certificado</a>
+  <a class="tb" href="#licencia" style="text-decoration:none">Licença</a>
+  <button class="tb" id="themeBtn" type="button" aria-label="Alternar tema claro ou escuro">◐ Tema</button>
+  <button class="tb" id="resetBtn" type="button">Reiniciar progresso</button>
+</div></header>
+
+<div class="app" id="viewCourse">
+  <nav class="side" id="nav" aria-label="Conteúdo do curso"></nav>
+  <article class="theory" id="theory"></article>
+  <section class="work" aria-label="Prática">
+    <div class="task" id="taskBox">
+      <div class="task-head"><h2 id="taskTitle">Sua vez</h2><span class="pill" id="pill">Pendente</span></div>
+      <div class="alt" id="altBox" hidden></div>
+      <div class="editor" id="edBox"><textarea id="code" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Editor"></textarea></div>
+      <div class="toolbar">
+        <button class="btn primary" id="runBtn" type="button">▶ Executar <kbd>Ctrl+Enter</kbd></button>
+        <button class="btn okb" id="checkBtn" type="button">✓ Verificar</button>
+        <button class="btn dark" id="hintBtn" type="button">💡 Dica</button>
+        <button class="btn dark" id="restoreBtn" type="button">Restaurar</button>
+        <span class="hint"><span id="edhint"></span></span>
+      </div>
+      <div class="hintbox" id="hintbox" hidden></div>
+      <div id="prevBox" hidden><h3>Pré-visualização da página</h3><iframe id="prev" sandbox="allow-scripts" title="Pré-visualização"></iframe></div>
+      <div class="console" id="conBox" aria-live="polite">
+        <h3>Resultado <span id="meta"></span></h3>
+        <div id="out"><div class="muted">Digite sua fórmula e clique em Executar. O resultado aparece aqui.</div></div>
+              </div>
+      <div class="verdict" id="verdict" hidden></div>
+    </div>
+  </section>
+</div>
+
+<main class="page" id="viewLic" hidden></main>
+<main class="page" id="viewCert" hidden></main>
+<div class="eula" id="eula" hidden role="dialog" aria-modal="true" aria-labelledby="eulaT"><div class="box">
+  <h1 id="eulaT">Licença de uso e avisos</h1>
+  <div class="legal" id="eulaText"></div>
+  <div class="foot"><label><input type="checkbox" id="eulaChk"><span>Li e aceito a licença de uso e os avisos deste aplicativo.</span></label>
+  <button class="btn primary" id="eulaBtn" type="button" disabled>Aceitar e continuar</button></div>
+</div></div>
+<script>
+
+/* ============ MARCA Y EDICIÓN ============ */
+const BRAND={
+  empresa:"Aditron", producto:"ADITRON · Academia Excel", version:"1.0.0", anio:2026,
+  email:"aditron.tech@gmail.com", web:"aditron.com.ar",
+  jurisdiccion:"a Província do Chaco, República Argentina",
+  titular:"[completar: nombre completo y CUIT del titular]",
+  domicilio:"[completar: domicilio legal del titular]",
+  comprarUrl:"https://aditron.com.ar/comprar/?curso=xl&lang=pt"
+};
+const EDITION="gratis";   /* gratis | completa */
+const FREE_MODS=[1,2,3];
+const PILOT=false;
+
+/* ============ CONTENIDO ============ */
+const COURSE = [];
+COURSE.push({"n": 1, "title": "O ambiente do Excel e sua primeira pasta de trabalho", "lessons": [{"id": "l1", "title": "A tela do Excel", "steps": [{"id": "x1", "t": "Pasta de trabalho, planilha e célula", "p": ["Um arquivo do Excel é uma <b>pasta de trabalho</b>; cada aba é uma <b>planilha</b>; cada quadradinho é uma <b>célula</b>. Uma célula tem um endereço formado pela coluna (letra) e pela linha (número): <code>B3</code> é a coluna B, linha 3.", "Um conjunto de células é um <b>intervalo</b>: <code>A1:D20</code> vai da célula A1 até a D20."], "text": "Escolha a opção correta.", "type": "choice", "question": "A qual célula se refere o endereço <code>C5</code>?", "options": ["À linha C, coluna 5", "À coluna C, linha 5", "À quinta planilha da pasta", "Ao intervalo que vai de C a 5"], "answer": 1, "why": "Primeiro vem a letra da coluna e depois o número da linha.", "sol": ""}, {"id": "x2", "t": "A barra de fórmulas", "p": ["Os comandos do Excel ficam na <b>faixa de opções</b>, organizada em guias (Página Inicial, Inserir, Fórmulas, Dados, Exibir). Embaixo dela está a <b>barra de fórmulas</b>, que mostra o conteúdo real da célula selecionada.", "O que se vê na célula pode ser diferente do que ela guarda: uma célula que mostra <code>15%</code> guarda na verdade <code>0,15</code>."], "text": "Escolha a opção correta.", "type": "choice", "question": "Uma célula mostra <code>$ 1.500</code>, mas você precisa saber se ali há um número ou um texto. Onde você olha primeiro?", "options": ["No nome da planilha", "Na barra de fórmulas", "Na guia Exibir", "Na largura da coluna"], "answer": 1, "why": "A barra de fórmulas mostra o conteúdo real; também ajuda saber que os números se alinham à direita e os textos à esquerda.", "sol": ""}, {"id": "x3", "t": "Abrir um CSV com a configuração correta", "p": ["Um <b>CSV</b> é um arquivo de texto com as colunas separadas por um caractere. No Brasil e na Argentina o separador costuma ser o <b>ponto e vírgula</b>. Os arquivos de prática deste curso (<code>ventas.csv</code>, <code>productos.csv</code>…) usam ponto e vírgula.", "Se ao abrir tudo fica em uma só coluna, o delimitador não confere: use <b>Dados &gt; Obter Dados &gt; De Texto/CSV</b> e escolha o delimitador correto."], "text": "Escolha a opção correta.", "type": "choice", "question": "Você abre <code>ventas.csv</code> e todos os dados ficam empilhados na coluna A. Qual é a causa mais provável e como se resolve?", "options": ["O arquivo está corrompido: é preciso baixá-lo de novo", "O Excel não usou o ponto e vírgula como separador: importe com Dados &gt; De Texto/CSV e escolha esse delimitador", "A planilha está protegida", "É preciso aumentar a largura da coluna A"], "answer": 1, "why": "É um problema de delimitador, não do arquivo. Importar com o assistente deixa você escolhê-lo.", "sol": ""}]}, {"id": "l2", "title": "Olhar os dados com fórmulas", "steps": [{"id": "x4", "t": "Contar linhas com uma fórmula", "p": ["Neste app cada planilha já vem carregada, como se você tivesse importado o CSV. Uma fórmula sempre começa com <code>=</code>. <code>CONT.VALORES(intervalo)</code> conta as células que não estão vazias.", "Um intervalo se escreve <code>de:até</code>: <code>vendas!A2:A1201</code> é a coluna A (<code>id_venda</code>) da linha 2 à 1201, sem o cabeçalho.", "As planilhas disponíveis são <code>vendas</code>, <code>clientes</code>, <code>produtos</code>, <code>filiais</code>, <code>vendas_bruto</code> e <code>vendas2</code> (as vendas já enriquecidas, que você monta no módulo 5). Para apontar para uma célula de outra planilha se escreve <code>planilha!A1</code>."], "text": "Escreva uma fórmula que conte quantas <b>vendas</b> há na planilha <code>vendas</code> (sem contar o cabeçalho) usando a coluna <code>id_venda</code>.", "mode": "formula", "starter": "=", "hint": "<code>=CONT.VALORES(vendas!A2:A1201)</code>: a linha 1 é o cabeçalho, os dados vão da 2 à 1201.", "sol": "=CONT.VALORES(vendas!A2:A1201)", "ex": "=CONT.VALORES(clientes!A2:A151)", "test": "assert.num(V[0],1200,'A planilha vendas tem 1.200 linhas de dados');", "rules": [{"re": "^\\s*=\\s*-?[\\d.,]+\\s*$/", "must": false, "msg": "Calcule com uma fórmula: não digite o número à mão."}]}, {"id": "x5", "t": "Linhas e colunas de um intervalo", "p": ["<code>COLS(intervalo)</code> retorna quantas colunas um intervalo tem e <code>LINS(intervalo)</code> quantas linhas. Servem para conferir que você importou tudo."], "text": "Escreva duas fórmulas, uma por linha: a primeira com <code>COLS</code> para saber quantas colunas tem o cabeçalho de <code>vendas</code> (<code>A1:G1</code>) e a segunda com <code>LINS</code> para saber quantas linhas de dados há (<code>A2:G1201</code>).", "mode": "formula", "starter": "=", "hint": "<code>=COLS(vendas!A1:G1)</code> e na linha de baixo <code>=LINS(vendas!A2:G1201)</code>.", "sol": "=COLS(vendas!A1:G1)\n=LINS(vendas!A2:G1201)", "test": "assert.num(V[0],7,'Colunas de vendas');assert.num(V[1],1200,'Linhas de dados de vendas');", "rules": [{"re": "^\\s*=\\s*-?[\\d.,]+\\s*$/", "must": false, "msg": "Calcule com uma fórmula: não digite o número à mão."}]}, {"id": "x6", "t": "Salvar direito: xlsx ou csv", "p": ["<code>.xlsx</code> guarda fórmulas, formatos, várias planilhas e gráficos. <code>.csv</code> guarda só os dados da planilha ativa, como texto, e perde todo o resto.", "Antes de fazer mudanças grandes, convém salvar uma cópia com o número da versão no nome, por exemplo <code>analise_vendas_v2.xlsx</code>."], "text": "Escolha a opção correta.", "type": "choice", "question": "Você terminou uma pasta com fórmulas, três planilhas e um gráfico. Em que formato salva para não perder nada?", "options": [".csv, porque é mais leve", ".xlsx, porque conserva fórmulas, planilhas e gráficos", ".txt, porque abre em qualquer programa", "Qualquer um: todos guardam o mesmo"], "answer": 1, "why": "Só o .xlsx conserva tudo; o CSV guarda apenas os dados de uma planilha.", "sol": ""}, {"id": "x7", "t": "Sua primeira soma", "p": ["<code>SOMA(intervalo)</code> soma todos os números do intervalo. A coluna <code>quantidade</code> é a F."], "text": "Calcule o <b>total de unidades vendidas</b> somando a coluna <code>quantidade</code> de <code>vendas</code>.", "mode": "formula", "starter": "=", "hint": "<code>=SOMA(vendas!F2:F1201)</code>", "sol": "=SOMA(vendas!F2:F1201)", "test": "assert.num(V[0],2365,'Total de unidades');", "rules": [{"re": "^\\s*=\\s*-?[\\d.,]+\\s*$/", "must": false, "msg": "Calcule com uma fórmula: não digite o número à mão."}]}, {"id": "x8", "t": "Atalhos que poupam tempo", "p": ["Trabalhar com 1.200 linhas é incômodo se você se move à mão. Estes são os atalhos mais usados ao analisar dados:", "Pratique-os no seu Excel com um arquivo de dados aberto."], "text": "Marque cada item quando tiver entendido ou feito.", "type": "check", "items": ["<code>Ctrl + setas</code> salta para a borda dos dados", "<code>Ctrl + Shift + setas</code> seleciona até a borda", "<code>Ctrl + Z</code> desfaz a última alteração", "<code>F2</code> edita a célula selecionada", "Congelar painéis (Exibir) deixa os títulos visíveis ao rolar"], "why": "Com esses atalhos você percorre e seleciona tabelas grandes em segundos.", "sol": ""}]}]});
+COURSE.push({"n": 2, "title": "Dados, formatos e tipos de dado", "lessons": [{"id": "l3", "title": "Números, datas e texto", "steps": [{"id": "x9", "t": "As datas são números", "p": ["No Excel uma <b>data é um número</b>: a quantidade de dias desde 1º de janeiro de 1900, mostrada com formato de data. Por isso é possível subtrair, ordenar e calcular períodos.", "Se uma data fica alinhada à esquerda, o Excel a tomou como texto e não vai conseguir calcular com ela."], "text": "Escolha a opção correta.", "type": "choice", "question": "Por que é possível subtrair uma data de outra no Excel?", "options": ["Porque o Excel converte o texto em números toda vez", "Porque internamente cada data é um número de dias", "Porque as datas são salvas como PDF", "Não é possível: é preciso contá-las à mão"], "answer": 1, "why": "Uma data é um número de série; o formato é só como ela é exibida.", "sol": ""}, {"id": "x10", "t": "Primeira e última venda", "p": ["<code>MÍNIMO</code> e <code>MÁXIMO</code> retornam o menor e o maior valor de um intervalo. Aplicados a datas, dão a mais antiga e a mais recente.", "Como o resultado é um número de série, <code>TEXTO(valor; \"aaaa-mm-dd\")</code> o mostra como data legível. A coluna <code>data</code> é a B."], "text": "Com duas fórmulas, mostre a <b>data da primeira venda</b> e a da <b>última</b> no formato <code>aaaa-mm-dd</code>.", "mode": "formula", "starter": "=", "hint": "<code>=TEXTO(MÍNIMO(vendas!B2:B1201);\"aaaa-mm-dd\")</code> e o mesmo com <code>MÁXIMO</code> na outra linha.", "sol": "=TEXTO(MÍNIMO(vendas!B2:B1201);\"aaaa-mm-dd\")\n=TEXTO(MÁXIMO(vendas!B2:B1201);\"aaaa-mm-dd\")", "test": "assert.text(V[0],'2024-01-02','Primeira venda');assert.text(V[1],'2025-12-31','Última venda');", "rules": [{"re": "^\\s*=\\s*-?[\\d.,]+\\s*$/", "must": false, "msg": "Calcule com uma fórmula: não digite o número à mão."}]}, {"id": "x11", "t": "Quantidade média por venda", "p": ["<code>MÉDIA(intervalo)</code> calcula a média. É a soma dividida pela quantidade de valores."], "text": "Calcule a <b>quantidade média de unidades por venda</b> (coluna <code>quantidade</code>).", "mode": "formula", "starter": "=", "hint": "<code>=MÉDIA(vendas!F2:F1201)</code>", "sol": "=MÉDIA(vendas!F2:F1201)", "test": "const S=DA.sheets;const V1=S.ventas,P=S.productos,C=S.clientes,SU=S.sucursales,V2=S.ventas2,SC=S.ventas_sucio;assert.num(V[0],2365/1200,'Quantidade média',0.001);", "rules": [{"re": "^\\s*=\\s*-?[\\d.,]+\\s*$/", "must": false, "msg": "Calcule com uma fórmula: não digite o número à mão."}]}, {"id": "x12", "t": "Um 10 que significa 10%", "p": ["Em <code>vendas</code> a coluna <code>desconto</code> guarda números como <code>0</code>, <code>5</code>, <code>10</code> ou <code>15</code>: são <b>porcentagens</b> escritas como número inteiro, não frações nem textos.", "Para calcular com eles é preciso dividir por 100: um desconto de 15 equivale a 0,15."], "text": "Escolha a opção correta.", "type": "choice", "question": "Uma venda tem <code>desconto = 10</code> e um subtotal de $20.000. Como se calcula o que o cliente paga?", "options": ["<code>20000 * (1 - 10)</code>", "<code>20000 * (1 - 10/100)</code>", "<code>20000 - 10</code>", "<code>20000 / 10</code>"], "answer": 1, "why": "10 representa 10%: divide-se por 100 e subtrai-se de 1. O resultado é $18.000.", "sol": "", "wrong": {"0": "Isso daria um resultado negativo: 10 não é 10, e sim 10%, ou seja, 0,10."}}, {"id": "x13", "t": "Contar com um critério", "p": ["<code>CONT.SE(intervalo; critério)</code> conta as células que cumprem uma condição. O critério de texto vai entre aspas. Em <code>clientes</code>, a coluna <code>segmento</code> (C) vale <code>Pessoa fisica</code> ou <code>Empresa</code>."], "text": "Quantos clientes são do segmento <b>Empresa</b>?", "mode": "formula", "starter": "=", "hint": "<code>=CONT.SE(clientes!C2:C151;\"Empresa\")</code>", "sol": "=CONT.SE(clientes!C2:C151;\"Empresa\")", "test": "const S=DA.sheets;const V1=S.ventas,P=S.productos,C=S.clientes,SU=S.sucursales,V2=S.ventas2,SC=S.ventas_sucio;const n=C.filter((r,i)=>i>0&&r[2]==='Empresa').length;assert.num(V[0],n,'Clientes do segmento Empresa');", "rules": [{"re": "^\\s*=\\s*-?[\\d.,]+\\s*$/", "must": false, "msg": "Calcule com uma fórmula: não digite o número à mão."}]}]}, {"id": "l4", "title": "Quando os números são texto", "steps": [{"id": "x14", "t": "Números que não somam", "p": ["A planilha <code>vendas_bruto</code> simula um arquivo que chega de outro sistema. Na coluna <code>valor</code> há valores como <code>$ 119.400</code>: para o Excel isso é <b>texto</b>, porque inclui o símbolo e o ponto de milhar.", "Funções como <code>SOMA</code> ignoram o texto: a soma dá menos que o real e não avisa. Por isso é preciso revisar os tipos antes de calcular."], "text": "Escolha a opção correta.", "type": "choice", "question": "Você soma a coluna <code>valor</code> de <code>vendas_bruto</code> e o total parece baixo. Qual é a causa mais provável?", "options": ["O Excel errou a soma", "Alguns valores são texto (por exemplo, com «$ »), e SOMA os ignora", "Faltam linhas na planilha", "A coluna está oculta"], "answer": 1, "why": "Números salvos como texto não são somados. Dá para detectá-los porque ficam alinhados à esquerda.", "sol": ""}, {"id": "x15", "t": "Números e textos em uma coluna", "p": ["<code>CONT.NÚM(intervalo)</code> conta só as células com <b>números</b>. <code>CONT.VALORES(intervalo)</code> conta todas as que não estão vazias. A diferença entre as duas são as células com texto.", "A coluna <code>valor</code> de <code>vendas_bruto</code> é a E, linhas 2 a 71."], "text": "Escreva duas fórmulas: a primeira conta quantos valores são <b>números de verdade</b> e a segunda quantos são <b>texto</b> (a diferença entre <code>CONT.VALORES</code> e <code>CONT.NÚM</code>).", "mode": "formula", "starter": "=", "hint": "<code>=CONT.NÚM(vendas_bruto!E2:E71)</code> e, na outra linha, <code>=CONT.VALORES(...)-CONT.NÚM(...)</code> com o mesmo intervalo.", "sol": "=CONT.NÚM(vendas_bruto!E2:E71)\n=CONT.VALORES(vendas_bruto!E2:E71)-CONT.NÚM(vendas_bruto!E2:E71)", "test": "const S=DA.sheets;const V1=S.ventas,P=S.productos,C=S.clientes,SU=S.sucursales,V2=S.ventas2,SC=S.ventas_sucio;const nums=SC.filter((r,i)=>i>0&&typeof r[4]==='number').length;assert.num(V[0],nums,'Valores numéricos');assert.num(V[1],70-nums,'Valores salvos como texto');", "rules": [{"re": "^\\s*=\\s*-?[\\d.,]+\\s*$/", "must": false, "msg": "Calcule com uma fórmula: não digite o número à mão."}]}, {"id": "x16", "t": "O formato não muda o valor", "p": ["Formatar uma célula (moeda, casas decimais, porcentagem) muda como ela <b>aparece</b>, não o que ela <b>vale</b>. Para mudar o valor é preciso usar uma função como <code>ARRED(número; casas_decimais)</code>; com casas decimais negativas ela arredonda para dezenas, centenas etc.: <code>ARRED(1234; -2)</code> dá 1200."], "text": "Calcule o <b>preço médio dos produtos</b> (<code>produtos!D2:D25</code>) arredondado para as <b>centenas</b>.", "mode": "formula", "starter": "=", "hint": "<code>=ARRED(MÉDIA(produtos!D2:D25);-2)</code>", "sol": "=ARRED(MÉDIA(produtos!D2:D25);-2)", "test": "const S=DA.sheets;const V1=S.ventas,P=S.productos,C=S.clientes,SU=S.sucursales,V2=S.ventas2,SC=S.ventas_sucio;const m=P.slice(1).reduce((a,r)=>a+r[3],0)/24;assert.num(V[0],Math.round(m/100)*100,'Preço médio arredondado para centenas');", "rules": [{"re": "^\\s*=\\s*-?[\\d.,]+\\s*$/", "must": false, "msg": "Calcule com uma fórmula: não digite o número à mão."}]}]}]});
+COURSE.push({"n": 3, "title": "Fórmulas, funções e referências", "lessons": [{"id": "l5", "title": "Referências relativas e absolutas", "steps": [{"id": "x17", "t": "O sinal $", "p": ["Quando você copia uma fórmula para baixo, as referências <b>relativas</b> se deslocam: <code>=F2</code> passa a <code>=F3</code>. Com o sinal <code>$</code> a referência fica <b>fixa</b>: <code>$F$2</code> nunca muda.", "Serve para fixar um total ou uma tabela de busca: <code>=F2/SOMA($F$2:$F$1201)</code> divide cada linha pelo mesmo total."], "text": "Escolha a opção correta.", "type": "choice", "question": "Você escreve <code>=F2/SOMA(F2:F1201)</code> na linha 2 e copia para baixo. O que acontece na linha 3?", "options": ["Nada: continua igual", "O intervalo da SOMA se desloca e deixa de cobrir a coluna inteira: é preciso fixá-lo com <code>$F$2:$F$1201</code>", "O Excel coloca o sinal $ sozinho", "A fórmula é apagada"], "answer": 1, "why": "Sem $ o intervalo se desloca linha por linha e o total deixa de ser o total.", "sol": ""}, {"id": "x18", "t": "Somar com uma condição", "p": ["<code>SOMASE(intervalo_critério; critério; intervalo_soma)</code> soma os valores de uma coluna só nas linhas em que outra coluna cumpre uma condição. Em <code>vendas</code>, <code>id_filial</code> é a E e <code>quantidade</code> é a F."], "text": "Quantas <b>unidades</b> foram vendidas na filial com <code>id_filial = 1</code>?", "mode": "formula", "starter": "=", "hint": "<code>=SOMASE(vendas!E2:E1201;1;vendas!F2:F1201)</code>", "sol": "=SOMASE(vendas!E2:E1201;1;vendas!F2:F1201)", "test": "const S=DA.sheets;const V1=S.ventas,P=S.productos,C=S.clientes,SU=S.sucursales,V2=S.ventas2,SC=S.ventas_sucio;const n=V1.filter((r,i)=>i>0&&r[4]===1).reduce((a,r)=>a+r[5],0);assert.num(V[0],n,'Unidades da filial 1');", "rules": [{"re": "^\\s*=\\s*-?[\\d.,]+\\s*$/", "must": false, "msg": "Calcule com uma fórmula: não digite o número à mão."}]}, {"id": "x19", "t": "Contar com um critério numérico", "p": ["Os critérios numéricos podem levar um operador entre aspas: <code>\"&gt;0\"</code>, <code>\"&gt;=5\"</code>, <code>\"&lt;&gt;0\"</code>. A coluna <code>desconto</code> é a G."], "text": "Quantas vendas tiveram <b>algum desconto</b> (maior que 0)?", "mode": "formula", "starter": "=", "hint": "<code>=CONT.SE(vendas!G2:G1201;\"&gt;0\")</code>", "sol": "=CONT.SE(vendas!G2:G1201;\">0\")", "test": "const S=DA.sheets;const V1=S.ventas,P=S.productos,C=S.clientes,SU=S.sucursales,V2=S.ventas2,SC=S.ventas_sucio;const n=V1.filter((r,i)=>i>0&&r[6]>0).length;assert.num(V[0],n,'Vendas com desconto');", "rules": [{"re": "^\\s*=\\s*-?[\\d.,]+\\s*$/", "must": false, "msg": "Calcule com uma fórmula: não digite o número à mão."}]}, {"id": "x20", "t": "Média com uma condição", "p": ["<code>MÉDIASE(intervalo_critério; critério; intervalo_média)</code> funciona como <code>SOMASE</code>, mas calcula a média."], "text": "Calcule a <b>quantidade média por venda na filial 3</b>.", "mode": "formula", "starter": "=", "hint": "<code>=MÉDIASE(vendas!E2:E1201;3;vendas!F2:F1201)</code>", "sol": "=MÉDIASE(vendas!E2:E1201;3;vendas!F2:F1201)", "test": "const S=DA.sheets;const V1=S.ventas,P=S.productos,C=S.clientes,SU=S.sucursales,V2=S.ventas2,SC=S.ventas_sucio;const a=V1.filter((r,i)=>i>0&&r[4]===3);assert.num(V[0],a.reduce((x,r)=>x+r[5],0)/a.length,'Média da filial 3',0.001);", "rules": [{"re": "^\\s*=\\s*-?[\\d.,]+\\s*$/", "must": false, "msg": "Calcule com uma fórmula: não digite o número à mão."}]}, {"id": "x21", "t": "Várias condições ao mesmo tempo", "p": ["<code>SOMASES(intervalo_soma; intervalo1; critério1; intervalo2; critério2…)</code> soma só as linhas que cumprem <b>todas</b> as condições. Repare que aqui o intervalo a somar vem <b>primeiro</b>."], "text": "Some as <b>unidades da filial 2 nas vendas que tiveram desconto</b> (maior que 0).", "mode": "formula", "starter": "=", "hint": "<code>=SOMASES(vendas!F2:F1201;vendas!E2:E1201;2;vendas!G2:G1201;\"&gt;0\")</code>", "sol": "=SOMASES(vendas!F2:F1201;vendas!E2:E1201;2;vendas!G2:G1201;\">0\")", "test": "const S=DA.sheets;const V1=S.ventas,P=S.productos,C=S.clientes,SU=S.sucursales,V2=S.ventas2,SC=S.ventas_sucio;const n=V1.filter((r,i)=>i>0&&r[4]===2&&r[6]>0).reduce((a,r)=>a+r[5],0);assert.num(V[0],n,'Unidades da filial 2 com desconto');", "rules": [{"re": "^\\s*=\\s*-?[\\d.,]+\\s*$/", "must": false, "msg": "Calcule com uma fórmula: não digite o número à mão."}]}]}, {"id": "l6", "title": "Copiar fórmulas, aninhar e entender erros", "steps": [{"id": "x22", "t": "Uma fórmula que se copia para baixo", "p": ["Uma fórmula escrita na linha 2 é copiada para as outras linhas arrastando o quadradinho do canto. Aqui a correção automática copia sua <b>primeira fórmula</b> para várias linhas e confere se dá certo em cada uma.", "Fixe com <code>$</code> o que não deve se mover. Por exemplo, a <b>participação de cada venda</b> no total de unidades: <code>=F2/SOMA($F$2:$F$1201)</code>."], "text": "Escreva a fórmula da <b>linha 2</b> que divide a <code>quantidade</code> da venda pelo total de unidades da coluna <b>inteira</b>. Ela precisa funcionar bem ao ser copiada para baixo.", "mode": "formula", "starter": "=", "hint": "<code>=vendas!F2/SOMA(vendas!$F$2:$F$1201)</code>: a célula da venda é relativa e o intervalo do total, absoluto.", "sol": "=vendas!F2/SOMA(vendas!$F$2:$F$1201)", "test": "const S=DA.sheets;const V1=S.ventas,P=S.productos,C=S.clientes,SU=S.sucursales,V2=S.ventas2,SC=S.ventas_sucio;for(const r of [2,3,10,250,1200]){assert.num(FILL(0,2,r),V1[r-1][5]/2365,'Ao copiá-la para a linha '+r,1e-9);}", "rules": [{"re": "\\$F\\$2:\\$F\\$1201|\\$F\\$2:\\$F\\$1201/", "must": true, "msg": "Fixe o intervalo da soma com $ para que ele não se desloque ao copiar a fórmula."}]}, {"id": "x23", "t": "Funções dentro de funções", "p": ["É possível usar o resultado de uma função como argumento de outra. Resolve-se de dentro para fora: <code>ARRED(MÉDIASE(…); 2)</code> primeiro calcula a média e depois arredonda."], "text": "Calcule a quantidade média da <b>filial 5</b> <b>arredondada para 2 casas decimais</b>.", "mode": "formula", "starter": "=", "hint": "<code>=ARRED(MÉDIASE(vendas!E2:E1201;5;vendas!F2:F1201);2)</code>", "sol": "=ARRED(MÉDIASE(vendas!E2:E1201;5;vendas!F2:F1201);2)", "test": "const S=DA.sheets;const V1=S.ventas,P=S.productos,C=S.clientes,SU=S.sucursales,V2=S.ventas2,SC=S.ventas_sucio;const a=V1.filter((r,i)=>i>0&&r[4]===5);assert.num(V[0],Math.round(a.reduce((x,r)=>x+r[5],0)/a.length*100)/100,'Média arredondada da filial 5',1e-9);", "rules": [{"re": "(ARRED|ROUND|REDONDEAR)\\s*\\(/i", "must": true, "msg": "Use ARRED em volta da média."}, {"re": "^\\s*=\\s*-?[\\d.,]+\\s*$/", "must": false, "msg": "Calcule com uma fórmula: não digite o número à mão."}]}, {"id": "x24", "t": "Provoque um erro de propósito", "p": ["Os erros não são falhas suas: são avisos. Os mais comuns são <code>#DIV/0!</code> (dividir por zero), <code>#N/D</code> (um valor não foi encontrado), <code>#VALOR!</code> (misturou texto com números) e <code>#REF!</code> (uma referência que não existe mais). Neste app eles aparecem com o nome em inglês: <code>#N/A</code> e <code>#VALUE!</code>."], "text": "Escreva uma fórmula que retorne o erro <code>#DIV/0!</code>: divida qualquer número por zero.", "mode": "formula", "starter": "=", "hint": "<code>=1/0</code>", "sol": "=1/0", "test": "assert.err(V[0],'#DIV/0!','Dividir por zero');"}, {"id": "x25", "t": "Ler um erro", "p": ["Quando uma função de busca não encontra o que você procurava, ela retorna <code>#N/D</code> (neste app aparece como <code>#N/A</code>). É muito comum no módulo 5, quando uma chave não existe na outra tabela."], "text": "Escolha a opção correta.", "type": "choice", "question": "Uma fórmula que busca um <code>id_produto</code> na planilha <code>produtos</code> retorna <code>#N/A</code>. O que significa?", "options": ["Que a fórmula está bem escrita, mas o valor buscado não está na tabela", "Que houve uma divisão por zero", "Que a planilha foi apagada", "Que o resultado é zero"], "answer": 0, "why": "#N/A quer dizer «não disponível»: a chave não foi encontrada. Confira se o dado existe e se os tipos (número ou texto) coincidem.", "sol": ""}]}]});
+COURSE.push({"n": 4, "title": "Funções lógicas, de texto e de data", "lessons": [{"id": "l7", "title": "Decisões com SE", "steps": [{"id": "x26", "t": "SE: escolher entre dois resultados", "p": [], "text": "", "type": "choice", "question": "", "options": [], "answer": 1, "why": "", "sol": ""}, {"id": "x27", "t": "Atacado ou varejo", "p": [], "text": "", "mode": "formula", "starter": "", "hint": "", "sol": "", "test": "", "rules": []}, {"id": "x28", "t": "Com ou sem desconto?", "p": [], "text": "", "mode": "formula", "starter": "", "hint": "", "sol": "", "test": ""}, {"id": "x29", "t": "Condições combinadas com E", "p": [], "text": "", "mode": "formula", "starter": "", "hint": "", "sol": "", "test": "", "rules": []}, {"id": "x30", "t": "Contar as que cumprem duas condições", "p": [], "text": "", "mode": "formula", "starter": "", "hint": "", "sol": "", "test": "", "rules": []}]}, {"id": "l8", "title": "Texto e datas", "steps": [{"id": "x31", "t": "Ano, mês e trimestre", "p": [], "text": "", "mode": "formula", "starter": "", "hint": "", "sol": "", "test": "", "rules": []}, {"id": "x32", "t": "Vendas de um ano", "p": [], "text": "", "mode": "formula", "starter": "", "hint": "", "sol": "", "test": "", "rules": []}, {"id": "x33", "t": "Nomes caprichados", "p": [], "text": "", "mode": "formula", "starter": "", "hint": "", "sol": "", "test": "", "rules": []}, {"id": "x34", "t": "Extrair uma parte do texto", "p": [], "text": "", "mode": "formula", "starter": "", "hint": "", "sol": "", "test": ""}, {"id": "x35", "t": "Dias desde o cadastro", "p": [], "text": "", "mode": "formula", "starter": "", "hint": "", "sol": "", "test": ""}, {"id": "x36", "t": "SEERRO: quando sim e quando não", "p": [], "text": "", "mode": "formula", "starter": "", "hint": "", "sol": "", "test": "", "rules": []}]}]});
+COURSE.push({"n": 5, "title": "Buscar e combinar dados: PROCX, ÍNDICE e CORRESP", "lessons": [{"id": "l9", "title": "Trazer dados de outra tabela", "steps": [{"id": "x37", "t": "Por que se combinam tabelas", "p": [], "text": "", "type": "choice", "question": "", "options": [], "answer": 0, "why": "", "sol": ""}, {"id": "x38", "t": "PROCX: o nome do produto", "p": [], "text": "", "mode": "formula", "starter": "", "hint": "", "sol": "", "test": "", "rules": []}, {"id": "x39", "t": "O preço da venda", "p": [], "text": "", "mode": "formula", "starter": "", "hint": "", "sol": "", "test": "", "rules": []}, {"id": "x40", "t": "Total da venda", "p": [], "text": "", "mode": "formula", "starter": "", "hint": "", "sol": "", "test": "", "rules": []}, {"id": "x41", "t": "Margem da venda", "p": [], "text": "", "mode": "formula", "starter": "", "hint": "", "sol": "", "test": "", "rules": []}]}, {"id": "l10", "title": "ÍNDICE, CORRESP e buscas que falham", "steps": [{"id": "x42", "t": "CORRESP: em que posição está", "p": [], "text": "", "mode": "formula", "starter": "", "hint": "", "sol": "", "test": ""}, {"id": "x43", "t": "ÍNDICE + CORRESP", "p": [], "text": "", "mode": "formula", "starter": "", "hint": "", "sol": "", "test": "", "rules": []}, {"id": "x44", "t": "A filial e sua região", "p": [], "text": "", "mode": "formula", "starter": "", "hint": "", "sol": "", "test": "", "rules": []}, {"id": "x45", "t": "O segmento do cliente", "p": [], "text": "", "mode": "formula", "starter": "", "hint": "", "sol": "", "test": "", "rules": []}, {"id": "x46", "t": "Quando não se encontra: #N/D", "p": [], "text": "", "mode": "formula", "starter": "", "hint": "", "sol": "", "test": "", "rules": []}, {"id": "x47", "t": "Conferir a pasta enriquecida", "p": [], "text": "", "mode": "formula", "starter": "", "hint": "", "sol": "", "test": "", "rules": []}]}]});
+COURSE.push({"n": 6, "title": "Tabelas do Excel, classificação, filtros e validação", "lessons": [{"id": "l11", "title": "Converter em Tabela", "steps": [{"id": "x48", "t": "O que você ganha com uma Tabela?", "p": [], "text": "", "type": "choice", "question": "", "options": [], "answer": 1, "why": "", "sol": ""}, {"id": "x49", "t": "Média de uma coluna da pasta", "p": [], "text": "", "mode": "formula", "starter": "", "hint": "", "sol": "", "test": "", "rules": []}, {"id": "x50", "t": "O que um filtro mostraria", "p": [], "text": "", "mode": "formula", "starter": "", "hint": "", "sol": "", "test": "", "rules": []}, {"id": "x51", "t": "Classificar sem quebrar os dados", "p": [], "text": "", "type": "choice", "question": "", "options": [], "answer": 1, "why": "", "sol": ""}]}, {"id": "l12", "title": "Validação, formatação condicional e controle", "steps": [{"id": "x52", "t": "Validação de dados", "p": [], "text": "", "type": "choice", "question": "", "options": [], "answer": 1, "why": "", "sol": ""}, {"id": "x53", "t": "Detectar valores atípicos", "p": [], "text": "", "mode": "formula", "starter": "", "hint": "", "sol": "", "test": "", "rules": []}, {"id": "x54", "t": "Quantas linhas uma formatação condicional marcaria", "p": [], "text": "", "mode": "formula", "starter": "", "hint": "", "sol": "", "test": "", "rules": []}, {"id": "x55", "t": "Pasta organizada e protegida", "p": [], "text": "", "type": "check", "items": [], "why": "", "sol": ""}]}]});
+COURSE.push({"n": 7, "title": "Tabelas dinâmicas", "lessons": [{"id": "l13", "title": "Resumir com tabelas dinâmicas", "steps": [{"id": "x56", "t": "O que é uma tabela dinâmica", "p": [], "text": "", "type": "choice", "question": "", "options": [], "answer": 1, "why": "", "sol": ""}, {"id": "x57", "t": "Total por categoria", "p": [], "text": "", "mode": "formula", "starter": "", "hint": "", "sol": "", "test": "", "rules": []}, {"id": "x58", "t": "Total por região e ano", "p": [], "text": "", "mode": "formula", "starter": "", "hint": "", "sol": "", "test": "", "rules": []}, {"id": "x59", "t": "Quantidade de vendas por segmento", "p": [], "text": "", "mode": "formula", "starter": "", "hint": "", "sol": "", "test": "", "rules": []}, {"id": "x60", "t": "Valores: soma, média, contagem", "p": [], "text": "", "type": "choice", "question": "", "options": [], "answer": 1, "why": "", "sol": ""}]}, {"id": "l14", "title": "Segmentações e atualização", "steps": [{"id": "x61", "t": "Margem percentual por categoria", "p": [], "text": "", "mode": "formula", "starter": "", "hint": "", "sol": "", "test": "", "rules": []}, {"id": "x62", "t": "Segmentações de dados", "p": [], "text": "", "type": "choice", "question": "", "options": [], "answer": 1, "why": "", "sol": ""}, {"id": "x63", "t": "Monte sua primeira tabela dinâmica", "p": [], "text": "", "type": "check", "items": [], "why": "", "sol": ""}]}]});
+COURSE.push({"n": 8, "title": "Gráficos que comunicam", "lessons": [{"id": "l15", "title": "Escolher e preparar o gráfico", "steps": [{"id": "x64", "t": "Cada pergunta, seu gráfico", "p": [], "text": "", "type": "choice", "question": "", "options": [], "answer": 1, "why": "", "sol": ""}, {"id": "x65", "t": "Os dados do gráfico", "p": [], "text": "", "mode": "formula", "starter": "", "hint": "", "sol": "", "test": "", "rules": []}, {"id": "x66", "t": "Evolução anual", "p": [], "text": "", "mode": "formula", "starter": "", "hint": "", "sol": "", "test": "", "rules": []}, {"id": "x67", "t": "Variação entre anos", "p": [], "text": "", "mode": "formula", "starter": "", "hint": "", "sol": "", "test": "", "rules": []}]}, {"id": "l16", "title": "Um gráfico que se entende", "steps": [{"id": "x68", "t": "Erros comuns em gráficos", "p": [], "text": "", "type": "choice", "question": "", "options": [], "answer": 1, "why": "", "sol": ""}, {"id": "x69", "t": "Um título que conta a conclusão", "p": [], "text": "", "mode": "text", "starter": "", "hint": "", "sol": "", "minWords": 15}, {"id": "x70", "t": "Monte seu primeiro gráfico", "p": [], "text": "", "type": "check", "items": [], "why": "", "sol": ""}]}]});
+COURSE.push({"n": 9, "title": "Limpeza com Power Query e controle de qualidade", "lessons": [{"id": "l17", "title": "Dados sujos", "steps": [{"id": "x71", "t": "Que problemas traz um arquivo de terceiros", "p": [], "text": "", "type": "choice", "question": "", "options": [], "answer": 1, "why": "", "sol": ""}, {"id": "x72", "t": "Contar clientes vazios", "p": [], "text": "", "mode": "formula", "starter": "", "hint": "", "sol": "", "test": "", "rules": []}, {"id": "x73", "t": "Quantidades escritas como texto", "p": [], "text": "", "mode": "formula", "starter": "", "hint": "", "sol": "", "test": "", "rules": []}, {"id": "x74", "t": "Quantidade como número", "p": [], "text": "", "mode": "formula", "starter": "", "hint": "", "sol": "", "test": "", "rules": []}, {"id": "x75", "t": "Valor como número", "p": [], "text": "", "mode": "formula", "starter": "", "hint": "", "sol": "", "test": "", "rules": []}]}, {"id": "l18", "title": "Normalizar e controlar", "steps": [{"id": "x76", "t": "Nomes de cliente caprichados", "p": [], "text": "", "mode": "formula", "starter": "", "hint": "", "sol": "", "test": "", "rules": []}, {"id": "x77", "t": "Produto com o nome oficial", "p": [], "text": "", "mode": "formula", "starter": "", "hint": "", "sol": "", "test": "", "rules": []}, {"id": "x78", "t": "Data no formato ISO", "p": [], "text": "", "mode": "formula", "starter": "", "hint": "", "sol": "", "test": "", "rules": []}, {"id": "x79", "t": "Controle de qualidade: quanto se somava errado?", "p": [], "text": "", "mode": "formula", "starter": "", "hint": "", "sol": "", "test": "", "rules": []}, {"id": "x80", "t": "Power Query", "p": [], "text": "", "type": "choice", "question": "", "options": [], "answer": 1, "why": "", "sol": ""}, {"id": "x81", "t": "Checklist de qualidade de dados", "p": [], "text": "", "type": "check", "items": [], "why": "", "sol": ""}]}]});
+COURSE.push({"n": 10, "title": "Painel, impressão e carreira profissional", "lessons": [{"id": "l19", "title": "Um painel de indicadores", "steps": [{"id": "x82", "t": "O que leva um painel", "p": [], "text": "", "type": "choice", "question": "", "options": [], "answer": 1, "why": "", "sol": ""}, {"id": "x83", "t": "KPI: vendas totais e margem", "p": [], "text": "", "mode": "formula", "starter": "", "hint": "", "sol": "", "test": "", "rules": []}, {"id": "x84", "t": "KPI: margem percentual", "p": [], "text": "", "mode": "formula", "starter": "", "hint": "", "sol": "", "test": "", "rules": []}, {"id": "x85", "t": "KPI: tíquete médio", "p": [], "text": "", "mode": "formula", "starter": "", "hint": "", "sol": "", "test": "", "rules": []}, {"id": "x86", "t": "KPI: a categoria líder", "p": [], "text": "", "mode": "formula", "starter": "", "hint": "", "sol": "", "test": "", "rules": []}]}, {"id": "l20", "title": "Apresentar e encerrar", "steps": [{"id": "x87", "t": "Preparar para imprimir", "p": [], "text": "", "type": "choice", "question": "", "options": [], "answer": 1, "why": "", "sol": ""}, {"id": "x88", "t": "Resumo para quem decide", "p": [], "text": "", "mode": "text", "starter": "", "hint": "", "sol": "", "minWords": 20}, {"id": "x89", "t": "Seu perfil profissional com Excel", "p": [], "text": "", "type": "check", "items": [], "why": "", "sol": ""}, {"id": "x90", "t": "Encerramento do curso", "p": [], "text": "", "type": "check", "items": [], "why": "", "sol": ""}]}]});
+
+COURSE.forEach(m=>m.lessons.forEach(l=>l.steps.forEach(s=>{(s.rules||[]).forEach(r=>{if(typeof r.re==="string"){const i=r.re.lastIndexOf("/");r.re=new RegExp(r.re.slice(0,i),r.re.slice(i+1));}});})));
+const STEPS = COURSE.flatMap(m=>m.lessons.flatMap(l=>l.steps.map((s,i)=>Object.assign(s,{lesson:l.id,idx:i,mod:m.n}))));
+const LESSONS = COURSE.flatMap(m=>m.lessons);
+const isLockedMod=n=>EDITION==="gratis"&&!FREE_MODS.includes(n);
+const isLocked=s=>isLockedMod(s.mod);
+const VISIBLE=STEPS.filter(s=>!isLocked(s));
+
+/* ============ ESTADO ============ */
+const KEY="aditron-academia-xl-pt-v1";
+let state={done:{},code:{},cur:"x1"};
+try{const s=JSON.parse(localStorage.getItem(KEY)||"null"); if(s&&s.done) state=Object.assign(state,s);}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(state));}catch(e){}}
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+/* ============ MOTOR DE PRÁCTICA (fórmulas + texto) ============ */
+const DA_DATA={"ventas": "id_venta;fecha;id_cliente;id_producto;id_sucursal;cantidad;descuento\n1;2024-01-02;131;19;4;1;0\n2;2024-01-04;96;5;1;1;0\n3;2024-01-04;42;12;2;1;0\n4;2024-01-05;52;11;4;2;0\n5;2024-01-05;143;2;5;4;0\n6;2024-01-05;14;6;3;3;0\n7;2024-01-06;69;8;1;1;10\n8;2024-01-07;81;21;2;3;5\n9;2024-01-08;42;6;3;2;10\n10;2024-01-09;16;14;2;1;0\n11;2024-01-10;126;23;4;2;0\n12;2024-01-10;143;4;3;1;0\n13;2024-01-11;14;4;1;3;0\n14;2024-01-12;79;4;2;3;0\n15;2024-01-12;95;23;1;1;5\n16;2024-01-13;131;20;1;1;0\n17;2024-01-16;14;10;5;1;10\n18;2024-01-17;69;19;1;1;0\n19;2024-01-17;16;23;1;2;0\n20;2024-01-19;141;14;3;1;0\n21;2024-01-20;83;21;1;1;15\n22;2024-01-21;42;8;2;4;15\n23;2024-01-22;74;23;2;5;0\n24;2024-01-25;16;7;1;1;5\n25;2024-01-26;83;1;5;2;0\n26;2024-01-26;131;3;4;1;0\n27;2024-01-28;14;8;1;1;5\n28;2024-01-29;52;23;1;4;15\n29;2024-01-31;14;15;5;3;0\n30;2024-01-31;95;14;5;2;0\n31;2024-02-02;141;11;5;3;10\n32;2024-02-03;52;12;5;1;15\n33;2024-02-03;60;4;3;1;0\n34;2024-02-04;150;8;2;3;10\n35;2024-02-04;46;20;3;3;0\n36;2024-02-06;74;20;2;1;0\n37;2024-02-07;141;24;1;3;0\n38;2024-02-07;128;3;3;1;10\n39;2024-02-08;106;13;1;1;15\n40;2024-02-11;52;24;1;1;0\n41;2024-02-11;19;11;1;2;0\n42;2024-02-12;105;7;2;2;5\n43;2024-02-14;79;21;2;3;5\n44;2024-02-14;118;7;3;1;10\n45;2024-02-16;16;10;5;1;0\n46;2024-02-17;95;2;2;3;0\n47;2024-02-17;35;5;2;1;15\n48;2024-02-17;143;11;1;2;0\n49;2024-02-18;116;13;3;3;0\n50;2024-02-18;116;1;2;1;0\n51;2024-02-24;124;11;2;2;0\n52;2024-02-24;64;11;5;1;10\n53;2024-02-27;14;2;3;1;0\n54;2024-03-01;32;21;2;1;15\n55;2024-03-02;118;9;3;2;5\n56;2024-03-02;131;15;3;2;5\n57;2024-03-03;74;5;1;1;15\n58;2024-03-04;46;18;3;1;0\n59;2024-03-05;79;12;5;1;15\n60;2024-03-05;92;2;1;1;5\n61;2024-03-08;150;15;4;1;0\n62;2024-03-09;59;2;5;1;0\n63;2024-03-09;81;1;1;2;0\n64;2024-03-10;92;2;1;4;10\n65;2024-03-12;92;9;2;1;0\n66;2024-03-12;68;18;2;1;0\n67;2024-03-13;59;20;3;3;0\n68;2024-03-13;14;1;2;3;0\n69;2024-03-14;128;22;5;1;0\n70;2024-03-14;125;18;3;4;5\n71;2024-03-16;116;15;2;2;0\n72;2024-03-16;132;5;1;3;0\n73;2024-03-17;124;1;1;1;0\n74;2024-03-20;74;2;5;1;5\n75;2024-03-23;97;23;5;1;0\n76;2024-03-25;46;11;3;1;0\n77;2024-03-26;27;24;1;1;5\n78;2024-03-26;68;5;5;1;0\n79;2024-03-27;128;15;1;5;0\n80;2024-03-28;143;15;2;2;5\n81;2024-03-30;53;23;1;1;0\n82;2024-03-30;42;19;2;2;0\n83;2024-03-31;131;24;4;2;0\n84;2024-04-01;52;10;1;3;15\n85;2024-04-01;124;5;3;4;15\n86;2024-04-02;14;14;5;5;0\n87;2024-04-02;128;1;2;2;0\n88;2024-04-04;126;22;1;2;15\n89;2024-04-04;53;22;3;2;10\n90;2024-04-04;75;17;5;3;0\n91;2024-04-06;12;24;3;1;0\n92;2024-04-08;1;4;1;3;0\n93;2024-04-08;97;3;4;2;0\n94;2024-04-09;75;8;1;1;0\n95;2024-04-10;14;21;1;2;0\n96;2024-04-12;115;7;1;2;0\n97;2024-04-12;4;21;1;1;10\n98;2024-04-13;143;10;1;2;0\n99;2024-04-14;97;14;1;2;5\n100;2024-04-14;124;13;2;2;5\n101;2024-04-14;5;12;4;1;10\n102;2024-04-16;105;11;1;1;10\n103;2024-04-17;97;15;2;4;0\n104;2024-04-17;63;23;1;1;0\n105;2024-04-18;68;4;4;2;0\n106;2024-04-18;64;14;1;5;5\n107;2024-04-19;4;15;2;1;0\n108;2024-04-19;131;21;2;1;0\n109;2024-04-22;5;15;4;2;15\n110;2024-04-22;63;16;1;3;0\n111;2024-04-24;81;3;1;5;15\n112;2024-04-25;52;9;1;1;0\n113;2024-04-25;97;7;4;2;0\n114;2024-04-25;105;21;4;1;0\n115;2024-04-27;74;9;3;1;15\n116;2024-04-28;60;15;1;2;5\n117;2024-05-02;74;1;1;2;5\n118;2024-05-03;4;14;2;2;0\n119;2024-05-03;1;3;5;2;0\n120;2024-05-04;95;22;5;1;15\n121;2024-05-05;42;5;1;3;0\n122;2024-05-07;5;12;2;1;0\n123;2024-05-07;64;18;2;1;0\n124;2024-05-07;116;14;1;5;0\n125;2024-05-07;131;10;1;3;0\n126;2024-05-08;68;13;2;1;0\n127;2024-05-08;132;21;2;3;0\n128;2024-05-08;75;10;2;3;0\n129;2024-05-09;143;8;5;2;10\n130;2024-05-09;25;12;3;1;15\n131;2024-05-09;59;11;2;1;15\n132;2024-05-10;75;23;5;2;0\n133;2024-05-10;62;17;1;1;15\n134;2024-05-10;33;10;1;2;15\n135;2024-05-11;104;22;3;2;0\n136;2024-05-13;53;24;2;1;0\n137;2024-05-13;107;8;4;3;15\n138;2024-05-14;95;2;3;2;15\n139;2024-05-15;33;23;5;1;15\n140;2024-05-15;68;7;1;1;15\n141;2024-05-16;132;14;1;2;0\n142;2024-05-16;32;6;1;2;0\n143;2024-05-18;140;4;5;2;0\n144;2024-05-20;97;15;3;2;0\n145;2024-05-20;128;6;1;1;15\n146;2024-05-24;132;17;4;1;0\n147;2024-05-25;1;3;2;3;5\n148;2024-05-26;53;20;1;1;10\n149;2024-05-27;21;8;1;2;0\n150;2024-05-27;52;13;2;1;5\n151;2024-05-28;83;2;5;1;15\n152;2024-05-29;105;6;2;2;0\n153;2024-05-30;116;23;2;1;0\n154;2024-05-30;128;2;1;2;0\n155;2024-05-31;74;12;2;4;0\n156;2024-06-02;140;8;4;2;10\n157;2024-06-02;114;21;2;2;10\n158;2024-06-02;95;17;2;1;5\n159;2024-06-02;105;20;1;1;10\n160;2024-06-03;21;12;2;1;15\n161;2024-06-04;107;10;4;1;0\n162;2024-06-04;35;2;2;3;15\n163;2024-06-04;114;20;2;1;0\n164;2024-06-09;65;22;3;1;5\n165;2024-06-09;5;20;5;1;0\n166;2024-06-11;14;8;2;4;5\n167;2024-06-11;68;12;4;3;15\n168;2024-06-12;35;10;1;1;10\n169;2024-06-12;140;24;5;1;0\n170;2024-06-13;82;3;3;1;5\n171;2024-06-14;52;5;1;1;0\n172;2024-06-14;11;12;5;2;15\n173;2024-06-16;140;4;4;1;0\n174;2024-06-17;4;2;1;1;0\n175;2024-06-20;83;1;5;1;15\n176;2024-06-20;59;18;2;1;0\n177;2024-06-20;118;24;5;1;0\n178;2024-06-21;106;4;3;1;10\n179;2024-06-24;104;17;1;1;0\n180;2024-06-27;21;12;2;2;0\n181;2024-06-28;122;20;3;1;0\n182;2024-06-28;115;9;4;1;15\n183;2024-06-29;97;7;3;1;10\n184;2024-06-30;28;6;2;1;0\n185;2024-06-30;82;9;2;5;0\n186;2024-07-01;79;11;1;2;0\n187;2024-07-02;14;22;2;4;0\n188;2024-07-02;52;22;4;3;15\n189;2024-07-02;131;10;3;1;0\n190;2024-07-02;141;9;3;3;15\n191;2024-07-05;82;22;1;1;5\n192;2024-07-05;46;20;5;3;0\n193;2024-07-07;12;19;2;1;0\n194;2024-07-08;79;11;4;2;0\n195;2024-07-08;97;8;3;1;5\n196;2024-07-08;32;17;3;2;0\n197;2024-07-09;107;2;4;5;15\n198;2024-07-09;115;23;1;1;10\n199;2024-07-12;75;1;3;2;0\n200;2024-07-12;79;24;4;1;0\n201;2024-07-14;81;6;1;3;0\n202;2024-07-14;125;11;1;3;0\n203;2024-07-14;79;6;3;2;0\n204;2024-07-14;119;16;1;1;0\n205;2024-07-15;28;21;5;4;15\n206;2024-07-15;5;3;2;1;0\n207;2024-07-15;28;16;2;1;0\n208;2024-07-16;114;4;5;1;5\n209;2024-07-17;60;23;4;1;0\n210;2024-07-17;69;21;2;1;0\n211;2024-07-18;12;4;1;1;0\n212;2024-07-18;91;5;1;3;0\n213;2024-07-19;82;14;1;2;15\n214;2024-07-19;31;6;2;1;15\n215;2024-07-19;79;19;3;4;0\n216;2024-07-20;96;9;1;3;0\n217;2024-07-20;128;13;5;1;15\n218;2024-07-21;53;19;3;4;0\n219;2024-07-21;133;12;2;2;0\n220;2024-07-22;132;23;2;1;0\n221;2024-07-23;132;1;1;1;0\n222;2024-07-24;117;23;1;1;15\n223;2024-07-26;5;6;2;1;5\n224;2024-07-27;37;20;1;3;5\n225;2024-07-29;35;17;3;3;0\n226;2024-07-30;19;17;1;3;0\n227;2024-07-30;19;5;1;1;0\n228;2024-08-01;33;10;1;1;0\n229;2024-08-02;75;21;1;1;0\n230;2024-08-02;53;2;1;3;5\n231;2024-08-03;108;13;5;3;10\n232;2024-08-04;32;1;2;1;0\n233;2024-08-05;65;21;2;3;0\n234;2024-08-05;63;19;2;1;15\n235;2024-08-08;140;21;5;3;0\n236;2024-08-10;1;1;5;5;15\n237;2024-08-10;42;23;1;2;0\n238;2024-08-12;59;19;5;1;0\n239;2024-08-12;140;20;4;1;0\n240;2024-08-12;131;22;3;2;0\n241;2024-08-14;33;1;1;4;0\n242;2024-08-14;62;15;3;3;10\n243;2024-08-15;11;6;4;1;0\n244;2024-08-15;91;21;1;2;0\n245;2024-08-15;33;12;1;2;5\n246;2024-08-17;83;2;3;2;0\n247;2024-08-19;131;4;1;1;0\n248;2024-08-20;25;15;4;4;0\n249;2024-08-20;59;5;3;3;0\n250;2024-08-21;33;16;2;2;0\n251;2024-08-21;92;5;2;4;0\n252;2024-08-21;143;7;3;3;0\n253;2024-08-21;80;2;1;2;15\n254;2024-08-22;8;13;3;2;10\n255;2024-08-25;53;15;2;4;10\n256;2024-08-25;131;8;5;5;5\n257;2024-08-27;68;4;3;1;0\n258;2024-08-27;91;18;1;1;10\n259;2024-08-27;117;23;3;1;0\n260;2024-08-27;143;9;1;1;0\n261;2024-08-28;108;22;2;1;15\n262;2024-08-28;118;4;5;2;10\n263;2024-08-29;97;12;4;4;0\n264;2024-08-30;91;9;5;2;0\n265;2024-09-01;106;10;2;2;10\n266;2024-09-02;65;14;2;1;5\n267;2024-09-02;74;15;2;1;5\n268;2024-09-02;69;16;1;2;0\n269;2024-09-03;95;6;4;1;10\n270;2024-09-03;132;18;1;3;0\n271;2024-09-03;28;9;3;5;0\n272;2024-09-04;3;16;5;1;0\n273;2024-09-04;80;3;5;3;10\n274;2024-09-05;61;16;2;2;10\n275;2024-09-05;56;4;1;2;10\n276;2024-09-07;133;24;2;1;10\n277;2024-09-08;140;12;4;4;0\n278;2024-09-10;5;6;2;4;0\n279;2024-09-13;117;16;3;2;0\n280;2024-09-17;21;15;4;1;10\n281;2024-09-17;133;12;1;1;10\n282;2024-09-17;80;19;1;4;0\n283;2024-09-18;4;3;2;3;5\n284;2024-09-18;37;21;5;3;5\n285;2024-09-18;105;24;2;2;15\n286;2024-09-19;140;14;5;2;0\n287;2024-09-19;136;2;2;1;15\n288;2024-09-20;106;1;1;2;0\n289;2024-09-20;96;13;5;1;0\n290;2024-09-21;42;2;5;3;10\n291;2024-09-22;42;1;1;4;15\n292;2024-09-22;31;13;3;2;0\n293;2024-09-23;59;24;3;2;0\n294;2024-09-23;19;18;1;2;0\n295;2024-09-23;16;17;2;1;0\n296;2024-09-23;95;4;3;2;5\n297;2024-09-24;107;14;1;3;10\n298;2024-09-24;127;21;3;3;0\n299;2024-09-25;35;12;1;2;5\n300;2024-09-25;104;1;1;2;0\n301;2024-09-26;18;22;1;1;0\n302;2024-09-28;81;19;3;4;15\n303;2024-09-28;3;1;2;3;5\n304;2024-09-28;1;10;4;2;10\n305;2024-09-29;78;2;1;2;0\n306;2024-09-30;146;9;2;3;10\n307;2024-09-30;46;5;5;1;10\n308;2024-10-01;56;2;1;2;0\n309;2024-10-02;19;2;2;2;0\n310;2024-10-02;136;18;5;1;0\n311;2024-10-02;56;14;4;1;0\n312;2024-10-02;106;3;3;1;0\n313;2024-10-03;52;19;1;1;15\n314;2024-10-03;107;1;3;5;0\n315;2024-10-05;118;9;3;1;15\n316;2024-10-05;78;20;2;1;15\n317;2024-10-05;115;14;1;2;5\n318;2024-10-06;80;14;3;1;15\n319;2024-10-06;8;3;3;1;0\n320;2024-10-06;31;17;2;5;15\n321;2024-10-07;35;8;1;2;15\n322;2024-10-07;60;18;5;1;0\n323;2024-10-07;141;16;1;1;0\n324;2024-10-08;19;11;1;1;0\n325;2024-10-08;97;5;4;1;0\n326;2024-10-09;22;1;2;1;0\n327;2024-10-09;150;13;3;1;0\n328;2024-10-09;48;12;1;2;0\n329;2024-10-10;140;13;4;3;0\n330;2024-10-10;124;7;1;2;0\n331;2024-10-10;132;8;1;1;0\n332;2024-10-10;141;3;4;1;15\n333;2024-10-10;114;1;3;1;0\n334;2024-10-11;68;3;4;1;0\n335;2024-10-11;79;9;2;1;0\n336;2024-10-11;47;20;2;4;0\n337;2024-10-12;46;19;1;4;10\n338;2024-10-13;31;3;5;3;0\n339;2024-10-13;14;5;1;5;5\n340;2024-10-14;8;2;1;3;5\n341;2024-10-15;125;22;2;1;10\n342;2024-10-16;128;8;5;3;0\n343;2024-10-16;24;2;2;1;5\n344;2024-10-18;115;8;1;1;0\n345;2024-10-18;62;15;1;1;0\n346;2024-10-18;33;23;3;3;10\n347;2024-10-19;119;21;2;1;0\n348;2024-10-19;3;8;1;1;0\n349;2024-10-19;80;24;1;4;15\n350;2024-10-19;79;21;2;2;10\n351;2024-10-19;61;20;3;1;0\n352;2024-10-21;46;14;4;1;0\n353;2024-10-21;46;24;1;1;0\n354;2024-10-21;114;13;1;2;15\n355;2024-10-21;115;5;1;4;0\n356;2024-10-21;115;18;4;1;0\n357;2024-10-22;104;20;5;2;0\n358;2024-10-22;67;23;2;2;10\n359;2024-10-22;67;2;5;2;15\n360;2024-10-24;69;23;5;5;0\n361;2024-10-25;35;16;1;1;15\n362;2024-10-26;14;9;2;2;0\n363;2024-10-27;75;21;1;2;10\n364;2024-10-30;115;8;3;1;0\n365;2024-10-31;92;9;3;1;5\n366;2024-10-31;95;17;2;1;0\n367;2024-11-01;21;17;2;2;10\n368;2024-11-01;6;14;4;3;0\n369;2024-11-01;118;16;3;3;0\n370;2024-11-01;56;13;3;3;5\n371;2024-11-02;4;14;2;2;0\n372;2024-11-02;69;7;1;1;5\n373;2024-11-03;83;14;1;1;0\n374;2024-11-04;140;16;3;1;0\n375;2024-11-04;16;15;1;3;5\n376;2024-11-04;24;8;3;3;15\n377;2024-11-04;3;8;1;2;0\n378;2024-11-04;91;23;3;2;0\n379;2024-11-05;28;5;2;1;0\n380;2024-11-06;81;4;3;2;15\n381;2024-11-06;112;16;1;1;0\n382;2024-11-07;125;6;2;1;0\n383;2024-11-07;11;13;1;1;0\n384;2024-11-07;82;8;1;1;0\n385;2024-11-08;95;18;3;1;0\n386;2024-11-08;1;13;5;3;5\n387;2024-11-09;124;20;2;1;5\n388;2024-11-09;18;22;1;1;0\n389;2024-11-09;96;16;5;4;0\n390;2024-11-10;79;19;2;1;10\n391;2024-11-11;128;21;4;1;10\n392;2024-11-11;31;14;3;1;0\n393;2024-11-12;49;24;1;3;15\n394;2024-11-12;27;8;2;1;0\n395;2024-11-12;141;13;2;1;10\n396;2024-11-13;83;14;5;3;0\n397;2024-11-13;15;17;4;1;0\n398;2024-11-14;35;6;2;4;0\n399;2024-11-14;146;9;1;1;5\n400;2024-11-14;19;13;3;1;10\n401;2024-11-14;20;16;1;1;10\n402;2024-11-14;107;18;1;4;10\n403;2024-11-14;119;15;2;1;15\n404;2024-11-14;4;8;4;1;10\n405;2024-11-14;136;15;4;1;10\n406;2024-11-15;97;16;3;1;0\n407;2024-11-15;150;21;5;1;5\n408;2024-11-15;56;16;3;1;15\n409;2024-11-16;65;17;3;1;0\n410;2024-11-16;126;16;3;3;0\n411;2024-11-17;149;15;4;1;0\n412;2024-11-17;31;17;1;2;0\n413;2024-11-17;92;3;2;2;0\n414;2024-11-17;122;19;3;2;5\n415;2024-11-18;21;5;2;2;0\n416;2024-11-18;74;3;2;1;0\n417;2024-11-18;49;23;3;1;0\n418;2024-11-19;49;15;4;4;0\n419;2024-11-19;6;16;1;4;0\n420;2024-11-20;14;13;1;1;5\n421;2024-11-20;125;15;1;3;0\n422;2024-11-21;42;13;5;1;10\n423;2024-11-21;33;13;1;1;15\n424;2024-11-21;52;24;2;1;15\n425;2024-11-22;11;9;3;2;0\n426;2024-11-23;16;1;5;2;0\n427;2024-11-24;25;14;3;1;10\n428;2024-11-24;47;22;4;2;0\n429;2024-11-26;121;23;4;4;0\n430;2024-11-26;143;7;4;3;10\n431;2024-11-27;108;2;2;4;5\n432;2024-11-27;78;9;5;2;0\n433;2024-11-28;41;23;5;2;5\n434;2024-11-28;18;18;1;2;5\n435;2024-11-29;32;17;1;4;10\n436;2024-11-30;118;3;1;2;0\n437;2024-11-30;37;10;1;4;0\n438;2024-11-30;65;7;1;1;0\n439;2024-12-01;18;10;1;4;10\n440;2024-12-01;132;17;2;1;5\n441;2024-12-01;15;12;1;1;10\n442;2024-12-02;84;15;3;4;0\n443;2024-12-02;61;6;1;4;0\n444;2024-12-02;32;21;2;1;0\n445;2024-12-02;37;14;1;1;0\n446;2024-12-03;128;20;5;1;0\n447;2024-12-03;126;9;3;3;10\n448;2024-12-03;115;10;3;2;0\n449;2024-12-03;111;2;1;1;0\n450;2024-12-03;19;11;1;1;0\n451;2024-12-03;25;14;2;4;0\n452;2024-12-04;82;11;1;1;0\n453;2024-12-04;21;15;1;2;15\n454;2024-12-04;18;23;3;4;0\n455;2024-12-04;79;17;2;3;0\n456;2024-12-04;78;24;3;4;0\n457;2024-12-04;91;5;1;2;0\n458;2024-12-04;36;2;4;1;10\n459;2024-12-05;140;9;4;1;10\n460;2024-12-05;146;8;3;2;0\n461;2024-12-05;112;8;3;2;0\n462;2024-12-06;100;5;2;3;0\n463;2024-12-07;54;14;1;1;15\n464;2024-12-07;63;11;2;1;0\n465;2024-12-07;35;24;1;1;0\n466;2024-12-08;119;15;5;2;0\n467;2024-12-09;107;10;1;1;0\n468;2024-12-09;125;1;3;2;0\n469;2024-12-09;109;7;5;1;0\n470;2024-12-09;36;1;3;2;15\n471;2024-12-09;64;9;4;1;15\n472;2024-12-10;5;13;1;5;0\n473;2024-12-11;37;3;3;1;10\n474;2024-12-11;12;4;1;3;0\n475;2024-12-11;102;13;1;3;0\n476;2024-12-12;36;7;2;1;15\n477;2024-12-13;79;3;1;4;0\n478;2024-12-13;48;7;5;4;15\n479;2024-12-13;85;12;3;3;0\n480;2024-12-14;124;22;1;1;0\n481;2024-12-14;8;24;2;2;5\n482;2024-12-15;102;3;5;3;5\n483;2024-12-15;132;12;3;1;0\n484;2024-12-15;77;10;3;1;0\n485;2024-12-15;80;22;2;1;0\n486;2024-12-16;85;13;1;2;10\n487;2024-12-16;46;18;1;4;0\n488;2024-12-17;42;11;1;1;0\n489;2024-12-17;147;13;1;3;0\n490;2024-12-17;136;6;2;1;5\n491;2024-12-18;90;5;4;2;10\n492;2024-12-18;15;18;4;2;0\n493;2024-12-19;19;12;5;2;0\n494;2024-12-20;81;24;1;1;0\n495;2024-12-20;8;6;1;1;0\n496;2024-12-20;77;5;2;5;0\n497;2024-12-21;49;19;3;1;0\n498;2024-12-22;20;11;5;1;0\n499;2024-12-22;114;23;4;1;0\n500;2024-12-22;24;3;1;1;0\n501;2024-12-22;12;13;5;1;0\n502;2024-12-22;127;4;5;4;0\n503;2024-12-23;56;18;4;1;15\n504;2024-12-23;69;23;5;1;0\n505;2024-12-23;106;6;2;2;0\n506;2024-12-23;68;6;3;1;0\n507;2024-12-23;37;24;3;3;10\n508;2024-12-24;37;16;3;4;10\n509;2024-12-24;111;17;1;1;0\n510;2024-12-25;95;18;4;2;0\n511;2024-12-25;100;18;5;1;0\n512;2024-12-25;116;15;5;1;5\n513;2024-12-26;60;6;2;1;0\n514;2024-12-26;126;20;3;4;0\n515;2024-12-26;126;22;1;2;10\n516;2024-12-26;95;7;1;3;0\n517;2024-12-26;21;1;5;5;10\n518;2024-12-27;75;6;1;1;0\n519;2024-12-27;52;19;1;1;0\n520;2024-12-27;27;7;5;1;5\n521;2024-12-28;92;17;3;1;10\n522;2024-12-29;97;6;5;1;15\n523;2024-12-29;111;1;1;3;0\n524;2024-12-29;68;24;1;2;15\n525;2024-12-29;147;11;1;1;5\n526;2024-12-31;107;1;4;2;0\n527;2024-12-31;53;11;2;1;0\n528;2024-12-31;112;22;1;1;10\n529;2025-01-02;114;6;1;3;0\n530;2025-01-03;116;19;4;1;15\n531;2025-01-03;12;7;3;1;15\n532;2025-01-04;6;5;2;1;0\n533;2025-01-04;64;11;5;1;0\n534;2025-01-04;68;23;2;4;10\n535;2025-01-05;97;3;4;1;0\n536;2025-01-05;72;1;1;1;10\n537;2025-01-06;25;3;1;1;10\n538;2025-01-08;69;22;4;1;0\n539;2025-01-11;45;9;1;1;0\n540;2025-01-11;95;24;3;4;10\n541;2025-01-12;86;6;4;2;15\n542;2025-01-12;11;12;1;1;0\n543;2025-01-12;136;23;1;1;10\n544;2025-01-13;126;21;1;3;0\n545;2025-01-13;25;7;2;1;0\n546;2025-01-13;83;14;1;2;0\n547;2025-01-14;38;1;5;1;0\n548;2025-01-14;49;7;3;1;5\n549;2025-01-16;41;24;1;2;15\n550;2025-01-17;102;20;2;1;0\n551;2025-01-18;62;11;5;3;5\n552;2025-01-20;74;17;5;2;15\n553;2025-01-21;54;9;3;2;0\n554;2025-01-21;52;20;2;2;0\n555;2025-01-21;120;18;4;2;0\n556;2025-01-23;6;2;1;3;0\n557;2025-01-23;85;21;2;1;0\n558;2025-01-24;28;4;4;5;0\n559;2025-01-24;136;2;2;2;15\n560;2025-01-25;32;2;4;2;10\n561;2025-01-26;150;23;3;3;10\n562;2025-01-27;81;15;2;1;0\n563;2025-01-29;19;11;4;3;15\n564;2025-01-31;149;22;1;4;10\n565;2025-02-02;18;24;2;3;0\n566;2025-02-03;119;9;2;1;15\n567;2025-02-03;124;21;5;1;0\n568;2025-02-04;54;19;5;3;15\n569;2025-02-04;112;20;5;2;0\n570;2025-02-04;93;5;2;2;0\n571;2025-02-06;32;10;2;2;0\n572;2025-02-07;18;7;2;5;0\n573;2025-02-08;148;20;3;1;5\n574;2025-02-09;1;13;3;2;15\n575;2025-02-09;103;16;5;4;0\n576;2025-02-12;120;20;1;1;10\n577;2025-02-13;146;8;5;4;15\n578;2025-02-13;80;5;1;1;10\n579;2025-02-13;21;13;3;1;15\n580;2025-02-14;69;15;1;1;5\n581;2025-02-14;72;10;2;1;10\n582;2025-02-14;21;3;3;4;5\n583;2025-02-14;5;11;2;2;0\n584;2025-02-18;141;12;3;1;15\n585;2025-02-18;69;2;4;3;0\n586;2025-02-18;128;14;3;1;10\n587;2025-02-20;36;16;4;1;5\n588;2025-02-20;127;23;5;1;0\n589;2025-02-22;143;23;2;2;0\n590;2025-02-22;20;1;4;2;0\n591;2025-02-23;53;24;5;1;0\n592;2025-02-24;131;20;1;2;5\n593;2025-02-24;3;24;2;5;10\n594;2025-02-25;15;18;3;1;0\n595;2025-02-26;61;18;1;2;15\n596;2025-03-02;55;24;2;2;10\n597;2025-03-02;87;2;5;3;0\n598;2025-03-02;87;3;1;1;0\n599;2025-03-02;27;7;1;5;0\n600;2025-03-02;23;10;5;4;5\n601;2025-03-03;91;14;2;1;5\n602;2025-03-03;77;18;5;4;15\n603;2025-03-03;65;4;1;1;0\n604;2025-03-04;69;15;2;1;0\n605;2025-03-05;38;21;2;2;0\n606;2025-03-05;63;2;1;4;0\n607;2025-03-06;36;22;3;3;10\n608;2025-03-06;124;5;2;2;15\n609;2025-03-07;127;2;2;2;10\n610;2025-03-08;52;11;5;1;0\n611;2025-03-09;17;14;1;1;15\n612;2025-03-10;86;1;5;4;15\n613;2025-03-10;125;9;2;2;0\n614;2025-03-10;20;12;3;3;0\n615;2025-03-10;49;3;5;1;0\n616;2025-03-11;78;21;1;1;0\n617;2025-03-11;142;16;1;3;10\n618;2025-03-11;33;21;5;1;15\n619;2025-03-11;105;10;3;4;15\n620;2025-03-11;38;9;1;1;5\n621;2025-03-13;112;20;1;3;0\n622;2025-03-14;119;16;2;1;0\n623;2025-03-14;87;12;5;1;0\n624;2025-03-15;23;23;5;1;15\n625;2025-03-16;15;6;5;1;0\n626;2025-03-17;32;8;1;2;0\n627;2025-03-17;22;10;1;3;0\n628;2025-03-18;23;16;3;4;5\n629;2025-03-18;35;14;1;1;10\n630;2025-03-18;117;19;1;2;0\n631;2025-03-19;71;6;1;2;0\n632;2025-03-19;148;18;1;1;15\n633;2025-03-21;83;15;1;1;10\n634;2025-03-21;96;17;1;1;5\n635;2025-03-21;10;10;1;4;0\n636;2025-03-23;28;20;2;1;5\n637;2025-03-23;85;10;1;1;0\n638;2025-03-24;27;23;1;1;0\n639;2025-03-25;65;17;1;4;10\n640;2025-03-25;136;15;2;1;10\n641;2025-03-25;68;12;5;3;15\n642;2025-03-27;31;8;4;1;0\n643;2025-03-28;94;4;2;2;10\n644;2025-03-29;62;1;5;3;0\n645;2025-03-29;50;23;1;1;15\n646;2025-03-30;110;1;3;2;0\n647;2025-03-31;83;5;1;3;10\n648;2025-04-02;148;17;3;2;0\n649;2025-04-02;125;12;3;1;0\n650;2025-04-03;125;9;1;1;10\n651;2025-04-03;60;14;1;3;0\n652;2025-04-04;73;8;1;2;5\n653;2025-04-04;90;3;1;3;15\n654;2025-04-05;19;23;1;4;0\n655;2025-04-05;94;5;2;4;5\n656;2025-04-07;49;8;1;1;15\n657;2025-04-07;46;16;4;1;15\n658;2025-04-07;10;3;1;1;0\n659;2025-04-08;102;15;2;5;0\n660;2025-04-09;15;13;2;2;15\n661;2025-04-09;94;19;3;2;0\n662;2025-04-09;100;14;1;2;0\n663;2025-04-11;31;21;4;1;0\n664;2025-04-11;100;9;1;4;0\n665;2025-04-12;73;24;1;1;15\n666;2025-04-13;150;16;1;1;5\n667;2025-04-13;14;9;2;2;10\n668;2025-04-13;46;2;1;1;0\n669;2025-04-14;33;24;1;4;0\n670;2025-04-15;87;23;3;2;0\n671;2025-04-15;122;21;2;3;0\n672;2025-04-16;26;19;2;5;10\n673;2025-04-17;21;4;3;4;0\n674;2025-04-18;55;19;3;5;10\n675;2025-04-18;23;23;1;1;0\n676;2025-04-19;127;8;1;3;0\n677;2025-04-19;140;12;5;1;15\n678;2025-04-19;140;19;4;1;5\n679;2025-04-19;79;4;3;1;10\n680;2025-04-20;37;24;3;1;0\n681;2025-04-20;104;4;3;3;10\n682;2025-04-20;66;17;1;1;0\n683;2025-04-20;25;7;1;1;0\n684;2025-04-20;111;19;2;1;0\n685;2025-04-22;90;6;3;4;0\n686;2025-04-22;131;11;1;1;0\n687;2025-04-22;131;7;5;1;0\n688;2025-04-23;82;13;1;2;0\n689;2025-04-24;35;19;2;1;5\n690;2025-04-24;84;4;5;1;15\n691;2025-04-24;18;12;1;1;0\n692;2025-04-24;61;18;1;1;5\n693;2025-04-25;23;24;1;2;0\n694;2025-04-26;47;14;1;1;5\n695;2025-04-26;74;14;1;3;0\n696;2025-04-26;94;13;4;2;5\n697;2025-04-30;53;17;2;4;5\n698;2025-04-30;38;1;2;1;0\n699;2025-05-01;12;15;2;1;0\n700;2025-05-01;21;9;1;2;0\n701;2025-05-01;62;12;5;2;0\n702;2025-05-01;102;9;1;3;0\n703;2025-05-02;11;3;5;1;5\n704;2025-05-03;126;6;2;1;0\n705;2025-05-03;113;11;5;1;5\n706;2025-05-03;27;6;3;2;0\n707;2025-05-04;140;20;1;2;10\n708;2025-05-04;90;3;4;1;0\n709;2025-05-06;125;17;1;3;10\n710;2025-05-06;67;19;1;1;0\n711;2025-05-07;69;7;3;4;10\n712;2025-05-09;24;4;1;1;0\n713;2025-05-09;38;2;1;2;10\n714;2025-05-09;8;3;3;1;10\n715;2025-05-10;20;7;1;1;15\n716;2025-05-10;42;13;4;1;15\n717;2025-05-10;121;17;1;1;15\n718;2025-05-10;66;1;1;4;0\n719;2025-05-10;26;8;1;2;15\n720;2025-05-11;30;8;3;2;5\n721;2025-05-11;61;15;1;3;0\n722;2025-05-11;69;24;1;1;0\n723;2025-05-11;95;4;3;1;0\n724;2025-05-12;22;1;2;1;5\n725;2025-05-12;65;12;1;1;0\n726;2025-05-12;2;3;2;1;0\n727;2025-05-13;32;12;3;1;0\n728;2025-05-13;132;9;1;1;0\n729;2025-05-13;75;14;2;4;0\n730;2025-05-14;33;11;4;1;0\n731;2025-05-15;116;2;1;1;15\n732;2025-05-15;102;22;2;5;0\n733;2025-05-16;131;23;4;1;0\n734;2025-05-16;64;24;1;1;15\n735;2025-05-18;36;5;3;2;0\n736;2025-05-19;127;12;1;4;5\n737;2025-05-19;126;13;2;4;5\n738;2025-05-20;61;24;2;1;15\n739;2025-05-20;93;2;2;1;0\n740;2025-05-21;28;9;1;1;5\n741;2025-05-21;28;23;5;1;15\n742;2025-05-22;42;8;5;1;0\n743;2025-05-22;143;7;4;3;0\n744;2025-05-23;115;13;3;1;0\n745;2025-05-24;95;14;1;1;0\n746;2025-05-24;1;14;2;1;0\n747;2025-05-24;89;9;1;1;0\n748;2025-05-25;42;20;1;1;5\n749;2025-05-27;18;2;4;1;0\n750;2025-05-27;48;12;2;3;0\n751;2025-05-28;36;11;2;2;0\n752;2025-05-29;108;2;4;2;5\n753;2025-05-29;74;10;2;1;10\n754;2025-05-30;39;1;1;4;5\n755;2025-06-02;93;15;1;1;0\n756;2025-06-03;122;22;1;2;10\n757;2025-06-04;10;7;5;2;0\n758;2025-06-04;73;11;4;1;5\n759;2025-06-04;79;8;1;1;0\n760;2025-06-04;61;15;2;3;0\n761;2025-06-04;120;6;3;4;0\n762;2025-06-05;75;20;5;1;15\n763;2025-06-05;39;8;5;1;0\n764;2025-06-06;64;15;4;3;5\n765;2025-06-08;38;1;5;2;15\n766;2025-06-09;65;13;2;1;0\n767;2025-06-10;117;3;4;3;0\n768;2025-06-10;22;7;1;5;0\n769;2025-06-10;124;21;1;3;0\n770;2025-06-11;130;14;1;1;0\n771;2025-06-11;83;14;5;3;5\n772;2025-06-11;8;17;2;1;5\n773;2025-06-11;25;13;5;4;5\n774;2025-06-11;118;14;2;1;0\n775;2025-06-12;10;4;1;1;0\n776;2025-06-13;105;12;2;2;0\n777;2025-06-14;73;23;1;1;0\n778;2025-06-14;30;17;2;4;0\n779;2025-06-14;125;23;5;1;0\n780;2025-06-14;71;14;5;2;10\n781;2025-06-15;73;16;3;2;0\n782;2025-06-16;23;24;5;1;5\n783;2025-06-16;67;4;1;4;15\n784;2025-06-17;1;18;5;2;0\n785;2025-06-18;45;1;2;4;0\n786;2025-06-19;122;24;4;1;15\n787;2025-06-20;149;5;4;1;5\n788;2025-06-21;86;18;5;5;5\n789;2025-06-22;31;22;1;1;0\n790;2025-06-22;61;22;3;2;0\n791;2025-06-24;20;20;1;3;15\n792;2025-06-24;150;19;1;1;0\n793;2025-06-24;130;5;1;1;0\n794;2025-06-24;150;2;2;4;5\n795;2025-06-24;150;2;1;2;10\n796;2025-06-25;5;5;5;1;0\n797;2025-06-27;53;16;5;3;10\n798;2025-06-27;132;6;2;1;0\n799;2025-06-28;41;4;5;2;0\n800;2025-06-28;5;3;1;1;0\n801;2025-06-29;93;12;2;1;5\n802;2025-06-29;91;16;1;1;0\n803;2025-06-30;99;22;1;1;10\n804;2025-06-30;66;9;3;1;0\n805;2025-06-30;130;5;1;5;0\n806;2025-07-01;147;1;1;4;15\n807;2025-07-03;148;9;5;1;0\n808;2025-07-03;90;24;4;2;15\n809;2025-07-04;42;19;1;1;0\n810;2025-07-04;119;20;3;2;0\n811;2025-07-05;88;4;4;1;0\n812;2025-07-05;149;3;1;2;0\n813;2025-07-05;68;17;3;4;15\n814;2025-07-06;6;3;3;1;0\n815;2025-07-07;41;15;1;3;0\n816;2025-07-08;139;3;2;2;0\n817;2025-07-09;100;20;1;2;0\n818;2025-07-10;21;9;5;2;10\n819;2025-07-10;16;2;5;2;5\n820;2025-07-10;59;5;1;2;0\n821;2025-07-11;94;23;3;2;15\n822;2025-07-11;44;6;1;1;5\n823;2025-07-11;89;7;3;1;15\n824;2025-07-11;81;17;2;2;0\n825;2025-07-14;124;21;2;4;15\n826;2025-07-15;75;24;2;1;5\n827;2025-07-15;122;22;4;1;5\n828;2025-07-16;99;17;5;5;0\n829;2025-07-16;12;4;1;3;10\n830;2025-07-16;19;2;4;1;0\n831;2025-07-16;87;16;4;2;0\n832;2025-07-18;150;17;3;1;10\n833;2025-07-18;1;6;5;1;0\n834;2025-07-19;82;7;2;1;10\n835;2025-07-22;111;21;1;2;0\n836;2025-07-23;144;17;2;1;10\n837;2025-07-23;87;19;1;2;0\n838;2025-07-23;65;14;1;4;0\n839;2025-07-24;83;8;1;2;5\n840;2025-07-24;61;14;2;1;0\n841;2025-07-25;77;20;4;1;15\n842;2025-07-26;59;20;1;1;0\n843;2025-07-26;18;9;2;2;5\n844;2025-07-27;45;3;5;2;5\n845;2025-07-27;99;8;2;3;0\n846;2025-07-27;144;15;1;1;0\n847;2025-07-29;110;24;4;2;0\n848;2025-07-30;57;10;5;3;0\n849;2025-07-31;149;16;4;1;0\n850;2025-07-31;100;7;5;3;5\n851;2025-08-01;146;7;4;1;0\n852;2025-08-01;60;14;5;1;0\n853;2025-08-02;136;19;1;2;0\n854;2025-08-03;24;13;5;2;0\n855;2025-08-06;36;11;2;1;0\n856;2025-08-07;83;21;5;1;0\n857;2025-08-09;140;24;4;4;5\n858;2025-08-10;117;20;5;3;15\n859;2025-08-10;89;1;4;1;0\n860;2025-08-10;99;4;1;3;15\n861;2025-08-11;112;12;1;1;0\n862;2025-08-12;20;14;5;4;15\n863;2025-08-12;41;9;2;1;5\n864;2025-08-13;142;6;2;2;0\n865;2025-08-13;89;12;2;4;0\n866;2025-08-14;7;11;1;2;0\n867;2025-08-15;120;20;2;3;10\n868;2025-08-16;146;14;1;2;0\n869;2025-08-16;105;19;1;2;5\n870;2025-08-16;82;24;2;3;5\n871;2025-08-16;63;16;2;1;0\n872;2025-08-17;132;13;1;1;0\n873;2025-08-18;83;23;1;1;0\n874;2025-08-19;93;19;3;3;10\n875;2025-08-19;150;3;2;1;0\n876;2025-08-19;109;6;1;1;0\n877;2025-08-20;85;20;2;1;0\n878;2025-08-20;122;22;3;1;5\n879;2025-08-20;95;11;2;2;0\n880;2025-08-20;122;22;5;1;0\n881;2025-08-23;77;11;3;3;0\n882;2025-08-24;55;19;4;1;0\n883;2025-08-24;128;20;5;1;15\n884;2025-08-24;82;19;2;1;0\n885;2025-08-24;140;8;2;2;0\n886;2025-08-24;22;15;5;1;0\n887;2025-08-25;49;23;2;1;0\n888;2025-08-26;4;19;3;5;0\n889;2025-08-26;131;10;1;2;10\n890;2025-08-26;14;8;2;3;0\n891;2025-08-27;28;4;3;5;5\n892;2025-08-28;37;4;2;2;0\n893;2025-08-28;39;22;1;1;0\n894;2025-08-30;139;22;1;1;0\n895;2025-08-31;25;16;1;4;0\n896;2025-09-01;64;17;2;3;5\n897;2025-09-01;118;10;4;1;0\n898;2025-09-03;129;3;4;2;15\n899;2025-09-03;87;1;2;1;5\n900;2025-09-03;38;17;1;1;0\n901;2025-09-03;81;6;1;1;0\n902;2025-09-04;5;19;5;4;10\n903;2025-09-04;130;7;1;2;0\n904;2025-09-04;77;12;5;1;15\n905;2025-09-05;145;19;1;2;0\n906;2025-09-05;46;19;1;1;0\n907;2025-09-06;145;12;1;1;15\n908;2025-09-06;3;23;5;1;0\n909;2025-09-08;77;1;2;1;15\n910;2025-09-08;30;16;1;2;0\n911;2025-09-08;24;5;2;1;0\n912;2025-09-08;70;24;2;2;5\n913;2025-09-09;91;24;3;2;5\n914;2025-09-10;20;4;5;1;0\n915;2025-09-10;86;11;1;1;10\n916;2025-09-11;144;21;5;1;0\n917;2025-09-11;76;13;3;1;0\n918;2025-09-12;113;20;5;1;5\n919;2025-09-15;136;19;2;1;0\n920;2025-09-15;85;17;3;1;10\n921;2025-09-15;97;17;1;1;0\n922;2025-09-16;107;10;1;5;0\n923;2025-09-16;149;7;4;2;15\n924;2025-09-16;62;24;1;3;0\n925;2025-09-17;128;21;1;1;15\n926;2025-09-18;67;2;4;1;0\n927;2025-09-18;74;7;5;3;0\n928;2025-09-18;11;21;3;3;0\n929;2025-09-19;76;10;1;1;15\n930;2025-09-19;61;2;3;5;0\n931;2025-09-20;119;11;4;1;0\n932;2025-09-20;59;12;2;3;0\n933;2025-09-20;101;20;4;1;0\n934;2025-09-20;22;21;1;2;15\n935;2025-09-21;50;24;3;5;0\n936;2025-09-21;57;11;3;1;0\n937;2025-09-21;102;14;1;5;5\n938;2025-09-21;136;13;2;1;5\n939;2025-09-22;1;21;1;1;15\n940;2025-09-22;88;5;5;2;0\n941;2025-09-22;148;23;1;1;10\n942;2025-09-22;62;9;1;1;10\n943;2025-09-23;57;20;3;2;5\n944;2025-09-23;89;7;4;3;10\n945;2025-09-23;145;23;5;5;10\n946;2025-09-23;76;6;4;1;0\n947;2025-09-24;106;3;5;2;0\n948;2025-09-24;70;14;1;1;0\n949;2025-09-25;10;10;1;4;10\n950;2025-09-25;114;21;5;4;0\n951;2025-09-25;119;1;1;1;10\n952;2025-09-25;128;21;4;1;0\n953;2025-09-25;52;24;2;1;0\n954;2025-09-25;146;9;4;2;0\n955;2025-09-26;27;9;1;1;10\n956;2025-09-26;22;6;1;4;0\n957;2025-09-27;48;20;2;1;5\n958;2025-09-27;50;12;5;3;15\n959;2025-09-27;7;21;4;1;10\n960;2025-09-27;23;19;1;1;15\n961;2025-09-27;56;7;2;1;0\n962;2025-09-28;79;3;3;2;15\n963;2025-09-28;141;20;4;3;10\n964;2025-09-28;90;7;2;1;0\n965;2025-09-29;114;13;3;1;15\n966;2025-09-29;72;18;1;1;0\n967;2025-10-01;119;23;3;1;0\n968;2025-10-01;15;2;1;2;0\n969;2025-10-02;66;15;1;1;5\n970;2025-10-02;51;9;5;2;0\n971;2025-10-02;96;24;4;2;0\n972;2025-10-03;131;20;5;2;15\n973;2025-10-03;6;16;2;2;5\n974;2025-10-03;36;17;4;1;15\n975;2025-10-03;78;2;3;1;5\n976;2025-10-03;129;9;3;2;0\n977;2025-10-05;78;2;5;1;5\n978;2025-10-05;6;14;2;1;0\n979;2025-10-05;63;12;3;1;0\n980;2025-10-06;72;9;2;3;0\n981;2025-10-07;69;7;1;2;15\n982;2025-10-08;73;17;3;1;15\n983;2025-10-10;23;15;1;4;15\n984;2025-10-12;124;11;3;4;5\n985;2025-10-14;92;17;3;2;0\n986;2025-10-14;83;24;3;2;10\n987;2025-10-15;143;21;1;3;0\n988;2025-10-16;142;16;5;1;0\n989;2025-10-16;58;17;4;1;0\n990;2025-10-17;65;20;3;3;0\n991;2025-10-17;49;5;2;1;0\n992;2025-10-17;37;17;1;1;0\n993;2025-10-18;51;21;2;3;5\n994;2025-10-19;60;23;1;1;5\n995;2025-10-19;120;24;1;3;0\n996;2025-10-19;17;5;5;1;0\n997;2025-10-19;107;7;2;1;0\n998;2025-10-19;74;15;3;2;15\n999;2025-10-20;126;3;3;1;15\n1000;2025-10-20;61;8;1;1;0\n1001;2025-10-22;28;15;1;4;15\n1002;2025-10-22;115;5;5;2;0\n1003;2025-10-22;56;3;3;1;10\n1004;2025-10-23;130;19;2;2;0\n1005;2025-10-23;66;5;1;4;0\n1006;2025-10-24;131;19;2;1;10\n1007;2025-10-25;136;10;2;4;10\n1008;2025-10-25;79;2;3;4;0\n1009;2025-10-25;91;21;4;1;0\n1010;2025-10-27;56;21;3;1;0\n1011;2025-10-27;55;20;4;2;0\n1012;2025-10-27;121;24;4;4;0\n1013;2025-10-28;30;19;3;2;0\n1014;2025-10-29;127;5;2;1;0\n1015;2025-10-29;14;12;1;1;0\n1016;2025-10-29;26;15;3;4;0\n1017;2025-10-30;99;24;2;2;0\n1018;2025-10-31;1;8;2;1;0\n1019;2025-10-31;30;11;2;1;0\n1020;2025-10-31;118;12;5;3;0\n1021;2025-10-31;46;2;4;1;0\n1022;2025-11-01;47;12;1;1;5\n1023;2025-11-01;1;21;3;4;15\n1024;2025-11-01;101;8;1;1;0\n1025;2025-11-01;113;10;1;2;0\n1026;2025-11-02;138;20;4;2;0\n1027;2025-11-02;3;11;1;3;15\n1028;2025-11-02;70;22;2;1;10\n1029;2025-11-03;149;9;3;1;0\n1030;2025-11-03;45;5;2;5;0\n1031;2025-11-03;72;12;1;1;10\n1032;2025-11-03;99;17;5;2;0\n1033;2025-11-03;43;7;1;1;0\n1034;2025-11-04;38;13;2;4;5\n1035;2025-11-04;125;24;5;2;15\n1036;2025-11-04;85;1;4;1;5\n1037;2025-11-05;2;10;1;4;0\n1038;2025-11-05;41;12;1;1;5\n1039;2025-11-05;83;14;3;2;5\n1040;2025-11-05;17;11;3;1;0\n1041;2025-11-07;49;23;5;1;0\n1042;2025-11-07;91;9;2;2;0\n1043;2025-11-07;21;17;3;1;15\n1044;2025-11-08;116;18;1;2;5\n1045;2025-11-09;83;13;3;1;0\n1046;2025-11-09;89;9;5;2;5\n1047;2025-11-09;101;2;2;2;5\n1048;2025-11-10;35;18;1;2;15\n1049;2025-11-10;16;2;1;2;0\n1050;2025-11-11;28;6;2;2;15\n1051;2025-11-11;133;17;2;5;0\n1052;2025-11-11;73;8;1;4;10\n1053;2025-11-12;63;4;1;1;5\n1054;2025-11-14;62;4;2;4;0\n1055;2025-11-14;19;6;1;1;10\n1056;2025-11-14;68;11;1;1;5\n1057;2025-11-15;10;15;2;3;10\n1058;2025-11-15;8;10;3;1;10\n1059;2025-11-15;7;4;5;1;15\n1060;2025-11-15;66;14;4;3;15\n1061;2025-11-15;139;12;2;2;0\n1062;2025-11-15;124;23;3;1;0\n1063;2025-11-15;73;8;2;2;10\n1064;2025-11-16;34;11;2;1;5\n1065;2025-11-16;114;20;5;1;0\n1066;2025-11-16;77;11;5;1;0\n1067;2025-11-17;48;10;1;1;0\n1068;2025-11-19;150;17;5;2;15\n1069;2025-11-19;58;22;1;2;0\n1070;2025-11-19;141;1;5;5;0\n1071;2025-11-19;134;21;5;5;5\n1072;2025-11-20;78;21;4;1;5\n1073;2025-11-21;7;10;1;2;10\n1074;2025-11-21;144;4;2;2;0\n1075;2025-11-22;35;16;1;1;0\n1076;2025-11-22;80;18;4;5;0\n1077;2025-11-23;37;13;1;1;5\n1078;2025-11-23;79;5;3;1;10\n1079;2025-11-23;37;1;2;2;0\n1080;2025-11-23;55;19;1;3;0\n1081;2025-11-23;80;7;5;2;0\n1082;2025-11-24;119;4;1;5;15\n1083;2025-11-24;73;21;4;5;5\n1084;2025-11-24;17;11;5;1;0\n1085;2025-11-24;104;21;5;2;10\n1086;2025-11-24;85;24;1;1;15\n1087;2025-11-25;101;5;1;2;0\n1088;2025-11-25;80;8;2;2;0\n1089;2025-11-25;78;23;2;4;15\n1090;2025-11-25;68;10;3;1;10\n1091;2025-11-25;137;17;3;1;0\n1092;2025-11-26;45;8;1;2;0\n1093;2025-11-26;41;20;3;1;0\n1094;2025-11-26;110;7;5;2;10\n1095;2025-11-27;134;15;3;3;15\n1096;2025-11-27;111;3;1;2;15\n1097;2025-11-28;39;11;4;1;0\n1098;2025-11-28;28;1;1;1;0\n1099;2025-11-28;132;21;1;1;0\n1100;2025-11-28;118;19;4;5;0\n1101;2025-11-28;72;1;1;1;5\n1102;2025-11-29;115;10;2;1;10\n1103;2025-11-29;29;23;1;1;10\n1104;2025-11-29;53;4;1;1;0\n1105;2025-11-29;122;4;2;1;0\n1106;2025-11-29;49;15;1;1;10\n1107;2025-11-30;105;5;2;1;0\n1108;2025-11-30;116;8;2;2;0\n1109;2025-11-30;142;15;4;2;5\n1110;2025-11-30;146;8;4;1;0\n1111;2025-12-01;29;7;2;3;15\n1112;2025-12-01;107;5;1;1;0\n1113;2025-12-01;25;14;3;4;15\n1114;2025-12-02;127;19;2;1;0\n1115;2025-12-02;33;10;1;1;15\n1116;2025-12-02;15;23;3;1;0\n1117;2025-12-03;23;3;3;1;10\n1118;2025-12-03;2;14;5;1;10\n1119;2025-12-03;103;22;1;2;0\n1120;2025-12-03;62;1;1;1;15\n1121;2025-12-04;139;10;3;1;0\n1122;2025-12-04;12;6;1;2;0\n1123;2025-12-05;89;18;4;3;10\n1124;2025-12-05;114;5;4;1;15\n1125;2025-12-05;53;1;1;1;5\n1126;2025-12-05;122;20;2;4;0\n1127;2025-12-06;30;13;3;1;0\n1128;2025-12-07;84;3;2;3;0\n1129;2025-12-07;60;24;2;1;10\n1130;2025-12-07;93;12;4;4;0\n1131;2025-12-07;114;6;1;3;0\n1132;2025-12-08;3;13;1;1;0\n1133;2025-12-09;59;24;1;2;5\n1134;2025-12-09;143;10;2;5;0\n1135;2025-12-09;140;12;2;1;10\n1136;2025-12-10;22;11;2;5;0\n1137;2025-12-10;56;13;2;2;10\n1138;2025-12-12;55;21;3;2;0\n1139;2025-12-12;14;9;2;2;15\n1140;2025-12-12;139;16;4;2;0\n1141;2025-12-12;10;10;5;1;5\n1142;2025-12-13;88;5;1;1;0\n1143;2025-12-13;15;5;3;1;15\n1144;2025-12-13;34;2;3;1;0\n1145;2025-12-14;29;7;4;2;10\n1146;2025-12-14;10;12;3;5;0\n1147;2025-12-14;29;24;2;1;0\n1148;2025-12-14;16;14;2;5;0\n1149;2025-12-14;114;3;5;1;0\n1150;2025-12-14;8;3;5;3;0\n1151;2025-12-14;68;15;1;2;0\n1152;2025-12-15;131;24;3;2;0\n1153;2025-12-16;142;7;1;1;5\n1154;2025-12-16;34;21;1;5;0\n1155;2025-12-16;56;3;5;4;0\n1156;2025-12-16;9;2;5;1;0\n1157;2025-12-17;85;20;5;2;0\n1158;2025-12-17;34;16;5;1;0\n1159;2025-12-18;102;23;2;1;5\n1160;2025-12-19;130;4;5;1;15\n1161;2025-12-19;62;1;3;2;0\n1162;2025-12-20;73;5;1;5;0\n1163;2025-12-20;128;15;2;1;0\n1164;2025-12-20;38;9;1;4;0\n1165;2025-12-21;136;11;4;3;10\n1166;2025-12-21;119;8;5;2;0\n1167;2025-12-21;118;3;2;1;0\n1168;2025-12-21;138;18;1;2;15\n1169;2025-12-21;130;6;5;1;5\n1170;2025-12-22;148;1;5;1;0\n1171;2025-12-22;117;24;4;5;5\n1172;2025-12-22;78;20;3;2;0\n1173;2025-12-22;132;18;2;3;0\n1174;2025-12-22;75;17;2;1;0\n1175;2025-12-23;16;9;1;2;10\n1176;2025-12-23;52;4;2;2;5\n1177;2025-12-23;100;1;1;5;0\n1178;2025-12-23;60;14;5;1;0\n1179;2025-12-24;95;11;2;3;10\n1180;2025-12-24;102;19;1;1;0\n1181;2025-12-25;103;1;3;1;10\n1182;2025-12-25;35;1;1;1;10\n1183;2025-12-25;126;18;5;3;5\n1184;2025-12-26;119;3;2;3;0\n1185;2025-12-26;40;5;1;2;15\n1186;2025-12-26;140;21;1;5;0\n1187;2025-12-27;90;9;1;1;0\n1188;2025-12-28;46;10;5;2;0\n1189;2025-12-28;65;24;4;2;0\n1190;2025-12-29;115;23;2;1;0\n1191;2025-12-29;77;16;1;4;0\n1192;2025-12-29;103;15;5;4;0\n1193;2025-12-30;75;16;1;1;10\n1194;2025-12-30;51;15;1;2;15\n1195;2025-12-30;76;24;1;1;0\n1196;2025-12-30;29;2;5;1;5\n1197;2025-12-30;148;15;5;1;10\n1198;2025-12-30;43;24;1;1;0\n1199;2025-12-31;59;10;5;2;0\n1200;2025-12-31;94;17;2;2;0\n", "clientes": "id_cliente;nombre;segmento;fecha_alta\n1;Micaela Fernandez;Particular;2023-09-19\n2;Agustina Acosta;Particular;2025-04-01\n3;Nicolas Ruiz;Particular;2024-07-13\n4;Santiago Fernandez;Particular;2024-03-10\n5;Camila Sosa;Particular;2024-04-05\n6;Rocio Romero;Particular;2024-08-09\n7;Agustina Ruiz;Particular;2025-06-21\n8;Micaela Acosta;Particular;2024-07-12\n9;Micaela Ruiz;Particular;2025-11-04\n10;Federico Perez;Particular;2025-02-18\n11;Facundo Sosa;Particular;2024-04-29\n12;Joaquin Acosta;Particular;2024-03-07\n13;Nicolas Sosa;Particular;2025-07-17\n14;Ezequiel Benitez;Particular;2023-08-20\n15;Matias Perez;Particular;2024-10-15\n16;Santiago Fernandez;Particular;2023-09-27\n17;Federico Diaz;Particular;2025-01-20\n18;Lucia Diaz;Particular;2024-09-06\n19;Agustina Ruiz;Particular;2023-06-06\n20;Florencia Herrera;Empresa;2024-10-26\n21;Florencia Medina;Particular;2023-12-28\n22;Julieta Romero;Particular;2024-10-01\n23;Julieta Diaz;Particular;2024-10-05\n24;Matias Lopez;Particular;2024-06-05\n25;Facundo Benitez;Particular;2024-04-15\n26;Julieta Medina;Particular;2025-04-14\n27;Ezequiel Benitez;Particular;2024-02-13\n28;Matias Benitez;Particular;2024-05-30\n29;Sofia Medina;Particular;2025-06-30\n30;Santiago Martinez;Particular;2025-03-31\n31;Carolina Alvarez;Particular;2024-07-07\n32;Tomas Perez;Empresa;2024-02-19\n33;Santiago Sosa;Particular;2024-02-16\n34;Federico Lopez;Particular;2025-10-09\n35;Joaquin Fernandez;Particular;2024-02-14\n36;Martin Diaz;Particular;2024-09-20\n37;Carolina Perez;Particular;2024-07-17\n38;Julieta Acosta;Particular;2025-01-05\n39;Camila Benitez;Particular;2025-04-02\n40;Camila Perez;Empresa;2025-11-16\n41;Carolina Torres;Particular;2024-11-25\n42;Camila Martinez;Particular;2023-10-28\n43;Joaquin Acosta;Particular;2025-10-25\n44;Martin Martinez;Particular;2025-05-17\n45;Micaela Torres;Particular;2025-01-07\n46;Santiago Lopez;Particular;2023-11-25\n47;Sofia Romero;Particular;2024-09-20\n48;Sofia Lopez;Particular;2024-05-08\n49;Carolina Diaz;Particular;2024-09-28\n50;Camila Acosta;Particular;2024-10-21\n51;Rocio Rodriguez;Empresa;2025-09-10\n52;Nicolas Medina;Empresa;2023-10-24\n53;Camila Perez;Particular;2023-12-10\n54;Camila Romero;Particular;2024-11-12\n55;Micaela Gomez;Particular;2025-01-01\n56;Carolina Alvarez;Empresa;2024-06-30\n57;Martin Perez;Empresa;2025-07-13\n58;Nicolas Perez;Particular;2025-03-19\n59;Julieta Rodriguez;Empresa;2023-08-24\n60;Ezequiel Sosa;Particular;2023-10-24\n61;Facundo Alvarez;Particular;2024-07-25\n62;Valentina Gomez;Particular;2023-11-15\n63;Nicolas Lopez;Particular;2023-07-08\n64;Facundo Martinez;Empresa;2024-02-15\n65;Ezequiel Perez;Particular;2024-06-09\n66;Nicolas Alvarez;Empresa;2025-03-20\n67;Martin Fernandez;Particular;2024-06-11\n68;Micaela Medina;Empresa;2024-02-16\n69;Agustina Martinez;Empresa;2023-07-04\n70;Rocio Perez;Empresa;2025-08-08\n71;Joaquin Ruiz;Empresa;2025-03-10\n72;Julieta Ruiz;Particular;2024-09-06\n73;Federico Fernandez;Particular;2025-01-24\n74;Federico Medina;Empresa;2023-08-26\n75;Rocio Perez;Empresa;2023-08-26\n76;Facundo Gomez;Particular;2025-07-19\n77;Nicolas Alvarez;Particular;2024-11-20\n78;Santiago Alvarez;Empresa;2024-07-17\n79;Tomas Benitez;Particular;2023-08-11\n80;Florencia Sosa;Particular;2024-07-10\n81;Facundo Ruiz;Particular;2023-10-13\n82;Carolina Gomez;Empresa;2024-06-12\n83;Lucia Lopez;Particular;2023-10-19\n84;Bruno Diaz;Particular;2024-11-16\n85;Matias Herrera;Particular;2024-11-15\n86;Carolina Lopez;Particular;2024-10-18\n87;Lucia Acosta;Particular;2025-01-31\n88;Facundo Martinez;Particular;2025-06-27\n89;Micaela Ruiz;Particular;2025-05-08\n90;Ezequiel Perez;Empresa;2024-10-02\n91;Bruno Benitez;Particular;2023-11-25\n92;Micaela Medina;Particular;2023-07-02\n93;Florencia Acosta;Empresa;2025-01-07\n94;Florencia Torres;Particular;2024-10-23\n95;Bruno Rodriguez;Particular;2023-06-17\n96;Rocio Acosta;Particular;2023-11-13\n97;Ezequiel Rodriguez;Empresa;2024-02-01\n98;Carolina Herrera;Empresa;2025-11-03\n99;Facundo Acosta;Particular;2025-06-28\n100;Ezequiel Gomez;Empresa;2024-11-05\n101;Carolina Perez;Particular;2025-09-15\n102;Lucia Acosta;Particular;2024-11-10\n103;Federico Alvarez;Particular;2024-12-17\n104;Valentina Sosa;Particular;2024-05-03\n105;Micaela Alvarez;Particular;2024-01-31\n106;Tomas Perez;Particular;2024-01-22\n107;Santiago Gomez;Empresa;2024-04-29\n108;Tomas Ruiz;Empresa;2024-07-20\n109;Santiago Torres;Empresa;2024-11-12\n110;Nicolas Benitez;Particular;2025-01-30\n111;Florencia Alvarez;Particular;2024-11-19\n112;Micaela Diaz;Empresa;2024-10-14\n113;Nicolas Martinez;Particular;2025-04-11\n114;Valentina Diaz;Particular;2024-03-22\n115;Lucia Alvarez;Particular;2024-02-07\n116;Martin Diaz;Particular;2023-09-12\n117;Federico Rodriguez;Empresa;2024-06-16\n118;Martin Diaz;Empresa;2023-08-18\n119;Santiago Romero;Particular;2024-07-05\n120;Bruno Ruiz;Empresa;2024-11-03\n121;Martin Alvarez;Particular;2024-07-05\n122;Facundo Herrera;Particular;2024-05-26\n123;Micaela Alvarez;Particular;2025-07-07\n124;Carolina Acosta;Particular;2024-02-17\n125;Florencia Torres;Empresa;2023-09-06\n126;Joaquin Martinez;Empresa;2023-08-17\n127;Matias Gomez;Particular;2024-07-07\n128;Camila Fernandez;Particular;2023-06-10\n129;Sofia Martinez;Empresa;2025-03-17\n130;Carolina Martinez;Particular;2025-06-08\n131;Joaquin Torres;Particular;2023-07-06\n132;Agustina Lopez;Particular;2023-11-15\n133;Facundo Herrera;Particular;2024-05-23\n134;Matias Ruiz;Particular;2025-11-13\n135;Agustina Medina;Particular;2025-09-20\n136;Lucia Alvarez;Particular;2024-07-23\n137;Ezequiel Rodriguez;Particular;2025-09-26\n138;Matias Benitez;Particular;2025-05-09\n139;Matias Torres;Particular;2025-07-01\n140;Santiago Perez;Empresa;2023-11-27\n141;Sofia Lopez;Particular;2023-07-27\n142;Agustina Romero;Particular;2024-09-25\n143;Rocio Alvarez;Particular;2023-08-18\n144;Facundo Acosta;Particular;2025-04-01\n145;Ezequiel Torres;Empresa;2025-06-16\n146;Bruno Sosa;Empresa;2024-09-26\n147;Rocio Gomez;Empresa;2024-12-17\n148;Facundo Romero;Particular;2025-01-29\n149;Martin Lopez;Particular;2024-10-28\n150;Valentina Sosa;Particular;2023-06-11\n", "productos": "id_producto;producto;categoria;precio;costo\n1;Lampara de escritorio;Hogar;18900;11000\n2;Set de sabanas;Hogar;32500;19000\n3;Cafetera de filtro;Hogar;41900;26000\n4;Organizador de cocina;Hogar;12900;6500\n5;Almohada ergonomica;Hogar;15900;8200\n6;Auriculares inalambricos;Tecnologia;54900;36000\n7;Teclado mecanico;Tecnologia;67900;44000\n8;Mouse optico;Tecnologia;11900;6000\n9;Cargador rapido USB-C;Tecnologia;14900;7800\n10;Parlante portatil;Tecnologia;38900;24500\n11;Soporte para notebook;Tecnologia;21900;12500\n12;Pelota de futbol;Deportes;19900;11000\n13;Mat de yoga;Deportes;17900;9500\n14;Mancuernas 5 kg;Deportes;28900;17500\n15;Botella termica;Deportes;16900;8800\n16;Cinta elastica;Deportes;9900;4200\n17;Mochila deportiva;Deportes;35900;21000\n18;Cuaderno A5;Libreria;4900;2100\n19;Set de lapiceras;Libreria;6900;3000\n20;Agenda anual;Libreria;9500;4300\n21;Resaltadores x6;Libreria;5900;2500\n22;Carpeta A4;Libreria;7200;3300\n23;Libro de cocina;Libreria;18500;10200\n24;Atlas ilustrado;Libreria;24500;14000\n", "sucursales": "id_sucursal;sucursal;provincia;region\n1;Resistencia;Chaco;NEA\n2;Corrientes;Corrientes;NEA\n3;Posadas;Misiones;NEA\n4;Formosa;Formosa;NEA\n5;Salta;Salta;NOA\n", "ventas_sucio": "fecha;cliente;producto;cantidad;monto\n2025-07-02;  micaela herrera  ;Atlas ilustrado;3;73500\n2025-11-18;Facundo Romero;Almohada ergonomica;1;15900\n2025-04-01;Carolina Diaz;Cargador rapido USB-C;2;29800\n2025-10-31;  santiago herrera  ;Mat de yoga;3;53700\n2025-05-05;Ezequiel Sosa;Resaltadores x6;5;29500\n2025-10-05;Valentina Ruiz;Set de lapiceras;1;6900\n2025-03-28;Carolina Benitez;Atlas ilustrado;5;122500\n2025-03-12;Carolina Benitez;Auriculares inalambricos;1 u;54900\n01/09/2025;Tomas Fernandez;Pelota de futbol;6;$ 119.400\n2025-01-01;;Cuaderno A5;4;$ 19.600\n2025-02-23;Joaquin Romero;ALMOHADA ERGONOMICA;4;63600\n12/01/2025;Facundo Torres; Mochila deportiva ;1;35900\n2025-08-27;Rocio Gomez;Almohada ergonomica;3;47700\n12-10-25;Facundo Romero;Almohada ergonomica;1 u;15900\n2025-03-31;Agustina Lopez;Organizador de cocina;3;38700\n2025-02-17;MARTIN GOMEZ;Organizador de cocina;5;64500\n2025-07-07;Agustina Ruiz;Set de lapiceras;5;34500\n08/06/2025;Tomas Rodriguez;RESALTADORES X6;6;35400\n2025-09-26;  florencia herrera  ;CUADERNO A5;4;19600\n2025-04-11;Facundo Fernandez;Almohada ergonomica;5;79500\n06/09/2025;CAMILA SOSA;Botella termica;6;101400\n2025-03-20;Rocio Martinez;Botella termica;6 u;101400\n05/04/2025;Micaela Romero;Set de lapiceras;6;41400\n2025-01-17;Julieta Lopez;Soporte para notebook;3;65700\n13-05-25;Bruno Fernandez;Libro de cocina;2;37000\n2025-07-07;;Resaltadores x6;5;29500\n2025-03-30;Lucia Martinez;Atlas ilustrado;6;147000\n2025-10-19;;Cargador rapido USB-C;1;14900\n2025-06-30;Lucia Sosa;Botella termica;4;67600\n2025-04-02;;Cargador rapido USB-C;5;74500\n2025-07-20;VALENTINA ACOSTA;Set de sabanas;3;97500\n2025-10-19;Joaquin Gomez;SET DE LAPICERAS;5;34500\n2025-02-28;Facundo Martinez; Teclado mecanico ;4;271600\n2025-03-31;Camila Sosa;Resaltadores x6;6;35400\n2025-03-26;  camila ruiz  ;Mat de yoga;3;53700\n20-09-25;  agustina acosta  ;Teclado mecanico;5;339500\n2025-07-07;;ATLAS ILUSTRADO;6;147000\n2025-09-29;Santiago Torres; Pelota de futbol ;1;19900\n2025-03-30;Lucia Martinez;Atlas ilustrado;6;147000\n05/04/2025;Micaela Romero;Set de lapiceras;6;41400\n2025-05-31;Facundo Benitez;Mouse optico;1;11900\n2025-06-13;Tomas Perez;Organizador de cocina;3;$ 38.700\n2025-03-07;Carolina Rodriguez;Mouse optico;1;11900\n2025-03-09;Micaela Diaz;Resaltadores x6;5;29500\n28/07/2025;Carolina Alvarez;Atlas ilustrado;1;24500\n12/01/2025;Facundo Torres; Mochila deportiva ;1;35900\n2025-04-18;MARTIN LOPEZ;Soporte para notebook;1;21900\n2025-01-17;Julieta Lopez;Soporte para notebook;3;65700\n2025-01-18;  sofia ruiz  ; Cafetera de filtro ;1;41900\n2025-10-01;Julieta Medina;Mat de yoga;5;89500\n2025-03-17;Lucia Ruiz;CARGADOR RAPIDO USB-C;2;29800\n2025-01-11;  martin diaz  ;Mancuernas 5 kg;5;144500\n2025-04-20;; Cafetera de filtro ;4;167600\n2025-08-28;Carolina Alvarez;Cinta elastica;6;59400\n2025-02-16;EZEQUIEL ALVAREZ;Set de sabanas;1;$ 32.500\n2025-03-26;  camila ruiz  ;Mat de yoga;3;53700\n2025-09-26;  florencia herrera  ;CUADERNO A5;4;19600\n2025-04-13;FLORENCIA RUIZ;Set de lapiceras;6;41400\n2025-09-03;Rocio Medina;Cargador rapido USB-C;3;44700\n02-09-25;Carolina Sosa;Auriculares inalambricos;6;329400\n2025-04-08;Joaquin Martinez;Auriculares inalambricos;2;$ 109.800\n2025-03-25;Ezequiel Martinez;Set de lapiceras;2;13800\n2025-03-10;Joaquin Diaz;Set de lapiceras;6;41400\n29-04-25;JULIETA TORRES; Cinta elastica ;5;49500\n16/01/2025;  matias medina  ;Botella termica;2;33800\n2025-04-30;Ezequiel Alvarez;Mochila deportiva;4;143600\n2025-09-14;Carolina Alvarez;Mouse optico;2 u;23800\n2025-07-25;JULIETA FERNANDEZ;MOCHILA DEPORTIVA;3;107700\n2025-04-14;Sofia Herrera;Cargador rapido USB-C;6;89400\n2025-10-06;Joaquin Gomez;Soporte para notebook;6 u;$ 131.400\n"};
+/* Motor de fórmulas estilo planilla (español e inglés). Sin dependencias. */
+(function(root){
+"use strict";
+const ERR=(c)=>({err:c}); const isErr=v=>v&&typeof v==="object"&&v.err!==undefined;
+const norm=n=>String(n).toUpperCase().normalize("NFD").replace(/[̀-ͯ]/g,"");
+function colNum(s){let n=0;for(const ch of s.toUpperCase())n=n*26+ch.charCodeAt(0)-64;return n;}
+function tokenize(src){
+  const t=[];let i=0;const n=src.length;
+  while(i<n){const c=src[i];
+    if(/\s/.test(c)){i++;continue;}
+    if(c==='"'){let j=i+1,s="";while(j<n){if(src[j]==='"'){if(src[j+1]==='"'){s+='"';j+=2;continue;}break;}s+=src[j++];}if(j>=n)throw new Error("Faltam fechar as aspas.");t.push({k:"str",v:s});i=j+1;continue;}
+    if(/[0-9]/.test(c)||(c==="."&&/[0-9]/.test(src[i+1]||""))){let m=/^[0-9]*\.?[0-9]+(?:[eE][+-]?[0-9]+)?|^[0-9]+\.?/.exec(src.slice(i));t.push({k:"num",v:parseFloat(m[0])});i+=m[0].length;continue;}
+    if(/[A-Za-z_À-ſ$']/.test(c)){let j=i;
+      if(c==="'"){j=src.indexOf("'",i+1);if(j<0)throw new Error("Falta fechar um nome de planilha.");j++;}
+      else{while(j<n&&/[A-Za-z0-9_.À-ſ$]/.test(src[j]))j++;}
+      let w=src.slice(i,j);
+      if(src[j]==="!"){ // referencia con hoja
+        let k=j+1;const re=/^\$?[A-Za-z]{1,3}\$?[0-9]*(?::\$?[A-Za-z]{1,3}\$?[0-9]*)?/.exec(src.slice(k));
+        if(!re)throw new Error("Referência de planilha inválida.");
+        t.push({k:"ref",sheet:w.replace(/^'|'$/g,""),v:re[0]});i=k+re[0].length;continue;}
+      // A1:B2 donde la tokenización cortó en ':'
+      if(/^\$?[A-Za-z]{1,3}\$?[0-9]+$/.test(w)&&src[j]===":"){const re=/^:\$?[A-Za-z]{1,3}\$?[0-9]+/.exec(src.slice(j));if(re){t.push({k:"ref",sheet:null,v:(w+re[0])});i=j+re[0].length;continue;}}
+      if(/^\$?[A-Za-z]{1,3}$/.test(w)&&src[j]===":"){const re=/^:\$?[A-Za-z]{1,3}(?![A-Za-z0-9(])/.exec(src.slice(j));if(re){t.push({k:"ref",sheet:null,v:w+re[0]});i=j+re[0].length;continue;}}
+      const mr=/^\$?[A-Za-z]{1,3}\$?[0-9]+(?::\$?[A-Za-z]{1,3}\$?[0-9]+)?$/.exec(w);
+      const mc=/^\$?[A-Za-z]{1,3}:\$?[A-Za-z]{1,3}$/.exec(w);
+      if((mr||mc)&&src[j]!=="("){t.push({k:"ref",sheet:null,v:w});i=j;continue;}
+      if(/^(VERDADERO|TRUE)$/i.test(w)){t.push({k:"bool",v:true});i=j;continue;}
+      if(/^(FALSO|FALSE)$/i.test(w)){t.push({k:"bool",v:false});i=j;continue;}
+      if(src[j]==="("){t.push({k:"fn",v:w});i=j;continue;}
+      throw new Error("No reconozco «"+w+"». Se for um texto, coloque entre aspas.");}
+    if(c==="#"){const m=/^#(N\/A|DIV\/0!|VALUE!|REF!|NAME\?|NUM!|NULL!)/i.exec(src.slice(i));if(m){t.push({k:"errl",v:m[0].toUpperCase()});i+=m[0].length;continue;}}
+    const two=src.slice(i,i+2);
+    if(two==="<>"||two==="<="||two===">="){t.push({k:"op",v:two});i+=2;continue;}
+    if("+-*/^&=<>(),;%:".includes(c)){t.push({k:"op",v:c==="; "?",":(c===";"?",":c)});i++;continue;}
+    throw new Error("Caractere inválido: «"+c+"».");}
+  return t;}
+function parse(tokens){
+  let p=0;const peek=()=>tokens[p],next=()=>tokens[p++];
+  const isOp=(v)=>peek()&&peek().k==="op"&&peek().v===v;
+  function expr(){return cmp();}
+  function cmp(){let l=cat();while(peek()&&peek().k==="op"&&["=","<>","<",">","<=",">="].includes(peek().v)){const o=next().v;l={t:"bin",o,l,r:cat()};}return l;}
+  function cat(){let l=add();while(isOp("&")){next();l={t:"bin",o:"&",l,r:add()};}return l;}
+  function add(){let l=mul();while(peek()&&peek().k==="op"&&(peek().v==="+"||peek().v==="-")){const o=next().v;l={t:"bin",o,l,r:mul()};}return l;}
+  function mul(){let l=pow();while(peek()&&peek().k==="op"&&(peek().v==="*"||peek().v==="/")){const o=next().v;l={t:"bin",o,l,r:pow()};}return l;}
+  function pow(){let l=unary();while(isOp("^")){next();l={t:"bin",o:"^",l,r:unary()};}return l;}
+  function unary(){if(isOp("-")){next();return{t:"neg",e:unary()};}if(isOp("+")){next();return unary();}return post();}
+  function post(){let e=prim();while(isOp("%")){next();e={t:"bin",o:"/",l:e,r:{t:"num",v:100}};}return e;}
+  function prim(){const k=next();if(!k)throw new Error("A fórmula está incompleta.");
+    if(k.k==="num")return{t:"num",v:k.v};if(k.k==="str")return{t:"str",v:k.v};if(k.k==="bool")return{t:"bool",v:k.v};
+    if(k.k==="errl")return{t:"err",v:k.v};if(k.k==="ref")return{t:"ref",sheet:k.sheet,v:k.v};
+    if(k.k==="fn"){next();const args=[];if(isOp(")")){next();return{t:"fn",name:k.v,args};}
+      for(;;){if(isOp(",")||isOp(")")){args.push({t:"empty"});}else args.push(expr());if(isOp(",")){next();continue;}if(isOp(")")){next();break;}throw new Error("Falta um parêntese ou um separador em «"+k.v+"».");}return{t:"fn",name:k.v,args};}
+    if(k.k==="op"&&k.v==="("){const e=expr();if(!isOp(")"))throw new Error("Falta fechar um parêntese.");next();return e;}
+    throw new Error("No entiendo «"+(k.v!==undefined?k.v:k.k)+"» nessa posição.");}
+  const e=expr();if(p<tokens.length)throw new Error("Há algo sobrando no final: «"+tokens[p].v+"».");return e;}
+const A=(rows)=>({rng:true,rows});
+const flat=(a)=>{const o=[];for(const x of a){if(x&&x.rng){for(const r of x.rows)for(const v of r)o.push({v,fromR:true});}else o.push({v:x,fromR:false});}return o;};
+const num=(v)=>{if(isErr(v))throw v;if(v===null||v===undefined||v==="")return 0;if(typeof v==="number")return v;if(typeof v==="boolean")return v?1:0;const s=String(v).trim().replace(",",".");if(s!==""&&!isNaN(Number(s)))return Number(s);throw ERR("#VALUE!");};
+const str=(v)=>{if(isErr(v))throw v;if(v===null||v===undefined)return "";if(typeof v==="boolean")return v?"VERDADEIRO":"FALSO";if(typeof v==="number"){return String(+v.toPrecision(15));}return String(v);};
+const bool=(v)=>{if(isErr(v))throw v;if(typeof v==="boolean")return v;if(typeof v==="number")return v!==0;if(typeof v==="string"){if(/^(verdadero|true)$/i.test(v))return true;if(/^(falso|false)$/i.test(v))return false;}throw ERR("#VALUE!");};
+function nums(args,strict){const o=[];for(const x of flat(args)){const v=x.v;if(isErr(v))throw v;if(typeof v==="number")o.push(v);else if(typeof v==="boolean"&&!x.fromR)o.push(v?1:0);else if(typeof v==="string"&&!x.fromR&&v.trim()!==""&&!isNaN(Number(v)))o.push(Number(v));else if(typeof v==="string"&&!x.fromR&&strict)throw ERR("#VALUE!");}return o;}
+function cmpVals(a,b){const ta=typeof a,tb=typeof b;if(a===null)a=tb==="string"?"":tb==="boolean"?false:0;if(b===null)b=ta==="string"?"":ta==="boolean"?false:0;const rank=v=>typeof v==="number"?0:typeof v==="string"?1:2;if(rank(a)!==rank(b))return rank(a)-rank(b);if(typeof a==="string")return a.toLowerCase()<b.toLowerCase()?-1:a.toLowerCase()>b.toLowerCase()?1:0;return a<b?-1:a>b?1:0;}
+function crit(c){ // criterio tipo CONTAR.SI
+  if(typeof c==="number"||typeof c==="boolean")return v=>typeof v===typeof c&&v===c||(typeof c==="number"&&typeof v==="string"&&v!==""&&Number(v)===c);
+  let s=String(c==null?"":c),op="=";const m=/^(<>|<=|>=|<|>|=)/.exec(s);if(m){op=m[1];s=s.slice(op.length);}
+  const sn=s.trim()!==""&&!isNaN(Number(s))?Number(s):null;
+  if(sn!==null&&op!=="<>"||sn!==null){return v=>{if(v===null)return op==="<>";const vn=typeof v==="number"?v:(typeof v==="string"&&v.trim()!==""&&!isNaN(Number(v))?Number(v):null);if(vn===null)return op==="<>";return op==="="?vn===sn:op==="<>"?vn!==sn:op==="<"?vn<sn:op===">"?vn>sn:op==="<="?vn<=sn:vn>=sn;};}
+  const re=new RegExp("^"+s.replace(/[.+^${}()|[\]\\]/g,"\\$&").replace(/\*/g,".*").replace(/\?/g,".")+"$","i");
+  if(op==="<>")return v=>!re.test(v===null?"":String(v));
+  if(op==="=")return v=>re.test(v===null?"":String(v));
+  return v=>{const a=v===null?"":String(v).toLowerCase(),b=s.toLowerCase();return op==="<"?a<b:op===">"?a>b:op==="<="?a<=b:a>=b;};}
+function pad(n,l){return String(n).padStart(l,"0");}
+const MESES=["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"];
+function serialToDate(s){return new Date(Date.UTC(1899,11,30)+Math.floor(s)*864e5);}
+function dateToSerial(y,m,d){return Math.round((Date.UTC(y,m-1,d)-Date.UTC(1899,11,30))/864e5);}
+function fmtText(v,f){f=String(f);
+  if(/[aydm]/i.test(f)&&!/^[0#,.%]+$/.test(f)){const d=serialToDate(num(v));let o=f;
+    o=o.replace(/aaaa|yyyy/gi,d.getUTCFullYear()).replace(/mmmm/gi,MESES[d.getUTCMonth()]).replace(/mm/gi,pad(d.getUTCMonth()+1,2)).replace(/dd/gi,pad(d.getUTCDate(),2));return o;}
+  const x=num(v);const pct=/%/.test(f);let y=pct?x*100:x;const dec=(/\.(0+)/.exec(f)||[,""])[1].length;const th=/,/.test(f);
+  let s=Math.abs(y).toFixed(dec);if(th){const[a,b]=s.split(".");s=a.replace(/\B(?=(\d{3})+(?!\d))/g,".")+(b?","+b:"");}else s=s.replace(".",",");
+  return (y<0?"-":"")+s+(pct?"%":"");}
+function parseDate(s){s=String(s).trim();let m=/^(\d{4})[-\/](\d{1,2})[-\/](\d{1,2})$/.exec(s);if(m)return dateToSerial(+m[1],+m[2],+m[3]);m=/^(\d{1,2})[-\/](\d{1,2})[-\/](\d{4})$/.exec(s);if(m)return dateToSerial(+m[3],+m[2],+m[1]);return null;}
+function sortedNums(args){return nums(args).slice().sort((a,b)=>a-b);}
+function quant(a,q){const n=a.length;if(!n)throw ERR("#NUM!");const p=(n-1)*q,lo=Math.floor(p),hi=Math.ceil(p);return a[lo]+(a[hi]-a[lo])*(p-lo);}
+function matchPos(look,arr,type){type=type===undefined?1:type;
+  if(type===0){const f=crit(typeof look==="string"?"="+look.replace(/[*?]/g,m=>m):look);for(let i=0;i<arr.length;i++){if(typeof look==="string"?(typeof arr[i]==="string"&&arr[i].toLowerCase()===look.toLowerCase()):(arr[i]===look))return i;}return -1;}
+  let best=-1;for(let i=0;i<arr.length;i++){const c=cmpVals(arr[i],look);if(type===1&&c<=0)best=i;else if(type===-1&&c>=0)best=i;else if(type===1&&c>0)break;}return best;}
+const F={};
+const PT_FN={"SUM": ["SOMA"], "AVERAGE": ["MÉDIA"], "MAX": ["MÁXIMO"], "MIN": ["MÍNIMO"], "COUNT": ["CONT.NÚM"], "COUNTA": ["CONT.VALORES"], "COUNTBLANK": ["CONTAR.VAZIO"], "MEDIAN": ["MED"], "MODE": ["MODO"], "MODE.SNGL": ["MODO.ÚNICO"], "STDEV": ["DESVPAD"], "STDEV.S": ["DESVPAD.A"], "STDEV.P": ["DESVPAD.P", "DESVPADP"], "VAR.S": ["VAR.A"], "VAR.P": ["VARP"], "QUARTILE": ["QUARTIL"], "QUARTILE.INC": ["QUARTIL.INC"], "PERCENTILE": ["PERCENTIL"], "PERCENTILE.INC": ["PERCENTIL.INC"], "LARGE": ["MAIOR"], "SMALL": ["MENOR"], "ROUND": ["ARRED"], "ROUNDUP": ["ARREDONDAR.PARA.CIMA"], "ROUNDDOWN": ["ARREDONDAR.PARA.BAIXO"], "SQRT": ["RAIZ"], "POWER": ["POTÊNCIA"], "SUMPRODUCT": ["SOMARPRODUTO"], "COUNTIF": ["CONT.SE"], "COUNTIFS": ["CONT.SES"], "SUMIF": ["SOMASE"], "SUMIFS": ["SOMASES"], "AVERAGEIF": ["MÉDIASE"], "AVERAGEIFS": ["MÉDIASES"], "AND": ["E"], "OR": ["OU"], "NOT": ["NÃO"], "TRIM": ["ARRUMAR"], "UPPER": ["MAIÚSCULA"], "LOWER": ["MINÚSCULA"], "PROPER": ["PRI.MAIÚSCULA"], "LEFT": ["ESQUERDA"], "RIGHT": ["DIREITA"], "MID": ["EXT.TEXTO"], "LEN": ["NÚM.CARACT"], "SUBSTITUTE": ["SUBSTITUIR"], "TEXTJOIN": ["UNIRTEXTO"], "FIND": ["PROCURAR"], "SEARCH": ["LOCALIZAR"], "IF": ["SE"], "ISBLANK": ["ÉCÉL.VAZIA"], "ISNUMBER": ["ÉNÚM"], "ISTEXT": ["ÉTEXTO"], "MONTH": ["MÊS"], "DATE": ["DATA"], "ROWS": ["LINS"], "COLUMNS": ["COLS"], "UNIQUE": ["ÚNICO"], "INDEX": ["ÍNDICE"], "MATCH": ["CORRESP"], "VLOOKUP": ["PROCV"], "XLOOKUP": ["PROCX"], "IFNA": ["SENÃODISP"]};
+const def=(names,fn)=>{for(const n of names.split("|")){F[norm(n)]=fn;}for(const n of names.split("|")){for(const p of (PT_FN[n]||[]))F[norm(p)]=fn;}};
+def("SUMA|SUM",a=>nums(a).reduce((x,y)=>x+y,0));
+def("PROMEDIO|AVERAGE",a=>{const n=nums(a);if(!n.length)throw ERR("#DIV/0!");return n.reduce((x,y)=>x+y,0)/n.length;});
+def("MAX",a=>{const n=nums(a);return n.length?Math.max(...n):0;});
+def("MIN",a=>{const n=nums(a);return n.length?Math.min(...n):0;});
+def("CONTAR|COUNT",a=>nums(a).length);
+def("CONTARA|COUNTA",a=>flat(a).filter(x=>x.v!==null&&x.v!=="").length);
+def("CONTAR.BLANCO|COUNTBLANK",a=>flat(a).filter(x=>x.v===null||x.v==="").length);
+def("MEDIANA|MEDIAN",a=>{const n=sortedNums(a);if(!n.length)throw ERR("#NUM!");return quant(n,.5);});
+def("MODA|MODA.UNO|MODE|MODE.SNGL",a=>{const n=nums(a),c=new Map();n.forEach(x=>c.set(x,(c.get(x)||0)+1));let b=null,k=0;for(const[x,v]of c)if(v>k){b=x;k=v;}if(k<2)throw ERR("#N/A");return b;});
+const vari=(a,s)=>{const n=nums(a);const k=n.length-(s?1:0);if(k<=0)throw ERR("#DIV/0!");const m=n.reduce((x,y)=>x+y,0)/n.length;return n.reduce((x,y)=>x+(y-m)*(y-m),0)/k;};
+def("DESVEST|DESVEST.M|STDEV|STDEV.S",a=>Math.sqrt(vari(a,true)));
+def("DESVEST.P|DESVESTP|STDEV.P|STDEVP",a=>Math.sqrt(vari(a,false)));
+def("VAR.S|VAR|VARIANZA",a=>vari(a,true));def("VAR.P|VARP",a=>vari(a,false));
+def("CUARTIL|CUARTIL.INC|QUARTILE|QUARTILE.INC",a=>{const q=num(a[1]);if(q<0||q>4||q!==Math.floor(q))throw ERR("#NUM!");return quant(sortedNums([a[0]]),q/4);});
+def("PERCENTIL|PERCENTIL.INC|PERCENTILE|PERCENTILE.INC",a=>{const k=num(a[1]);if(k<0||k>1)throw ERR("#NUM!");return quant(sortedNums([a[0]]),k);});
+def("COEF.DE.CORREL|CORREL",a=>{const x=flat([a[0]]).map(o=>o.v),y=flat([a[1]]).map(o=>o.v);const px=[],py=[];for(let i=0;i<x.length;i++)if(typeof x[i]==="number"&&typeof y[i]==="number"){px.push(x[i]);py.push(y[i]);}const n=px.length;if(n<2)throw ERR("#DIV/0!");const mx=px.reduce((s,v)=>s+v,0)/n,my=py.reduce((s,v)=>s+v,0)/n;let sxy=0,sx=0,sy=0;for(let i=0;i<n;i++){sxy+=(px[i]-mx)*(py[i]-my);sx+=(px[i]-mx)**2;sy+=(py[i]-my)**2;}if(!sx||!sy)throw ERR("#DIV/0!");return sxy/Math.sqrt(sx*sy);});
+def("K.ESIMO.MAYOR|LARGE",a=>{const n=sortedNums([a[0]]).reverse(),k=num(a[1]);if(k<1||k>n.length)throw ERR("#NUM!");return n[k-1];});
+def("K.ESIMO.MENOR|SMALL",a=>{const n=sortedNums([a[0]]),k=num(a[1]);if(k<1||k>n.length)throw ERR("#NUM!");return n[k-1];});
+def("REDONDEAR|ROUND",a=>{const d=a[1]===undefined?0:num(a[1]),f=Math.pow(10,d),x=num(a[0]);return Math.sign(x)*Math.round(Math.abs(x)*f+1e-9)/f;});
+def("REDONDEAR.MAS|ROUNDUP",a=>{const f=Math.pow(10,num(a[1])||0),x=num(a[0]);return Math.sign(x)*Math.ceil(Math.abs(x)*f-1e-9)/f;});
+def("REDONDEAR.MENOS|ROUNDDOWN",a=>{const f=Math.pow(10,num(a[1])||0),x=num(a[0]);return Math.sign(x)*Math.floor(Math.abs(x)*f+1e-9)/f;});
+def("ABS",a=>Math.abs(num(a[0])));def("ENTERO|INT",a=>Math.floor(num(a[0])));
+def("RESIDUO|MOD",a=>{const d=num(a[1]);if(d===0)throw ERR("#DIV/0!");const x=num(a[0]);return x-d*Math.floor(x/d);});
+def("RAIZ|SQRT",a=>{const x=num(a[0]);if(x<0)throw ERR("#NUM!");return Math.sqrt(x);});
+def("POTENCIA|POWER",a=>Math.pow(num(a[0]),num(a[1])));
+def("SUMAPRODUCTO|SUMPRODUCT",a=>{const ls=a.map(x=>flat([x]).map(o=>typeof o.v==="number"?o.v:0));const n=ls[0].length;let s=0;for(let i=0;i<n;i++){let p=1;for(const l of ls){if(l.length!==n)throw ERR("#VALUE!");p*=l[i];}s+=p;}return s;});
+const pairsCrit=(args,start)=>{const p=[];for(let i=start;i<args.length;i+=2){const r=flat([args[i]]).map(o=>o.v);p.push({r,f:crit(args[i+1])});}return p;};
+const matchAll=(pairs,n)=>{const idx=[];for(let i=0;i<n;i++)if(pairs.every(p=>p.f(p.r[i]===undefined?null:p.r[i])))idx.push(i);return idx;};
+def("CONTAR.SI|COUNTIF",a=>{const r=flat([a[0]]).map(o=>o.v),f=crit(a[1]);return r.filter(v=>f(v)).length;});
+def("CONTAR.SI.CONJUNTO|COUNTIFS",a=>{const p=pairsCrit(a,0);return matchAll(p,p[0].r.length).length;});
+def("SUMAR.SI|SUMIF",a=>{const r=flat([a[0]]).map(o=>o.v),f=crit(a[1]),s=a[2]!==undefined?flat([a[2]]).map(o=>o.v):r;let t=0;r.forEach((v,i)=>{if(f(v)&&typeof s[i]==="number")t+=s[i];});return t;});
+def("SUMAR.SI.CONJUNTO|SUMIFS",a=>{const s=flat([a[0]]).map(o=>o.v),p=pairsCrit(a,1);return matchAll(p,s.length).reduce((t,i)=>t+(typeof s[i]==="number"?s[i]:0),0);});
+def("PROMEDIO.SI|AVERAGEIF",a=>{const r=flat([a[0]]).map(o=>o.v),f=crit(a[1]),s=a[2]!==undefined?flat([a[2]]).map(o=>o.v):r;const v=[];r.forEach((x,i)=>{if(f(x)&&typeof s[i]==="number")v.push(s[i]);});if(!v.length)throw ERR("#DIV/0!");return v.reduce((x,y)=>x+y,0)/v.length;});
+def("PROMEDIO.SI.CONJUNTO|AVERAGEIFS",a=>{const s=flat([a[0]]).map(o=>o.v),p=pairsCrit(a,1);const v=matchAll(p,s.length).map(i=>s[i]).filter(x=>typeof x==="number");if(!v.length)throw ERR("#DIV/0!");return v.reduce((x,y)=>x+y,0)/v.length;});
+def("Y|AND",a=>flat(a).filter(x=>x.v!==null&&x.v!=="").every(x=>bool(x.v)));
+def("O|OR",a=>flat(a).filter(x=>x.v!==null&&x.v!=="").some(x=>bool(x.v)));
+def("NO|NOT",a=>!bool(a[0]));
+def("ESPACIOS|TRIM",a=>str(a[0]).replace(/\s+/g," ").trim());
+def("MAYUSC|UPPER",a=>str(a[0]).toUpperCase());def("MINUSC|LOWER",a=>str(a[0]).toLowerCase());
+def("NOMPROPIO|PROPER",a=>str(a[0]).toLowerCase().replace(/(^|[^a-záéíóúüñ])([a-záéíóúüñ])/g,(m,p,c)=>p+c.toUpperCase()));
+def("IZQUIERDA|LEFT",a=>str(a[0]).slice(0,a[1]===undefined?1:num(a[1])));
+def("DERECHA|RIGHT",a=>{const s=str(a[0]),k=a[1]===undefined?1:num(a[1]);return k===0?"":s.slice(-k);});
+def("EXTRAE|MID",a=>str(a[0]).substr(num(a[1])-1,num(a[2])));
+def("LARGO|LEN",a=>str(a[0]).length);
+def("SUSTITUIR|SUBSTITUTE",a=>{const s=str(a[0]),o=str(a[1]),n=str(a[2]);if(o==="")return s;return a[3]!==undefined?(()=>{let k=num(a[3]),i=-1,p=0;while(k-->0){i=s.indexOf(o,p);if(i<0)return s;p=i+o.length;}return s.slice(0,i)+n+s.slice(i+o.length);})():s.split(o).join(n);});
+def("CONCATENAR|CONCATENATE|CONCAT",a=>flat(a).map(x=>str(x.v)).join(""));
+def("UNIRCADENAS|TEXTJOIN",a=>{const d=str(a[0]),ig=bool(a[1]);return flat(a.slice(2)).map(x=>x.v).filter(v=>!(ig&&(v===null||v===""))).map(str).join(d);});
+def("VALOR|VALUE",a=>{const v=a[0];if(typeof v==="number")return v;const s=str(v).trim();const d=parseDate(s);if(/^-?\d+([.,]\d+)?$/.test(s))return Number(s.replace(",","."));if(d!==null)return d;throw ERR("#VALUE!");});
+def("TEXTO|TEXT",a=>fmtText(a[0],str(a[1])));
+def("HALLAR|ENCONTRAR|FIND|SEARCH",a=>{const i=str(a[1]).toLowerCase().indexOf(str(a[0]).toLowerCase(),(a[2]===undefined?1:num(a[2]))-1);if(i<0)throw ERR("#VALUE!");return i+1;});
+def("SI|IF",a=>{throw 0;});
+def("ESBLANCO|ISBLANK",a=>a[0]===null);def("ESNUMERO|ISNUMBER",a=>typeof a[0]==="number");def("ESTEXTO|ISTEXT",a=>typeof a[0]==="string");
+def("AÑO|ANO|YEAR",a=>serialToDate(num(a[0])).getUTCFullYear());def("MES|MONTH",a=>serialToDate(num(a[0])).getUTCMonth()+1);def("DIA|DAY",a=>serialToDate(num(a[0])).getUTCDate());
+def("FECHA|DATE",a=>dateToSerial(num(a[0]),num(a[1]),num(a[2])));
+def("FILAS|ROWS",a=>a[0].rng?a[0].rows.length:1);def("COLUMNAS|COLUMNS",a=>a[0].rng?a[0].rows[0].length:1);
+def("UNICOS|UNIQUE",a=>{const seen=[],out=[];for(const x of flat([a[0]])){if(!seen.some(s=>cmpVals(s,x.v)===0)){seen.push(x.v);out.push([x.v]);}}return A(out);});
+def("INDICE|INDEX",a=>{const r=a[0].rng?a[0].rows:[[a[0]]];let i=a[1]===undefined?0:num(a[1]),j=a[2]===undefined?0:num(a[2]);if(r.length===1&&a[2]===undefined&&i>0){j=i;i=1;}if(i<1&&r.length>0&&a[1]!==undefined&&a[1]!==null&&num(a[1])===0)throw ERR("#VALUE!");if(i<1)i=1;if(j<1)j=1;if(i>r.length||j>r[0].length)throw ERR("#REF!");return r[i-1][j-1];});
+def("COINCIDIR|MATCH",a=>{const arr=flat([a[1]]).map(o=>o.v);const p=matchPos(a[0],arr,a[2]===undefined?1:num(a[2]));if(p<0)throw ERR("#N/A");return p+1;});
+def("BUSCARV|VLOOKUP",a=>{const r=a[1].rows,c=num(a[2]);if(c<1||c>r[0].length)throw ERR("#REF!");const exact=a[3]!==undefined&&!bool(a[3]);const col=r.map(x=>x[0]);const p=matchPos(a[0],col,exact?0:1);if(p<0)throw ERR("#N/A");return r[p][c-1];});
+def("BUSCARX|XLOOKUP",a=>{const ls=flat([a[1]]).map(o=>o.v);const p=matchPos(a[0],ls,0);const ret=a[2].rows;const vert=ret.length>1||ls.length===ret.length&&ret[0].length===1;if(p<0){if(a[3]!==undefined)return a[3];throw ERR("#N/A");}return vert&&ret.length>1?ret[p][0]:ret[0].length>1&&ret.length===1?ret[0][p]:ret[p][0];});
+def("SI.ND|IFNA",a=>{throw 0;});
+const LAZY={};
+function ev(n,ctx){switch(n.t){
+  case"num":case"str":case"bool":return n.v;case"empty":return null;case"err":return ERR(n.v);
+  case"neg":return -num(ev(n.e,ctx));
+  case"ref":return ctx.ref(n);
+  case"bin":{const l=ev(n.l,ctx),r=ev(n.r,ctx);if(isErr(l))return l;if(isErr(r))return r;const o=n.o;
+    try{if(o==="&")return str(l)+str(r);
+    if(["=","<>","<",">","<=",">="].includes(o)){const c=cmpVals(l,r);return o==="="?c===0:o==="<>"?c!==0:o==="<"?c<0:o===">"?c>0:o==="<="?c<=0:c>=0;}
+    const x=num(l),y=num(r);if(o==="+")return x+y;if(o==="-")return x-y;if(o==="*")return x*y;if(o==="/"){if(y===0)return ERR("#DIV/0!");return x/y;}return Math.pow(x,y);}catch(e){if(isErr(e))return e;throw e;}}
+  case"fn":{const key=norm(n.name);
+    try{
+    if(key==="SI"||key==="IF"){const c=ev(n.args[0],ctx);if(isErr(c))return c;const t=bool(c);const b=t?n.args[1]:n.args[2];return b===undefined?(t?true:false):(b.t==="empty"?0:ev(b,ctx));}
+    if(key==="SI.ERROR"||key==="IFERROR"){const v=ev(n.args[0],ctx);return isErr(v)?(n.args[1]?ev(n.args[1],ctx):""):v;}
+    if(key==="SI.ND"||key==="IFNA"){const v=ev(n.args[0],ctx);return isErr(v)&&v.err==="#N/A"?ev(n.args[1],ctx):v;}
+    if(key==="ESERROR"||key==="ISERROR"){return isErr(ev(n.args[0],ctx));}
+    if(key==="ESND"||key==="ISNA"){const v=ev(n.args[0],ctx);return isErr(v)&&v.err==="#N/A";}
+    const f=F[key];if(!f)return ERR("#NAME?");
+    const args=n.args.map(x=>x.t==="empty"?undefined:ev(x,ctx));
+    const bad=args.find(x=>isErr(x));if(bad&&!["ESBLANCO","ISBLANK","ECEL.VAZIA"].includes(key))return bad;
+    const r=f(args.map(x=>x===undefined?undefined:x));return r;}
+    catch(e){if(isErr(e))return e;if(e instanceof Error)throw e;return ERR("#VALUE!");}}
+  default:throw new Error("Fórmula inválida.");}}
+function Book(sheets){this.sheets=sheets;this.names=Object.keys(sheets);const al=(globalThis.I18N_D&&globalThis.I18N_D.sheets)||{};this.alias={};for(const k of this.names){this.alias[norm(al[k]||k)]=k;}this.shown=this.names.map(k=>al[k]||k);}
+Book.prototype.get=function(name){const k=this.alias[norm(name)]||this.names.find(n=>norm(n)===norm(name));if(!k)throw new Error("Não existe a planilha «"+name+"». As planilhas são: "+this.shown.join(", ")+".");return this.sheets[k];};
+Book.prototype.eval=function(formula,cur,opt){
+  const dr=(opt&&opt.dr)||0;
+  let src=String(formula).trim();if(src[0]==="=")src=src.slice(1);if(!src)throw new Error("A fórmula está vazia.");
+  const ast=parse(tokenize(src));const book=this;const dflt=cur||this.names[0];
+  const ctx={ref(n){const sh=book.get(n.sheet||dflt);const parts=n.v.split(":");
+    const rc=s=>{const m=/^(\$?)([A-Za-z]+)(\$?)([0-9]*)$/.exec(s);return{c:colNum(m[2]),r:m[4]?+m[4]+(m[3]?0:dr):null};};
+    const a=rc(parts[0]),b=parts[1]?rc(parts[1]):a;
+    const r1=a.r||1,r2=b.r||sh.length,c1=Math.min(a.c,b.c),c2=Math.max(a.c,b.c);
+    if(!parts[1]){const v=(sh[r1-1]||[])[c1-1];return v===undefined?null:v;}
+    const rows=[];for(let r=r1;r<=Math.min(r2,sh.length);r++){const row=[];for(let c=c1;c<=c2;c++){const v=(sh[r-1]||[])[c-1];row.push(v===undefined?null:v);}rows.push(row);}
+    return A(rows);}};
+  let v=ev(ast,ctx);
+  if(v&&v.rng){v=v.rows.length===1&&v.rows[0].length===1?v.rows[0][0]:v;}
+  return v;};
+root.XL={Book,isErr,fmtText,serialToDate,dateToSerial,norm,parseDate};
+if(typeof module!=="undefined")module.exports=root.XL;
+})(typeof window!=="undefined"?window:globalThis);
+
+/* ===== Motor de práctica de Excel: datos y fórmulas ===== */
+const DA=(function(){
+  function parseCSV(t){return t.replace(/\r/g,"").split("\n").filter(l=>l.trim()!=="").map(l=>l.split(";"));}
+  const raw=DA_DATA;
+  const T={};
+  for(const k of Object.keys(raw)) T[k]=parseCSV(raw[k]);
+  const isInt=s=>/^-?\d+$/.test(s);
+  const dateSerial=s=>{const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(s);return m?XL.dateToSerial(+m[1],+m[2],+m[3]):s;};
+  // Hojas de planilla (como quedan al importar el CSV)
+  const sheets={};
+  for(const k of Object.keys(T)){
+    const rows=T[k]; const head=rows[0];
+    sheets[k]=[head.slice()].concat(rows.slice(1).map(r=>head.map((h,i)=>{
+      const v=r[i]===undefined?"":r[i]; if(v==="") return null;
+      if(k==="ventas_sucio"){ return h==="monto"&&isInt(v)?+v:v; }
+      if(/^(fecha|fecha_alta)$/.test(h)) return dateSerial(v);
+      if(/^(id_|cantidad|descuento|precio|costo)/.test(h)&&isInt(v)) return +v;
+      return v;})));
+  }
+  // Hoja ventas2: las ventas ya enriquecidas (equivale a tu libro al terminar el módulo 5, convertido en Tabla)
+  (function(){
+    const V=sheets.ventas,P=sheets.productos,C=sheets.clientes,S=sheets.sucursales;
+    const fa=(x)=>XL.serialToDate(x);
+    const head=V[0].concat(["precio","categoria","costo","sucursal","total","margen","anio","mes","segmento","region"]);
+    const rows=[head];
+    for(let r=1;r<V.length;r++){
+      const x=V[r],p=P.find((q,i)=>i>0&&q[0]===x[3]),c=C.find((q,i)=>i>0&&q[0]===x[2]),su=S.find((q,i)=>i>0&&q[0]===x[4]);
+      const total=x[5]*p[3]*(1-x[6]/100),d=fa(x[1]);
+      rows.push(x.concat([p[3],p[2],p[4],su[1],Math.round(total*100)/100,Math.round((total-x[5]*p[4])*100)/100,d.getUTCFullYear(),d.getUTCMonth()+1,c[2],su[3]]));
+    }
+    sheets.ventas2=rows;
+  })();
+  /* i18n: nombres de hojas, columnas y valores traducidos */
+const I18N_D=globalThis.I18N_D={"sheets": {"ventas": "vendas", "clientes": "clientes", "productos": "produtos", "sucursales": "filiais", "ventas_sucio": "vendas_bruto", "ventas2": "vendas2"}, "cols": {"id_venta": "id_venda", "fecha": "data", "id_cliente": "id_cliente", "id_producto": "id_produto", "id_sucursal": "id_filial", "cantidad": "quantidade", "descuento": "desconto", "nombre": "nome", "segmento": "segmento", "fecha_alta": "data_cadastro", "producto": "produto", "categoria": "categoria", "precio": "preco", "costo": "custo", "sucursal": "filial", "provincia": "provincia", "region": "regiao", "cliente": "cliente", "monto": "valor", "total": "total", "margen": "margem", "anio": "ano", "mes": "mes"}, "vals": {"empresa": "Empresa", "particular": "Pessoa fisica", "deportes": "Esportes", "hogar": "Casa", "libreria": "Papelaria", "tecnologia": "Tecnologia", "lampara de escritorio": "Luminaria de mesa", "set de sabanas": "Jogo de lencol", "cafetera de filtro": "Cafeteira de filtro", "organizador de cocina": "Organizador de cozinha", "almohada ergonomica": "Travesseiro ergonomico", "auriculares inalambricos": "Fones sem fio", "teclado mecanico": "Teclado mecanico", "mouse optico": "Mouse optico", "cargador rapido usb-c": "Carregador rapido USB-C", "parlante portatil": "Caixa de som portatil", "soporte para notebook": "Suporte para notebook", "pelota de futbol": "Bola de futebol", "mat de yoga": "Tapete de ioga", "mancuernas 5 kg": "Halteres 5 kg", "botella termica": "Garrafa termica", "cinta elastica": "Faixa elastica", "mochila deportiva": "Mochila esportiva", "cuaderno a5": "Caderno A5", "set de lapiceras": "Kit de canetas", "agenda anual": "Agenda anual", "resaltadores x6": "Marca-textos x6", "carpeta a4": "Pasta A4", "libro de cocina": "Livro de receitas", "atlas ilustrado": "Atlas ilustrado"}};
+(function(){const tv=v=>{const t=v.trim();const x=I18N_D.vals[t.toLowerCase()];if(!x)return v;let y=x;if(t===t.toUpperCase()&&t!==t.toLowerCase())y=x.toUpperCase();else if(t===t.toLowerCase()&&t!==t.toUpperCase())y=x.toLowerCase();const a=v.match(/^\s*/)[0],b=v.match(/\s*$/)[0];return a+y+b;};for(const k of Object.keys(sheets)){const sh=sheets[k];sh[0]=sh[0].map(h=>I18N_D.cols[h]||h);for(let r=1;r<sh.length;r++)for(let c=0;c<sh[r].length;c++){if(typeof sh[r][c]==="string")sh[r][c]=tv(sh[r][c]);}}})();
+  const book=new XL.Book(sheets);
+  function runSQL(){ return {ok:false,error:{kind:"sql",message:"Este aplicativo não usa SQL."}}; }
+  function Q(){ throw new Error("Sin SQL"); }
+  // Fórmulas: una por línea
+  function fmtVal(v){
+    if(v&&v.err) return v.err;
+    if(v&&v.rng){ const f=[].concat(...v.rows); return f.slice(0,8).map(fmtVal).join(" | ")+(f.length>8?" … ("+f.length+" valores)":""); }
+    if(v===null||v===undefined) return "(vazio)";
+    if(typeof v==="boolean") return v?"VERDADEIRO":"FALSO";
+    if(typeof v==="number"){ if(Number.isInteger(v)) return v.toLocaleString("pt-BR"); return (+v.toPrecision(12)).toLocaleString("pt-BR",{maximumFractionDigits:6}); }
+    return String(v);
+  }
+  function runFormulas(code,opt){
+    const lines=String(code||"").split("\n").map(l=>l.trim()).filter(l=>l&&l[0]!=="#");
+    const out=[],V=[],F=[]; let bad=null;
+    for(const l of lines){
+      F.push(l);
+      if(l[0]!=="="){ bad=bad||("A fórmula «"+l+"» precisa começar com o sinal =."); V.push({err:"#NAME?"}); out.push({f:l,v:"(falta o =)",err:true}); continue; }
+      try{ const v=book.eval(l,"ventas",opt); V.push(v); out.push({f:l,v:fmtVal(v),err:!!(v&&v.err)}); }
+      catch(e){ bad=bad||e.message; V.push({err:"#NAME?"}); out.push({f:l,v:e.message,err:true,syntax:true}); }
+    }
+    return {ok:!bad,out,V,F,error:bad?{kind:"formula",message:bad}:null,n:lines.length};
+  }
+  // Valor de la fórmula k copiada hacia abajo hasta la fila r (fila base = r0)
+  function fillDown(code,k,r0,r){
+    const lines=String(code||"").split("\n").map(l=>l.trim()).filter(l=>l&&l[0]!=="#");
+    try{ return book.eval(lines[k],"ventas",{dr:r-r0}); }catch(e){ return {err:"#N/A"}; }
+  }
+  const ready=()=>Promise.resolve();
+  return {T,sheets,book,ready,runSQL,Q,runFormulas,fillDown,fmtVal,isErr:XL.isErr};
+})();
+
+const ASSERT=(function(){
+  const nf=v=>typeof v==="number"?v.toLocaleString("pt-BR",{maximumFractionDigits:(Math.abs(v)<1&&v!==0?8:4)}):JSON.stringify(v);
+  const norm=v=>typeof v==="number"?Math.round(v*1e4)/1e4:(v===null?null:v);
+  const key=r=>JSON.stringify(r.map(norm));
+  const A={
+    ok(c,m){if(!c)throw new Error(m||"Uma verificação falhou.");},
+    equal(a,b,m){if(JSON.stringify(a)!==JSON.stringify(b))throw new Error((m?m+": ":"")+"era esperado "+nf(b)+" e foi obtido "+nf(a)+".");},
+    num(a,b,m,tol){tol=tol===undefined?0.01:tol;if(a&&a.err)throw new Error((m?m+": ":"")+"a fórmula retornou o erro "+a.err+"."+(a.err==="#N/A"?" Se você copiou para baixo, fixe os intervalos de busca com $ (por exemplo produtos!$A$2:$A$25).":""));if(typeof a!=="number"||isNaN(a)||Math.abs(a-b)>tol)throw new Error((m?m+": ":"")+"era esperado "+nf(b)+" e foi obtido "+(typeof a==="number"?nf(a):(a&&a.err)||JSON.stringify(a))+".");},
+    text(a,b,m){if(a&&a.err)throw new Error((m?m+": ":"")+"a fórmula retornou o erro "+a.err+"."+(a.err==="#N/A"?" Se você copiou para baixo, fixe os intervalos de busca com $ (por exemplo produtos!$A$2:$A$25).":""));if(String(a)!==String(b))throw new Error((m?m+": ":"")+"era esperado «"+b+"» e foi obtido «"+(a===null?"(vazio)":a)+"».");},
+    err(a,code,m){if(!(a&&a.err===code))throw new Error((m?m+": ":"")+"era esperado o erro "+code+" y se obtuvo "+(a&&a.err?a.err:JSON.stringify(a))+".");},
+    cols(R,n,m){if(R.cols.length!==n)throw new Error((m?m+": ":"")+"o resultado deveria ter "+n+" coluna"+(n===1?"":"s")+" e tem "+R.cols.length+".");},
+    rows(act,exp,m,ordered){
+      const p=(m?m+": ":"");
+      if(act.length!==exp.length)throw new Error(p+"o resultado deveria ter "+exp.length+" linha"+(exp.length===1?"":"s")+" e tem "+act.length+".");
+      if(act.length&&act[0].length!==exp[0].length)throw new Error(p+"cada linha deveria ter "+exp[0].length+" coluna"+(exp[0].length===1?"":"s")+" e tem "+act[0].length+".");
+      const a=act.map(key),b=exp.map(key);
+      if(!ordered){a.sort();b.sort();}
+      for(let i=0;i<a.length;i++) if(a[i]!==b[i]){ if(ordered&&a.slice().sort().join()===b.slice().sort().join()) throw new Error(p+"os dados estão corretos, mas a ordem não: revise o ORDER BY."); throw new Error(p+"alguma linha não confere com o esperado. Primeira diferença: era esperado "+JSON.stringify(exp[i].map(norm))+" y se obtuvo "+JSON.stringify(act[i].map(norm))+"."); }
+    }
+  }; A.deepEqual=A.equal; return A;
+})();
+async function runDA(s,code,test){
+  const mode=s.mode||"sql";
+  if(mode==="text"){ return {ok:true,mode,text:String(code||""),n:String(code||"").trim().split(/\s+/).filter(Boolean).length}; }
+  if(mode==="sql"){
+    const r=DA.runSQL(code); if(!r.ok) return {ok:false,mode,error:r.error};
+    const res={ok:true,mode,R:r.R,n:r.R.rows.length};
+    if(!test) return res;
+    try{ new Function("R","Q","assert","SQL",test)(r.R,DA.Q,ASSERT,code); }catch(e){ return Object.assign(res,{ok:false,error:{assert:true,message:e.message}}); }
+    return res;
+  }
+  const r=DA.runFormulas(code); const res={ok:r.ok,mode,out:r.out,V:r.V,n:r.n};
+  if(!r.ok){res.error=r.error;return res;}
+  if(!test) return res;
+  try{ new Function("V","F","FILL","assert","DA",test)(r.V,r.F,(k,r0,r1)=>DA.fillDown(code,k,r0,r1),ASSERT,DA); }catch(e){ return Object.assign(res,{ok:false,error:{assert:true,message:e.message}}); }
+  return res;
+}
+const runFor=(s,code,test)=>runDA(s,code,test);
+function solResult(s){ return runDA(s,s.sol||"",s.test||""); }
+/* ============ RENDER ============ */
+function stepById(id){return STEPS.find(s=>s.id===id)}
+function lessonDone(l){return l.steps.every(s=>state.done[s.id])}
+function lessonCount(l){return l.steps.filter(s=>state.done[s.id]).length}
+function canOpen(s){return s.idx===0||state.done[LESSONS.find(l=>l.id===s.lesson).steps[s.idx-1].id]}
+
+function renderNav(){
+  let h="";
+  COURSE.forEach(m=>{
+    h+='<div class="mod"><div class="nav-h">'+(m.label||('Módulo '+m.n))+'</div><div class="mod-t">'+esc(m.title)+'</div>';
+    m.lessons.forEach(l=>{const cur=stepById(state.cur).lesson===l.id;
+      h+='<button class="les'+(!isLockedMod(m.n)&&lessonDone(l)?' done':'')+'" data-l="'+l.id+'" '+(cur?'aria-current="true"':'')+'><span>'+esc(l.title)+'</span><span class="st">'+(isLockedMod(m.n)?'🔒':(lessonDone(l)?'✓':lessonCount(l)+'/'+l.steps.length))+'</span></button>';});
+    h+='</div>';
+  });
+  $("nav").innerHTML=h;
+  $("nav").querySelectorAll("[data-l]").forEach(b=>b.onclick=()=>{
+    const l=LESSONS.find(x=>x.id===b.dataset.l); const first=l.steps.find(s=>!state.done[s.id])||l.steps[0]; go(first.id);});
+}
+function renderProgress(){
+  const n=VISIBLE.filter(s=>state.done[s.id]).length;
+  $("pbar").style.width=(n/VISIBLE.length*100)+"%";
+  $("ptext").textContent=n+" de "+VISIBLE.length+" passos";
+}
+function renderTheory(){
+  if(isLocked(stepById(state.cur))) return renderLocked(stepById(state.cur));
+  const s=stepById(state.cur), l=LESSONS.find(x=>x.id===s.lesson), m=COURSE.find(x=>x.lessons.includes(l));
+  let h='<div class="eyebrow">'+(m.label||('Módulo '+m.n))+' · '+esc(m.title)+'</div><h1>'+esc(l.title)+'</h1>';
+  h+='<div class="pasos"><span class="lab">Passos</span>';
+  l.steps.forEach((st,i)=>{h+='<button class="dot'+(state.done[st.id]?' ok':'')+(st.id===s.id?' cur':'')+'" data-s="'+st.id+'" '+(canOpen(st)?'':'disabled')+' aria-label="Passo '+(i+1)+(state.done[st.id]?' concluído':'')+'">'+(state.done[st.id]?'✓':(i+1))+'</button>';});
+  h+='</div><h2 class="ptitle">'+esc(s.t)+'</h2>';
+  s.p.forEach(p=>h+='<p>'+p+'</p>');
+  if(s.ex&&s.exLang) h+='<div class="ex py"><pre>'+esc(s.ex)+'</pre><div class="bar2"><span>'+esc(s.exLang)+' · exemplo de leitura</span></div></div>';
+  else if(s.ex) h+='<div class="ex"><pre>'+esc(s.ex)+'</pre><div class="bar2"><span>exemplo</span><span><button class="btn dark small" data-ex="probar">▶ Testar</button> <button class="btn dark small" data-ex="copiar">Copiar para o editor</button></span></div></div>';
+  if(s.tip) h+='<div class="tip">'+s.tip+'</div>';
+  h+='<div class="turno"><span class="lbl">Sua vez</span>'+s.text+'</div>';
+  if(s.extraHtml) h+=s.extraHtml;
+  $("theory").innerHTML=h;
+  $("theory").querySelectorAll(".dot").forEach(b=>b.onclick=()=>go(b.dataset.s));
+  const pr=$("theory").querySelector('[data-ex="probar"]'), cp=$("theory").querySelector('[data-ex="copiar"]');
+  if(pr) pr.onclick=async()=>show(await runFor(s,s.ex,""),"Exemplo");
+  if(cp) cp.onclick=()=>{$("code").value=s.ex;persist();$("code").focus();};
+}
+const fmtCell=v=>v===null?'<span class="nul">NULL</span>':(typeof v==="number"?(Number.isInteger(v)?String(v):String(+v.toFixed(4))):esc(v));
+function renderResult(r,label){
+  const out=$("out"), meta=$("meta"); let h="", m="";
+  if(r.error&&!r.error.assert){ h='<div class="err">'+esc(r.error.message)+'</div>'; m="error"; }
+  else if(r.mode==="sql"&&r.R){
+    const R=r.R; m=R.rows.length+(R.rows.length===1?" linha":" linhas")+" · "+R.cols.length+(R.cols.length===1?" coluna":" colunas");
+    if(!R.cols.length) h='<div class="muted">A consulta foi executada, mas não retornou linhas. Para ver dados precisa ser um <code>SELECT</code>.</div>';
+    else{ h='<div class="tblwrap"><table class="rs"><thead><tr>'+R.cols.map(c=>'<th>'+esc(c)+'</th>').join("")+'</tr></thead><tbody>';
+      R.rows.slice(0,60).forEach(row=>{h+='<tr>'+row.map(v=>'<td'+(typeof v==="number"?' class="n"':'')+'>'+fmtCell(v)+'</td>').join("")+'</tr>';});
+      h+='</tbody></table></div>'; if(R.rows.length>60) h+='<div class="muted">… y '+(R.rows.length-60)+' linhas a mais (mostrando as primeiras 60).</div>'; if(!R.rows.length) h+='<div class="muted">0 linhas.</div>'; }
+  }
+  else if(r.mode==="formula"&&r.out){
+    m=r.n+(r.n===1?" fórmula":" fórmulas");
+    r.out.forEach(o=>{h+='<div class="fr'+(o.err?' er':'')+'"><code>'+esc(o.f)+'</code><span class="eq">→</span><b>'+esc(o.v)+'</b></div>';});
+  }
+  else if(r.mode==="text"){ m=r.n+(r.n===1?" palavra":" palavras"); h='<div class="muted">Seu texto tem '+r.n+' palavras. Clique em «Verificar» para revisar.</div>'; }
+  if(!h) h='<div class="muted">Você ainda não executou nada.</div>';
+  out.innerHTML=h; meta.textContent=(label?label+" · ":"")+m;
+}
+function show(r,label){renderResult(r,label);}
+function setVerdict(kind,html,extra){
+  const v=$("verdict"); v.hidden=false; v.className="verdict "+kind; v.innerHTML='<span class="msg">'+html+'</span>'+(extra||"");
+}
+function renderAlt(s){
+  const box=$("altBox"); let h="";
+  if(s.type==="choice"){
+    h+='<p class="q">'+s.question+'</p>';
+    s.options.forEach((o,i)=>{h+='<label><input type="radio" name="opt" value="'+i+'"><span>'+(o.startsWith("<pre>")?o:esc(o))+'</span></label>';});
+  } else if(s.type==="check"){
+    s.items.forEach((o,i)=>{h+='<label><input type="checkbox" value="'+i+'"><span>'+o+'</span></label>';});
+  }
+  box.innerHTML=h;
+}
+function renderStep(){
+  const s=stepById(state.cur);
+  $("viewCourse").classList.toggle("locked",isLocked(s)); if(isLocked(s)) return;
+  $("prevBox").hidden=true; const md=s.mode||"sql";
+  $("code").placeholder=md==="sql"?"Escreva sua consulta SQL, por exemplo: SELECT * FROM vendas LIMIT 5;":(md==="formula"?"Uma fórmula por linha, começando com =  (por exemplo: =SOMA(vendas!F2:F1201))":"Escreva sua resposta com suas palavras.");
+  $("code").classList.toggle("prose",md==="text"); $("edhint").textContent=md==="sql"?"Ctrl+Enter executa · você pode usar várias linhas":(md==="formula"?"Uma fórmula por linha · separe os argumentos com ; ou ,":"Escreva com suas palavras · mínimo "+(s.minWords||10)+" palabras");
+  const alt=!!s.type; $("taskBox").classList.toggle("alt",alt); $("altBox").hidden=!alt; if(alt) renderAlt(s);
+  $("code").value=(state.code[s.id]!==undefined)?state.code[s.id]:s.starter||"";
+  $("pill").textContent=state.done[s.id]?"Concluído":"Pendente"; $("pill").className="pill"+(state.done[s.id]?" done":"");
+  $("hintbox").hidden=true; $("verdict").hidden=true;
+  $("out").innerHTML='<div class="muted">'+(md==="text"?"Escreva sua resposta e clique em Verificar.":"Digite sua fórmula e clique em Executar. O resultado aparece aqui.")+'</div>'; $("meta").textContent=""; $("runBtn").style.display=md==="text"?"none":""; $("conBox").style.display=md==="text"?"none":"";
+  if(state.done[s.id]) afterPass(s,true);
+}
+function renderAll(){renderNav();renderProgress();renderTheory();renderStep();}
+function go(id){state.cur=id;save();renderAll();window.scrollTo({top:0});}
+
+/* ============ COMPROBAR ============ */
+const sameLines=(a,b)=>a.length===b.length&&a.every((x,i)=>String(x).trimEnd()===String(b[i]).trimEnd());
+async function check(s,code){
+  const r=await runFor(s,code,s.test||"");
+  if(!r.ok){
+    if(r.error.assert) return {pass:false,r,msg:esc(r.error.message)};
+    return {pass:false,r,msg:(r.error.kind==="sql"?"Sua consulta tem um erro: ":"Sua fórmula tem um erro: ")+"<code>"+esc(r.error.message)+"</code>"};
+  }
+  if(r.mode==="text"){ const mw=s.minWords||10; if(r.n<mw) return {pass:false,r,msg:"Sua resposta está muito curta: escreva pelo menos "+mw+" palavras (você escreveu "+r.n+")."}; }
+  for(const ru of (s.rules||[])){ if(ru.re.test(code)!==ru.must) return {pass:false,r,msg:ru.msg}; }
+  return {pass:true,r};
+}
+function afterPass(s,silent,extra){
+  const i=STEPS.indexOf(s), nxt=STEPS[i+1], l=LESSONS.find(x=>x.id===s.lesson), last=s.idx===l.steps.length-1;
+  let btn="";
+  if(nxt) btn='<button class="btn primary" id="nextBtn" type="button">'+(isLocked(nxt)?"Ver o curso completo →":(last?"Próxima lição →":"Próximo passo →"))+'</button>';
+  const mod=COURSE.find(m=>m.lessons.includes(l)), modDone=mod.lessons.every(lessonDone), all=VISIBLE.every(x=>state.done[x.id]);
+  const nm=mod.label?mod.label.toLowerCase():"módulo "+mod.n;
+  setVerdict("ok",(all?(EDITION==="gratis"?"<b>🎉 Você concluiu a edição gratuita!</b> Continue com o curso completo.":"<b>🎉 Você concluiu a Academia Excel!</b> Já pode gerar seu certificado na seção Certificado."):(modDone&&last&&mod.lessons[mod.lessons.length-1]===l?"<b>🎉 Você concluiu o "+nm+"!</b>":"<b>Correto!</b> Você passou neste passo."))+(extra?"<br>"+extra:""),btn);
+  if(nxt) $("nextBtn").onclick=()=>go(nxt.id);
+}
+function persist(){const s=stepById(state.cur);state.code[s.id]=$("code").value;save();}
+
+async function doRun(){ $("verdict").hidden=true; if(!window.__ready){ setVerdict("info","Carregando o motor de prática… tente de novo em um segundo."); return; } const s=stepById(state.cur); persist(); show(await runFor(s,$("code").value,"")); }
+function markDone(s,extra){ state.done[s.id]=true; save(); $("pill").textContent="Concluído"; $("pill").className="pill done"; renderNav(); renderProgress(); renderTheory(); afterPass(s,false,extra); }
+async function doCheck(){
+  if(!window.__ready) return; const s=stepById(state.cur);
+  if(s.type==="choice"){ const sel=document.querySelector("#altBox input:checked");
+    if(!sel){setVerdict("info","Escolha uma opção e clique em Verificar de novo.");return;}
+    if(+sel.value===s.answer) markDone(s,s.why||""); else setVerdict("bad","<b>Ainda não.</b> "+(s.wrong||"Essa não é a correta. Releia a teoria e tente de novo.")); return; }
+  if(s.type==="check"){ const n=document.querySelectorAll("#altBox input:checked").length;
+    if(n<s.items.length){setVerdict("bad","<b>Ainda não.</b> Faltam "+(s.items.length-n)+" item(ns) para marcar.");return;} markDone(s,s.why||""); return; }
+  persist(); const code=$("code").value;
+  if(!code.trim()){setVerdict("info","Escreva sua resposta primeiro.");return;}
+  setVerdict("info","Verificando…");
+  const c=await check(s,code); show(c.r);
+  if(c.pass){ markDone(s); }
+  else setVerdict("bad","<b>Ainda não.</b> "+c.msg);
+}
+
+/* ============ EVENTOS ============ */
+$("runBtn").onclick=doRun; $("checkBtn").onclick=doCheck;
+$("restoreBtn").onclick=()=>{const s=stepById(state.cur);$("code").value=s.starter;persist();};
+$("hintBtn").onclick=()=>{const s=stepById(state.cur),b=$("hintbox");b.hidden=!b.hidden;b.innerHTML="💡 "+(s.hint||"Releia a teoria à esquerda: a resposta está lá.");};
+$("code").addEventListener("input",persist);
+$("code").addEventListener("keydown",e=>{
+  if((e.ctrlKey||e.metaKey)&&e.key==="Enter"){e.preventDefault();doRun();}
+  else if(e.key==="Tab"&&!e.shiftKey&&!e.__esc){const t=e.target;if(t._esc){t._esc=false;return;}e.preventDefault();const a=t.selectionStart;t.value=t.value.slice(0,a)+"  "+t.value.slice(t.selectionEnd);t.selectionStart=t.selectionEnd=a+2;persist();}
+  else if(e.key==="Escape"){e.target._esc=true;}
+});
+$("themeBtn").onclick=()=>{const r=document.documentElement,dark=(r.dataset.theme==="dark")||(!r.dataset.theme&&matchMedia("(prefers-color-scheme:dark)").matches);r.dataset.theme=dark?"light":"dark";};
+$("resetBtn").onclick=()=>{if(confirm("Apagar todo o seu progresso na Academia Excel?")){state={done:{},code:{},cur:"x1"};save();renderAll();}};
+
+/* ============ LICENCIA, CERTIFICADO Y ACEPTACIÓN ============ */
+function licenseHTML(){
+  const B=BRAND;
+  return '<p class="legalnote">Texto modelo de licença e avisos. Não constitui assessoria jurídica: convém que um profissional o revise antes da comercialização.</p>'
+  +'<h2>1. Titular e produto</h2><p>'+esc(B.producto)+' (versão '+B.version+') é um programa de capacitação de '+B.titular+', endereço '+B.domicilio+', marca '+esc(B.empresa)+' ('+B.web+'). Contato: '+B.email+'.</p>'
+  +'<h2>2. Licença de uso</h2><p>É concedida uma licença pessoal, não exclusiva, intransferível e revogável para usar este aplicativo para fins de estudo. A edição gratuita inclui só uma parte do conteúdo; a edição completa é obtida mediante compra.</p>'
+  +'<h2>3. Restrições</h2><p>Não é permitido copiar, redistribuir, revender, publicar, sublicenciar nem descompilar o aplicativo ou seu conteúdo sem autorização escrita do titular.</p>'
+  +'<h2>4. Propriedade intelectual</h2><p>Os textos, exercícios, design, marca e logotipo pertencem a '+esc(B.empresa)+' e estão protegidos pela Lei 11.723 de Propriedade Intelectual da República Argentina. Os dados de exemplo (vendas, clientes e produtos) são fictícios e foram criados para este curso.</p>'
+  +'<h2>5. Fins educacionais e sem garantia de resultados</h2><p>O conteúdo é educacional e é fornecido «no estado em que se encontra». Não se garante emprego, renda nem resultados específicos.</p>'
+  +'<h2>6. Dados e privacidade</h2><p>O progresso, o código escrito e o nome do certificado ficam salvos só no seu navegador ou computador; o aplicativo não os envia a nenhum servidor. Você pode apagá-los com «Reiniciar progresso» ou limpando os dados do navegador. A edição on-line carrega fontes de um serviço externo (Google Fonts).</p>'
+  +'<h2>7. Certificado</h2><p>O certificado é uma <b>declaração de autoestudo</b> emitida pelo próprio aplicativo. Não constitui diploma oficial, não é respaldado por uma instituição de ensino e não habilita para o exercício de nenhuma profissão.</p>'
+  +'<h2>8. Compra e direito de arrependimento</h2><p>Quem adquire a edição completa a distância pode exercer o direito de arrependimento previsto no art. 34 da Lei 24.240 de Defesa do Consumidor da Argentina, dentro do prazo legal, escrevendo a '+B.email+'. [completar: confirmar con un profesional el alcance para contenidos digitales y el procedimiento de reembolso]</p>'
+  +'<h2>9. Limitação de responsabilidade</h2><p>Na medida permitida pela lei, o titular não responde por danos indiretos decorrentes do uso do aplicativo, nem pela perda do progresso salvo localmente.</p>'
+  +'<h2>10. Lei aplicável e foro</h2><p>Aplicam-se as leis da República Argentina. Para qualquer controvérsia serão competentes os tribunais ordinários de '+esc(B.jurisdiccion)+'. [completar: ciudad o circunscripción judicial]</p>'
+  +'<h2>11. Licenças de terceiros</h2><ul><li>As fórmulas de planilha são calculadas por um motor próprio incluído no aplicativo; nenhum código da Microsoft é usado ou copiado. «Excel» é marca da Microsoft Corporation, sem vínculo com a Aditron.</li><li>Plus Jakarta Sans e IBM Plex Mono: SIL Open Font License 1.1.</li></ul>'
+  +'<p>© '+B.anio+' '+esc(B.empresa)+'. Todos os direitos reservados.</p>';
+}
+function renderLic(){ $("viewLic").innerHTML='<div class="card"><h1>Licença e avisos</h1>'+licenseHTML()+'</div>'; }
+function renderLocked(s){
+  const mod=COURSE.find(m=>m.n===s.mod); let h='<div class="eyebrow">Edição gratuita · parte do curso completo</div><h1>'+(mod.label||"Módulo "+mod.n)+': '+esc(mod.title)+'</h1><p>Este conteúdo faz parte da edição completa da Academia Excel. Isto é o que você vai aprender:</p><ul class="locked-list" style="columns:1">';
+  mod.lessons.forEach(l=>{h+='<li><b>'+esc(l.title)+'</b>: '+l.steps.map(x=>esc(x.t)).join(" · ")+'</li>';});
+  h+='</ul><div class="locked-box"><b>Academia Excel completa</b><p style="margin:6px 0 0">'+COURSE.length+' módulos, '+STEPS.length+' passos com correção automática e certificado de autoestudo.</p><a class="buy" href="'+BRAND.comprarUrl+'" target="_blank" rel="noopener">Obter o curso completo</a></div>';
+  $("theory").innerHTML=h;
+}
+function fnv(str){let h=0x811c9dc5;for(let i=0;i<str.length;i++){h^=str.charCodeAt(i);h=Math.imul(h,0x01000193)>>>0;}return h>>>0;}
+function certCode(name){const h=fnv("XL|"+name.trim().toUpperCase()).toString(16).toUpperCase().padStart(8,"0");return "ADT-XL-"+h.slice(0,4)+"-"+h.slice(4);}
+function certFigure(){
+  const nm=(state.name||"").trim(), logo=document.querySelector(".logo").innerHTML;
+  return '<figure class="cert" id="certFig"><div class="chead">'+logo+'</div><div class="gbar"></div><div class="cbody"><div class="kick">Certificado de autoestudo</div><h2>'+esc(BRAND.producto)+'</h2><p>Certificamos que</p><div class="who">'+(nm?esc(nm):"[seu nome]")+'</div><p>concluiu os '+STEPS.length+' passos do curso <b>Academia Excel</b> (10 módulos) por autoestudo, com exercícios corrigidos automaticamente.</p><div class="meta"><span>Data: '+esc(state.certDate||"")+'</span><span>Código: '+(nm?certCode(nm):"—")+'</span></div><div class="disc">Certificado de autoestudo emitido pela própria plataforma. Não constitui diploma oficial nem é respaldado por uma instituição de ensino.</div></div></figure>';
+}
+function renderCert(){
+  const v=$("viewCert"), total=STEPS.length, done=STEPS.filter(x=>state.done[x.id]).length;
+  const box=(t,b)=>'<div class="card"><h1>'+t+'</h1>'+b+'</div>';
+  if(EDITION!=="completa"){ v.innerHTML=box("Certificado","<p>O certificado de autoestudo faz parte da edição completa.</p><a class=\"buy\" style=\"display:inline-block;background:#ea580c;color:#fff;font-weight:800;padding:10px 20px;border-radius:10px;text-decoration:none\" href=\""+BRAND.comprarUrl+"\" target=\"_blank\" rel=\"noopener\">Obter o curso completo</a>"); return; }
+  if(done<total){ v.innerHTML=box("Certificado 🔒","<p>É desbloqueado ao concluir todos os passos do curso. Você fez <b>"+done+" de "+total+"</b>.</p>"); return; }
+  if(!state.certDate){ state.certDate=new Date().toLocaleDateString("pt-BR",{day:"numeric",month:"long",year:"numeric"}); save(); }
+  v.innerHTML='<div class="card"><h1>Seu certificado</h1><p class="no-print">Você terminou o curso! Escreva seu nome como quer que apareça e salve o certificado.</p><div class="certform no-print"><label for="certName">Nome completo</label><input id="certName" type="text" autocomplete="name" value="'+esc(state.name||"")+'"></div>'+certFigure()+'<p class="no-print" style="margin-top:14px"><button class="btn primary" id="printBtn" type="button">🖨 Imprimir ou salvar como PDF</button> <span class="hint" id="printMsg" style="font-size:.85rem;color:var(--muted)"></span></p></div>';
+  $("certName").oninput=e=>{state.name=e.target.value;save();$("certFig").outerHTML=certFigure();};
+  $("printBtn").onclick=()=>{try{window.print();}catch(e){} $("printMsg").textContent="Se a janela de impressão não abriu, use Ctrl+P (no app para desktop).";};
+}
+function route(){
+  let h=(location.hash||"").replace("#",""); if(PILOT&&h==="certificado") h="";
+  $("viewCourse").style.display=(h==="licencia"||h==="certificado")?"none":"";
+  $("viewLic").hidden=h!=="licencia"; $("viewCert").hidden=h!=="certificado";
+  if(h==="licencia") renderLic(); if(h==="certificado") renderCert();
+  window.scrollTo({top:0});
+}
+window.addEventListener("hashchange",route);
+let accepted=false; const EKEY="aditron-academia-xl-eula-v1"; try{accepted=localStorage.getItem(EKEY)==="1";}catch(e){}
+function showEula(){ if(accepted) return; $("eulaText").innerHTML=licenseHTML(); $("eula").hidden=false;
+  $("eulaChk").onchange=()=>{$("eulaBtn").disabled=!$("eulaChk").checked;};
+  $("eulaBtn").onclick=()=>{accepted=true;try{localStorage.setItem(EKEY,"1");}catch(e){} $("eula").hidden=true;}; }
+$("edchip").textContent=PILOT?"Piloto":(EDITION==="gratis"?"Edição gratuita":"Edição completa"); if(PILOT) $("lnkCert").style.display="none";
+
+renderAll(); route(); showEula();
+DA.ready().then(()=>{window.__ready=true;}).catch(e=>{ try{ setVerdict("bad","Não foi possível iniciar o motor de prática: "+esc(e.message||e)); }catch(_){} });
+</script>
+</body>
+</html>

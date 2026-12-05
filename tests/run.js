@@ -94,6 +94,11 @@ const run = async (h, extra) => { const x = mk(extra); await require(h)(x.req, x
   // Contador de descargas gratuitas (Supabase simulado)
   { const llamadas = []; const f0 = global.fetch; global.fetch = async (u, o) => { llamadas.push([String(u), o && o.body]); return { ok: true, text: async () => "null" }; };
     r = await run("../api/gratis", { query: { curso: "qa" } }); assert.equal(r.statusCode, 302); assert.match(r.headers.Location || r.headers.location, /Academia-TestingQA-Gratis-Windows\.zip$/); assert.equal(llamadas.length, 1); assert.match(llamadas[0][0], /rpc\/registrar_descarga$/); assert.match(llamadas[0][1], /"qa"/);
+    r = await run("../api/gratis", { query: { curso: "xl", lang: "en" } }); assert.match(r.headers.Location || r.headers.location, /Academia-Excel-Gratis-Windows-EN\.zip$/);
+    r = await run("../api/gratis", { query: { curso: "xl", lang: "pt" } }); assert.match(r.headers.Location || r.headers.location, /Academia-Excel-Gratis-Windows-PT\.zip$/);
+    r = await run("../api/gratis", { query: { curso: "git", lang: "en" } }); assert.match(r.headers.Location || r.headers.location, /Academia-Git-App-Gratis-Windows\.zip$/);
+    r = await run("../api/gratis", { query: { curso: "xl", lang: "fr" } }); assert.match(r.headers.Location || r.headers.location, /Academia-Excel-Gratis-Windows\.zip$/);
+    llamadas.length = 1;
     r = await run("../api/gratis", { query: { curso: "otro" } }); assert.equal(r.statusCode, 404); assert.equal(llamadas.length, 1);
     global.fetch = async () => { throw new Error("caído"); }; r = await run("../api/gratis", { query: { curso: "git" } }); assert.equal(r.statusCode, 302);
     r = await run("../api/admin-descargas", { headers: {} }); assert.equal(r.statusCode, 401);

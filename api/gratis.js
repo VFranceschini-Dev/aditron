@@ -9,10 +9,16 @@ const ARCHIVOS = {
   js: "Academia-JavaScript-App-Gratis-Windows.zip",
   git: "Academia-Git-App-Gratis-Windows.zip"
 };
+// Versiones traducidas (?lang=en|pt). Si un curso todavía no tiene su idioma, se entrega la versión en español.
+const TRADUCIDOS = {
+  en: { xl: "Academia-Excel-Gratis-Windows-EN.zip" },
+  pt: { xl: "Academia-Excel-Gratis-Windows-PT.zip" }
+};
 const { rpc } = require("./_supabase");
 module.exports = async (req, res) => {
   const curso = String((req.query || {}).curso || "").toLowerCase();
-  const archivo = ARCHIVOS[curso];
+  const lang = String((req.query || {}).lang || "").toLowerCase();
+  const archivo = (TRADUCIDOS[lang] || {})[curso] || ARCHIVOS[curso];
   if (!archivo) { res.statusCode = 404; res.setHeader("Content-Type", "text/plain; charset=utf-8"); return res.end("Descarga no encontrada."); }
   // Solo ubicación aproximada (país y provincia que informa Vercel) y sitio de origen; nunca la IP.
   const h = req.headers || {};
