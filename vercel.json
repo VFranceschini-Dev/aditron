@@ -6,17 +6,6 @@
   },
   "redirects": [
     {
-      "source": "/",
-      "has": [
-        {
-          "type": "host",
-          "value": "cursos.aditron.com.ar"
-        }
-      ],
-      "destination": "/courses/",
-      "permanent": false
-    },
-    {
       "source": "/en",
       "has": [
         {
