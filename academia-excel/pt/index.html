@@ -325,7 +325,7 @@ function tokenize(src){
       if(/^(VERDADERO|TRUE)$/i.test(w)){t.push({k:"bool",v:true});i=j;continue;}
       if(/^(FALSO|FALSE)$/i.test(w)){t.push({k:"bool",v:false});i=j;continue;}
       if(src[j]==="("){t.push({k:"fn",v:w});i=j;continue;}
-      throw new Error("No reconozco «"+w+"». Se for um texto, coloque entre aspas.");}
+      throw new Error("Não reconheço «"+w+"». Se for um texto, coloque entre aspas.");}
     if(c==="#"){const m=/^#(N\/A|DIV\/0!|VALUE!|REF!|NAME\?|NUM!|NULL!)/i.exec(src.slice(i));if(m){t.push({k:"errl",v:m[0].toUpperCase()});i+=m[0].length;continue;}}
     const two=src.slice(i,i+2);
     if(two==="<>"||two==="<="||two===">="){t.push({k:"op",v:two});i+=2;continue;}
@@ -458,11 +458,11 @@ function ev(n,ctx){switch(n.t){
     const x=num(l),y=num(r);if(o==="+")return x+y;if(o==="-")return x-y;if(o==="*")return x*y;if(o==="/"){if(y===0)return ERR("#DIV/0!");return x/y;}return Math.pow(x,y);}catch(e){if(isErr(e))return e;throw e;}}
   case"fn":{const key=norm(n.name);
     try{
-    if(key==="SI"||key==="IF"){const c=ev(n.args[0],ctx);if(isErr(c))return c;const t=bool(c);const b=t?n.args[1]:n.args[2];return b===undefined?(t?true:false):(b.t==="empty"?0:ev(b,ctx));}
-    if(key==="SI.ERROR"||key==="IFERROR"){const v=ev(n.args[0],ctx);return isErr(v)?(n.args[1]?ev(n.args[1],ctx):""):v;}
-    if(key==="SI.ND"||key==="IFNA"){const v=ev(n.args[0],ctx);return isErr(v)&&v.err==="#N/A"?ev(n.args[1],ctx):v;}
-    if(key==="ESERROR"||key==="ISERROR"){return isErr(ev(n.args[0],ctx));}
-    if(key==="ESND"||key==="ISNA"){const v=ev(n.args[0],ctx);return isErr(v)&&v.err==="#N/A";}
+    if(key==="SI"||key==="IF"||key==="SE"){const c=ev(n.args[0],ctx);if(isErr(c))return c;const t=bool(c);const b=t?n.args[1]:n.args[2];return b===undefined?(t?true:false):(b.t==="empty"?0:ev(b,ctx));}
+    if(key==="SI.ERROR"||key==="IFERROR"||key==="SEERRO"){const v=ev(n.args[0],ctx);return isErr(v)?(n.args[1]?ev(n.args[1],ctx):""):v;}
+    if(key==="SI.ND"||key==="IFNA"||key==="SENAODISP"){const v=ev(n.args[0],ctx);return isErr(v)&&v.err==="#N/A"?ev(n.args[1],ctx):v;}
+    if(key==="ESERROR"||key==="ISERROR"||key==="EERRO"){return isErr(ev(n.args[0],ctx));}
+    if(key==="ESND"||key==="ISNA"||key==="E.NAO.DISP"){const v=ev(n.args[0],ctx);return isErr(v)&&v.err==="#N/A";}
     const f=F[key];if(!f)return ERR("#NAME?");
     const args=n.args.map(x=>x.t==="empty"?undefined:ev(x,ctx));
     const bad=args.find(x=>isErr(x));if(bad&&!["ESBLANCO","ISBLANK","ECEL.VAZIA"].includes(key))return bad;
@@ -521,8 +521,8 @@ const DA=(function(){
     }
     sheets.ventas2=rows;
   })();
-  /* i18n: nombres de hojas, columnas y valores traducidos */
-const I18N_D=globalThis.I18N_D={"sheets": {"ventas": "vendas", "clientes": "clientes", "productos": "produtos", "sucursales": "filiais", "ventas_sucio": "vendas_bruto", "ventas2": "vendas2"}, "cols": {"id_venta": "id_venda", "fecha": "data", "id_cliente": "id_cliente", "id_producto": "id_produto", "id_sucursal": "id_filial", "cantidad": "quantidade", "descuento": "desconto", "nombre": "nome", "segmento": "segmento", "fecha_alta": "data_cadastro", "producto": "produto", "categoria": "categoria", "precio": "preco", "costo": "custo", "sucursal": "filial", "provincia": "provincia", "region": "regiao", "cliente": "cliente", "monto": "valor", "total": "total", "margen": "margem", "anio": "ano", "mes": "mes"}, "vals": {"empresa": "Empresa", "particular": "Pessoa fisica", "deportes": "Esportes", "hogar": "Casa", "libreria": "Papelaria", "tecnologia": "Tecnologia", "lampara de escritorio": "Luminaria de mesa", "set de sabanas": "Jogo de lencol", "cafetera de filtro": "Cafeteira de filtro", "organizador de cocina": "Organizador de cozinha", "almohada ergonomica": "Travesseiro ergonomico", "auriculares inalambricos": "Fones sem fio", "teclado mecanico": "Teclado mecanico", "mouse optico": "Mouse optico", "cargador rapido usb-c": "Carregador rapido USB-C", "parlante portatil": "Caixa de som portatil", "soporte para notebook": "Suporte para notebook", "pelota de futbol": "Bola de futebol", "mat de yoga": "Tapete de ioga", "mancuernas 5 kg": "Halteres 5 kg", "botella termica": "Garrafa termica", "cinta elastica": "Faixa elastica", "mochila deportiva": "Mochila esportiva", "cuaderno a5": "Caderno A5", "set de lapiceras": "Kit de canetas", "agenda anual": "Agenda anual", "resaltadores x6": "Marca-textos x6", "carpeta a4": "Pasta A4", "libro de cocina": "Livro de receitas", "atlas ilustrado": "Atlas ilustrado"}};
+  /* i18n: hojas, columnas y valores traducidos */
+const I18N_D=globalThis.I18N_D={"sheets": {"ventas": "vendas", "clientes": "clientes", "productos": "produtos", "sucursales": "filiais", "ventas_sucio": "vendas_bruto", "ventas2": "vendas2"}, "cols": {"id_venta": "id_venda", "fecha": "data", "id_cliente": "id_cliente", "id_producto": "id_produto", "id_sucursal": "id_filial", "cantidad": "quantidade", "descuento": "desconto", "nombre": "nome", "segmento": "segmento", "fecha_alta": "data_cadastro", "producto": "produto", "categoria": "categoria", "precio": "preco", "costo": "custo", "sucursal": "filial", "provincia": "provincia", "region": "regiao", "cliente": "cliente", "monto": "valor", "total": "total", "margen": "margem", "anio": "ano", "mes": "mes", "canal": "canal", "ciudad": "cidade", "email": "email"}, "vals": {"empresa": "Empresa", "particular": "Pessoa fisica", "deportes": "Esportes", "hogar": "Casa", "libreria": "Papelaria", "tecnologia": "Tecnologia", "lampara de escritorio": "Luminaria de mesa", "set de sabanas": "Jogo de lencol", "cafetera de filtro": "Cafeteira de filtro", "organizador de cocina": "Organizador de cozinha", "almohada ergonomica": "Travesseiro ergonomico", "auriculares inalambricos": "Fones sem fio", "teclado mecanico": "Teclado mecanico", "mouse optico": "Mouse optico", "cargador rapido usb-c": "Carregador rapido USB-C", "parlante portatil": "Caixa de som portatil", "soporte para notebook": "Suporte para notebook", "pelota de futbol": "Bola de futebol", "mat de yoga": "Tapete de ioga", "mancuernas 5 kg": "Halteres 5 kg", "botella termica": "Garrafa termica", "cinta elastica": "Faixa elastica", "mochila deportiva": "Mochila esportiva", "cuaderno a5": "Caderno A5", "set de lapiceras": "Kit de canetas", "agenda anual": "Agenda anual", "resaltadores x6": "Marca-textos x6", "carpeta a4": "Pasta A4", "libro de cocina": "Livro de receitas", "atlas ilustrado": "Atlas ilustrado", "tienda": "Loja", "agenda 2026": "Agenda 2026"}};
 (function(){const tv=v=>{const t=v.trim();const x=I18N_D.vals[t.toLowerCase()];if(!x)return v;let y=x;if(t===t.toUpperCase()&&t!==t.toLowerCase())y=x.toUpperCase();else if(t===t.toLowerCase()&&t!==t.toUpperCase())y=x.toLowerCase();const a=v.match(/^\s*/)[0],b=v.match(/\s*$/)[0];return a+y+b;};for(const k of Object.keys(sheets)){const sh=sheets[k];sh[0]=sh[0].map(h=>I18N_D.cols[h]||h);for(let r=1;r<sh.length;r++)for(let c=0;c<sh[r].length;c++){if(typeof sh[r][c]==="string")sh[r][c]=tv(sh[r][c]);}}})();
   const book=new XL.Book(sheets);
   function runSQL(){ return {ok:false,error:{kind:"sql",message:"Este aplicativo não usa SQL."}}; }
@@ -565,7 +565,7 @@ const ASSERT=(function(){
     equal(a,b,m){if(JSON.stringify(a)!==JSON.stringify(b))throw new Error((m?m+": ":"")+"era esperado "+nf(b)+" e foi obtido "+nf(a)+".");},
     num(a,b,m,tol){tol=tol===undefined?0.01:tol;if(a&&a.err)throw new Error((m?m+": ":"")+"a fórmula retornou o erro "+a.err+"."+(a.err==="#N/A"?" Se você copiou para baixo, fixe os intervalos de busca com $ (por exemplo produtos!$A$2:$A$25).":""));if(typeof a!=="number"||isNaN(a)||Math.abs(a-b)>tol)throw new Error((m?m+": ":"")+"era esperado "+nf(b)+" e foi obtido "+(typeof a==="number"?nf(a):(a&&a.err)||JSON.stringify(a))+".");},
     text(a,b,m){if(a&&a.err)throw new Error((m?m+": ":"")+"a fórmula retornou o erro "+a.err+"."+(a.err==="#N/A"?" Se você copiou para baixo, fixe os intervalos de busca com $ (por exemplo produtos!$A$2:$A$25).":""));if(String(a)!==String(b))throw new Error((m?m+": ":"")+"era esperado «"+b+"» e foi obtido «"+(a===null?"(vazio)":a)+"».");},
-    err(a,code,m){if(!(a&&a.err===code))throw new Error((m?m+": ":"")+"era esperado o erro "+code+" y se obtuvo "+(a&&a.err?a.err:JSON.stringify(a))+".");},
+    err(a,code,m){if(!(a&&a.err===code))throw new Error((m?m+": ":"")+"era esperado o erro "+code+" e foi obtido "+(a&&a.err?a.err:JSON.stringify(a))+".");},
     cols(R,n,m){if(R.cols.length!==n)throw new Error((m?m+": ":"")+"o resultado deveria ter "+n+" coluna"+(n===1?"":"s")+" e tem "+R.cols.length+".");},
     rows(act,exp,m,ordered){
       const p=(m?m+": ":"");
@@ -573,7 +573,7 @@ const ASSERT=(function(){
       if(act.length&&act[0].length!==exp[0].length)throw new Error(p+"cada linha deveria ter "+exp[0].length+" coluna"+(exp[0].length===1?"":"s")+" e tem "+act[0].length+".");
       const a=act.map(key),b=exp.map(key);
       if(!ordered){a.sort();b.sort();}
-      for(let i=0;i<a.length;i++) if(a[i]!==b[i]){ if(ordered&&a.slice().sort().join()===b.slice().sort().join()) throw new Error(p+"os dados estão corretos, mas a ordem não: revise o ORDER BY."); throw new Error(p+"alguma linha não confere com o esperado. Primeira diferença: era esperado "+JSON.stringify(exp[i].map(norm))+" y se obtuvo "+JSON.stringify(act[i].map(norm))+"."); }
+      for(let i=0;i<a.length;i++) if(a[i]!==b[i]){ if(ordered&&a.slice().sort().join()===b.slice().sort().join()) throw new Error(p+"os dados estão corretos, mas a ordem não: revise o ORDER BY."); throw new Error(p+"alguma linha não confere com o esperado. Primeira diferença: era esperado "+JSON.stringify(exp[i].map(norm))+" e foi obtido "+JSON.stringify(act[i].map(norm))+"."); }
     }
   }; A.deepEqual=A.equal; return A;
 })();
@@ -646,7 +646,7 @@ function renderResult(r,label){
     if(!R.cols.length) h='<div class="muted">A consulta foi executada, mas não retornou linhas. Para ver dados precisa ser um <code>SELECT</code>.</div>';
     else{ h='<div class="tblwrap"><table class="rs"><thead><tr>'+R.cols.map(c=>'<th>'+esc(c)+'</th>').join("")+'</tr></thead><tbody>';
       R.rows.slice(0,60).forEach(row=>{h+='<tr>'+row.map(v=>'<td'+(typeof v==="number"?' class="n"':'')+'>'+fmtCell(v)+'</td>').join("")+'</tr>';});
-      h+='</tbody></table></div>'; if(R.rows.length>60) h+='<div class="muted">… y '+(R.rows.length-60)+' linhas a mais (mostrando as primeiras 60).</div>'; if(!R.rows.length) h+='<div class="muted">0 linhas.</div>'; }
+      h+='</tbody></table></div>'; if(R.rows.length>60) h+='<div class="muted">… e '+(R.rows.length-60)+' linhas a mais (mostrando as primeiras 60).</div>'; if(!R.rows.length) h+='<div class="muted">0 linhas.</div>'; }
   }
   else if(r.mode==="formula"&&r.out){
     m=r.n+(r.n===1?" fórmula":" fórmulas");

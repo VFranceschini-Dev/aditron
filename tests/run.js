@@ -96,6 +96,7 @@ const run = async (h, extra) => { const x = mk(extra); await require(h)(x.req, x
     r = await run("../api/gratis", { query: { curso: "qa" } }); assert.equal(r.statusCode, 302); assert.match(r.headers.Location || r.headers.location, /Academia-TestingQA-Gratis-Windows\.zip$/); assert.equal(llamadas.length, 1); assert.match(llamadas[0][0], /rpc\/registrar_descarga$/); assert.match(llamadas[0][1], /"qa"/);
     r = await run("../api/gratis", { query: { curso: "xl", lang: "en" } }); assert.match(r.headers.Location || r.headers.location, /Academia-Excel-Gratis-Windows-EN\.zip$/);
     r = await run("../api/gratis", { query: { curso: "xl", lang: "pt" } }); assert.match(r.headers.Location || r.headers.location, /Academia-Excel-Gratis-Windows-PT\.zip$/);
+    r = await run("../api/gratis", { query: { curso: "da", lang: "pt" } }); assert.match(r.headers.Location || r.headers.location, /Academia-DataAnalyst-Gratis-Windows-PT\.zip$/);
     r = await run("../api/gratis", { query: { curso: "git", lang: "en" } }); assert.match(r.headers.Location || r.headers.location, /Academia-Git-App-Gratis-Windows\.zip$/);
     r = await run("../api/gratis", { query: { curso: "xl", lang: "fr" } }); assert.match(r.headers.Location || r.headers.location, /Academia-Excel-Gratis-Windows\.zip$/);
     llamadas.length = 1;
