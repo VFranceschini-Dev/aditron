@@ -23,6 +23,8 @@ module.exports = async (req, res) => {
     // No se cobra un curso cuyo archivo de entrega todavía no está configurado.
     faltan((prod.incluye || [prod.clave]).map(k => PRODUCTOS[k].archivoEnv));
     const monto = precio(prod), sitio = siteUrl();
+    // Versión del sitio en inglés o portugués: Mercado Pago vuelve a /en/gracias/ o /pt/gracias/.
+    const gracias = sitio + (b.lang === "en" || b.lang === "pt" ? "/" + b.lang : "") + "/gracias/";
     const importe = monto.toFixed(2);
     const orden = await mp("/v1/orders", {
       method: "POST",
@@ -35,7 +37,7 @@ module.exports = async (req, res) => {
         description: prod.nombre,
         payer: { email, first_name: nombre },
         items: [{ external_code: prod.id, title: prod.nombre, quantity: 1, unit_price: importe }],
-        config: { online: { success_url: sitio + "/gracias/?estado=ok", pending_url: sitio + "/gracias/?estado=pendiente", failure_url: sitio + "/gracias/?estado=error", auto_return: "approved" } }
+        config: { online: { success_url: gracias + "?estado=ok", pending_url: gracias + "?estado=pendiente", failure_url: gracias + "?estado=error", auto_return: "approved" } }
       })
     });
     if (!orden.checkout_url) throw new Error("Mercado Pago no devolvió el link de pago.");

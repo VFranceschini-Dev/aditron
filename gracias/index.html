@@ -17,13 +17,13 @@ button.btn{border:0;cursor:pointer;font:inherit;font-weight:700;width:100%;font-
 .err{color:#b91c1c;font-weight:600;min-height:1.4em;margin:10px 0 0} .precio{font-size:2rem;font-weight:800;margin:4px 0}
 code{background:var(--alt);padding:2px 7px;border-radius:6px}
 </style>
-<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<!--hreflang--><link rel="alternate" hreflang="es" href="https://aditron.com.ar/gracias/"><link rel="alternate" hreflang="en" href="https://aditron.com.ar/en/gracias/"><link rel="alternate" hreflang="pt" href="https://aditron.com.ar/pt/gracias/"><link rel="alternate" hreflang="x-default" href="https://aditron.com.ar/gracias/"><!--/hreflang--><link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/assets/favicon-192.png" type="image/png" sizes="192x192">
 <link rel="shortcut icon" href="/favicon.ico">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 </head>
 <body>
-<header class="top"><div class="wrap"><a href="../" aria-label="Aditron, volver al inicio"><img src="../assets/logo-horizontal-claro.svg" alt="Aditron"></a><a class="back" href="../">← Volver al sitio</a></div></header>
+<header class="top"><div class="wrap"><a href="../" aria-label="Aditron, volver al inicio"><img src="../assets/logo-horizontal-claro.svg" alt="Aditron"></a><!--langsel--><details class="langsel"><summary aria-label="Idioma: Español" title="Idioma"><span aria-hidden="true">🌐</span> ES</summary><div class="langsel-m"><a href="/gracias/" hreflang="es" lang="es" aria-current="page">Español</a><a href="/en/gracias/" hreflang="en" lang="en">English</a><a href="/pt/gracias/" hreflang="pt" lang="pt">Português</a></div></details><!--/langsel--><a class="back" href="../">← Volver al sitio</a></div></header>
 <main><div class="wrap">
 <h1 id="t">Gracias</h1>
 <p id="p"></p>
@@ -39,3 +39,4 @@ code{background:var(--alt);padding:2px 7px;border-radius:6px}
 </script>
 </div></main>
 <footer><div class="wrap"><a href="../terminos/">Términos y condiciones</a><a href="../arrepentimiento/">Botón de arrepentimiento</a><a href="mailto:aditron.tech@gmail.com">aditron.tech@gmail.com</a><p>© 2026 Aditron · Chaco, Argentina</p></div></footer>
+<!--langsel-js--><script>(function(){var d=document.querySelector(".langsel");if(!d)return;d.querySelectorAll("a").forEach(function(a){a.addEventListener("click",function(){a.href=a.getAttribute("href")+location.search+location.hash})});document.addEventListener("click",function(e){if(d.open&&!d.contains(e.target))d.open=false});document.addEventListener("keydown",function(e){if(e.key==="Escape"&&d.open){d.open=false;d.querySelector("summary").focus()}})})();</script><!--/langsel-js-->

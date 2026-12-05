@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Comprar Academia Python | Aditron</title>
+<meta name="description" content="Compre o curso completo de Python para dados e automação: 10 módulos com vídeos e projeto final.">
+<meta name="theme-color" content="#0F172A">
+<link rel="canonical" href="https://aditron.com.ar/pt/comprar/">
+<script>(function(){var t;try{t=localStorage.getItem("aditron-theme")}catch(e){}if(!t&&window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches)t="dark";document.documentElement.setAttribute("data-theme",t==="dark"?"dark":"light")})();</script>
+<link rel="stylesheet" href="/assets/legal.css">
+<style>
+label{display:block;font-weight:600;margin:14px 0 4px}
+input[type=text],input[type=email]{width:100%;font:inherit;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--text)}
+.chk{display:flex;gap:10px;align-items:flex-start;font-weight:400;margin:16px 0} .chk input{margin-top:6px}
+button.btn{border:0;cursor:pointer;font:inherit;font-weight:700;width:100%;font-size:1.05rem} button.btn[disabled]{opacity:.6;cursor:wait}
+.err{color:#b91c1c;font-weight:600;min-height:1.4em;margin:10px 0 0} .precio{font-size:2rem;font-weight:800;margin:4px 0} .precio s{font-size:1.1rem;font-weight:500;color:#64748b;margin-right:10px} .lanz[hidden]{display:none} .lanz{display:inline-block;background:#fff1e0;color:#b45309;border:1px solid #fdba74;border-radius:999px;font-size:.78rem;font-weight:700;padding:3px 10px;margin:0 0 6px}
+code{background:var(--alt);padding:2px 7px;border-radius:6px}
+</style>
+<!--hreflang--><link rel="alternate" hreflang="es" href="https://aditron.com.ar/comprar/"><link rel="alternate" hreflang="en" href="https://aditron.com.ar/en/comprar/"><link rel="alternate" hreflang="pt" href="https://aditron.com.ar/pt/comprar/"><link rel="alternate" hreflang="x-default" href="https://aditron.com.ar/comprar/"><!--/hreflang--><link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/favicon-192.png" type="image/png" sizes="192x192">
+<link rel="shortcut icon" href="/favicon.ico">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+</head>
+<body>
+<header class="top"><div class="wrap"><a href="../" aria-label="Aditron, voltar ao início"><img src="/assets/logo-horizontal-claro.svg" alt="Aditron"></a><!--langsel--><details class="langsel"><summary aria-label="Idioma: Português" title="Idioma"><span aria-hidden="true">🌐</span> PT</summary><div class="langsel-m"><a href="/comprar/" hreflang="es" lang="es">Español</a><a href="/en/comprar/" hreflang="en" lang="en">English</a><a href="/pt/comprar/" hreflang="pt" lang="pt" aria-current="page">Português</a></div></details><!--/langsel--><a class="back" href="../">← Voltar ao site</a></div></header>
+<main><div class="wrap">
+<h1>Academia Python: curso completo</h1>
+<p class="upd">Aplicativo para Windows · funciona sem internet</p>
+<div class="box">
+<p style="margin:0 0 6px"><strong>Inclui</strong></p>
+<ul style="margin:0;padding-left:20px"><li>10 módulos, cada um com um vídeo explicativo</li><li>Mais de 80 exercícios com autoavaliação</li><li>Projeto final para o seu portfólio no GitHub</li><li>App para Windows que funciona sem internet, com o seu progresso salvo</li><li>Certificado de conclusão da Aditron ao terminar o curso</li></ul>
+<p class="lanz" id="lanz" hidden>Preço de lançamento</p>
+<p class="precio" id="precio">&nbsp;</p>
+</div>
+
+<form id="f" novalidate>
+<label for="nombre">Nome completo</label><input type="text" id="nombre" autocomplete="name" required>
+<label for="email">E-mail (enviamos o curso para cá)</label><input type="email" id="email" autocomplete="email" required>
+<label class="chk"><input type="checkbox" id="acepto"><span>Li e aceito os <a href="../terminos/" target="_blank" rel="noopener">termos e condições</a>.</span></label>
+<button class="btn" id="pagar" type="submit">Pagar com Mercado Pago</button>
+<p class="err" id="err" role="alert"></p>
+</form>
+<p style="font-size:.95rem;color:var(--muted)">Você paga com segurança no Mercado Pago, com cartão ou saldo em conta. O valor é cobrado em pesos argentinos (ARS). Assim que o pagamento é aprovado, chega um e-mail com o link de download (o e-mail e o app do curso estão em espanhol por enquanto). Você tem 10 dias para desistir: <a href="../arrepentimiento/">botão de arrependimento</a>.</p>
+
+<h2>Está na Argentina e prefere pagar por transferência?</h2>
+<p>Transfira para um destes aliases e envie o comprovante para <a href="mailto:aditron.tech@gmail.com?subject=Comprobante%20Academia%20Python">aditron.tech@gmail.com</a>. Enviamos o curso por e-mail.</p>
+<p>Mercado Pago: <code>aditron.tech.mp</code> · Lemon: <code>aditron.tech.lemon</code></p>
+<script>
+(function(){
+  var $=function(i){return document.getElementById(i)};
+  var q=(new URLSearchParams(location.search).get("curso")||"").toLowerCase(), curso=q==="javascript"?"js":q==="sql"||q==="js"||q==="git"||q==="da"||q==="qa"||q==="bi"||q==="xl"||q==="pack"?q:"python";
+  if(curso==="sql"){
+    document.title="Comprar Academia SQL | Aditron";
+    document.querySelector("h1").textContent="Academia SQL: curso completo";
+    document.querySelectorAll("li").forEach(function(li){if(li.textContent.indexOf("portfolio en GitHub")>-1)li.textContent="Projeto final com um banco de dados completo para o seu portfólio";});
+    var md=document.querySelector('meta[name="description"]'); if(md)md.setAttribute("content","Compre o curso completo de SQL, do zero a analista de dados: 10 módulos com vídeos e projeto final.");
+    var mt=document.querySelector('a[href^="mailto:aditron.tech@gmail.com?subject=Comprobante"]'); if(mt)mt.href="mailto:aditron.tech@gmail.com?subject=Comprobante%20Academia%20SQL";
+  }
+  if(curso==="js"){
+    document.title="Comprar Academia JavaScript | Aditron";
+    document.querySelector("h1").textContent="Academia JavaScript: curso completo";
+    var mdj=document.querySelector('meta[name="description"]'); if(mdj)mdj.setAttribute("content","Curso completo de JavaScript: fundamentos, funções, arrays, objetos, DOM, eventos, assincronia e projeto final. 10 módulos com exercícios corrigidos automaticamente e certificado.");
+    var ulj=document.querySelector(".box ul"); if(ulj)ulj.innerHTML="<li>10 módulos: fundamentos, funções, arrays e objetos, DOM e eventos, assincronia e APIs, ferramentas e projeto final</li><li>96 passos curtos com editor no app e correção automática</li><li>Projeto final e certificado de conclusão (certificado de autoestudo)</li><li>App para Windows que funciona sem internet</li>";
+    var mtj=document.querySelector('a[href^="mailto:aditron.tech@gmail.com?subject=Comprobante"]'); if(mtj)mtj.href="mailto:aditron.tech@gmail.com?subject=Comprobante%20Academia%20JavaScript";
+  }
+  if(curso==="git"){
+    document.title="Comprar Academia Git y GitHub | Aditron";
+    document.querySelector("h1").textContent="Academia Git y GitHub: curso completo";
+    var mdg=document.querySelector('meta[name="description"]'); if(mdg)mdg.setAttribute("content","Curso completo de Git e GitHub: repositórios, branches, conflitos, remotos, pull requests, GitHub Actions e projeto final. 10 módulos com prática em terminal simulado, correção automática e certificado.");
+    var ulg=document.querySelector(".box ul"); if(ulg)ulg.innerHTML="<li>10 módulos: primeiros passos, ciclo de trabalho, desfazer, branches, conflitos, remotos, GitHub, fluxos, automação e projeto final</li><li>77 passos curtos com terminal simulado no app e correção automática</li><li>Projeto final e certificado de conclusão (certificado de autoestudo)</li><li>App para Windows que funciona sem internet</li>";
+    var mtg=document.querySelector('a[href^="mailto:aditron.tech@gmail.com?subject=Comprobante"]'); if(mtg)mtg.href="mailto:aditron.tech@gmail.com?subject=Comprobante%20Academia%20Git";
+  }
+  if(curso==="da"){
+    document.title="Comprar Academia Data Analyst | Aditron";
+    document.querySelector("h1").textContent="Academia Data Analyst: curso completo";
+    var md3=document.querySelector('meta[name="description"]'); if(md3)md3.setAttribute("content","Curso completo de Data Analyst: limpeza de dados, fórmulas, tabelas dinâmicas, SQL e painéis de KPIs. 10 módulos com 91 passos de prática corrigidos automaticamente e certificado.");
+    var ul3=document.querySelector(".box ul"); if(ul3)ul3.innerHTML="<li>10 módulos: limpeza de dados, fórmulas, tabelas dinâmicas, gráficos, SQL, estatística e painéis de KPIs</li><li>91 passos curtos com prática real: consultas SQL e fórmulas de planilha com correção automática, e dados de prática incluídos</li><li>Certificado de conclusão (certificado de autoestudo)</li><li>App para Windows que funciona sem internet, com o seu progresso salvo</li>";
+    var mt3=document.querySelector('a[href^="mailto:aditron.tech@gmail.com?subject=Comprobante"]'); if(mt3)mt3.href="mailto:aditron.tech@gmail.com?subject=Comprobante%20Academia%20Data%20Analyst";
+  }
+  if(curso==="qa"){
+    document.title="Comprar Academia Testing QA | Aditron";
+    document.querySelector("h1").textContent="Academia Testing QA: curso completo";
+    var md4=document.querySelector('meta[name="description"]'); if(md4)md4.setAttribute("content","Curso completo de Testing QA: casos de teste, relatório de defeitos, testes exploratórios, SQL e APIs. 10 módulos com 90 passos de prática corrigidos automaticamente e certificado.");
+    var ul4=document.querySelector(".box ul"); if(ul4)ul4.innerHTML="<li>10 módulos: casos de teste, defeitos, testes exploratórios, plano de testes, SQL e API</li><li>90 passos curtos com prática real: uma loja com defeitos plantados para testar, casos de teste, relatórios de defeitos, consultas SQL e testes de API com correção automática</li><li>Certificado de conclusão (certificado de autoestudo)</li><li>App para Windows que funciona sem internet, com o seu progresso salvo</li>";
+    var mt4=document.querySelector('a[href^="mailto:aditron.tech@gmail.com?subject=Comprobante"]'); if(mt4)mt4.href="mailto:aditron.tech@gmail.com?subject=Comprobante%20Academia%20Testing%20QA";
+  }
+  if(curso==="bi"){
+    document.title="Comprar Academia Power BI | Aditron";
+    document.querySelector("h1").textContent="Academia Power BI: curso completo";
+    var md5=document.querySelector('meta[name="description"]'); if(md5)md5.setAttribute("content","Curso completo de Power BI: Power Query, modelagem em estrela, DAX, visualizações e boas práticas. 10 módulos, 84 passos com correção automática e certificado de autoestudo.");
+    var ul5=document.querySelector(".box ul"); if(ul5)ul5.innerHTML="<li>10 módulos: Power Query, modelagem em estrela, DAX e CALCULATE, visualizações, design de relatórios e análise avançada</li><li>84 passos curtos com correção automática: você escreve a medida DAX e o app diz se o resultado está correto</li><li>Dados de prática incluídos e certificado de autoestudo ao terminar</li><li>App para Windows que funciona sem internet, com o seu progresso salvo. Os relatórios e gráficos são montados no seu próprio Power BI Desktop (grátis, só Windows)</li>";
+    var mt5=document.querySelector('a[href^="mailto:aditron.tech@gmail.com?subject=Comprobante"]'); if(mt5)mt5.href="mailto:aditron.tech@gmail.com?subject=Comprobante%20Academia%20Power%20BI";
+  }
+  if(curso==="xl"){
+    document.title="Comprar Academia Excel | Aditron";
+    document.querySelector("h1").textContent="Academia Excel: curso completo";
+    var md6=document.querySelector('meta[name="description"]'); if(md6)md6.setAttribute("content","Curso completo de Excel: fórmulas, PROCX, tabelas dinâmicas, gráficos, limpeza de dados e painel. 10 módulos, 90 passos com correção automática e certificado de autoestudo.");
+    var ul6=document.querySelector(".box ul"); if(ul6)ul6.innerHTML="<li>10 módulos: fórmulas, funções lógicas, de texto e de data, PROCX, tabelas do Excel, tabelas dinâmicas, gráficos, limpeza de dados e painéis</li><li>90 passos curtos com correção automática: você escreve a fórmula e o app diz se está certa</li><li>Dados de prática incluídos e certificado de autoestudo ao terminar</li><li>App para Windows que funciona sem internet, com o seu progresso salvo. As tabelas dinâmicas e os gráficos são montados no seu próprio Excel (grátis na web com conta Microsoft)</li>";
+    var mt6=document.querySelector('a[href^="mailto:aditron.tech@gmail.com?subject=Comprobante"]'); if(mt6)mt6.href="mailto:aditron.tech@gmail.com?subject=Comprobante%20Academia%20Excel";
+  }
+  if(curso==="pack"){
+    document.title="Comprar Pacote Python + SQL | Aditron";
+    document.querySelector("h1").textContent="Pacote Python + SQL: dois cursos completos";
+    var mp=document.querySelector('meta[name="description"]'); if(mp)mp.setAttribute("content","Academia Python e Academia SQL completas com um só pagamento: 20 módulos com vídeos, projetos finais e certificados.");
+    var ul=document.querySelector(".box ul"); if(ul)ul.innerHTML="<li>Academia Python completa: 10 módulos com vídeo e projeto final</li><li>Academia SQL completa: 10 módulos com vídeo e projeto final</li><li>Dois apps para Windows que funcionam sem internet, com o seu progresso salvo</li><li>Certificado de conclusão da Aditron em cada curso</li><li>Um só pagamento e um só e-mail com os dois downloads</li>";
+    var mt2=document.querySelector('a[href^="mailto:aditron.tech@gmail.com?subject=Comprobante"]'); if(mt2)mt2.href="mailto:aditron.tech@gmail.com?subject=Comprobante%20Pack%20Python%20SQL";
+  }
+  fetch("/api/producto?curso="+curso).then(function(r){return r.json()}).then(function(d){
+    if(d&&d.precio){var fm=function(n){return "ARS "+Number(n).toLocaleString("pt-BR")};$("precio").textContent=fm(d.precio);if(d.regular){var t=document.createElement("s");t.textContent=fm(d.regular);$("precio").insertBefore(t,$("precio").firstChild);$("lanz").hidden=false}}else{$("precio").textContent="Consulte o preço por e-mail"}
+  }).catch(function(){$("precio").textContent="Consulte o preço por e-mail"});
+  $("f").addEventListener("submit",function(e){
+    e.preventDefault(); $("err").textContent="";
+    var b=$("pagar"); b.disabled=true; b.textContent="Abrindo o Mercado Pago…";
+    fetch("/api/crear-pago",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({curso:curso,nombre:$("nombre").value,email:$("email").value,acepto:$("acepto").checked,lang:"pt"})})
+      .then(function(r){return r.json().then(function(j){return{ok:r.ok,s:r.status,j:j}})})
+      .then(function(x){ if(x.ok&&x.j.url){location.href=x.j.url}else{throw new Error(x.s===400?"Confira o seu nome e e-mail, e aceite os termos e condições.":x.s===503?"A compra online ainda não está habilitada. Escreva para aditron.tech@gmail.com.":"Não foi possível iniciar o pagamento. Tente de novo em um momento.")} })
+      .catch(function(er){$("err").textContent=er.message;b.disabled=false;b.textContent="Pagar com Mercado Pago"});
+  });
+})();
+</script>
+</div></main>
+<footer><div class="wrap"><a href="../terminos/">Termos e condições</a><a href="../privacidad/">Política de privacidade</a><a href="../arrepentimiento/">Botão de arrependimento</a><a href="mailto:aditron.tech@gmail.com">aditron.tech@gmail.com</a><p>© 2026 Aditron · Chaco, Argentina</p></div></footer>
+<!--langsel-js--><script>(function(){var d=document.querySelector(".langsel");if(!d)return;d.querySelectorAll("a").forEach(function(a){a.addEventListener("click",function(){a.href=a.getAttribute("href")+location.search+location.hash})});document.addEventListener("click",function(e){if(d.open&&!d.contains(e.target))d.open=false});document.addEventListener("keydown",function(e){if(e.key==="Escape"&&d.open){d.open=false;d.querySelector("summary").focus()}})})();</script><!--/langsel-js-->

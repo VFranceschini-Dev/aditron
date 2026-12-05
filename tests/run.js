@@ -103,5 +103,10 @@ const run = async (h, extra) => { const x = mk(extra); await require(h)(x.req, x
     global.fetch = async () => { throw new Error("caído"); }; r = await run("../api/gratis", { query: { curso: "git" } }); assert.equal(r.statusCode, 302);
     r = await run("../api/admin-descargas", { headers: {} }); assert.equal(r.statusCode, 401);
     global.fetch = f0; }
+  // Compra desde el sitio en inglés o portugués: Mercado Pago vuelve a /en/gracias/ o /pt/gracias/
+  global.modoSql = true; r = await run("../api/crear-pago", { method: "POST", body: { curso: "xl", nombre: "Ana", email: "ana@ejemplo.com", acepto: true, lang: "en" } }); global.modoSql = false;
+  assert.equal(r.statusCode, 200); assert(/\/en\/gracias\/\?estado=ok$/.test(ultimaOrden.config.online.success_url)); assert(/\/en\/gracias\/\?estado=error$/.test(ultimaOrden.config.online.failure_url));
+  global.modoSql = true; r = await run("../api/crear-pago", { method: "POST", body: { curso: "xl", nombre: "Ana", email: "ana@ejemplo.com", acepto: true, lang: "xx" } }); global.modoSql = false;
+  assert(/[^n]\/gracias\/\?estado=ok$/.test(ultimaOrden.config.online.success_url) && !/\/(en|pt|xx)\//.test(ultimaOrden.config.online.success_url));
   console.log("OK: todas las pruebas pasaron");
 })().catch(e => { console.error("FALLÓ", e); process.exit(1); });

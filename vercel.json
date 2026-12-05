@@ -1,1 +1,57 @@
-{ "functions": { "api/*.js": { "maxDuration": 15 } } }
+{
+  "functions": {
+    "api/*.js": {
+      "maxDuration": 15
+    }
+  },
+  "redirects": [
+    {
+      "source": "/comprar/",
+      "has": [
+        {
+          "type": "query",
+          "key": "lang",
+          "value": "en"
+        }
+      ],
+      "destination": "/en/comprar/",
+      "permanent": false
+    },
+    {
+      "source": "/comprar/",
+      "has": [
+        {
+          "type": "query",
+          "key": "lang",
+          "value": "pt"
+        }
+      ],
+      "destination": "/pt/comprar/",
+      "permanent": false
+    },
+    {
+      "source": "/gracias/",
+      "has": [
+        {
+          "type": "query",
+          "key": "lang",
+          "value": "en"
+        }
+      ],
+      "destination": "/en/gracias/",
+      "permanent": false
+    },
+    {
+      "source": "/gracias/",
+      "has": [
+        {
+          "type": "query",
+          "key": "lang",
+          "value": "pt"
+        }
+      ],
+      "destination": "/pt/gracias/",
+      "permanent": false
+    }
+  ]
+}

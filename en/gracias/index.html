@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Thank you | Aditron</title>
+<meta name="description" content="Status of your Aditron purchase.">
+<meta name="theme-color" content="#0F172A">
+<link rel="canonical" href="https://aditron.com.ar/en/gracias/">
+<script>(function(){var t;try{t=localStorage.getItem("aditron-theme")}catch(e){}if(!t&&window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches)t="dark";document.documentElement.setAttribute("data-theme",t==="dark"?"dark":"light")})();</script>
+<link rel="stylesheet" href="/assets/legal.css">
+<style>
+label{display:block;font-weight:600;margin:14px 0 4px}
+input[type=text],input[type=email]{width:100%;font:inherit;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--text)}
+.chk{display:flex;gap:10px;align-items:flex-start;font-weight:400;margin:16px 0} .chk input{margin-top:6px}
+button.btn{border:0;cursor:pointer;font:inherit;font-weight:700;width:100%;font-size:1.05rem} button.btn[disabled]{opacity:.6;cursor:wait}
+.err{color:#b91c1c;font-weight:600;min-height:1.4em;margin:10px 0 0} .precio{font-size:2rem;font-weight:800;margin:4px 0}
+code{background:var(--alt);padding:2px 7px;border-radius:6px}
+</style>
+<!--hreflang--><link rel="alternate" hreflang="es" href="https://aditron.com.ar/gracias/"><link rel="alternate" hreflang="en" href="https://aditron.com.ar/en/gracias/"><link rel="alternate" hreflang="pt" href="https://aditron.com.ar/pt/gracias/"><link rel="alternate" hreflang="x-default" href="https://aditron.com.ar/gracias/"><!--/hreflang--><link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/favicon-192.png" type="image/png" sizes="192x192">
+<link rel="shortcut icon" href="/favicon.ico">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+</head>
+<body>
+<header class="top"><div class="wrap"><a href="../" aria-label="Aditron, back to home"><img src="/assets/logo-horizontal-claro.svg" alt="Aditron"></a><!--langsel--><details class="langsel"><summary aria-label="Language: English" title="Language"><span aria-hidden="true">🌐</span> EN</summary><div class="langsel-m"><a href="/gracias/" hreflang="es" lang="es">Español</a><a href="/en/gracias/" hreflang="en" lang="en" aria-current="page">English</a><a href="/pt/gracias/" hreflang="pt" lang="pt">Português</a></div></details><!--/langsel--><a class="back" href="../">← Back to the site</a></div></header>
+<main><div class="wrap">
+<h1 id="t">Thank you</h1>
+<p id="p"></p>
+<p><a href="../">Back to Aditron</a></p>
+<script>
+(function(){
+  var e=(new URLSearchParams(location.search)).get("estado");
+  var m={ok:["Payment approved!","In a few minutes you’ll get an email with the link to download the course. If you don’t see it, check your spam folder. If more than 30 minutes go by, write to us at aditron.tech@gmail.com with your receipt."],
+    pendiente:["Your payment is pending","When Mercado Pago confirms it, we’ll send you the course by email. If you paid in cash it may take a few days."],
+    error:["The payment could not be completed","You have not been charged. You can <a href=\"../comprar/\">try again</a> or, in Argentina, pay by bank transfer."]};
+  var x=m[e]||m.ok; document.getElementById("t").textContent=x[0]; document.getElementById("p").innerHTML=x[1];
+})();
+</script>
+</div></main>
+<footer><div class="wrap"><a href="../terminos/">Terms and conditions</a><a href="../arrepentimiento/">Cancellation button</a><a href="mailto:aditron.tech@gmail.com">aditron.tech@gmail.com</a><p>© 2026 Aditron · Chaco, Argentina</p></div></footer>
+<!--langsel-js--><script>(function(){var d=document.querySelector(".langsel");if(!d)return;d.querySelectorAll("a").forEach(function(a){a.addEventListener("click",function(){a.href=a.getAttribute("href")+location.search+location.hash})});document.addEventListener("click",function(e){if(d.open&&!d.contains(e.target))d.open=false});document.addEventListener("keydown",function(e){if(e.key==="Escape"&&d.open){d.open=false;d.querySelector("summary").focus()}})})();</script><!--/langsel-js-->
