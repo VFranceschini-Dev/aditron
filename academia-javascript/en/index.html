@@ -1,0 +1,594 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ADITRON · Academia JavaScript</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f1f5f9; --surface:#ffffff; --ink:#0f172a; --muted:#55657a; --line:#dde5ee;
+  --accent:#9333ea; --accent-ink:#ffffff; --soft:#f3e8ff; --warm:#c2410c; --ok:#059669; --ok-soft:#d9f5ea; --err:#b91c1c; --err-soft:#fde4e4;
+  --code-bg:#0f172a; --code-ink:#e2e8f0; --code-dim:#7b8aa3; --code-line:#1f2c47;
+  --f-body:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,"Cascadia Mono",Consolas,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0a1020; --surface:#141e36; --ink:#f1f5f9; --muted:#98a6bd; --line:#26324f;
+  --accent:#c084fc; --accent-ink:#0a1020; --soft:#2b1f47; --warm:#fb923c; --ok:#34d399; --ok-soft:#10372c; --err:#fca5a5; --err-soft:#3f1d22;
+  --code-bg:#070c18; --code-ink:#e2e8f0; --code-line:#1c2640; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0a1020; --surface:#141e36; --ink:#f1f5f9; --muted:#98a6bd; --line:#26324f;
+  --accent:#c084fc; --accent-ink:#0a1020; --soft:#2b1f47; --warm:#fb923c; --ok:#34d399; --ok-soft:#10372c; --err:#fca5a5; --err-soft:#3f1d22;
+  --code-bg:#070c18; --code-ink:#e2e8f0; --code-line:#1c2640; color-scheme:dark}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.6}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:6px}
+code{font-family:var(--f-mono);font-size:.86em;background:var(--soft);padding:.08em .38em;border-radius:4px}
+h1,h2,h3{line-height:1.2;margin:0;text-wrap:balance}
+
+/* Cabecera de marca */
+.top{position:sticky;top:0;z-index:20;background:#0f172a;color:#f1f5f9}
+.top::after{content:"";display:block;height:3px;background:linear-gradient(90deg,#10b981,#9333ea,#f97316)}
+.top-in{max-width:1600px;margin:0 auto;padding:8px 18px;display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.logo{height:40px;line-height:0;display:block}
+.logo svg{height:100%;width:auto}
+.course{font-weight:800;font-size:1.02rem;letter-spacing:-.01em;border-left:1px solid #2b3a5a;padding-left:16px}
+.prog{flex:1;min-width:170px;display:flex;align-items:center;gap:10px;font-size:.86rem;color:#b7c3d8}
+.bar{flex:1;max-width:280px;height:8px;border-radius:99px;background:#26324f;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#10b981,#9333ea);transition:width .35s}
+.tb{border:1px solid #2b3a5a;background:transparent;color:#d5deec;border-radius:8px;padding:4px 10px;font-size:.8rem}
+.tb:hover{border-color:#c084fc;color:#fff}
+
+/* Estructura */
+.app{max-width:1600px;margin:0 auto;padding:18px 18px 48px;display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
+nav.side{display:flex;flex-direction:row;gap:6px;overflow-x:auto;padding-bottom:4px}
+.nav-h{display:none}
+.mod{flex:none;display:flex;flex-direction:column;gap:2px}
+.mod-t{font-size:.74rem;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);font-weight:700;margin:2px 8px}
+.les{border:1px solid var(--line);background:var(--surface);border-radius:9px;padding:7px 11px;font-size:.9rem;font-weight:600;text-align:left;display:flex;gap:8px;align-items:center;white-space:nowrap;color:var(--ink)}
+.les:hover{border-color:var(--accent)}
+.les[aria-current="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.les .st{margin-left:auto;font-size:.76rem;font-variant-numeric:tabular-nums;opacity:.85}
+.les.done .st{color:var(--ok);font-weight:800}
+.les[aria-current="true"].done .st{color:var(--accent-ink)}
+.soon{flex:none;font-size:.86rem;color:var(--muted);padding:5px 10px;border:1px dashed var(--line);border-radius:9px;white-space:nowrap}
+
+.theory{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:22px 26px;min-width:0}
+.eyebrow{font-size:.76rem;text-transform:uppercase;letter-spacing:.08em;color:var(--warm);font-weight:700}
+.theory h1{font-size:clamp(1.5rem,2.6vw,2rem);font-weight:800;letter-spacing:-.02em;margin:4px 0 4px}
+.pasos{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:14px 0 0}
+.pasos .lab{font-size:.74rem;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);font-weight:700;margin-right:4px}
+.dot{width:32px;height:32px;border-radius:50%;border:1px solid var(--line);background:var(--surface);color:var(--muted);font-weight:700;font-size:.86rem}
+.dot.ok{background:var(--ok);border-color:var(--ok);color:#fff}
+.dot.cur{outline:2px solid var(--accent);outline-offset:2px;color:var(--ink)}
+.dot.ok.cur{color:#fff}
+.dot:disabled{opacity:.4;cursor:not-allowed}
+.ptitle{font-size:1.25rem;font-weight:800;margin:20px 0 8px}
+.theory p{margin:.6em 0;max-width:68ch}
+.tip{background:var(--soft);border-radius:10px;padding:10px 14px;max-width:68ch;font-size:.94rem;margin:12px 0}
+.turno{margin:18px 0 0;padding:12px 14px;border-left:4px solid var(--accent);background:var(--soft);border-radius:8px;max-width:68ch}
+.turno .lbl{display:block;font-size:.74rem;font-weight:800;text-transform:uppercase;letter-spacing:.08em;margin-bottom:3px}
+.ex{margin:14px 0;border-radius:10px;background:var(--code-bg);color:var(--code-ink);overflow:hidden}
+.ex pre{margin:0;padding:12px 16px;font-family:var(--f-mono);font-size:.86rem;line-height:1.6;overflow-x:auto}
+.ex .bar2{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 10px 6px 16px;border-top:1px solid var(--code-line);font-family:var(--f-mono);font-size:.72rem;color:var(--code-dim)}
+details.ref{margin-top:22px;border:1px solid var(--line);border-radius:12px;padding:10px 14px;background:var(--bg)}
+details.ref summary{cursor:pointer;font-weight:700;color:var(--muted)}
+details.ref p{margin:.5em 0}
+details.q{border:1px solid var(--line);border-radius:10px;margin:8px 0;background:var(--surface)}
+details.q summary{cursor:pointer;padding:9px 12px;font-weight:600}
+details.q div{padding:9px 12px;border-top:1px solid var(--line);color:var(--muted)}
+
+.btn{border:1px solid var(--line);background:var(--surface);color:var(--ink);padding:8px 14px;border-radius:9px;font-weight:700;font-size:.9rem;display:inline-flex;gap:6px;align-items:center}
+.btn:hover{border-color:var(--accent)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.btn.okb{background:var(--ok);border-color:var(--ok);color:#fff}
+.btn.dark{background:transparent;color:var(--code-ink);border-color:var(--code-line)}
+.btn.dark:hover{border-color:#c084fc;color:#c084fc}
+.btn.small{padding:3px 10px;font-size:.78rem;border-radius:7px}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+kbd{font-family:var(--f-mono);font-size:.7rem;border:1px solid currentColor;border-radius:4px;padding:0 4px;opacity:.75}
+
+/* Práctica: editor + consola siempre visibles */
+.work{min-width:0;display:flex;flex-direction:column}
+.task{background:var(--surface);border:1px solid var(--accent);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+.task-head{padding:14px 18px;border-bottom:1px solid var(--line);display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.task-head h2{font-size:1.05rem;font-weight:800}
+.pill{font-size:.74rem;font-weight:700;padding:3px 10px;border-radius:99px;background:var(--bg);color:var(--muted)}
+.pill.done{background:var(--ok-soft);color:var(--ok)}
+.editor{background:var(--code-bg);color:var(--code-ink)}
+#code{display:block;width:100%;font-family:var(--f-mono);font-size:.92rem;line-height:1.6;padding:14px 16px;border:0;background:transparent;color:inherit;resize:none;height:clamp(120px,20vh,220px);tab-size:2;white-space:pre;overflow:auto;caret-color:#c084fc}
+#code:focus{outline:none}
+.editor:focus-within{box-shadow:inset 0 0 0 2px #c084fc}
+.toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px 14px;background:var(--code-bg);border-top:1px solid var(--code-line)}
+.toolbar .hint{flex-basis:100%;order:9;font-size:.76rem;color:var(--code-dim)}
+.console{background:var(--bg);border-top:1px solid var(--line);padding:12px 16px 16px;min-height:150px}
+.console h3{display:flex;justify-content:space-between;gap:8px;align-items:center;margin:0 0 8px;font-size:.74rem;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);font-weight:700}
+.console h3 span{text-transform:none;letter-spacing:0;font-weight:600;font-family:var(--f-mono)}
+#out{max-height:34vh;overflow:auto}
+#out .muted{color:var(--muted);font-size:.9rem}
+#out .err{color:var(--err);font-family:var(--f-mono);font-size:.86rem;white-space:pre-wrap;word-break:break-word}
+#out .friendly{margin-top:6px;font-size:.9rem;color:var(--ink)}
+table.res{border-collapse:collapse;font-family:var(--f-mono);font-size:.82rem;width:max-content;min-width:100%;background:var(--surface);border:1px solid var(--line)}
+table.res th{position:sticky;top:0;background:var(--soft);text-align:left;padding:6px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
+table.res td{padding:5px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
+table.res td.null{color:var(--muted);font-style:italic}
+table.res td.num{text-align:right}
+.schema{margin-top:10px;border:1px solid var(--line);border-radius:10px;background:var(--surface);padding:10px 12px;max-height:34vh;overflow:auto;display:none}
+.schema.on{display:block}
+.schema .t{margin:0 0 8px;font-size:.84rem}
+.schema .t b{font-family:var(--f-mono);color:var(--accent)}
+.schema .t span{font-family:var(--f-mono);font-size:.78rem;color:var(--muted)}
+.verdict{padding:12px 16px;border-top:1px solid var(--line);display:flex;gap:10px;align-items:flex-start;flex-wrap:wrap;font-size:.94rem}
+.verdict.ok{background:var(--ok-soft);color:var(--ok)}
+.verdict.bad{background:var(--err-soft);color:var(--err)}
+.verdict.info{background:var(--soft);color:var(--ink)}
+.verdict .msg{flex:1;min-width:200px}
+.task.alt .editor,.task.alt .console,.task.alt #runBtn,.task.alt #restoreBtn,.task.alt #schemaBtn,.task.alt .toolbar .hint{display:none}
+.alt{padding:16px 18px;background:var(--surface)}
+.alt label{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border:1px solid var(--line);border-radius:10px;margin:0 0 8px;cursor:pointer;background:var(--bg)}
+.alt label:hover{border-color:var(--accent)}
+.alt input{margin-top:.3em;accent-color:var(--accent);width:18px;height:18px;flex:none}
+.alt pre{margin:0;font-family:var(--f-mono);font-size:.84rem;white-space:pre-wrap}
+.alt .q{font-weight:700;margin:0 0 10px}
+.ex.py pre{color:#fcd34d}
+.page{max-width:920px;margin:0 auto;padding:22px 18px 60px}
+.page .card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:22px 26px}
+.page h1{font-size:1.7rem;font-weight:800;margin-bottom:6px}
+.page h2{font-size:1.05rem;font-weight:800;margin:20px 0 4px}
+.page p,.page li{max-width:75ch}
+.legalnote{background:var(--soft);border-radius:10px;padding:10px 14px;font-size:.9rem;margin:12px 0}
+.eula{position:fixed;inset:0;z-index:100;background:rgba(7,12,24,.88);display:flex;align-items:center;justify-content:center;padding:16px}
+.eula[hidden]{display:none}
+.eula .box{background:var(--surface);border-radius:16px;max-width:680px;width:100%;max-height:92vh;display:flex;flex-direction:column;overflow:hidden;border:1px solid var(--line)}
+.eula .box h1{font-size:1.3rem;padding:18px 22px 0}
+.eula .legal{padding:6px 22px;overflow:auto;font-size:.9rem;border-block:1px solid var(--line);margin-top:12px;flex:1}
+.eula .foot{padding:14px 22px;display:flex;flex-direction:column;gap:10px}
+.eula label{display:flex;gap:10px;align-items:flex-start;cursor:pointer;font-weight:600}
+.eula input{margin-top:.3em;width:18px;height:18px;accent-color:var(--accent)}
+.locked-box{margin-top:20px;border:2px solid var(--accent);border-radius:14px;padding:18px 20px;background:var(--soft)}
+.locked-box a.buy{display:inline-block;margin-top:10px;background:#ea580c;color:#fff;font-weight:800;padding:10px 20px;border-radius:10px;text-decoration:none}
+.locked-list{columns:2;column-gap:28px;margin:10px 0 0;padding-left:1.1em;font-size:.94rem}
+.edchip{font-size:.74rem;font-weight:700;padding:3px 10px;border-radius:99px;background:#26324f;color:#d5deec}
+.app.locked .work{display:none}
+.app.locked .theory{grid-column:2 / -1}
+.certform{display:flex;flex-direction:column;gap:6px;max-width:460px;margin:12px 0}
+.certform label{font-weight:700;font-size:.92rem}
+.certform input{font:inherit;padding:9px 12px;border:1px solid var(--line);border-radius:9px;background:var(--bg);color:var(--ink)}
+.cert{margin:16px 0 0;background:#fff;color:#0f172a;border:1px solid #cfd8e3;border-radius:10px;overflow:hidden;box-shadow:0 10px 30px -18px rgba(10,20,50,.45);font-family:var(--f-body)}
+.cert .chead{background:#0f172a;padding:14px 26px;display:flex;align-items:center;justify-content:space-between}
+.cert .chead svg{height:42px;width:auto}
+.cert .gbar{height:4px;background:linear-gradient(90deg,#10b981,#9333ea,#f97316)}
+.cert .cbody{padding:28px 40px 24px;text-align:center}
+.cert .kick{font-size:.8rem;letter-spacing:.2em;text-transform:uppercase;color:#9333ea;font-weight:800}
+.cert h2{font-size:clamp(1.4rem,3vw,2.1rem);font-weight:800;margin:8px 0 14px}
+.cert .who{font-size:clamp(1.5rem,3.4vw,2.4rem);font-weight:800;border-bottom:2px solid #9333ea;display:inline-block;padding:0 24px 4px;min-width:60%}
+.cert p{margin:14px auto;max-width:62ch;color:#334155;font-size:.98rem}
+.cert .meta{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-family:var(--f-mono);font-size:.78rem;color:#55657a;margin-top:18px;text-align:left}
+.cert .disc{font-size:.74rem;color:#64748b;margin-top:12px}
+@media print{
+  @page{size:A4 landscape;margin:0}
+  body{background:#fff}
+  .top,.app,#viewLic,.eula,.no-print{display:none!important}
+  #viewCert{display:block!important;padding:0}
+  #viewCert .card{border:0;padding:0;margin:0;background:#fff}
+  .cert{width:297mm;height:210mm;border:0;box-shadow:none;border-radius:0;margin:0;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+.hintbox{padding:10px 16px;background:var(--soft);font-size:.9rem;border-top:1px solid var(--line)}
+.hintbox code{background:var(--surface)}
+
+@media (min-width:900px){
+  .app{grid-template-columns:230px minmax(0,1fr) minmax(0,1fr);align-items:start}
+  nav.side{flex-direction:column;overflow:visible;position:sticky;top:78px;max-height:calc(100vh - 96px);overflow-y:auto}
+  .mod{flex:none}
+  .les{white-space:normal}
+  .work{position:sticky;top:78px;max-height:calc(100vh - 96px);overflow:auto;padding-bottom:6px}
+  .nav-h{display:block;font-size:.72rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);font-weight:800;margin:0 8px 2px}
+}
+@media (max-width:640px){.course{display:none}.theory{padding:18px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+#out .ln{font-family:var(--f-mono);font-size:.88rem;white-space:pre-wrap;padding:1px 0}
+#prevBox{background:var(--bg);border-top:1px solid var(--line);padding:12px 16px 4px}
+#prevBox h3{margin:0 0 6px;font-size:.78rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+#prev{width:100%;height:190px;border:1px solid var(--line);border-radius:8px;background:#fff;display:block}
+.cmp{margin:6px 0;padding:8px 10px;background:var(--soft);border-radius:8px;font-family:var(--f-mono);font-size:.86rem;white-space:pre-wrap}
+</style>
+</head>
+<body>
+<style>.freebar2{position:sticky;top:0;z-index:101;background:#e8f8f1;border-bottom:1px solid #7dd3b0;color:#064e3b;padding:9px 16px;font:600 .9rem/1.4 system-ui,sans-serif;text-align:center}.freebar2 a{color:#c2410c;font-weight:800;margin-left:8px}.freebar2 .langsel{display:inline-block;margin-left:12px;font-weight:600;white-space:nowrap}.freebar2 .langsel a{margin-left:0;color:#064e3b;font-weight:600}.freebar2 .langsel b{font-weight:800}</style>
+<div class="freebar2">Free edition: modules 1 to 3 (fundamentals, functions, arrays and objects). The full course, with the DOM, events, APIs and a final project, is available at <a href="/comprar/?curso=javascript&lang=en">Buy the full course</a> · <a href="/api/gratis?curso=js&lang=en" download>Download the free Windows app</a><span class="langsel" role="navigation" aria-label="Language">🌐 <a href="/academia-javascript/" hreflang="es" lang="es">Español</a> · <b aria-current="page">English</b> · <a href="/academia-javascript/pt/" hreflang="pt" lang="pt">Português</a></span></div>
+<header class="top"><div class="top-in">
+  <a class="logo" href="#" aria-label="Aditron"><svg xmlns="http://www.w3.org/2000/svg" viewBox="30 240 1710 380" role="img" aria-label="Aditron, software, technology, innovation"> <defs> <linearGradient id="vlf-g1" x1="0" y1="1" x2="0.6" y2="0"><stop offset="0" stop-color="#0a8fb8"/><stop offset=".55" stop-color="#12c98a"/><stop offset="1" stop-color="#10d17f"/></linearGradient> <linearGradient id="vlf-g2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#b05cf0"/><stop offset="1" stop-color="#7a3fe0"/></linearGradient> <linearGradient id="vlf-g3" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#ff7a45"/><stop offset="1" stop-color="#ffa34d"/></linearGradient> </defs> <path d="M362 362 Q398 308 432 318 Q448 324 460 344 L540 466 Q470 392 362 362 Z" fill="url(#vlf-g2)"/> <path d="M50 516 Q92 480 170 474 L232 292 Q266 246 300 284 L392 398 Q330 380 302 370 L272 346 Q250 372 232 400 L190 462 Q150 492 50 516 Z" fill="url(#vlf-g1)"/> <path d="M272 346 Q290 316 316 312 Q340 312 352 344 L392 398 Q330 380 302 370 Z" fill="#0f8fa0" opacity=".85"/> <path d="M222 408 Q335 394 424 422 Q462 444 444 484 Q398 516 247 519 Q342 482 356 456 Q336 420 222 408 Z" fill="url(#vlf-g3)"/> <g fill="none" stroke="#f1f1f6" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"><path d="M594 472 L676 356 Q684 346 692 356 L770 472"/></g> <circle cx="683" cy="458" r="22" fill="#ff8a3d"/> <text x="810" y="480" font-family="Plus Jakarta Sans,Segoe UI,Helvetica Neue,Arial,sans-serif" font-weight="700" font-size="196" textLength="905" lengthAdjust="spacingAndGlyphs" fill="#f1f1f6">DITRON</text> <text x="105" y="596" font-family="Helvetica Neue,Arial,sans-serif" font-weight="500" font-size="50" textLength="1595" lengthAdjust="spacing" fill="#a4a9bd">SOFTWARE <tspan fill="#12c98a">●</tspan> TECHNOLOGY <tspan fill="#9a55f0">●</tspan> INNOVATION</text> </svg></a>
+  <div class="course">Academia JavaScript</div><span class="edchip" id="edchip"></span>
+  <div class="prog" role="group" aria-label="Progress"><div class="bar"><i id="pbar"></i></div><span id="ptext"></span></div>
+  <a class="tb" href="#curso" style="text-decoration:none">Course</a>
+  <a class="tb" href="#certificado" id="lnkCert" style="text-decoration:none">Certificate</a>
+  <a class="tb" href="#licencia" style="text-decoration:none">License</a>
+  <button class="tb" id="themeBtn" type="button" aria-label="Switch light or dark theme">◐ Theme</button>
+  <button class="tb" id="resetBtn" type="button">Reset progress</button>
+</div></header>
+
+<div class="app" id="viewCourse">
+  <nav class="side" id="nav" aria-label="Course contents"></nav>
+  <article class="theory" id="theory"></article>
+  <section class="work" aria-label="Practice">
+    <div class="task" id="taskBox">
+      <div class="task-head"><h2 id="taskTitle">Your turn</h2><span class="pill" id="pill">Pending</span></div>
+      <div class="alt" id="altBox" hidden></div>
+      <div class="editor" id="edBox"><textarea id="code" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="JavaScript code editor"></textarea></div>
+      <div class="toolbar">
+        <button class="btn primary" id="runBtn" type="button">▶ Run <kbd>Ctrl+Enter</kbd></button>
+        <button class="btn okb" id="checkBtn" type="button">✓ Check</button>
+        <button class="btn dark" id="hintBtn" type="button">💡 Hint</button>
+        <button class="btn dark" id="restoreBtn" type="button">Reset code</button>
+        <span class="hint">Tab indents · Esc then Tab to leave the editor</span>
+      </div>
+      <div class="hintbox" id="hintbox" hidden></div>
+      <div id="prevBox" hidden><h3>Page preview</h3><iframe id="prev" sandbox="allow-scripts" title="Preview"></iframe></div>
+      <div class="console" id="conBox" aria-live="polite">
+        <h3>Consola <span id="meta"></span></h3>
+        <div id="out"><div class="muted">Write your code and press Run. Whatever you show with <code>console.log</code> appears here.</div></div>
+              </div>
+      <div class="verdict" id="verdict" hidden></div>
+    </div>
+  </section>
+</div>
+
+<main class="page" id="viewLic" hidden></main>
+<main class="page" id="viewCert" hidden></main>
+<div class="eula" id="eula" hidden role="dialog" aria-modal="true" aria-labelledby="eulaT"><div class="box">
+  <h1 id="eulaT">License and notices</h1>
+  <div class="legal" id="eulaText"></div>
+  <div class="foot"><label><input type="checkbox" id="eulaChk"><span>I have read and accept the license and notices of this application.</span></label>
+  <button class="btn primary" id="eulaBtn" type="button" disabled>Accept and continue</button></div>
+</div></div>
+<script>
+
+/* ============ MARCA Y EDICIÓN ============ */
+const BRAND={
+  empresa:"Aditron", producto:"ADITRON · Academia JavaScript", version:"1.0.0", anio:2026,
+  email:"aditron.tech@gmail.com", web:"aditron.com.ar",
+  jurisdiccion:"the Province of Chaco, Argentine Republic",
+  titular:"[completar: nombre completo y CUIT del titular]",
+  domicilio:"[completar: domicilio legal del titular]",
+  comprarUrl:"https://aditron.com.ar/comprar/?curso=javascript&lang=en"
+};
+const EDITION="gratis";   /* gratis | completa */
+const FREE_MODS=[1,2,3];
+const PILOT=false;
+
+/* ============ CONTENIDO ============ */
+const COURSE = [];
+COURSE.push({"n": 1, "title": "JavaScript fundamentals", "lessons": [{"id": "l1", "title": "Your first program", "steps": [{"id": "j1", "t": "Show a message", "p": ["JavaScript is the language that brings web pages to life, and it also runs on your computer with Node.js. Here you run it right in the browser.", "To show something in the <b>console</b> you use <code>console.log(...)</code>. Whatever goes inside the parentheses is printed. Text is written in quotes."], "text": "Write a program that shows exactly <code>Hello, world</code> in the console.", "starter": "// Write your code here\n", "hint": "Use <code>console.log(\"...\")</code> and don’t forget the quotes or the exact text.", "sol": "console.log(\"Hello, world\");", "ex": "console.log(\"Hello, Aditron\");\nconsole.log(2026);", "expected": ["Hello, world"]}, {"id": "j2", "t": "Variables with const and let", "p": ["A <b>variable</b> is a name that stores a value. With <code>const</code> you declare a variable that is not reassigned; with <code>let</code>, one that will change.", "Rule of thumb: use <code>const</code> by default and <code>let</code> only when the value has to change. Avoid <code>var</code>: it has confusing scope rules."], "text": "Declare <code>age</code> with <code>let</code> and the value <code>28</code>. Then add 1 to it (<code>age = age + 1</code>) and show it with <code>console.log</code>. It must show <code>29</code>.", "starter": "", "hint": "<code>let age = 28;</code> and then <code>age = age + 1;</code>.", "sol": "let age = 28;\nage = age + 1;\nconsole.log(age);", "ex": "const city = \"Posadas\";\nlet visits = 10;\nvisits = visits + 1;\nconsole.log(city, visits);", "expected": ["29"], "rules": [{"re": "\\blet\\s+age/", "must": true, "msg": "Declare <code>age</code> with <code>let</code>, because its value changes."}]}, {"id": "j3", "t": "Data types", "p": ["Values have a <b>type</b>: <code>number</code> (integers and decimals are the same type), <code>string</code> (text), <code>boolean</code> (<code>true</code> or <code>false</code>), plus <code>null</code> and <code>undefined</code>.", "With <code>typeof</code> you check the type of a value. <code>console.log</code> accepts several values separated by commas and shows them with a space between them."], "text": "Show on <b>a single line</b> the type of <code>42</code>, of <code>\"hello\"</code> and of <code>true</code>, using <code>typeof</code>. It must show: <code>number string boolean</code>.", "starter": "", "hint": "<code>console.log(typeof 42, typeof \"hello\", typeof true);</code>", "sol": "console.log(typeof 42, typeof \"hello\", typeof true);", "ex": "console.log(typeof 3.14, typeof \"text\", typeof false, typeof undefined);", "expected": ["number string boolean"], "rules": [{"re": "typeof/", "must": true, "msg": "Use <code>typeof</code> to get the type."}]}]}, {"id": "l2", "title": "Strings and numbers", "steps": [{"id": "j4", "t": "Template literals", "p": ["A <b>template literal</b> is text between backticks (<code>`</code>) that accepts values inside with <code>${...}</code>. It is easier than joining text with <code>+</code>.", "Inside <code>${ }</code> you can put any expression: a variable, a calculation, a function call."], "text": "With a template literal, show <code>Lucía is 28 years old</code> using the variables <code>name</code> and <code>age</code> (already declared).", "starter": "const name = \"Lucía\";\nconst age = 28;\n\n", "hint": "The backtick key is usually next to the 1 key, or AltGr + <code>}</code> on Spanish keyboards. Inside: <code>${name}</code>.", "sol": "const name = \"Lucía\";\nconst age = 28;\nconsole.log(`${name} is ${age} years old`);", "ex": "const product = \"Mouse\";\nconst price = 4500;\nconsole.log(`The ${product} costs $${price}`);", "expected": ["Lucía is 28 years old"], "rules": [{"re": "`[^`]*\\$\\{/", "must": true, "msg": "Use a template literal: backticks and <code>${variable}</code>."}]}, {"id": "j5", "t": "Arithmetic operators", "p": ["The basic operators are <code>+ - * /</code>. Also: <code>%</code> (remainder of a division), <code>**</code> (power) and <code>Math.floor()</code>, which drops the decimals rounding down.", "Watch out: in JavaScript <code>7 / 2</code> gives <code>3.5</code>, not <code>3</code>. For integer division you combine <code>/</code> with <code>Math.floor</code>."], "text": "Show on one line, separated by spaces: <code>7 / 2</code>, the integer division of 7 by 2, the remainder of 7 by 2 and <code>2</code> to the power of <code>10</code>. Expected result: <code>3.5 3 1 1024</code>.", "starter": "", "hint": "<code>console.log(7 / 2, Math.floor(7 / 2), 7 % 2, 2 ** 10);</code>", "sol": "console.log(7 / 2, Math.floor(7 / 2), 7 % 2, 2 ** 10);", "ex": "console.log(10 + 5, 10 - 5, 10 * 5, 10 / 5);\nconsole.log(17 % 5);", "expected": ["3.5 3 1 1024"], "rules": [{"re": "Math\\.floor/", "must": true, "msg": "Use <code>Math.floor</code> for integer division."}, {"re": "%/", "must": true, "msg": "Use <code>%</code> for the remainder."}, {"re": "\\*\\*/", "must": true, "msg": "Use <code>**</code> for the power."}]}, {"id": "j6", "t": "Seconds to hours, minutes and seconds", "p": ["Combining <code>Math.floor</code> and <code>%</code> you can split an amount into units. For example, the hours are <code>Math.floor(total / 3600)</code> and what is left over is <code>total % 3600</code>.", "That remainder is divided by 60 again for the minutes, and the final remainder is the seconds."], "text": "<code>total</code> is <code>3725</code> seconds. Calculate the hours, minutes and seconds, and show <code>1 h 2 min 5 s</code> with a template literal.", "starter": "const total = 3725;\n\n", "hint": "Hours: <code>Math.floor(total / 3600)</code>. Minutes: <code>Math.floor((total % 3600) / 60)</code>. Seconds: <code>total % 60</code>.", "sol": "const total = 3725;\nconst hours = Math.floor(total / 3600);\nconst minutes = Math.floor((total % 3600) / 60);\nconst seconds = total % 60;\nconsole.log(`${hours} h ${minutes} min ${seconds} s`);", "expected": ["1 h 2 min 5 s"], "rules": [{"re": "%/", "must": true, "msg": "Use <code>%</code> to get the remainders."}, {"re": "Math\\.floor/", "must": true, "msg": "Use <code>Math.floor</code> for the integer divisions."}]}, {"id": "j7", "t": "Price with tax and toFixed", "p": ["To show a number with a fixed number of decimals you use <code>toFixed(n)</code>: <code>(1210).toFixed(2)</code> gives the text <code>\"1210.00\"</code>.", "For a 21% tax (the general VAT rate in Argentina) you multiply by <code>1.21</code>."], "text": "The <code>price</code> is <code>1000</code>. Show <code>Price with tax: 1210.00</code> by calculating a 21% tax and using <code>toFixed(2)</code>.", "starter": "const price = 1000;\n\n", "hint": "<code>price * 1.21</code> and then <code>.toFixed(2)</code> on the result.", "sol": "const price = 1000;\nconst withTax = price * 1.21;\nconsole.log(`Price with tax: ${withTax.toFixed(2)}`);", "ex": "console.log((3.14159).toFixed(2));", "expected": ["Price with tax: 1210.00"], "rules": [{"re": "toFixed\\(\\s*2\\s*\\)/", "must": true, "msg": "Use <code>toFixed(2)</code> for two decimals."}]}]}, {"id": "l3", "title": "Comparing and converting", "steps": [{"id": "j8", "t": "Strict comparison", "p": ["<code>===</code> compares value <b>and type</b>; <code>==</code> converts the types before comparing and gives surprises: <code>5 == \"5\"</code> is <code>true</code>.", "Always use <code>===</code> and <code>!==</code>. That way you avoid bugs that are hard to find."], "text": "Show on one line the result of <code>5 === \"5\"</code> and that of <code>5 == \"5\"</code>. It must show <code>false true</code>.", "starter": "", "hint": "<code>console.log(5 === \"5\", 5 == \"5\");</code>", "sol": "console.log(5 === \"5\", 5 == \"5\");", "ex": "console.log(1 === 1, 1 === \"1\", 0 == false, 0 === false);", "expected": ["false true"], "rules": [{"re": "===/", "must": true, "msg": "Use <code>===</code> in the first comparison."}, {"re": "[^=!]==[^=]/", "must": true, "msg": "Use <code>==</code> in the second comparison to see the difference."}]}, {"id": "j9", "t": "Converting text to a number", "p": ["Data coming from a form or a file is usually text. <code>Number(\"3\")</code> converts it into the number <code>3</code>.", "If the text is not a number, the result is <code>NaN</code> (“not a number”). It is detected with <code>Number.isNaN(...)</code>, because <code>NaN === NaN</code> gives <code>false</code>."], "text": "<code>input</code> is the text <code>\"3\"</code> and the unit price is <code>1500</code>. Convert <code>input</code> with <code>Number</code> and show the total (<code>4500</code>).", "starter": "const input = \"3\";\n\n", "hint": "<code>const quantity = Number(input);</code> and then multiply by 1500.", "sol": "const input = \"3\";\nconst quantity = Number(input);\nconsole.log(quantity * 1500);", "ex": "console.log(Number(\"12.5\") + 1);\nconsole.log(Number.isNaN(Number(\"abc\")));", "expected": ["4500"], "rules": [{"re": "Number\\(/", "must": true, "msg": "Convert the text with <code>Number(...)</code>."}]}, {"id": "j10", "t": "Leap year", "p": ["Logical operators combine conditions: <code>&&</code> (and), <code>||</code> (or) and <code>!</code> (not). The result of such an expression is a <code>boolean</code>.", "A year is a leap year if it is a multiple of 4 and <b>not</b> a multiple of 100 (we ignore the 400 rule here)."], "text": "With <code>year</code> equal to <code>2024</code>, show a single boolean expression that says whether it is a multiple of 4 and not of 100. It must show <code>true</code>.", "starter": "const year = 2024;\n\n", "hint": "<code>year % 4 === 0 &amp;&amp; year % 100 !== 0</code>", "sol": "const year = 2024;\nconsole.log(year % 4 === 0 && year % 100 !== 0);", "ex": "console.log(10 > 5 && 3 > 1, 10 > 5 && 3 > 4, !(2 > 1));", "expected": ["true"], "rules": [{"re": "%\\s*4/", "must": true, "msg": "Check for a multiple of 4 with <code>year % 4 === 0</code>."}, {"re": "&&/", "must": true, "msg": "Combine the two conditions with <code>&&</code>."}, {"re": "year/", "must": true, "msg": "Use the variable <code>year</code>."}]}, {"id": "j11", "t": "Module review", "p": ["Before moving on to module 2, a quick review of what you saw."], "text": "Choose the correct option.", "type": "choice", "question": "What does <code>console.log(5 === \"5\")</code> show?", "options": ["<code>true</code>, because both are five", "<code>false</code>, because one is a number and the other a string", "A syntax error", "<code>NaN</code>"], "answer": 1, "why": "<code>===</code> compares value and type. A <code>number</code> and a <code>string</code> are never strictly equal.", "sol": "", "wrong": "Think about what <code>===</code> compares besides the value."}]}]});
+COURSE.push({"n": 2, "title": "Control flow and functions", "lessons": [{"id": "l4", "title": "Functions", "steps": [{"id": "j12", "t": "Declaring a function", "p": ["A <b>function</b> is a named block of code you can reuse. It is declared with <code>function name(parameters) { ... }</code>.", "<b>Parameters</b> are the input data. With <code>return</code> the function gives a result back to whoever called it."], "text": "Write the function <code>greet(name)</code> that <b>returns</b> the text <code>Hello, </code> followed by the name. For example, <code>greet(\"Lucía\")</code> returns <code>Hello, Lucía</code>.", "starter": "function greet(name) {\n  // your code\n}\n", "hint": "Inside the function: <code>return `Hello, ${name}`;</code>", "sol": "function greet(name) {\n  return `Hello, ${name}`;\n}", "ex": "function square(n) {\n  return n * n;\n}\nconsole.log(square(5));", "test": "assert.ok(typeof greet===\"function\",\"Define the function greet(name).\");\nassert.equal(greet(\"Lucía\"),\"Hello, Lucía\",\"greet(\\\"Lucía\\\")\");\nassert.equal(greet(\"Marcos\"),\"Hello, Marcos\",\"greet(\\\"Marcos\\\")\");"}, {"id": "j13", "t": "return is not console.log", "p": ["A function with <code>return</code> <b>gives back</b> a value you can store or use in another calculation. <code>console.log</code> only shows it on screen and the function returns <code>undefined</code>.", "Rule: functions calculate and return; whoever calls them shows the result."], "text": "Write <code>double(n)</code> that returns twice <code>n</code>. Do not use <code>console.log</code> inside the function.", "starter": "function double(n) {\n  \n}\n", "hint": "<code>return n * 2;</code>", "sol": "function double(n) {\n  return n * 2;\n}", "test": "assert.ok(typeof double===\"function\",\"Define the function double(n).\");\nassert.equal(double(4),8,\"double(4)\");\nassert.equal(double(-3),-6,\"double(-3)\");\nassert.equal(double(0),0,\"double(0)\");", "rules": [{"re": "return/", "must": true, "msg": "The function must use <code>return</code> to give back the result."}]}, {"id": "j14", "t": "Arrow functions and default values", "p": ["An <b>arrow function</b> is a shorter form: <code>const double = (n) =&gt; n * 2;</code>. If the body is a single expression, the <code>return</code> is implicit.", "A parameter can have a <b>default value</b>: <code>(price, tax = 0.21)</code>. If you don’t pass the second argument, <code>0.21</code> is used."], "text": "Write as an arrow function <code>finalPrice(price, tax = 0.21)</code> that returns <code>Math.round(price * (1 + tax) * 100) / 100</code>. <code>finalPrice(100)</code> gives <code>121</code> and <code>finalPrice(100, 0.105)</code> gives <code>110.5</code>.", "starter": "const finalPrice = \n", "hint": "<code>const finalPrice = (price, tax = 0.21) =&gt; Math.round(...)</code>", "sol": "const finalPrice = (price, tax = 0.21) =>\n  Math.round(price * (1 + tax) * 100) / 100;", "ex": "const greet = (name = \"guest\") => `Hello, ${name}`;\nconsole.log(greet(), greet(\"Ana\"));", "test": "assert.ok(typeof finalPrice===\"function\",\"Define finalPrice.\");\nassert.equal(finalPrice(100),121,\"finalPrice(100)\");\nassert.equal(finalPrice(100,0.105),110.5,\"finalPrice(100, 0.105)\");\nassert.equal(finalPrice(200,0),200,\"finalPrice(200, 0)\");", "rules": [{"re": "=>/", "must": true, "msg": "Write it as an arrow function with <code>=&gt;</code>."}, {"re": "tax\\s*=\\s*0\\.21/", "must": true, "msg": "The <code>tax</code> parameter must default to <code>0.21</code>."}]}]}, {"id": "l5", "title": "Decisions", "steps": [{"id": "j15", "t": "if, else if and else", "p": ["With <code>if</code> you run a block only if a condition holds. <code>else if</code> tries another condition and <code>else</code> covers everything else.", "Conditions are evaluated from top to bottom and <b>only the first block</b> that holds is run."], "text": "Write <code>sign(n)</code>: it returns <code>\"positive\"</code> if <code>n</code> is greater than 0, <code>\"negative\"</code> if it is less than 0 and <code>\"zero\"</code> in any other case. Use <code>if</code>, <code>else if</code> and <code>else</code>.", "starter": "function sign(n) {\n  \n}\n", "hint": "<code>if (n &gt; 0) { return ...; } else if (n &lt; 0) { return ...; } else { return ...; }</code>", "sol": "function sign(n) {\n  if (n > 0) {\n    return \"positive\";\n  } else if (n < 0) {\n    return \"negative\";\n  } else {\n    return \"zero\";\n  }\n}", "test": "assert.ok(typeof sign===\"function\",\"Define sign(n).\");\nassert.equal(sign(5),\"positive\",\"sign(5)\");\nassert.equal(sign(-2),\"negative\",\"sign(-2)\");\nassert.equal(sign(0),\"zero\",\"sign(0)\");", "rules": [{"re": "else\\s+if/", "must": true, "msg": "Use <code>else if</code> for the second condition."}, {"re": "\\belse\\b(?!\\s+if)/", "must": true, "msg": "Finish with an <code>else</code> for the zero case."}]}, {"id": "j16", "t": "Grading a score", "p": ["When there are several ranges, the order of the conditions matters: the most demanding one first. If you ask <code>score &gt;= 6</code> before <code>score &gt;= 9</code>, a 10 would be graded as \"Pass\"."], "text": "Write <code>grade(score)</code>: <code>\"Excellent\"</code> from 9, <code>\"Pass\"</code> from 6 and <code>\"Fail\"</code> below 6.", "starter": "function grade(score) {\n  \n}\n", "hint": "Start with the highest condition: <code>if (score &gt;= 9)</code>.", "sol": "function grade(score) {\n  if (score >= 9) {\n    return \"Excellent\";\n  } else if (score >= 6) {\n    return \"Pass\";\n  }\n  return \"Fail\";\n}", "test": "assert.ok(typeof grade===\"function\",\"Define grade(score).\");\nassert.equal(grade(10),\"Excellent\",\"grade(10)\");\nassert.equal(grade(9),\"Excellent\",\"grade(9)\");\nassert.equal(grade(7),\"Pass\",\"grade(7)\");\nassert.equal(grade(6),\"Pass\",\"grade(6)\");\nassert.equal(grade(5),\"Fail\",\"grade(5)\");"}, {"id": "j17", "t": "switch", "p": ["<code>switch</code> compares a value against several cases. Each <code>case</code> ends with <code>return</code> or <code>break</code>; otherwise execution falls through to the next case.", "Several <code>case</code> lines in a row share the same result. <code>default</code> covers whatever matches none."], "text": "Write <code>season(month)</code> with a <code>switch</code>. Months 12, 1 and 2: <code>\"summer\"</code>; 3, 4 and 5: <code>\"autumn\"</code>; 6, 7 and 8: <code>\"winter\"</code>; 9, 10 and 11: <code>\"spring\"</code> (southern hemisphere).", "starter": "function season(month) {\n  \n}\n", "hint": "Group the months: <code>case 12: case 1: case 2: return \"summer\";</code>", "sol": "function season(month) {\n  switch (month) {\n    case 12:\n    case 1:\n    case 2:\n      return \"summer\";\n    case 3:\n    case 4:\n    case 5:\n      return \"autumn\";\n    case 6:\n    case 7:\n    case 8:\n      return \"winter\";\n    default:\n      return \"spring\";\n  }\n}", "test": "assert.ok(typeof season===\"function\",\"Define season(month).\");\nconst e={12:\"summer\",1:\"summer\",2:\"summer\",3:\"autumn\",5:\"autumn\",6:\"winter\",8:\"winter\",9:\"spring\",11:\"spring\"};\nfor(const m in e) assert.equal(season(Number(m)),e[m],\"season(\"+m+\")\");", "rules": [{"re": "switch\\s*\\(/", "must": true, "msg": "Solve it with a <code>switch</code>."}]}, {"id": "j18", "t": "Falsy values", "p": ["In a condition, JavaScript converts any value to true or false. These are <b>falsy</b>: <code>false</code>, <code>0</code>, <code>\"\"</code> (empty text), <code>null</code>, <code>undefined</code> and <code>NaN</code>. Almost everything else is <b>truthy</b>."], "text": "Choose the correct option.", "type": "choice", "question": "Which of these values is <b>falsy</b>?", "options": ["<code>\"0\"</code> (the text)", "<code>[]</code> (empty array)", "<code>0</code> (the number)", "<code>\"false\"</code> (the text)"], "answer": 2, "why": "Only the number <code>0</code> is falsy. The text <code>\"0\"</code>, the empty array and the text <code>\"false\"</code> are truthy.", "sol": "", "wrong": "Look at the list of falsy values in the theory: which of the options is there?"}]}, {"id": "l6", "title": "Loops", "steps": [{"id": "j19", "t": "The for loop", "p": ["The loop <code>for (let i = 0; i &lt; n; i++)</code> repeats a block with a counter. It has three parts: start, condition to keep going and step.", "It is very common to use it with an <b>accumulator</b>: a variable that keeps adding on each pass."], "text": "Write <code>sumTo(n)</code> that returns the sum of the numbers from 1 to <code>n</code> using a <code>for</code> loop. <code>sumTo(100)</code> gives <code>5050</code>.", "starter": "function sumTo(n) {\n  let total = 0;\n  \n  return total;\n}\n", "hint": "<code>for (let i = 1; i &lt;= n; i++) { total += i; }</code>", "sol": "function sumTo(n) {\n  let total = 0;\n  for (let i = 1; i <= n; i++) {\n    total += i;\n  }\n  return total;\n}", "ex": "let total = 0;\nfor (let i = 1; i <= 3; i++) {\n  total += i;\n  console.log(i, total);\n}", "test": "assert.ok(typeof sumTo===\"function\",\"Define sumTo(n).\");\nassert.equal(sumTo(100),5050,\"sumTo(100)\");\nassert.equal(sumTo(5),15,\"sumTo(5)\");\nassert.equal(sumTo(0),0,\"sumTo(0)\");", "rules": [{"re": "\\bfor\\s*\\(/", "must": true, "msg": "Use a <code>for</code> loop."}]}, {"id": "j20", "t": "for...of", "p": ["<code>for (const x of list)</code> goes directly through the elements of an array, with no index. It is more readable when you don’t need the position."], "text": "Write <code>totalLength(words)</code> that takes an array of strings and returns the sum of the lengths of all the words. Use <code>for...of</code>. <code>totalLength([\"sun\", \"moon\"])</code> gives <code>7</code>.", "starter": "function totalLength(words) {\n  \n}\n", "hint": "The length of a string is <code>word.length</code>.", "sol": "function totalLength(words) {\n  let total = 0;\n  for (const word of words) {\n    total += word.length;\n  }\n  return total;\n}", "ex": "for (const fruit of [\"apple\", \"pear\"]) {\n  console.log(fruit.toUpperCase());\n}", "test": "assert.ok(typeof totalLength===\"function\",\"Define totalLength(words).\");\nassert.equal(totalLength([\"sun\",\"moon\"]),7,\"totalLength([\\\"sun\\\",\\\"moon\\\"])\");\nassert.equal(totalLength([]),0,\"totalLength([])\");\nassert.equal(totalLength([\"a\",\"bb\",\"ccc\"]),6,\"totalLength([\\\"a\\\",\\\"bb\\\",\\\"ccc\\\"])\");", "rules": [{"re": "for\\s*\\(\\s*(const|let)\\s+\\w+\\s+of\\b/", "must": true, "msg": "Go through the array with <code>for (const word of words)</code>."}]}, {"id": "j21", "t": "The while loop", "p": ["<code>while (condition)</code> repeats as long as the condition is true. It is useful when you don’t know how many passes are needed. Careful: if the condition never stops holding, the program does not end."], "text": "With a <code>while</code>, find the first number greater than <code>1000</code> that is a multiple of 7 <b>and</b> of 11, and show it in the console. Result: <code>1001</code>.", "starter": "let n = 1000;\n\n", "hint": "Start at 1001 and move forward with <code>n++</code> while it is <b>not</b> a multiple of 7 and of 11.", "sol": "let n = 1001;\nwhile (!(n % 7 === 0 && n % 11 === 0)) {\n  n++;\n}\nconsole.log(n);", "expected": ["1001"], "rules": [{"re": "\\bwhile\\s*\\(/", "must": true, "msg": "Solve it with a <code>while</code> loop."}]}, {"id": "j22", "t": "Challenge: FizzBuzz", "p": ["An interview classic: for each number from 1 to <code>n</code> you add <code>\"Fizz\"</code> if it is a multiple of 3, <code>\"Buzz\"</code> if it is a multiple of 5, <code>\"FizzBuzz\"</code> if it is a multiple of both, or the number itself in any other case.", "Tip: check the case of both first (multiple of 15)."], "text": "Write <code>fizzBuzz(n)</code> that <b>returns</b> an array with the results from 1 to <code>n</code>. <code>fizzBuzz(5)</code> returns <code>[1, 2, \"Fizz\", 4, \"Buzz\"]</code>.", "starter": "function fizzBuzz(n) {\n  const result = [];\n  \n  return result;\n}\n", "hint": "Inside the <code>for</code>: <code>if (i % 15 === 0) result.push(\"FizzBuzz\")</code>, then 3, then 5, and otherwise <code>result.push(i)</code>.", "sol": "function fizzBuzz(n) {\n  const result = [];\n  for (let i = 1; i <= n; i++) {\n    if (i % 15 === 0) result.push(\"FizzBuzz\");\n    else if (i % 3 === 0) result.push(\"Fizz\");\n    else if (i % 5 === 0) result.push(\"Buzz\");\n    else result.push(i);\n  }\n  return result;\n}", "test": "assert.ok(typeof fizzBuzz===\"function\",\"Define fizzBuzz(n).\");\nassert.ok(Array.isArray(fizzBuzz(1)),\"fizzBuzz must return an array (use return).\");\nassert.equal(fizzBuzz(5),[1,2,\"Fizz\",4,\"Buzz\"],\"fizzBuzz(5)\");\nassert.equal(fizzBuzz(15)[14],\"FizzBuzz\",\"fizzBuzz(15), last element\");\nassert.equal(fizzBuzz(0),[],\"fizzBuzz(0)\");"}]}]});
+COURSE.push({"n": 3, "title": "Arrays, objects and JSON", "lessons": [{"id": "l7", "title": "Arrays", "steps": [{"id": "j23", "t": "Accessing elements", "p": ["An <b>array</b> is an ordered list: <code>[10, 20, 30]</code>. You access it by position, starting at <code>0</code>: <code>list[0]</code> is the first. <code>list.length</code> gives the count.", "The last element is at <code>list[list.length - 1]</code> or, shorter, at <code>list.at(-1)</code>."], "text": "Write <code>last(list)</code> that returns the last element of an array (or <code>undefined</code> if it is empty).", "starter": "function last(list) {\n  \n}\n", "hint": "<code>return list.at(-1);</code>", "sol": "function last(list) {\n  return list.at(-1);\n}", "ex": "const fruits = [\"apple\", \"pear\", \"grape\"];\nconsole.log(fruits[0], fruits.length, fruits.at(-1));", "test": "assert.ok(typeof last===\"function\",\"Define the function last.\");\nassert.equal(last([1,2,3]),3,\"last([1, 2, 3])\");\nassert.equal(last([\"a\"]),\"a\",\"last([\\\"a\\\"])\");\nassert.equal(last([]),undefined,\"last([])\");"}, {"id": "j24", "t": "Adding without changing the original", "p": ["<code>push</code>, <code>pop</code>, <code>splice</code> and <code>sort</code> <b>modify</b> the original array. On the other hand <code>map</code>, <code>filter</code>, <code>slice</code> and <code>concat</code> return a new one.", "To copy an array or add an element without touching the original you use <b>spread</b>: <code>[...list, item]</code>."], "text": "Write <code>append(list, x)</code> that returns a new array with <code>x</code> at the end, <b>without modifying</b> <code>list</code>.", "starter": "function append(list, x) {\n  \n}\n", "hint": "<code>return [...list, x];</code>", "sol": "function append(list, x) {\n  return [...list, x];\n}", "ex": "const a = [1, 2];\nconst b = [...a, 3];\nconsole.log(a, b);", "test": "assert.ok(typeof append===\"function\",\"Define the function append.\");\nconst a=[1,2];\nconst b=append(a,3);\nassert.equal(b,[1,2,3],\"append([1, 2], 3)\");\nassert.equal(a,[1,2],\"The original list must not change\");\nassert.ok(a!==b,\"It must return a new array\");", "rules": [{"re": "push\\(/", "must": false, "msg": "Don’t use <code>push</code>: it modifies the original. Try the spread <code>[...list, x]</code>."}]}, {"id": "j25", "t": "map: transform each element", "p": ["<code>list.map(f)</code> applies the function <code>f</code> to each element and returns a <b>new</b> array with the results, the same length as the original.", "It is the tool for converting data: prices to another currency, names to uppercase, objects to text."], "text": "Write <code>toDollars(prices, rate)</code> that returns an array with each price divided by the exchange rate. Use <code>map</code>.", "starter": "function toDollars(prices, rate) {\n  \n}\n", "hint": "<code>prices.map((p) =&gt; p / rate)</code>", "sol": "function toDollars(prices, rate) {\n  return prices.map((p) => p / rate);\n}", "ex": "console.log([1, 2, 3].map((n) => n * 10));", "test": "assert.ok(typeof toDollars===\"function\",\"Define the function toDollars.\");\nassert.equal(toDollars([1000,2000],1000),[1,2],\"toDollars([1000, 2000], 1000)\");\nassert.equal(toDollars([],10),[],\"toDollars([], 10)\");\nassert.equal(toDollars([50],5),[10],\"toDollars([50], 5)\");", "rules": [{"re": "\\.map\\(/", "must": true, "msg": "Solve it with <code>map</code>."}]}, {"id": "j26", "t": "filter: keep only some", "p": ["<code>list.filter(f)</code> returns a new array with the elements for which <code>f</code> gives <code>true</code>."], "text": "Write <code>startWithM(names)</code> that returns only the names that start with <code>\"M\"</code> (uppercase). Use <code>filter</code>.", "starter": "function startWithM(names) {\n  \n}\n", "hint": "<code>n.startsWith(\"M\")</code> inside the <code>filter</code>.", "sol": "function startWithM(names) {\n  return names.filter((n) => n.startsWith(\"M\"));\n}", "ex": "console.log([\"pear\", \"apple\", \"grape\"].filter((f) => f.length > 4));", "test": "assert.ok(typeof startWithM===\"function\",\"Define the function startWithM.\");\nassert.equal(startWithM([\"Marta\",\"Juan\",\"Mateo\",\"ana\"]),[\"Marta\",\"Mateo\"],\"startWithM\");\nassert.equal(startWithM([]),[],\"startWithM([])\");", "rules": [{"re": "\\.filter\\(/", "must": true, "msg": "Solve it with <code>filter</code>."}]}, {"id": "j27", "t": "reduce: combine everything into one value", "p": ["<code>list.reduce((acc, x) =&gt; ..., initial)</code> goes through the array building up an <b>accumulator</b>. With <code>(acc, v) =&gt; acc + v</code> and <code>0</code> as the initial value, it adds everything up."], "text": "Write <code>total(numbers)</code> that returns the sum of an array with <code>reduce</code>. If it is empty, it returns <code>0</code>.", "starter": "function total(numbers) {\n  \n}\n", "hint": "<code>numbers.reduce((acc, n) =&gt; acc + n, 0)</code>", "sol": "function total(numbers) {\n  return numbers.reduce((acc, n) => acc + n, 0);\n}", "ex": "console.log([10, 20, 30].reduce((acc, n) => acc + n, 0));", "test": "assert.ok(typeof total===\"function\",\"Define the function total.\");\nassert.equal(total([1,2,3,4]),10,\"total([1, 2, 3, 4])\");\nassert.equal(total([]),0,\"total([])\");\nassert.equal(total([5]),5,\"total([5])\");", "rules": [{"re": "\\.reduce\\(/", "must": true, "msg": "Solve it with <code>reduce</code>."}]}, {"id": "j28", "t": "Searching with find", "p": ["<code>find(f)</code> returns the <b>first</b> element that meets the condition, or <code>undefined</code> if none does. <code>some</code> and <code>every</code> answer <code>true</code> or <code>false</code>, and <code>includes</code> looks for an exact value."], "text": "Given an array of products <code>{ name, price }</code>, write <code>findProduct(products, name)</code> that returns the product with that name or <code>undefined</code>. Use <code>find</code>.", "starter": "function findProduct(products, name) {\n  \n}\n", "hint": "<code>products.find((p) =&gt; p.name === name)</code>", "sol": "function findProduct(products, name) {\n  return products.find((p) => p.name === name);\n}", "test": "assert.ok(typeof findProduct===\"function\",\"Define the function findProduct.\");\nconst ps=[{name:\"Mouse\",price:4500},{name:\"Monitor\",price:240000}];\nassert.equal(findProduct(ps,\"Monitor\"),{name:\"Monitor\",price:240000},\"findProduct(ps, \\\"Monitor\\\")\");\nassert.equal(findProduct(ps,\"Keyboard\"),undefined,\"findProduct(ps, \\\"Keyboard\\\")\");", "rules": [{"re": "\\.find\\(/", "must": true, "msg": "Solve it with <code>find</code>."}]}, {"id": "j29", "t": "Sorting numbers", "p": ["<code>sort()</code> with no arguments sorts as <b>text</b>: <code>[10, 9, 1].sort()</code> gives <code>[1, 10, 9]</code>. For numbers you pass a compare function: <code>(a, b) =&gt; a - b</code> (ascending) or <code>b - a</code> (descending).", "Also, <code>sort</code> modifies the original array, so you copy it first with <code>[...list]</code>."], "text": "Write <code>sortDesc(numbers)</code> that returns a copy sorted from largest to smallest, without modifying the original.", "starter": "function sortDesc(numbers) {\n  \n}\n", "hint": "<code>[...numbers].sort((a, b) =&gt; b - a)</code>", "sol": "function sortDesc(numbers) {\n  return [...numbers].sort((a, b) => b - a);\n}", "ex": "console.log([10, 9, 1].sort());\nconsole.log([10, 9, 1].sort((a, b) => a - b));", "test": "assert.ok(typeof sortDesc===\"function\",\"Define the function sortDesc.\");\nconst a=[10,9,1,100];\nassert.equal(sortDesc(a),[100,10,9,1],\"sortDesc([10, 9, 1, 100])\");\nassert.equal(a,[10,9,1,100],\"Don’t modify the original array\");"}]}, {"id": "l8", "title": "Objects and JSON", "steps": [{"id": "j30", "t": "Creating and reading objects", "p": ["An <b>object</b> groups named data: <code>{ name: \"Lucía\", age: 28 }</code>. You read it with <code>obj.name</code> or <code>obj[\"name\"]</code>, and you can add a new property by assigning it.", "If a variable has the same name as the property, <code>{ name, age }</code> is enough."], "text": "Write <code>createPerson(name, age, city)</code> that returns an object with those three properties.", "starter": "function createPerson(name, age, city) {\n  \n}\n", "hint": "<code>return { name, age, city };</code>", "sol": "function createPerson(name, age, city) {\n  return { name, age, city };\n}", "ex": "const customer = { name: \"Lucía\", age: 28 };\ncustomer.email = \"lucia@example.com\";\nconsole.log(customer);\nconsole.log(Object.entries(customer));", "test": "assert.ok(typeof createPerson===\"function\",\"Define the function createPerson.\");\nassert.equal(createPerson(\"Lucía\",28,\"Posadas\"),{name:\"Lucía\",age:28,city:\"Posadas\"},\"createPerson(\\\"Lucía\\\", 28, \\\"Posadas\\\")\");"}, {"id": "j31", "t": "An object as a counter", "p": ["An object works as a dictionary: the key is what you count and the value, how many times it appeared. The pattern is <code>count[x] = (count[x] || 0) + 1</code>."], "text": "Write <code>countWords(sentence)</code> that returns an object with the number of times each word appears. Split with <code>split(\" \")</code>. <code>countWords(\"a b a\")</code> returns <code>{ a: 2, b: 1 }</code>.", "starter": "function countWords(sentence) {\n  const count = {};\n  \n  return count;\n}\n", "hint": "Inside the loop: <code>count[word] = (count[word] || 0) + 1;</code>", "sol": "function countWords(sentence) {\n  const count = {};\n  for (const word of sentence.split(\" \")) {\n    count[word] = (count[word] || 0) + 1;\n  }\n  return count;\n}", "test": "assert.ok(typeof countWords===\"function\",\"Define the function countWords.\");\nassert.equal(countWords(\"a b a\"),{a:2,b:1},\"countWords(\\\"a b a\\\")\");\nassert.equal(countWords(\"sun sun sun\"),{sun:3},\"countWords(\\\"sun sun sun\\\")\");"}, {"id": "j32", "t": "Spread: copy and modify", "p": ["<code>b = a</code> <b>does not copy</b> an object: both variables point to the same one. To copy you use <code>{ ...a }</code>, and you can overwrite properties at the same time: <code>{ ...a, city: \"Oberá\" }</code>."], "text": "Write <code>move(customer, city)</code> that returns a copy of the customer with the new city, <b>without modifying</b> the original.", "starter": "function move(customer, city) {\n  \n}\n", "hint": "<code>return { ...customer, city };</code>", "sol": "function move(customer, city) {\n  return { ...customer, city };\n}", "ex": "const a = { x: 1 };\nconst b = a;\nb.x = 99;\nconsole.log(a.x);", "test": "assert.ok(typeof move===\"function\",\"Define the function move.\");\nconst c={name:\"Lucía\",city:\"Posadas\"};\nconst m=move(c,\"Oberá\");\nassert.equal(m,{name:\"Lucía\",city:\"Oberá\"},\"move(c, \\\"Oberá\\\")\");\nassert.equal(c.city,\"Posadas\",\"The original customer must not change\");", "rules": [{"re": "\\.\\.\\./", "must": true, "msg": "Use the spread <code>...customer</code>."}]}, {"id": "j33", "t": "Default values with ??", "p": ["<code>obj.prop?.other</code> does not fail if <code>prop</code> does not exist (it returns <code>undefined</code>). And <code>value ?? \"default\"</code> uses the default value <b>only</b> if it is <code>null</code> or <code>undefined</code>.", "Unlike <code>||</code>, <code>??</code> respects <code>0</code> and the empty string as valid values."], "text": "Write <code>phoneOf(customer)</code> that returns <code>customer.phone</code> or the text <code>\"no phone\"</code> if there is none. If the phone is <code>0</code>, it returns <code>0</code>.", "starter": "function phoneOf(customer) {\n  \n}\n", "hint": "<code>return customer.phone ?? \"no phone\";</code>", "sol": "function phoneOf(customer) {\n  return customer.phone ?? \"no phone\";\n}", "test": "assert.ok(typeof phoneOf===\"function\",\"Define the function phoneOf.\");\nassert.equal(phoneOf({phone:\"376-4\"}),\"376-4\",\"with phone\");\nassert.equal(phoneOf({}),\"no phone\",\"no phone\");\nassert.equal(phoneOf({phone:0}),0,\"phone 0 is a valid value\");", "rules": [{"re": "\\?\\?/", "must": true, "msg": "Use the <code>??</code> operator."}]}, {"id": "j34", "t": "JSON: from object to text and back", "p": ["<code>JSON.stringify(obj)</code> converts an object into text and <code>JSON.parse(text)</code> rebuilds it. It is the format data travels in between programs.", "Combining them gives a simple <b>deep copy</b> (it works with plain data, not with functions or dates)."], "text": "Write <code>clone(obj)</code> that returns a complete, independent copy of the object using <code>JSON.stringify</code> and <code>JSON.parse</code>.", "starter": "function clone(obj) {\n  \n}\n", "hint": "<code>JSON.parse(JSON.stringify(obj))</code>", "sol": "function clone(obj) {\n  return JSON.parse(JSON.stringify(obj));\n}", "ex": "const text = JSON.stringify({ a: 1, b: [2, 3] });\nconsole.log(text);\nconsole.log(JSON.parse(text).b[1]);", "test": "assert.ok(typeof clone===\"function\",\"Define the function clone.\");\nconst o={a:1,b:{c:[1,2]}};\nconst k=clone(o);\nassert.equal(k,o,\"The clone must have the same data\");\nk.b.c.push(3);\nassert.equal(o.b.c,[1,2],\"Changing the clone must not change the original\");", "rules": [{"re": "JSON\\.parse/", "must": true, "msg": "Use <code>JSON.parse</code>."}, {"re": "JSON\\.stringify/", "must": true, "msg": "Use <code>JSON.stringify</code>."}]}, {"id": "j35", "t": "Challenge: total per product", "p": ["Now you combine everything: loop, accumulate in an object and calculate. Each sale has <code>product</code>, <code>quantity</code> and <code>price</code>."], "text": "Write <code>totalPerProduct(sales)</code> that returns an object with the total sold (<code>quantity * price</code>) for each product, adding up all its sales.", "starter": "function totalPerProduct(sales) {\n  const totals = {};\n  \n  return totals;\n}\n", "hint": "Same pattern as the counter, but adding <code>s.quantity * s.price</code>.", "sol": "function totalPerProduct(sales) {\n  const totals = {};\n  for (const s of sales) {\n    totals[s.product] = (totals[s.product] || 0) + s.quantity * s.price;\n  }\n  return totals;\n}", "test": "assert.ok(typeof totalPerProduct===\"function\",\"Define the function totalPerProduct.\");\nconst sales=[{product:\"Mouse\",quantity:2,price:4500},{product:\"Keyboard\",quantity:1,price:15000},{product:\"Mouse\",quantity:1,price:4500}];\nassert.equal(totalPerProduct(sales),{Mouse:13500,Keyboard:15000},\"totalPerProduct(sales)\");\nassert.equal(totalPerProduct([]),{},\"totalPerProduct([])\");"}]}]});
+COURSE.push({"n": 4, "title": "Strings, errors and modules", "lessons": [{"id": "l9", "title": "Working with strings", "steps": [{"id": "j36", "t": "Initials", "p": [], "text": "", "starter": "", "hint": "", "sol": "", "ex": "", "test": ""}, {"id": "j37", "t": "Palindromes", "p": [], "text": "", "starter": "", "hint": "", "sol": "", "test": ""}, {"id": "j38", "t": "slug and padStart", "p": [], "text": "", "starter": "", "hint": "", "sol": "", "test": "", "rules": []}]}, {"id": "l10", "title": "Dates and errors", "steps": [{"id": "j39", "t": "Difference between dates", "p": [], "text": "", "starter": "", "hint": "", "sol": "", "ex": "", "test": ""}, {"id": "j40", "t": "The months of Date", "p": [], "text": "", "type": "choice", "question": "", "options": [], "answer": 1, "why": "", "sol": "", "wrong": ""}, {"id": "j41", "t": "Throwing errors with throw", "p": [], "text": "", "starter": "", "hint": "", "sol": "", "test": "", "rules": []}, {"id": "j42", "t": "Catching errors with try/catch", "p": [], "text": "", "starter": "", "hint": "", "sol": "", "test": "", "rules": []}]}, {"id": "l11", "title": "Modules and npm", "steps": [{"id": "j43", "t": "import and export", "p": [], "text": "", "type": "choice", "question": "", "options": [], "answer": 1, "why": "", "sol": ""}, {"id": "j44", "t": "Your first npm project", "p": [], "text": "", "type": "check", "items": [], "why": "", "sol": "", "hint": ""}, {"id": "j45", "t": "node_modules and Git", "p": [], "text": "", "type": "choice", "question": "", "options": [], "answer": 0, "why": "", "sol": ""}]}]});
+COURSE.push({"n": 5, "title": "Classes and tests", "lessons": [{"id": "l12", "title": "Classes and objects", "steps": [{"id": "j46", "t": "Your first class", "p": [], "text": "", "starter": "", "hint": "", "sol": "", "ex": "", "test": "", "rules": []}, {"id": "j47", "t": "Methods that validate", "p": [], "text": "", "starter": "", "hint": "", "sol": "", "test": ""}, {"id": "j48", "t": "Inheritance with extends", "p": [], "text": "", "starter": "", "hint": "", "sol": "", "test": "", "rules": []}, {"id": "j49", "t": "Private fields", "p": [], "text": "", "starter": "", "hint": "", "sol": "", "test": "", "rules": []}]}, {"id": "l13", "title": "Automated tests", "steps": [{"id": "j50", "t": "Your first tests", "p": [], "text": "", "starter": "", "hint": "", "sol": "", "expected": [], "rules": []}, {"id": "j51", "t": "What is worth testing", "p": [], "text": "", "type": "choice", "question": "", "options": [], "answer": 1, "why": "", "sol": ""}, {"id": "j52", "t": "Challenge: shopping cart", "p": [], "text": "", "starter": "", "hint": "", "sol": "", "test": "", "rules": []}]}]});
+COURSE.push({"n": 6, "title": "The DOM: pages that change", "lessons": [{"id": "l13", "title": "Selecting and reading elements", "steps": [{"id": "j53", "t": "querySelector: pick one element", "p": [], "text": "", "starter": "", "hint": "", "sol": "", "ex": "", "test": "", "expected": [], "rules": [], "dom": true, "html": ""}, {"id": "j54", "t": "querySelectorAll: pick several", "p": [], "text": "", "starter": "", "hint": "", "sol": "", "ex": "", "expected": [], "rules": [], "dom": true, "html": ""}, {"id": "j55", "t": "Looping over a list of elements", "p": [], "text": "", "starter": "", "hint": "", "sol": "", "ex": "", "expected": [], "rules": [], "dom": true, "html": ""}, {"id": "j56", "t": "Reading attributes and data-*", "p": [], "text": "", "starter": "", "hint": "", "sol": "", "ex": "", "expected": [], "rules": [], "dom": true, "html": ""}]}, {"id": "l14", "title": "Changing content and styles", "steps": [{"id": "j57", "t": "textContent: change the text", "p": [], "text": "", "starter": "", "hint": "", "sol": "", "ex": "", "test": "", "dom": true, "html": ""}, {"id": "j58", "t": "classList: add and remove classes", "p": [], "text": "", "starter": "", "hint": "", "sol": "", "ex": "", "test": "", "dom": true, "html": ""}, {"id": "j59", "t": "style: inline styles", "p": [], "text": "", "starter": "", "hint": "", "sol": "", "ex": "", "test": "", "dom": true, "html": ""}, {"id": "j60", "t": "Disabling and changing attributes", "p": [], "text": "", "starter": "", "hint": "", "sol": "", "ex": "", "test": "", "rules": [], "dom": true, "html": ""}]}, {"id": "l15", "title": "Creating and removing elements", "steps": [{"id": "j61", "t": "createElement and append", "p": [], "text": "", "starter": "", "hint": "", "sol": "", "ex": "", "test": "", "rules": [], "dom": true, "html": ""}, {"id": "j62", "t": "One row per data item", "p": [], "text": "", "starter": "", "hint": "", "sol": "", "ex": "", "test": "", "dom": true, "html": ""}, {"id": "j63", "t": "remove: removing elements", "p": [], "text": "", "starter": "", "hint": "", "sol": "", "ex": "", "test": "", "rules": [], "dom": true, "html": ""}, {"id": "j64", "t": "Templates with innerHTML", "p": [], "text": "", "starter": "", "hint": "", "sol": "", "ex": "", "test": "", "dom": true, "html": ""}, {"id": "j65", "t": "textContent or innerHTML?", "p": [], "text": "", "type": "choice", "question": "", "options": [], "answer": 0, "why": "", "sol": "", "wrong": ""}]}]});
+COURSE.push({"n": 7, "title": "Events and forms", "lessons": [{"id": "l16", "title": "Click events", "steps": [{"id": "j66", "t": "addEventListener: react to a click", "p": [], "text": "", "starter": "", "hint": "", "sol": "", "ex": "", "test": "", "rules": [], "dom": true, "html": ""}, {"id": "j67", "t": "A click counter", "p": [], "text": "", "starter": "", "hint": "", "sol": "", "ex": "", "test": "", "dom": true, "html": ""}, {"id": "j68", "t": "classList.toggle on click", "p": [], "text": "", "starter": "", "hint": "", "sol": "", "ex": "", "test": "", "rules": [], "dom": true, "html": ""}, {"id": "j69", "t": "The event object and delegation", "p": [], "text": "", "starter": "", "hint": "", "sol": "", "ex": "", "test": "", "rules": [], "dom": true, "html": ""}]}, {"id": "l17", "title": "Forms and inputs", "steps": [{"id": "j70", "t": "Reading the value of an input", "p": [], "text": "", "starter": "", "hint": "", "sol": "", "ex": "", "test": "", "dom": true, "html": ""}, {"id": "j71", "t": "submit and preventDefault", "p": [], "text": "", "starter": "", "hint": "", "sol": "", "ex": "", "test": "", "rules": [], "dom": true, "html": ""}, {"id": "j72", "t": "Validate before accepting", "p": [], "text": "", "starter": "", "hint": "", "sol": "", "ex": "", "test": "", "dom": true, "html": ""}, {"id": "j73", "t": "The input event: respond while typing", "p": [], "text": "", "starter": "", "hint": "", "sol": "", "ex": "", "test": "", "rules": [], "dom": true, "html": ""}]}, {"id": "l18", "title": "Mini project: a to-do list", "steps": [{"id": "j74", "t": "Adding tasks", "p": [], "text": "", "starter": "", "hint": "", "sol": "", "ex": "", "test": "", "dom": true, "html": ""}, {"id": "j75", "t": "Marking tasks as done", "p": [], "text": "", "starter": "", "hint": "", "sol": "", "ex": "", "test": "", "rules": [], "dom": true, "html": ""}, {"id": "j76", "t": "Counting pending tasks", "p": [], "text": "", "starter": "", "hint": "", "sol": "", "ex": "", "test": "", "rules": [], "dom": true, "html": ""}, {"id": "j77", "t": "DOM and events review", "p": [], "text": "", "type": "check", "items": [], "why": "", "sol": ""}]}]});
+COURSE.push({"n": 8, "title": "Asynchrony and APIs", "lessons": [{"id": "l19", "title": "Asynchronous code", "steps": [{"id": "j78", "t": "What asynchrony is", "p": [], "text": "", "type": "choice", "question": "", "options": [], "answer": 1, "why": "", "sol": "", "wrong": ""}, {"id": "j79", "t": "Promises", "p": [], "text": "", "type": "choice", "question": "", "options": [], "answer": 1, "why": "", "sol": "", "wrong": ""}, {"id": "j80", "t": "async and await", "p": [], "text": "", "type": "choice", "question": "", "options": [], "answer": 1, "why": "", "sol": "", "wrong": ""}, {"id": "j81", "t": "What an async function returns", "p": [], "text": "", "type": "choice", "question": "", "options": [], "answer": 1, "why": "", "sol": "", "wrong": ""}]}, {"id": "l20", "title": "Using an API with fetch", "steps": [{"id": "j82", "t": "fetch and responses", "p": [], "text": "", "type": "choice", "question": "", "options": [], "answer": 1, "why": "", "sol": "", "wrong": ""}, {"id": "j83", "t": "Checking res.ok", "p": [], "text": "", "type": "choice", "question": "", "options": [], "answer": 1, "why": "", "sol": "", "wrong": ""}, {"id": "j84", "t": "Showing data from an API", "p": [], "text": "", "type": "choice", "question": "", "options": [], "answer": 1, "why": "", "sol": ""}, {"id": "j85", "t": "Asynchrony review", "p": [], "text": "", "type": "check", "items": [], "why": "", "sol": ""}]}]});
+COURSE.push({"n": 9, "title": "Tools and best practices", "lessons": [{"id": "l21", "title": "Node.js, npm and debugging", "steps": [{"id": "j86", "t": "Node.js and npm", "p": [], "text": "", "type": "choice", "question": "", "options": [], "answer": 1, "why": "", "sol": ""}, {"id": "j87", "t": "Debugging with the browser console", "p": [], "text": "", "type": "choice", "question": "", "options": [], "answer": 1, "why": "", "sol": ""}, {"id": "j88", "t": "Reading an error message", "p": [], "text": "", "type": "choice", "question": "", "options": [], "answer": 1, "why": "", "sol": ""}]}, {"id": "l22", "title": "Best practices and security", "steps": [{"id": "j89", "t": "Clean code", "p": [], "text": "", "type": "choice", "question": "", "options": [], "answer": 1, "why": "", "sol": ""}, {"id": "j90", "t": "Basic security in the browser", "p": [], "text": "", "type": "choice", "question": "", "options": [], "answer": 2, "why": "", "sol": ""}, {"id": "j91", "t": "Git and version control", "p": [], "text": "", "type": "choice", "question": "", "options": [], "answer": 1, "why": "", "sol": ""}, {"id": "j92", "t": "Tools review", "p": [], "text": "", "type": "check", "items": [], "why": "", "sol": ""}]}]});
+COURSE.push({"n": 10, "title": "Final project", "label": "Final project", "lessons": [{"id": "l23", "title": "Your final project", "steps": [{"id": "j93", "t": "Planning the project", "p": [], "text": "", "type": "choice", "question": "", "options": [], "answer": 1, "why": "", "sol": ""}, {"id": "j94", "t": "Saving data with localStorage", "p": [], "text": "", "type": "choice", "question": "", "options": [], "answer": 0, "why": "", "sol": ""}, {"id": "j95", "t": "Testing and debugging", "p": [], "text": "", "type": "choice", "question": "", "options": [], "answer": 1, "why": "", "sol": ""}, {"id": "j96", "t": "Final project checklist", "p": [], "text": "", "type": "check", "items": [], "why": "", "sol": ""}]}]});
+
+COURSE.forEach(m=>m.lessons.forEach(l=>l.steps.forEach(s=>{(s.rules||[]).forEach(r=>{if(typeof r.re==="string"){const i=r.re.lastIndexOf("/");r.re=new RegExp(r.re.slice(0,i),r.re.slice(i+1));}});})));
+const STEPS = COURSE.flatMap(m=>m.lessons.flatMap(l=>l.steps.map((s,i)=>Object.assign(s,{lesson:l.id,idx:i,mod:m.n}))));
+const LESSONS = COURSE.flatMap(m=>m.lessons);
+const isLockedMod=n=>EDITION==="gratis"&&!FREE_MODS.includes(n);
+const isLocked=s=>isLockedMod(s.mod);
+const VISIBLE=STEPS.filter(s=>!isLocked(s));
+
+/* ============ ESTADO ============ */
+const KEY="aditron-academia-js-en-v1";
+let state={done:{},code:{},cur:"j1"};
+try{const s=JSON.parse(localStorage.getItem(KEY)||"null"); if(s&&s.done) state=Object.assign(state,s);}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(state));}catch(e){}}
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+/* ============ MOTOR JAVASCRIPT ============ */
+function EXEC_FACTORY(){
+  function q(v){return typeof v==="string"?"'"+v.replace(/\\/g,"\\\\").replace(/'/g,"\\'")+"'":fmt(v,1);}
+  function fmt(v,d){
+    d=d||0;
+    if(typeof v==="string") return d?q(v):v;
+    if(v===null) return "null"; if(v===undefined) return "undefined";
+    if(typeof v==="function") return "[Function: "+(v.name||"(anonymous)")+"]";
+    if(typeof v==="bigint") return v+"n";
+    if(Array.isArray(v)){ if(!v.length) return "[]"; if(d>2) return "[Array]"; return "[ "+v.map(x=>fmt(x,d+1)).join(", ")+" ]"; }
+    if(v instanceof Error) return v.name+": "+v.message;
+    if(v instanceof Date) return v.toISOString();
+    if(typeof v==="object"){ const k=Object.keys(v); if(!k.length) return "{}"; if(d>2) return "[Object]";
+      return "{ "+k.map(x=>(/^[A-Za-z_$][\w$]*$/.test(x)?x:q(x))+": "+fmt(v[x],d+1)).join(", ")+" }"; }
+    if(typeof v==="number"&&Object.is(v,-0)) return "-0";
+    return String(v);
+  }
+  function deep(a,b){
+    if(Object.is(a,b)) return true;
+    if(typeof a!=="object"||typeof b!=="object"||!a||!b) return false;
+    if(Array.isArray(a)!==Array.isArray(b)) return false;
+    const ka=Object.keys(a), kb=Object.keys(b); if(ka.length!==kb.length) return false;
+    return ka.every(k=>deep(a[k],b[k]));
+  }
+  function AErr(m){const e=new Error(m);e.__assert=true;return e;}
+  const assert={
+    ok(c,m){ if(!c) throw AErr(m||"The check failed."); },
+    equal(a,b,m){ if(!deep(a,b)) throw AErr((m||"Resultado inesperado")+". Esperado: "+fmt(b,1)+" · obtuviste: "+fmt(a,1)); },
+    throws(f,m){ let t=false; try{f();}catch(e){t=true;} if(!t) throw AErr(m||"It was expected to throw an error."); }
+  };
+  return function exec(code,test){
+    const out=[]; const log=function(){ out.push(Array.prototype.map.call(arguments,x=>fmt(x,0)).join(" ")); };
+    const con={log:log,info:log,warn:log,error:log,table:log};
+    const body=code+"\n;"+(test?"\n"+test:"");
+    try{ new Function("console","assert",body)(con,assert); return {ok:true,out:out}; }
+    catch(e){ return {ok:false,out:out,error:{name:(e&&e.name)||"Error",message:String((e&&e.message)||e),assert:!!(e&&e.__assert)}}; }
+  };
+}
+const exec_local=EXEC_FACTORY();
+let WURL=null; try{ WURL=URL.createObjectURL(new Blob(["const exec=("+EXEC_FACTORY.toString()+")();self.onmessage=function(e){self.postMessage(exec(e.data.code,e.data.test));};"],{type:"text/javascript"})); }catch(e){}
+function runJS(code,test){
+  return new Promise(res=>{
+    let w=null; try{ if(WURL) w=new Worker(WURL); }catch(e){ w=null; }
+    if(!w){ res(exec_local(code,test)); return; }
+    const t=setTimeout(()=>{ w.terminate(); res({ok:false,out:[],error:{name:"Tiempo agotado",message:"Your code took too long to finish. Is there a loop that never stops?",timeout:true}}); },3000);
+    w.onmessage=e=>{ clearTimeout(t); w.terminate(); res(e.data); };
+    w.onerror=()=>{ clearTimeout(t); w.terminate(); res(exec_local(code,test)); };
+    try{ w.postMessage({code:code,test:test||""}); }catch(e){ clearTimeout(t); w.terminate(); res(exec_local(code,test)); }
+  });
+}
+
+/* ===== DOM ===== */
+function guardLoops(code){
+  /* inserta __g() al inicio de cada for/while/do con llaves para cortar bucles infinitos */
+  let o="",i=0,n=code.length;
+  while(i<n){
+    const rest=code.slice(i);
+    let m=/^(?:for|while)\s*\(/.exec(rest);
+    if(m&&(i===0||!/[\w$.]/.test(code[i-1]))){
+      let j=i+m[0].length,d=1;
+      while(j<n&&d>0){const c=code[j]; if(c==="(")d++; else if(c===")")d--; j++;}
+      let k=j; while(k<n&&/\s/.test(code[k])) k++;
+      if(code[k]==="{"){ o+=code.slice(i,k+1)+"__g();"; i=k+1; continue; }
+      o+=code.slice(i,j); i=j; continue;
+    }
+    m=/^do\s*\{/.exec(rest);
+    if(m&&(i===0||!/[\w$.]/.test(code[i-1]))){ o+=m[0]+"__g();"; i+=m[0].length; continue; }
+    o+=code[i]; i++;
+  }
+  return o;
+}
+const DOM_CSS="body{font:15px/1.4 system-ui,Segoe UI,Arial,sans-serif;margin:12px;color:#0f172a}button,input,select,textarea{font:inherit}button{padding:4px 10px}ul{padding-left:20px}";
+function domDoc(html,code,test){
+  const j=x=>JSON.stringify(x).replace(/<\//g,"<\\/").replace(/\u2028/g,"\\u2028").replace(/\u2029/g,"\\u2029");
+  return '<!doctype html><html><head><meta charset="utf-8"><style>'+DOM_CSS+'</style></head><body>'+html+
+  '<script>(function(){var __n=0;window.__g=function(){if(++__n>1000000)throw new Error("Bucle infinito detectado");};'+
+  'window.__q=function(s){return document.querySelector(s)};window.__qa=function(s){return Array.prototype.slice.call(document.querySelectorAll(s))};'+
+  'window.__click=function(e){e.click()};'+
+  'window.__type=function(e,v){e.value=v;e.dispatchEvent(new Event("input",{bubbles:true}));e.dispatchEvent(new Event("change",{bubbles:true}))};'+
+  'window.__submit=function(f){f.dispatchEvent(new Event("submit",{bubbles:true,cancelable:true}))};'+
+  'var exec=('+EXEC_FACTORY.toString()+')();var r=exec('+j(guardLoops(code))+','+j(test||"")+');'+
+  'try{parent.postMessage({__dom:true,r:r},"*");}catch(e){}})();<\/script></body></html>';
+}
+function runDOM(s,code,test,visible){
+  return new Promise(res=>{
+    let f=visible?$("prev"):document.createElement("iframe"), done=false;
+    if(!visible){ f.setAttribute("sandbox","allow-scripts"); f.style.cssText="position:fixed;left:-9999px;width:10px;height:10px"; document.body.appendChild(f); }
+    const fin=r=>{ if(done) return; done=true; clearTimeout(t); window.removeEventListener("message",on); if(!visible) f.remove(); res(r); };
+    const on=e=>{ if(e.source!==f.contentWindow||!e.data||!e.data.__dom) return; const r=e.data.r;
+      if(r&&r.error&&/Bucle infinito/.test(r.error.message)) r.error={name:"Tiempo agotado",message:"Your code took too long to finish. Is there a loop that never stops?",timeout:true};
+      fin(r); };
+    const t=setTimeout(()=>{ try{f.srcdoc="";}catch(e){} fin({ok:false,out:[],error:{name:"Tiempo agotado",message:"Your code took too long to finish. Is there a loop that never stops?",timeout:true}}); },4000);
+    window.addEventListener("message",on);
+    f.srcdoc=domDoc(s.html||"",code,test);
+  });
+}
+const runFor=(s,code,test,visible)=>s.dom?runDOM(s,code,test,visible):runJS(code,test);
+function friendly(e){
+  const m=e.message||""; let x;
+  if(e.timeout) return "";
+  if(e.name==="SyntaxError") return "Syntax error: check braces <code>{ }</code>, parentheses, quotes and semicolons.";
+  if(x=m.match(/^(\S+) is not defined/)) return "<code>"+esc(x[1])+"</code> does not exist: check how you wrote it (upper and lower case matter) and that you declared it before using it.";
+  if(/Assignment to constant/.test(m)) return "You tried to change a <code>const</code> variable. If the value has to change, declare it with <code>let</code>.";
+  if(x=m.match(/^(.+) is not a function/)) return "<code>"+esc(x[1])+"</code> is not a function. Check the name and the parentheses.";
+  if(/Cannot read prop/.test(m)) return "You tried to read a property of something that is <code>undefined</code> or <code>null</code>.";
+  if(/before initialization/.test(m)) return "You used a variable before declaring it.";
+  return "";
+}
+function errText(e){ return e.timeout?e.message:(e.name+": "+e.message); }
+function solResult(s){ return runJS(s.sol||"",s.test||""); }
+/* ============ RENDER ============ */
+function stepById(id){return STEPS.find(s=>s.id===id)}
+function lessonDone(l){return l.steps.every(s=>state.done[s.id])}
+function lessonCount(l){return l.steps.filter(s=>state.done[s.id]).length}
+function canOpen(s){return s.idx===0||state.done[LESSONS.find(l=>l.id===s.lesson).steps[s.idx-1].id]}
+
+function renderNav(){
+  let h="";
+  COURSE.forEach(m=>{
+    h+='<div class="mod"><div class="nav-h">'+(m.label||('Module '+m.n))+'</div><div class="mod-t">'+esc(m.title)+'</div>';
+    m.lessons.forEach(l=>{const cur=stepById(state.cur).lesson===l.id;
+      h+='<button class="les'+(!isLockedMod(m.n)&&lessonDone(l)?' done':'')+'" data-l="'+l.id+'" '+(cur?'aria-current="true"':'')+'><span>'+esc(l.title)+'</span><span class="st">'+(isLockedMod(m.n)?'🔒':(lessonDone(l)?'✓':lessonCount(l)+'/'+l.steps.length))+'</span></button>';});
+    h+='</div>';
+  });
+  $("nav").innerHTML=h;
+  $("nav").querySelectorAll("[data-l]").forEach(b=>b.onclick=()=>{
+    const l=LESSONS.find(x=>x.id===b.dataset.l); const first=l.steps.find(s=>!state.done[s.id])||l.steps[0]; go(first.id);});
+}
+function renderProgress(){
+  const n=VISIBLE.filter(s=>state.done[s.id]).length;
+  $("pbar").style.width=(n/VISIBLE.length*100)+"%";
+  $("ptext").textContent=n+" of "+VISIBLE.length+" steps";
+}
+function renderTheory(){
+  if(isLocked(stepById(state.cur))) return renderLocked(stepById(state.cur));
+  const s=stepById(state.cur), l=LESSONS.find(x=>x.id===s.lesson), m=COURSE.find(x=>x.lessons.includes(l));
+  let h='<div class="eyebrow">'+(m.label||('Module '+m.n))+' · '+esc(m.title)+'</div><h1>'+esc(l.title)+'</h1>';
+  h+='<div class="pasos"><span class="lab">Steps</span>';
+  l.steps.forEach((st,i)=>{h+='<button class="dot'+(state.done[st.id]?' ok':'')+(st.id===s.id?' cur':'')+'" data-s="'+st.id+'" '+(canOpen(st)?'':'disabled')+' aria-label="Step '+(i+1)+(state.done[st.id]?' completed':'')+'">'+(state.done[st.id]?'✓':(i+1))+'</button>';});
+  h+='</div><h2 class="ptitle">'+esc(s.t)+'</h2>';
+  s.p.forEach(p=>h+='<p>'+p+'</p>');
+  if(s.ex&&s.exLang) h+='<div class="ex py"><pre>'+esc(s.ex)+'</pre><div class="bar2"><span>'+esc(s.exLang)+' · reading example</span></div></div>';
+  else if(s.ex) h+='<div class="ex"><pre>'+esc(s.ex)+'</pre><div class="bar2"><span>example</span><span><button class="btn dark small" data-ex="probar">▶ Try it</button> <button class="btn dark small" data-ex="copiar">Copy to editor</button></span></div></div>';
+  if(s.tip) h+='<div class="tip">'+s.tip+'</div>';
+  if(s.dom) h+='<div class="ex py"><pre>'+esc(s.html)+'</pre><div class="bar2"><span>Page HTML (read only)</span></div></div>';
+  h+='<div class="turno"><span class="lbl">Your turn</span>'+s.text+'</div>';
+  if(s.extraHtml) h+=s.extraHtml;
+  $("theory").innerHTML=h;
+  $("theory").querySelectorAll(".dot").forEach(b=>b.onclick=()=>go(b.dataset.s));
+  const pr=$("theory").querySelector('[data-ex="probar"]'), cp=$("theory").querySelector('[data-ex="copiar"]');
+  if(pr) pr.onclick=async()=>show(await runFor(s,s.ex,"",true),"Example");
+  if(cp) cp.onclick=()=>{$("code").value=s.ex;persist();$("code").focus();};
+}
+function renderResult(r,label){
+  const out=$("out"), meta=$("meta"); let h="";
+  (r.out||[]).forEach(l=>{h+='<div class="ln">'+(l===""?"&nbsp;":esc(l))+'</div>';});
+  if(r.error&&!r.error.assert){ h+='<div class="err">'+esc(errText(r.error))+'</div>'+(friendly(r.error)?'<div class="friendly">'+friendly(r.error)+'</div>':''); }
+  if(!h) h='<div class="muted">The program finished without showing anything in the console. Use <code>console.log(...)</code> to see values.</div>';
+  out.innerHTML=h; meta.textContent=(label?label+" · ":"")+((r.out||[]).length)+((r.out||[]).length===1?" line":" lines");
+}
+function show(r,label){renderResult(r,label);}
+function setVerdict(kind,html,extra){
+  const v=$("verdict"); v.hidden=false; v.className="verdict "+kind; v.innerHTML='<span class="msg">'+html+'</span>'+(extra||"");
+}
+function renderAlt(s){
+  const box=$("altBox"); let h="";
+  if(s.type==="choice"){
+    h+='<p class="q">'+s.question+'</p>';
+    s.options.forEach((o,i)=>{h+='<label><input type="radio" name="opt" value="'+i+'"><span>'+(o.startsWith("<pre>")?o:esc(o))+'</span></label>';});
+  } else if(s.type==="check"){
+    s.items.forEach((o,i)=>{h+='<label><input type="checkbox" value="'+i+'"><span>'+o+'</span></label>';});
+  }
+  box.innerHTML=h;
+}
+function renderStep(){
+  const s=stepById(state.cur);
+  $("viewCourse").classList.toggle("locked",isLocked(s)); if(isLocked(s)) return;
+  $("prevBox").hidden=!s.dom; if(s.dom) $("prev").srcdoc=domDoc(s.html||"","","");
+  const alt=!!s.type; $("taskBox").classList.toggle("alt",alt); $("altBox").hidden=!alt; if(alt) renderAlt(s);
+  $("code").value=(state.code[s.id]!==undefined)?state.code[s.id]:s.starter||"";
+  $("pill").textContent=state.done[s.id]?"Completed":"Pending"; $("pill").className="pill"+(state.done[s.id]?" done":"");
+  $("hintbox").hidden=true; $("verdict").hidden=true;
+  $("out").innerHTML='<div class="muted">Write your code and press Run. Whatever you show with <code>console.log</code> appears here.</div>'; $("meta").textContent="";
+  if(state.done[s.id]) afterPass(s,true);
+}
+function renderAll(){renderNav();renderProgress();renderTheory();renderStep();}
+function go(id){state.cur=id;save();renderAll();window.scrollTo({top:0});}
+
+/* ============ COMPROBAR ============ */
+const sameLines=(a,b)=>a.length===b.length&&a.every((x,i)=>String(x).trimEnd()===String(b[i]).trimEnd());
+async function check(s,code){
+  const r=await runFor(s,code,s.test||"");
+  if(!r.ok){
+    if(r.error.assert) return {pass:false,r,msg:esc(r.error.message)};
+    return {pass:false,r,msg:"Your code has an error: <code>"+esc(errText(r.error))+"</code>"+(friendly(r.error)?"<br>"+friendly(r.error):"")};
+  }
+  if(s.expected){
+    if(!sameLines(r.out,s.expected)) return {pass:false,r,msg:"The console should show:<pre class=\"cmp\">"+esc(s.expected.join("\n"))+"</pre>and it showed:<pre class=\"cmp\">"+(r.out.length?esc(r.out.join("\n")):"(nothing)")+"</pre>"};
+  }
+  for(const ru of (s.rules||[])){ if(ru.re.test(code)!==ru.must) return {pass:false,r,msg:ru.msg}; }
+  return {pass:true,r};
+}
+function afterPass(s,silent,extra){
+  const i=STEPS.indexOf(s), nxt=STEPS[i+1], l=LESSONS.find(x=>x.id===s.lesson), last=s.idx===l.steps.length-1;
+  let btn="";
+  if(nxt) btn='<button class="btn primary" id="nextBtn" type="button">'+(isLocked(nxt)?"See the full course →":(last?"Next lesson →":"Next step →"))+'</button>';
+  const mod=COURSE.find(m=>m.lessons.includes(l)), modDone=mod.lessons.every(lessonDone), all=VISIBLE.every(x=>state.done[x.id]);
+  const nm=mod.label?mod.label.toLowerCase():"module "+mod.n;
+  setVerdict("ok",(all?(EDITION==="gratis"?"<b>🎉 You finished the free edition!</b> Continue with the full course.":"<b>🎉 You finished Academia JavaScript!</b> You can now create your certificate in the Certificate section."):(modDone&&last&&mod.lessons[mod.lessons.length-1]===l?"<b>🎉 You finished "+nm+"!</b>":"<b>Correct!</b> You passed this step."))+(extra?"<br>"+extra:""),btn);
+  if(nxt) $("nextBtn").onclick=()=>go(nxt.id);
+}
+function persist(){const s=stepById(state.cur);state.code[s.id]=$("code").value;save();}
+
+async function doRun(){ if(!window.__ready) return; const s=stepById(state.cur); persist(); show(await runFor(s,$("code").value,"",true)); }
+function markDone(s,extra){ state.done[s.id]=true; save(); $("pill").textContent="Completed"; $("pill").className="pill done"; renderNav(); renderProgress(); renderTheory(); afterPass(s,false,extra); }
+async function doCheck(){
+  if(!window.__ready) return; const s=stepById(state.cur);
+  if(s.type==="choice"){ const sel=document.querySelector("#altBox input:checked");
+    if(!sel){setVerdict("info","Choose an option and press Check again.");return;}
+    if(+sel.value===s.answer) markDone(s,s.why||""); else setVerdict("bad","<b>Not yet.</b> "+(s.wrong||"That is not the right one. Reread the theory and try again.")); return; }
+  if(s.type==="check"){ const n=document.querySelectorAll("#altBox input:checked").length;
+    if(n<s.items.length){setVerdict("bad","<b>Not yet.</b> You still have "+(s.items.length-n)+" item(s) to tick.");return;} markDone(s,s.why||""); return; }
+  persist(); const code=$("code").value;
+  if(!code.replace(/\/\/.*$/gm,"").replace(/\/\*[\s\S]*?\*\//g,"").trim()){setVerdict("info","Write your code first.");return;}
+  setVerdict("info","Checking…");
+  const c=await check(s,code); show(c.r); if(s.dom) runDOM(s,code,"",true);
+  if(c.pass){ markDone(s); }
+  else setVerdict("bad","<b>Not yet.</b> "+c.msg);
+}
+
+/* ============ EVENTOS ============ */
+$("runBtn").onclick=doRun; $("checkBtn").onclick=doCheck;
+$("restoreBtn").onclick=()=>{const s=stepById(state.cur);$("code").value=s.starter;persist();};
+$("hintBtn").onclick=()=>{const s=stepById(state.cur),b=$("hintbox");b.hidden=!b.hidden;b.innerHTML="💡 "+(s.hint||"Reread the theory on the left: the answer is there.");};
+$("code").addEventListener("input",persist);
+$("code").addEventListener("keydown",e=>{
+  if((e.ctrlKey||e.metaKey)&&e.key==="Enter"){e.preventDefault();doRun();}
+  else if(e.key==="Tab"&&!e.shiftKey&&!e.__esc){const t=e.target;if(t._esc){t._esc=false;return;}e.preventDefault();const a=t.selectionStart;t.value=t.value.slice(0,a)+"  "+t.value.slice(t.selectionEnd);t.selectionStart=t.selectionEnd=a+2;persist();}
+  else if(e.key==="Escape"){e.target._esc=true;}
+});
+$("themeBtn").onclick=()=>{const r=document.documentElement,dark=(r.dataset.theme==="dark")||(!r.dataset.theme&&matchMedia("(prefers-color-scheme:dark)").matches);r.dataset.theme=dark?"light":"dark";};
+$("resetBtn").onclick=()=>{if(confirm("Delete all your Academia JavaScript progress?")){state={done:{},code:{},cur:"j1"};save();renderAll();}};
+
+/* ============ LICENCIA, CERTIFICADO Y ACEPTACIÓN ============ */
+function licenseHTML(){
+  const B=BRAND;
+  return '<p class="legalnote">Model license and notices text. This is not legal advice: a professional should review it before the product is sold.</p>'
+  +'<h2>1. Owner and product</h2><p>'+esc(B.producto)+' (version '+B.version+') is a training program by '+B.titular+', address '+B.domicilio+', brand '+esc(B.empresa)+' ('+B.web+'). Contact: '+B.email+'.</p>'
+  +'<h2>2. License</h2><p>You are granted a personal, non-exclusive, non-transferable and revocable license to use this application for study purposes. The free edition includes only part of the content; the full edition is obtained by purchase.</p>'
+  +'<h2>3. Restrictions</h2><p>You may not copy, redistribute, resell, publish, sublicense or decompile the application or its content without the owner’s written permission.</p>'
+  +'<h2>4. Intellectual property</h2><p>The texts, exercises, design, brand and logo belong to '+esc(B.empresa)+' and are protected by Law 11.723 on Intellectual Property of the Argentine Republic. The sample data is fictitious.</p>'
+  +'<h2>5. Educational purpose and no guarantee of results</h2><p>The content is educational and is provided «as is». No job, income or specific result is guaranteed.</p>'
+  +'<h2>6. Data and privacy</h2><p>Your progress, the code you write and the name on the certificate are stored only in your browser or computer; the application does not send them to any server. You can delete them with «Reset progress» or by clearing your browser data. The online edition loads fonts from an external service (Google Fonts).</p>'
+  +'<h2>7. Certificate</h2><p>The certificate is a <b>self-study record</b> issued by the application itself. It is not an official degree, it is not endorsed by any educational institution and it does not qualify you to practice any profession.</p>'
+  +'<h2>8. Purchase and right of withdrawal</h2><p>Anyone who buys the full edition remotely may exercise the right of withdrawal under article 34 of Argentine Consumer Protection Law 24.240, within the legal term, by writing to '+B.email+'. [completar: confirmar con un profesional el alcance para contenidos digitales y el procedimiento de reembolso]</p>'
+  +'<h2>9. Limitation of liability</h2><p>To the extent permitted by law, the owner is not liable for indirect damages arising from the use of the application, nor for the loss of locally saved progress.</p>'
+  +'<h2>10. Governing law and jurisdiction</h2><p>The laws of the Argentine Republic apply. Any dispute shall be heard by the ordinary courts of '+esc(B.jurisdiccion)+'. [completar: ciudad o circunscripción judicial]</p>'
+  +'<h2>11. Third-party licenses</h2><ul><li>The exercises run on your own browser’s JavaScript engine.</li><li>Plus Jakarta Sans and IBM Plex Mono: SIL Open Font License 1.1.</li></ul>'
+  +'<p>© '+B.anio+' '+esc(B.empresa)+'. All rights reserved.</p>';
+}
+function renderLic(){ $("viewLic").innerHTML='<div class="card"><h1>License and notices</h1>'+licenseHTML()+'</div>'; }
+function renderLocked(s){
+  const mod=COURSE.find(m=>m.n===s.mod); let h='<div class="eyebrow">Free edition · part of the full course</div><h1>'+(mod.label||"Module "+mod.n)+': '+esc(mod.title)+'</h1><p>This content is part of the full edition of Academia JavaScript. This is what you will learn:</p><ul class="locked-list" style="columns:1">';
+  mod.lessons.forEach(l=>{h+='<li><b>'+esc(l.title)+'</b>: '+l.steps.map(x=>esc(x.t)).join(" · ")+'</li>';});
+  h+='</ul><div class="locked-box"><b>Academia JavaScript, full edition</b><p style="margin:6px 0 0">'+COURSE.length+' content blocks (10 modules and a final project), '+STEPS.length+' auto-graded steps and a self-study certificate.</p><a class="buy" href="'+BRAND.comprarUrl+'" target="_blank" rel="noopener">Get the full course</a></div>';
+  $("theory").innerHTML=h;
+}
+function fnv(str){let h=0x811c9dc5;for(let i=0;i<str.length;i++){h^=str.charCodeAt(i);h=Math.imul(h,0x01000193)>>>0;}return h>>>0;}
+function certCode(name){const h=fnv("JS|"+name.trim().toUpperCase()).toString(16).toUpperCase().padStart(8,"0");return "ADT-JS-"+h.slice(0,4)+"-"+h.slice(4);}
+function certFigure(){
+  const nm=(state.name||"").trim(), logo=document.querySelector(".logo").innerHTML;
+  return '<figure class="cert" id="certFig"><div class="chead">'+logo+'</div><div class="gbar"></div><div class="cbody"><div class="kick">Self-study certificate</div><h2>'+esc(BRAND.producto)+'</h2><p>This certifies that</p><div class="who">'+(nm?esc(nm):"[your name]")+'</div><p>completed all '+STEPS.length+' steps of the course <b>Academia JavaScript</b> (10 modules and a final project) through self-study, with automatically graded exercises.</p><div class="meta"><span>Date: '+esc(state.certDate||"")+'</span><span>Code: '+(nm?certCode(nm):"—")+'</span></div><div class="disc">Self-study certificate issued by the platform itself. It is not an official degree and is not endorsed by any educational institution.</div></div></figure>';
+}
+function renderCert(){
+  const v=$("viewCert"), total=STEPS.length, done=STEPS.filter(x=>state.done[x.id]).length;
+  const box=(t,b)=>'<div class="card"><h1>'+t+'</h1>'+b+'</div>';
+  if(EDITION!=="completa"){ v.innerHTML=box("Certificate","<p>The self-study certificate is part of the full edition.</p><a class=\"buy\" style=\"display:inline-block;background:#ea580c;color:#fff;font-weight:800;padding:10px 20px;border-radius:10px;text-decoration:none\" href=\""+BRAND.comprarUrl+"\" target=\"_blank\" rel=\"noopener\">Get the full course</a>"); return; }
+  if(done<total){ v.innerHTML=box("Certificate 🔒","<p>It unlocks when you complete every step of the course. You have done <b>"+done+" of "+total+"</b>.</p>"); return; }
+  if(!state.certDate){ state.certDate=new Date().toLocaleDateString("en-US",{day:"numeric",month:"long",year:"numeric"}); save(); }
+  v.innerHTML='<div class="card"><h1>Your certificate</h1><p class="no-print">You finished the course! Type your name as you want it to appear and save the certificate.</p><div class="certform no-print"><label for="certName">Full name</label><input id="certName" type="text" autocomplete="name" value="'+esc(state.name||"")+'"></div>'+certFigure()+'<p class="no-print" style="margin-top:14px"><button class="btn primary" id="printBtn" type="button">🖨 Print or save as PDF</button> <span class="hint" id="printMsg" style="font-size:.85rem;color:var(--muted)"></span></p></div>';
+  $("certName").oninput=e=>{state.name=e.target.value;save();$("certFig").outerHTML=certFigure();};
+  $("printBtn").onclick=()=>{try{window.print();}catch(e){} $("printMsg").textContent="If the print dialog did not open, press Ctrl+P (in the desktop app).";};
+}
+function route(){
+  let h=(location.hash||"").replace("#",""); if(PILOT&&h==="certificado") h="";
+  $("viewCourse").style.display=(h==="licencia"||h==="certificado")?"none":"";
+  $("viewLic").hidden=h!=="licencia"; $("viewCert").hidden=h!=="certificado";
+  if(h==="licencia") renderLic(); if(h==="certificado") renderCert();
+  window.scrollTo({top:0});
+}
+window.addEventListener("hashchange",route);
+let accepted=false; const EKEY="aditron-academia-js-eula-v1"; try{accepted=localStorage.getItem(EKEY)==="1";}catch(e){}
+function showEula(){ if(accepted) return; $("eulaText").innerHTML=licenseHTML(); $("eula").hidden=false;
+  $("eulaChk").onchange=()=>{$("eulaBtn").disabled=!$("eulaChk").checked;};
+  $("eulaBtn").onclick=()=>{accepted=true;try{localStorage.setItem(EKEY,"1");}catch(e){} $("eula").hidden=true;}; }
+$("edchip").textContent=PILOT?"Pilot":(EDITION==="gratis"?"Free edition":"Full edition"); if(PILOT) $("lnkCert").style.display="none";
+
+renderAll(); route(); showEula();
+window.__ready=true;
+</script>
+</body>
+</html>

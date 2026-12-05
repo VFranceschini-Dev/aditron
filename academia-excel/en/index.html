@@ -325,7 +325,7 @@ function tokenize(src){
       if(/^(VERDADERO|TRUE)$/i.test(w)){t.push({k:"bool",v:true});i=j;continue;}
       if(/^(FALSO|FALSE)$/i.test(w)){t.push({k:"bool",v:false});i=j;continue;}
       if(src[j]==="("){t.push({k:"fn",v:w});i=j;continue;}
-      throw new Error("No reconozco «"+w+"». If it is text, put it in quotes.");}
+      throw new Error("Unknown name «"+w+"». If it is text, put it in quotes.");}
     if(c==="#"){const m=/^#(N\/A|DIV\/0!|VALUE!|REF!|NAME\?|NUM!|NULL!)/i.exec(src.slice(i));if(m){t.push({k:"errl",v:m[0].toUpperCase()});i+=m[0].length;continue;}}
     const two=src.slice(i,i+2);
     if(two==="<>"||two==="<="||two===">="){t.push({k:"op",v:two});i+=2;continue;}
@@ -520,8 +520,8 @@ const DA=(function(){
     }
     sheets.ventas2=rows;
   })();
-  /* i18n: nombres de hojas, columnas y valores traducidos */
-const I18N_D=globalThis.I18N_D={"sheets": {"ventas": "sales", "clientes": "customers", "productos": "products", "sucursales": "branches", "ventas_sucio": "sales_raw", "ventas2": "sales2"}, "cols": {"id_venta": "sale_id", "fecha": "date", "id_cliente": "customer_id", "id_producto": "product_id", "id_sucursal": "branch_id", "cantidad": "quantity", "descuento": "discount", "nombre": "name", "segmento": "segment", "fecha_alta": "signup_date", "producto": "product", "categoria": "category", "precio": "price", "costo": "cost", "sucursal": "branch", "provincia": "province", "region": "region", "cliente": "customer", "monto": "amount", "total": "total", "margen": "margin", "anio": "year", "mes": "month"}, "vals": {"empresa": "Business", "particular": "Individual", "deportes": "Sports", "hogar": "Home", "libreria": "Stationery", "tecnologia": "Technology", "lampara de escritorio": "Desk lamp", "set de sabanas": "Bed sheet set", "cafetera de filtro": "Drip coffee maker", "organizador de cocina": "Kitchen organizer", "almohada ergonomica": "Ergonomic pillow", "auriculares inalambricos": "Wireless headphones", "teclado mecanico": "Mechanical keyboard", "mouse optico": "Optical mouse", "cargador rapido usb-c": "USB-C fast charger", "parlante portatil": "Portable speaker", "soporte para notebook": "Laptop stand", "pelota de futbol": "Soccer ball", "mat de yoga": "Yoga mat", "mancuernas 5 kg": "5 kg dumbbells", "botella termica": "Insulated bottle", "cinta elastica": "Resistance band", "mochila deportiva": "Sports backpack", "cuaderno a5": "A5 notebook", "set de lapiceras": "Pen set", "agenda anual": "Annual planner", "resaltadores x6": "Highlighters x6", "carpeta a4": "A4 folder", "libro de cocina": "Cookbook", "atlas ilustrado": "Illustrated atlas"}};
+  /* i18n: hojas, columnas y valores traducidos */
+const I18N_D=globalThis.I18N_D={"sheets": {"ventas": "sales", "clientes": "customers", "productos": "products", "sucursales": "branches", "ventas_sucio": "sales_raw", "ventas2": "sales2"}, "cols": {"id_venta": "sale_id", "fecha": "date", "id_cliente": "customer_id", "id_producto": "product_id", "id_sucursal": "branch_id", "cantidad": "quantity", "descuento": "discount", "nombre": "name", "segmento": "segment", "fecha_alta": "signup_date", "producto": "product", "categoria": "category", "precio": "price", "costo": "cost", "sucursal": "branch", "provincia": "province", "region": "region", "cliente": "customer", "monto": "amount", "total": "total", "margen": "margin", "anio": "year", "mes": "month", "canal": "channel", "ciudad": "city", "email": "email"}, "vals": {"empresa": "Business", "particular": "Individual", "deportes": "Sports", "hogar": "Home", "libreria": "Stationery", "tecnologia": "Technology", "lampara de escritorio": "Desk lamp", "set de sabanas": "Bed sheet set", "cafetera de filtro": "Drip coffee maker", "organizador de cocina": "Kitchen organizer", "almohada ergonomica": "Ergonomic pillow", "auriculares inalambricos": "Wireless headphones", "teclado mecanico": "Mechanical keyboard", "mouse optico": "Optical mouse", "cargador rapido usb-c": "USB-C fast charger", "parlante portatil": "Portable speaker", "soporte para notebook": "Laptop stand", "pelota de futbol": "Soccer ball", "mat de yoga": "Yoga mat", "mancuernas 5 kg": "5 kg dumbbells", "botella termica": "Insulated bottle", "cinta elastica": "Resistance band", "mochila deportiva": "Sports backpack", "cuaderno a5": "A5 notebook", "set de lapiceras": "Pen set", "agenda anual": "Annual planner", "resaltadores x6": "Highlighters x6", "carpeta a4": "A4 folder", "libro de cocina": "Cookbook", "atlas ilustrado": "Illustrated atlas", "tienda": "Store", "agenda 2026": "2026 planner"}};
 (function(){const tv=v=>{const t=v.trim();const x=I18N_D.vals[t.toLowerCase()];if(!x)return v;let y=x;if(t===t.toUpperCase()&&t!==t.toLowerCase())y=x.toUpperCase();else if(t===t.toLowerCase()&&t!==t.toUpperCase())y=x.toLowerCase();const a=v.match(/^\s*/)[0],b=v.match(/\s*$/)[0];return a+y+b;};for(const k of Object.keys(sheets)){const sh=sheets[k];sh[0]=sh[0].map(h=>I18N_D.cols[h]||h);for(let r=1;r<sh.length;r++)for(let c=0;c<sh[r].length;c++){if(typeof sh[r][c]==="string")sh[r][c]=tv(sh[r][c]);}}})();
   const book=new XL.Book(sheets);
   function runSQL(){ return {ok:false,error:{kind:"sql",message:"This app does not use SQL."}}; }
@@ -564,7 +564,7 @@ const ASSERT=(function(){
     equal(a,b,m){if(JSON.stringify(a)!==JSON.stringify(b))throw new Error((m?m+": ":"")+"expected "+nf(b)+" and got "+nf(a)+".");},
     num(a,b,m,tol){tol=tol===undefined?0.01:tol;if(a&&a.err)throw new Error((m?m+": ":"")+"the formula returned the error "+a.err+"."+(a.err==="#N/A"?" If you filled it down, lock the lookup ranges with $ (for example products!$A$2:$A$25).":""));if(typeof a!=="number"||isNaN(a)||Math.abs(a-b)>tol)throw new Error((m?m+": ":"")+"expected "+nf(b)+" and got "+(typeof a==="number"?nf(a):(a&&a.err)||JSON.stringify(a))+".");},
     text(a,b,m){if(a&&a.err)throw new Error((m?m+": ":"")+"the formula returned the error "+a.err+"."+(a.err==="#N/A"?" If you filled it down, lock the lookup ranges with $ (for example products!$A$2:$A$25).":""));if(String(a)!==String(b))throw new Error((m?m+": ":"")+"expected «"+b+"» and got «"+(a===null?"(empty)":a)+"».");},
-    err(a,code,m){if(!(a&&a.err===code))throw new Error((m?m+": ":"")+"expected the error "+code+" y se obtuvo "+(a&&a.err?a.err:JSON.stringify(a))+".");},
+    err(a,code,m){if(!(a&&a.err===code))throw new Error((m?m+": ":"")+"expected the error "+code+" but got "+(a&&a.err?a.err:JSON.stringify(a))+".");},
     cols(R,n,m){if(R.cols.length!==n)throw new Error((m?m+": ":"")+"the result should have "+n+" column"+(n===1?"":"s")+" and it has "+R.cols.length+".");},
     rows(act,exp,m,ordered){
       const p=(m?m+": ":"");
@@ -572,7 +572,7 @@ const ASSERT=(function(){
       if(act.length&&act[0].length!==exp[0].length)throw new Error(p+"each row should have "+exp[0].length+" column"+(exp[0].length===1?"":"s")+" and it has "+act[0].length+".");
       const a=act.map(key),b=exp.map(key);
       if(!ordered){a.sort();b.sort();}
-      for(let i=0;i<a.length;i++) if(a[i]!==b[i]){ if(ordered&&a.slice().sort().join()===b.slice().sort().join()) throw new Error(p+"the data is correct but the order is not: check the ORDER BY."); throw new Error(p+"a row does not match what was expected. First difference: expected "+JSON.stringify(exp[i].map(norm))+" y se obtuvo "+JSON.stringify(act[i].map(norm))+"."); }
+      for(let i=0;i<a.length;i++) if(a[i]!==b[i]){ if(ordered&&a.slice().sort().join()===b.slice().sort().join()) throw new Error(p+"the data is correct but the order is not: check the ORDER BY."); throw new Error(p+"a row does not match what was expected. First difference: expected "+JSON.stringify(exp[i].map(norm))+" and got "+JSON.stringify(act[i].map(norm))+"."); }
     }
   }; A.deepEqual=A.equal; return A;
 })();
@@ -645,7 +645,7 @@ function renderResult(r,label){
     if(!R.cols.length) h='<div class="muted">The query ran but returned no rows. To see data it must be a <code>SELECT</code>.</div>';
     else{ h='<div class="tblwrap"><table class="rs"><thead><tr>'+R.cols.map(c=>'<th>'+esc(c)+'</th>').join("")+'</tr></thead><tbody>';
       R.rows.slice(0,60).forEach(row=>{h+='<tr>'+row.map(v=>'<td'+(typeof v==="number"?' class="n"':'')+'>'+fmtCell(v)+'</td>').join("")+'</tr>';});
-      h+='</tbody></table></div>'; if(R.rows.length>60) h+='<div class="muted">… y '+(R.rows.length-60)+' more rows (showing the first 60).</div>'; if(!R.rows.length) h+='<div class="muted">0 rows.</div>'; }
+      h+='</tbody></table></div>'; if(R.rows.length>60) h+='<div class="muted">… and '+(R.rows.length-60)+' more rows (showing the first 60).</div>'; if(!R.rows.length) h+='<div class="muted">0 rows.</div>'; }
   }
   else if(r.mode==="formula"&&r.out){
     m=r.n+(r.n===1?" formula":" formulas");
