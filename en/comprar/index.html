@@ -38,7 +38,7 @@ code{background:var(--alt);padding:2px 7px;border-radius:6px}
 <label for="nombre">Full name</label><input type="text" id="nombre" autocomplete="name" required>
 <label for="email">Email (we’ll send the course here)</label><input type="email" id="email" autocomplete="email" required>
 <label class="chk"><input type="checkbox" id="acepto"><span>I have read and accept the <a href="../terminos/" target="_blank" rel="noopener">terms and conditions</a>.</span></label>
-<button class="btn" id="pdlBtn" type="button" hidden>Pay by card in US dollars</button><button class="btn" id="pagar" type="submit">Pay with Mercado Pago</button>
+<div class="pagos"><button class="btn pago" id="pdlBtn" type="button" hidden><span class="pago-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M2.5 9.5h19M6 15h4"/></svg></span><span class="pago-tx"><strong>Pay by card</strong><small>From any country · secure checkout by Paddle</small><span class="pago-chips"><span>Visa</span><span>Mastercard</span><span>Amex</span></span></span><span class="pago-ar" aria-hidden="true">›</span></button><p class="pago-o" id="pagoO" hidden><span>or</span></p><button class="btn pago" id="pagar" type="submit"><span class="pago-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7.5V18a2 2 0 0 0 2 2h14a1 1 0 0 0 1-1v-3"/><path d="M20 12V9a1 1 0 0 0-1-1H5a2 2 0 0 1 0-4h12v4"/><path d="M15.5 12H21v4h-5.5a2 2 0 0 1 0-4z"/></svg></span><span class="pago-tx"><strong>Pay with Mercado Pago</strong><small>From Argentina · charged in Argentine pesos</small></span></button></div>
 <p class="err" id="err" role="alert"></p>
 </form>
 <p style="font-size:.95rem;color:var(--muted)">You pay securely on Mercado Pago, by card or account balance. Prices are shown in US dollars at the day’s official exchange rate; Mercado Pago charges the equivalent in Argentine pesos (ARS), shown under the price. As soon as the payment is approved you get an email with the download link (the email and the course app are in Spanish for now). You have 10 days to cancel: <a href="../arrepentimiento/">cancellation button</a>.</p>
@@ -111,11 +111,11 @@ code{background:var(--alt);padding:2px 7px;border-radius:6px}
   }).catch(function(){$("precio").textContent="Ask us for the price by email"});
   $("f").addEventListener("submit",function(e){
     e.preventDefault(); $("err").textContent="";
-    var b=$("pagar"); b.disabled=true; b.textContent="Opening Mercado Pago…";
+    var b=$("pagar"); b.disabled=true; b.querySelector("strong").textContent="Opening Mercado Pago…";
     fetch("/api/crear-pago",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({curso:curso,nombre:$("nombre").value,email:$("email").value,acepto:$("acepto").checked,lang:"en"})})
       .then(function(r){return r.json().then(function(j){return{ok:r.ok,s:r.status,j:j}})})
       .then(function(x){ if(x.ok&&x.j.url){location.href=x.j.url}else{throw new Error(x.s===400?"Check your name and email, and accept the terms and conditions.":x.s===503?"Online purchase isn’t enabled yet. Please write to us at aditron.tech@gmail.com.":"We couldn’t start the payment. Please try again in a moment.")} })
-      .catch(function(er){$("err").textContent=er.message;b.disabled=false;b.textContent="Pay with Mercado Pago"});
+      .catch(function(er){$("err").textContent=er.message;b.disabled=false;b.querySelector("strong").textContent="Pay with Mercado Pago"});
   });
 })();
 </script>
@@ -129,11 +129,11 @@ code{background:var(--alt);padding:2px 7px;border-radius:6px}
     s.onload=function(){
       if(c.env==="sandbox")Paddle.Environment.set("sandbox");
       Paddle.Initialize({token:c.token});
-      var b=$("pdlBtn"),mp=$("pagar");b.hidden=false;mp.classList.add("btn-sec");mp.textContent="Pay in Argentine pesos (Mercado Pago)";
+      var b=$("pdlBtn"),mp=$("pagar");b.hidden=false;mp.classList.add("btn-sec");$("pagoO").hidden=false;
       Paddle.PricePreview({items:[{priceId:c.priceId,quantity:1}]}).then(function(r){
         var li=r.data.details.lineItems[0],p=$("precio"),d=document.createElement("div");
         d.className="precio";d.textContent=li.formattedTotals.total;var n=document.createElement("small");
-        n.style.cssText="display:block;font-size:.9rem;font-weight:500;color:var(--muted)";n.textContent="Charged in US dollars by our reseller Paddle, with local taxes included where they apply.";d.appendChild(n);
+        n.style.cssText="display:block;font-size:.9rem;font-weight:500;color:var(--muted)";n.textContent="Charged by our reseller Paddle, with local taxes included where they apply.";d.appendChild(n);
         p.style.display="none";$("lanz").style.display="none";p.parentNode.insertBefore(d,p);
       }).catch(function(){});
       b.addEventListener("click",function(){

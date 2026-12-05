@@ -38,7 +38,7 @@ code{background:var(--alt);padding:2px 7px;border-radius:6px}
 <label for="nombre">Nome completo</label><input type="text" id="nombre" autocomplete="name" required>
 <label for="email">E-mail (enviamos o curso para cá)</label><input type="email" id="email" autocomplete="email" required>
 <label class="chk"><input type="checkbox" id="acepto"><span>Li e aceito os <a href="../terminos/" target="_blank" rel="noopener">termos e condições</a>.</span></label>
-<button class="btn" id="pdlBtn" type="button" hidden>Pagar com cartão em dólares</button><button class="btn" id="pagar" type="submit">Pagar com Mercado Pago</button>
+<div class="pagos"><button class="btn pago" id="pdlBtn" type="button" hidden><span class="pago-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M2.5 9.5h19M6 15h4"/></svg></span><span class="pago-tx"><strong>Pagar com cartão ou Pix</strong><small>De qualquer país · checkout seguro da Paddle</small><span class="pago-chips"><span>Pix</span><span>Visa</span><span>Mastercard</span><span>Amex</span></span></span><span class="pago-ar" aria-hidden="true">›</span></button><p class="pago-o" id="pagoO" hidden><span>ou</span></p><button class="btn pago" id="pagar" type="submit"><span class="pago-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7.5V18a2 2 0 0 0 2 2h14a1 1 0 0 0 1-1v-3"/><path d="M20 12V9a1 1 0 0 0-1-1H5a2 2 0 0 1 0-4h12v4"/><path d="M15.5 12H21v4h-5.5a2 2 0 0 1 0-4z"/></svg></span><span class="pago-tx"><strong>Pagar com Mercado Pago</strong><small>Na Argentina · cobrado em pesos argentinos</small></span></button></div>
 <p class="err" id="err" role="alert"></p>
 </form>
 <p style="font-size:.95rem;color:var(--muted)">Você paga com segurança no Mercado Pago, com cartão ou saldo em conta. Os preços aparecem em dólares, pela cotação oficial do dia; o Mercado Pago cobra o equivalente em pesos argentinos (ARS), indicado embaixo do preço. Assim que o pagamento é aprovado, chega um e-mail com o link de download (o e-mail e o app do curso estão em espanhol por enquanto). Você tem 10 dias para desistir: <a href="../arrepentimiento/">botão de arrependimento</a>.</p>
@@ -111,11 +111,11 @@ code{background:var(--alt);padding:2px 7px;border-radius:6px}
   }).catch(function(){$("precio").textContent="Consulte o preço por e-mail"});
   $("f").addEventListener("submit",function(e){
     e.preventDefault(); $("err").textContent="";
-    var b=$("pagar"); b.disabled=true; b.textContent="Abrindo o Mercado Pago…";
+    var b=$("pagar"); b.disabled=true; b.querySelector("strong").textContent="Abrindo o Mercado Pago…";
     fetch("/api/crear-pago",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({curso:curso,nombre:$("nombre").value,email:$("email").value,acepto:$("acepto").checked,lang:"pt"})})
       .then(function(r){return r.json().then(function(j){return{ok:r.ok,s:r.status,j:j}})})
       .then(function(x){ if(x.ok&&x.j.url){location.href=x.j.url}else{throw new Error(x.s===400?"Confira o seu nome e e-mail, e aceite os termos e condições.":x.s===503?"A compra online ainda não está habilitada. Escreva para aditron.tech@gmail.com.":"Não foi possível iniciar o pagamento. Tente de novo em um momento.")} })
-      .catch(function(er){$("err").textContent=er.message;b.disabled=false;b.textContent="Pagar com Mercado Pago"});
+      .catch(function(er){$("err").textContent=er.message;b.disabled=false;b.querySelector("strong").textContent="Pagar com Mercado Pago"});
   });
 })();
 </script>
@@ -129,11 +129,11 @@ code{background:var(--alt);padding:2px 7px;border-radius:6px}
     s.onload=function(){
       if(c.env==="sandbox")Paddle.Environment.set("sandbox");
       Paddle.Initialize({token:c.token});
-      var b=$("pdlBtn"),mp=$("pagar");b.hidden=false;mp.classList.add("btn-sec");mp.textContent="Pagar em pesos argentinos (Mercado Pago)";
+      var b=$("pdlBtn"),mp=$("pagar");b.hidden=false;mp.classList.add("btn-sec");$("pagoO").hidden=false;
       Paddle.PricePreview({items:[{priceId:c.priceId,quantity:1}]}).then(function(r){
         var li=r.data.details.lineItems[0],p=$("precio"),d=document.createElement("div");
         d.className="precio";d.textContent=li.formattedTotals.total;var n=document.createElement("small");
-        n.style.cssText="display:block;font-size:.9rem;font-weight:500;color:var(--muted)";n.textContent="Cobrado em dólares pela nossa revendedora Paddle, com impostos locais incluídos quando aplicável.";d.appendChild(n);
+        n.style.cssText="display:block;font-size:.9rem;font-weight:500;color:var(--muted)";n.textContent="Cobrado pela nossa revendedora Paddle, com impostos locais incluídos quando aplicável.";d.appendChild(n);
         p.style.display="none";$("lanz").style.display="none";p.parentNode.insertBefore(d,p);
       }).catch(function(){});
       b.addEventListener("click",function(){

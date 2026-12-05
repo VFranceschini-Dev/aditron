@@ -34,3 +34,20 @@ footer a { color:var(--muted); margin-right:16px; }
 .langsel-m a[aria-current]::after { content:" ✓"; color:#10b981; }
 @media (max-width:520px) { .top a.back { display:none; } }
 .btn.btn-sec { background:transparent; color:var(--text) !important; border:1.5px solid var(--line); margin-top:10px; }
+/* Botonera de formas de pago (/en|pt/comprar/) */
+.pagos { margin-top:6px; }
+.btn.pago { display:flex; align-items:center; gap:14px; text-align:left; padding:14px 18px; font-size:1rem; line-height:1.3; }
+.btn.pago[hidden], .pago-o[hidden] { display:none; }
+.pago-ic { display:grid; place-items:center; width:46px; height:46px; border-radius:11px; background:rgba(255,255,255,.18); flex:none; }
+.pago-tx { flex:1; display:flex; flex-direction:column; gap:2px; min-width:0; }
+.pago-tx strong { font-size:1.08rem; }
+.pago-tx small { font-weight:500; font-size:.88rem; opacity:.92; }
+.pago-chips { display:flex; flex-wrap:wrap; gap:6px; margin-top:7px; }
+.pago-chips span { font-size:.72rem; font-weight:700; letter-spacing:.02em; padding:2px 9px; border-radius:999px; background:rgba(255,255,255,.22); }
+.pago-ar { font-size:1.7rem; line-height:1; opacity:.85; }
+.pago-o { display:flex; align-items:center; gap:12px; color:var(--muted); font-size:.85rem; margin:16px 0; }
+.pago-o::before, .pago-o::after { content:""; flex:1; height:1px; background:var(--line); }
+.btn.pago.btn-sec { background:var(--alt); color:var(--text) !important; border:1.5px solid var(--line); margin-top:0; padding:12px 18px; }
+.btn.pago.btn-sec:hover { filter:none; border-color:#94a3b8; }
+.btn.pago.btn-sec .pago-ic { background:rgba(0,158,227,.12); color:#0284c7; width:40px; height:40px; }
+.btn.pago.btn-sec small { color:var(--muted); opacity:1; }
