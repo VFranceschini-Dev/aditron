@@ -52,6 +52,26 @@
       ],
       "destination": "/pt/gracias/",
       "permanent": false
+    },
+    {
+      "source": "/pricing",
+      "destination": "/en/pricing/",
+      "permanent": false
+    },
+    {
+      "source": "/terms",
+      "destination": "/en/terminos/",
+      "permanent": false
+    },
+    {
+      "source": "/privacy",
+      "destination": "/en/privacidad/",
+      "permanent": false
+    },
+    {
+      "source": "/refunds",
+      "destination": "/en/refunds/",
+      "permanent": false
     }
   ]
 }

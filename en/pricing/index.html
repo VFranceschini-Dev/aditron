@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pricing | Aditron</title>
+<meta name="description" content="Aditron course prices in US dollars: one-time payment, Windows app that works offline, refund within 14 days.">
+<meta name="theme-color" content="#0F172A">
+<link rel="canonical" href="https://aditron.com.ar/en/pricing/">
+<script>(function(){var t;try{t=localStorage.getItem("aditron-theme")}catch(e){}if(!t&&window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches)t="dark";document.documentElement.setAttribute("data-theme",t==="dark"?"dark":"light")})();</script>
+<link rel="stylesheet" href="/assets/legal.css">
+<style>.wrap.wide{width:min(1040px,92vw)}.lead{font-size:1.15rem;color:var(--muted);max-width:700px}
+.pk{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));margin:28px 0}
+.pkc{background:var(--alt);border:1px solid var(--line);border-radius:16px;padding:22px;display:flex;flex-direction:column}
+.pkc h3{margin:0 0 6px;font-size:1.15rem}.pkc .pr{font-size:1.7rem;font-weight:800;margin:4px 0 2px;min-height:1.4em}.pkc .pr small{font-size:.9rem;font-weight:500;color:var(--muted)}
+.pkc p{margin:6px 0 16px;flex:1}.pkc .btn{text-align:center}.nota{color:var(--muted);font-size:.92rem}</style>
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/favicon-192.png" type="image/png" sizes="192x192">
+<link rel="shortcut icon" href="/favicon.ico">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+</head>
+<body>
+<header class="top"><div class="wrap wide"><a href="/en/" aria-label="Aditron, back to home"><img src="/assets/logo-horizontal-claro.svg" alt="Aditron"></a><a class="back" href="/en/">← Back to the site</a></div></header>
+<main><div class="wrap wide">
+<h1>Pricing</h1>
+<p class="lead">Every course is a <strong>one-time payment</strong>: no subscription and no renewals. You get a Windows app that works offline, with your progress saved, and a self-study certificate when you finish. Each course has a free version you can try in the browser first.</p>
+<div class="pk">
+<article class="pkc"><h3>Academia Python</h3><div class="pr" data-curso="python">&nbsp;</div><p>From zero to automating data tasks: 10 modules with video, more than 80 exercises and a final project. Windows app, works offline.</p><a class="btn" href="/en/comprar/?curso=python">Buy</a></article>
+<article class="pkc"><h3>Academia SQL</h3><div class="pr" data-curso="sql">&nbsp;</div><p>From zero to data analyst: 10 modules with video, more than 80 exercises and a final project. Windows app, works offline.</p><a class="btn" href="/en/comprar/?curso=sql">Buy</a></article>
+<article class="pkc"><h3>Python + SQL bundle</h3><div class="pr" data-curso="pack">&nbsp;</div><p>Both full courses with a single payment: 20 modules with video, final projects and a certificate for each course. Windows app, works offline.</p><a class="btn" href="/en/comprar/?curso=pack">Buy</a></article>
+<article class="pkc"><h3>Academia JavaScript</h3><div class="pr" data-curso="js">&nbsp;</div><p>Fundamentals, functions, arrays, DOM, events, async code and a final project: 10 modules with 96 short steps and automatic grading. Windows app, works offline.</p><a class="btn" href="/en/comprar/?curso=js">Buy</a></article>
+<article class="pkc"><h3>Academia Git y GitHub</h3><div class="pr" data-curso="git">&nbsp;</div><p>Repositories, branches, conflicts, remotes, pull requests and Actions: 10 modules with 77 steps in a simulated terminal. Windows app, works offline.</p><a class="btn" href="/en/comprar/?curso=git">Buy</a></article>
+<article class="pkc"><h3>Academia Excel</h3><div class="pr" data-curso="xl">&nbsp;</div><p>Formulas, XLOOKUP, PivotTables, charts and dashboards: 10 modules and 90 steps with automatic grading and practice data. Windows app, works offline.</p><a class="btn" href="/en/comprar/?curso=xl">Buy</a></article>
+<article class="pkc"><h3>Academia Power BI</h3><div class="pr" data-curso="bi">&nbsp;</div><p>Power Query, star-schema modeling, DAX and report design: 10 modules and 84 steps with automatic grading of your DAX measures. Windows app, works offline.</p><a class="btn" href="/en/comprar/?curso=bi">Buy</a></article>
+<article class="pkc"><h3>Academia Data Analyst</h3><div class="pr" data-curso="da">&nbsp;</div><p>Data cleaning, formulas, PivotTables, SQL and KPI dashboards: 10 modules with 91 hands-on steps. Windows app, works offline.</p><a class="btn" href="/en/comprar/?curso=da">Buy</a></article>
+<article class="pkc"><h3>Academia Testing QA</h3><div class="pr" data-curso="qa">&nbsp;</div><p>Test cases, bug reporting, exploratory testing, SQL and APIs: 10 modules with 90 hands-on steps. Windows app, works offline.</p><a class="btn" href="/en/comprar/?curso=qa">Buy</a></article>
+</div>
+<p class="nota">Prices in US dollars. When you pay by card, the order is processed by our online reseller Paddle.com, the Merchant of Record, and local sales taxes are added at checkout where they apply. Customers in Argentina can also pay in Argentine pesos with Mercado Pago. Full refund within 14 days: see our <a href="/en/refunds/">refund policy</a>.</p>
+<h2>What you get</h2>
+<ul><li>The full course as a Windows app (download link by email right after payment)</li><li>Lifetime access to the version you buy, with no monthly fees</li><li>Automatic grading of your exercises and practice data</li><li>Certificate of completion (self-study certificate)</li><li>Email support at <a href="mailto:aditron.tech@gmail.com">aditron.tech@gmail.com</a></li></ul>
+<p class="nota">The course apps are currently in Spanish; English and Portuguese editions are on the way.</p>
+<script>
+(function(){
+  var els=[].slice.call(document.querySelectorAll(".pr[data-curso]:not([data-fijo])")); if(!els.length)return;
+  var R=0, rate=fetch("https://dolarapi.com/v1/dolares/oficial").then(function(r){return r.json()}).then(function(d){var v=Number(d.venta);if(v>100)R=v}).catch(function(){});
+  function conv(el){rate.then(function(){return fetch("/api/producto?curso="+el.getAttribute("data-curso"))}).then(function(r){return r.json()}).then(function(d){if(d&&d.precio&&R)el.innerHTML="USD "+Math.round(d.precio/R)+" <small>one-time</small>"}).catch(function(){})}
+  var pdl=null;
+  function paddle(c){return new Promise(function(ok){if(pdl)return ok();var s=document.createElement("script");s.src="https://cdn.paddle.com/paddle/v2/paddle.js";s.onload=function(){if(c.env==="sandbox")Paddle.Environment.set("sandbox");Paddle.Initialize({token:c.token});pdl=1;ok()};document.head.appendChild(s)})}
+  els.forEach(function(el){
+    fetch("/api/paddle?curso="+el.getAttribute("data-curso")).then(function(r){return r.ok?r.json():null}).then(function(c){
+      if(!c||!c.priceId)return conv(el);
+      paddle(c).then(function(){return Paddle.PricePreview({items:[{priceId:c.priceId,quantity:1}]})}).then(function(r){el.innerHTML="";el.textContent=r.data.details.lineItems[0].formattedTotals.total+" ";var s=document.createElement("small");s.textContent="one-time";el.appendChild(s)}).catch(function(){conv(el)});
+    }).catch(function(){conv(el)});
+  });
+})();
+</script>
+</div></main>
+<footer><div class="wrap wide"><a href="/en/pricing/">Pricing</a><a href="/en/terminos/">Terms and conditions</a><a href="/en/privacidad/">Privacy policy</a><a href="/en/refunds/">Refund policy</a><a href="mailto:aditron.tech@gmail.com">aditron.tech@gmail.com</a><p>© 2026 Aditron · Chaco, Argentina</p></div></footer>
+</body>
+</html>
