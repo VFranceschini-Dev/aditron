@@ -41,7 +41,7 @@ code{background:var(--alt);padding:2px 7px;border-radius:6px}
 <button class="btn" id="pagar" type="submit">Pay with Mercado Pago</button>
 <p class="err" id="err" role="alert"></p>
 </form>
-<p style="font-size:.95rem;color:var(--muted)">You pay securely on Mercado Pago, by card or account balance. The price is charged in Argentine pesos (ARS). As soon as the payment is approved you get an email with the download link (the email and the course app are in Spanish for now). You have 10 days to cancel: <a href="../arrepentimiento/">cancellation button</a>.</p>
+<p style="font-size:.95rem;color:var(--muted)">You pay securely on Mercado Pago, by card or account balance. Prices are shown in US dollars at the day’s official exchange rate; Mercado Pago charges the equivalent in Argentine pesos (ARS), shown under the price. As soon as the payment is approved you get an email with the download link (the email and the course app are in Spanish for now). You have 10 days to cancel: <a href="../arrepentimiento/">cancellation button</a>.</p>
 
 <h2>In Argentina and prefer a bank transfer?</h2>
 <p>Transfer to one of these aliases and send the receipt to <a href="mailto:aditron.tech@gmail.com?subject=Comprobante%20Academia%20Python">aditron.tech@gmail.com</a>. We’ll send you the course by email.</p>
@@ -106,8 +106,8 @@ code{background:var(--alt);padding:2px 7px;border-radius:6px}
     var ul=document.querySelector(".box ul"); if(ul)ul.innerHTML="<li>Full Academia Python: 10 modules with video and a final project</li><li>Full Academia SQL: 10 modules with video and a final project</li><li>Two Windows apps that work offline and save your progress</li><li>Aditron certificate of completion for each course</li><li>One payment and one email with both downloads</li>";
     var mt2=document.querySelector('a[href^="mailto:aditron.tech@gmail.com?subject=Comprobante"]'); if(mt2)mt2.href="mailto:aditron.tech@gmail.com?subject=Comprobante%20Pack%20Python%20SQL";
   }
-  fetch("/api/producto?curso="+curso).then(function(r){return r.json()}).then(function(d){
-    if(d&&d.precio){var fm=function(n){return "ARS "+Number(n).toLocaleString("en-US")};$("precio").textContent=fm(d.precio);if(d.regular){var t=document.createElement("s");t.textContent=fm(d.regular);$("precio").insertBefore(t,$("precio").firstChild);$("lanz").hidden=false}}else{$("precio").textContent="Ask us for the price by email"}
+  var R=0;fetch("https://dolarapi.com/v1/dolares/oficial").then(function(r){return r.json()}).then(function(d){var v=Number(d.venta);if(v>100)R=v}).catch(function(){}).then(function(){return fetch("/api/producto?curso="+curso)}).then(function(r){return r.json()}).then(function(d){
+    if(d&&d.precio){var fm=function(n){return R?"USD "+Math.round(n/R).toLocaleString("en-US"):"ARS "+Number(n).toLocaleString("en-US")};$("precio").textContent=fm(d.precio);if(d.regular){var t=document.createElement("s");t.textContent=fm(d.regular);$("precio").insertBefore(t,$("precio").firstChild);$("lanz").hidden=false}if(R){var a=document.createElement("small");a.style.cssText="display:block;font-size:.9rem;font-weight:500;color:var(--muted)";a.textContent="Mercado Pago charges ARS "+Number(d.precio).toLocaleString("en-US")+" (official rate: USD 1 = ARS "+R.toLocaleString("en-US")+")";$("precio").appendChild(a)}}else{$("precio").textContent="Ask us for the price by email"}
   }).catch(function(){$("precio").textContent="Ask us for the price by email"});
   $("f").addEventListener("submit",function(e){
     e.preventDefault(); $("err").textContent="";
