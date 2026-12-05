@@ -16,6 +16,9 @@ const ev = (o) => JSON.stringify(Object.assign({ event_type: "transaction.comple
   // Datos públicos del checkout
   let r = await run("../api/paddle", { query: { curso: "xl" } }); assert.equal(r.statusCode, 200); assert.deepEqual(JSON.parse(r.body), { token: "test_tok", env: "sandbox", priceId: "pri_xl" });
   r = await run("../api/paddle", { query: { curso: "sql" } }); assert.equal(r.statusCode, 404); // sin precio en Paddle: sigue solo Mercado Pago
+  process.env.PADDLE_PRICE_SQL = "29"; process.env.ARCHIVO_URL_SQL = "https://ejemplo.test/sql.zip";
+  r = await run("../api/paddle", { query: { curso: "sql" } }); assert.equal(r.statusCode, 404); // un monto en vez del código pri_ no habilita el botón
+  delete process.env.PADDLE_PRICE_SQL;
   const ts = Math.floor(Date.now() / 1000);
   // Firma inválida, vieja o con otro secreto
   let c = ev(); r = await run("../api/webhook-paddle", { method: "POST", rawBody: c, headers: { "paddle-signature": firmar(c, ts, "otro") } }); assert.equal(r.statusCode, 401);

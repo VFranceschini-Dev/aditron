@@ -5,7 +5,7 @@ const { producto, PRODUCTOS, responder } = require("./_lib");
 function paddleListo(p) {
   const e = process.env;
   const archivos = (p.incluye || [p.clave]).every(k => e[PRODUCTOS[k].archivoEnv]);
-  return !!(e.PADDLE_CLIENT_TOKEN && e.PADDLE_API_KEY && e.PADDLE_WEBHOOK_SECRET && e["PADDLE_PRICE_" + p.clave.toUpperCase()] && archivos);
+  return !!(e.PADDLE_CLIENT_TOKEN && e.PADDLE_API_KEY && e.PADDLE_WEBHOOK_SECRET && /^pri_[a-z0-9]+$/i.test(e["PADDLE_PRICE_" + p.clave.toUpperCase()] || "") && archivos);
 }
 
 module.exports = (req, res) => {
