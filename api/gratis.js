@@ -11,8 +11,8 @@ const ARCHIVOS = {
 };
 // Versiones traducidas (?lang=en|pt). Si un curso todavía no tiene su idioma, se entrega la versión en español.
 const TRADUCIDOS = {
-  en: { xl: "Academia-Excel-Gratis-Windows-EN.zip", bi: "Academia-PowerBI-Gratis-Windows-EN.zip", da: "Academia-DataAnalyst-Gratis-Windows-EN.zip" },
-  pt: { xl: "Academia-Excel-Gratis-Windows-PT.zip", bi: "Academia-PowerBI-Gratis-Windows-PT.zip", da: "Academia-DataAnalyst-Gratis-Windows-PT.zip" }
+  en: { xl: "Academia-Excel-Gratis-Windows-EN.zip", bi: "Academia-PowerBI-Gratis-Windows-EN.zip", da: "Academia-DataAnalyst-Gratis-Windows-EN.zip", qa: "Academia-TestingQA-Gratis-Windows-EN.zip" },
+  pt: { xl: "Academia-Excel-Gratis-Windows-PT.zip", bi: "Academia-PowerBI-Gratis-Windows-PT.zip", da: "Academia-DataAnalyst-Gratis-Windows-PT.zip", qa: "Academia-TestingQA-Gratis-Windows-PT.zip" }
 };
 const { rpc } = require("./_supabase");
 module.exports = async (req, res) => {
