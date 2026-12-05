@@ -33,3 +33,4 @@ footer a { color:var(--muted); margin-right:16px; }
 .langsel-m a[aria-current] { color:#fff; font-weight:700; }
 .langsel-m a[aria-current]::after { content:" ✓"; color:#10b981; }
 @media (max-width:520px) { .top a.back { display:none; } }
+.btn.btn-sec { background:transparent; color:var(--text) !important; border:1.5px solid var(--line); margin-top:10px; }

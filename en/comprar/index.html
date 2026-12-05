@@ -38,7 +38,7 @@ code{background:var(--alt);padding:2px 7px;border-radius:6px}
 <label for="nombre">Full name</label><input type="text" id="nombre" autocomplete="name" required>
 <label for="email">Email (we’ll send the course here)</label><input type="email" id="email" autocomplete="email" required>
 <label class="chk"><input type="checkbox" id="acepto"><span>I have read and accept the <a href="../terminos/" target="_blank" rel="noopener">terms and conditions</a>.</span></label>
-<button class="btn" id="pagar" type="submit">Pay with Mercado Pago</button>
+<button class="btn" id="pdlBtn" type="button" hidden>Pay by card in US dollars</button><button class="btn" id="pagar" type="submit">Pay with Mercado Pago</button>
 <p class="err" id="err" role="alert"></p>
 </form>
 <p style="font-size:.95rem;color:var(--muted)">You pay securely on Mercado Pago, by card or account balance. Prices are shown in US dollars at the day’s official exchange rate; Mercado Pago charges the equivalent in Argentine pesos (ARS), shown under the price. As soon as the payment is approved you get an email with the download link (the email and the course app are in Spanish for now). You have 10 days to cancel: <a href="../arrepentimiento/">cancellation button</a>.</p>
@@ -117,6 +117,35 @@ code{background:var(--alt);padding:2px 7px;border-radius:6px}
       .then(function(x){ if(x.ok&&x.j.url){location.href=x.j.url}else{throw new Error(x.s===400?"Check your name and email, and accept the terms and conditions.":x.s===503?"Online purchase isn’t enabled yet. Please write to us at aditron.tech@gmail.com.":"We couldn’t start the payment. Please try again in a moment.")} })
       .catch(function(er){$("err").textContent=er.message;b.disabled=false;b.textContent="Pay with Mercado Pago"});
   });
+})();
+</script>
+<script>
+(function(){
+  var L="en",$=function(i){return document.getElementById(i)};
+  var q=(new URLSearchParams(location.search).get("curso")||"").toLowerCase(),curso=q==="javascript"?"js":["sql","js","git","da","qa","bi","xl","pack"].indexOf(q)>=0?q:"python";
+  fetch("/api/paddle?curso="+curso).then(function(r){return r.ok?r.json():null}).then(function(c){
+    if(!c||!c.token||!c.priceId)return;
+    var s=document.createElement("script");s.src="https://cdn.paddle.com/paddle/v2/paddle.js";
+    s.onload=function(){
+      if(c.env==="sandbox")Paddle.Environment.set("sandbox");
+      Paddle.Initialize({token:c.token});
+      var b=$("pdlBtn"),mp=$("pagar");b.hidden=false;mp.classList.add("btn-sec");mp.textContent="Pay in Argentine pesos (Mercado Pago)";
+      Paddle.PricePreview({items:[{priceId:c.priceId,quantity:1}]}).then(function(r){
+        var li=r.data.details.lineItems[0],p=$("precio"),d=document.createElement("div");
+        d.className="precio";d.textContent=li.formattedTotals.total;var n=document.createElement("small");
+        n.style.cssText="display:block;font-size:.9rem;font-weight:500;color:var(--muted)";n.textContent="Charged in US dollars by our reseller Paddle, with local taxes included where they apply.";d.appendChild(n);
+        p.style.display="none";$("lanz").style.display="none";p.parentNode.insertBefore(d,p);
+      }).catch(function(){});
+      b.addEventListener("click",function(){
+        $("err").textContent="";if(!$("acepto").checked){$("err").textContent="Please accept the terms and conditions.";return}
+        var em=$("email").value.trim(),o={items:[{priceId:c.priceId,quantity:1}],customData:{curso:curso,lang:L,nombre:$("nombre").value.trim().slice(0,80)},
+          settings:{displayMode:"overlay",locale:L,successUrl:location.origin+"/"+L+"/gracias/?estado=ok"}};
+        if(/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em))o.customer={email:em};
+        Paddle.Checkout.open(o);
+      });
+    };
+    document.head.appendChild(s);
+  }).catch(function(){});
 })();
 </script>
 </div></main>
