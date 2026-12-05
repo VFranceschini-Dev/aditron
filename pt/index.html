@@ -710,9 +710,9 @@ a.addEventListener("timeupdate",function(){if(a.duration)prog.style.width=(a.cur
 </script>
 <script>
 (function(){
-  var R=0,rate=fetch("https://dolarapi.com/v1/dolares/oficial").then(function(r){return r.json()}).then(function(d){var v=Number(d.venta);if(v>100)R=v}).catch(function(){});var fmt=function(n){return R?"USD "+Math.round(n/R).toLocaleString("pt-BR"):"ARS "+Number(n).toLocaleString("pt-BR")};
+  var U={"python":29,"sql":29,"pack":49,"js":27,"git":24,"xl":19,"bi":29,"da":29,"qa":29};
   var boxes={};
-  document.querySelectorAll('.card-actions a[href^="/comprar/"], .sc-actions a[href^="/comprar/"]').forEach(function(a){
+  document.querySelectorAll('.card-actions a[href*="/comprar/"], .sc-actions a[href*="/comprar/"]').forEach(function(a){
     var q=(a.getAttribute("href").split("curso=")[1]||"python").toLowerCase();
     var k=q==="javascript"?"js":q;
     var wrap=a.parentNode, div=document.createElement("div");
@@ -721,10 +721,9 @@ a.addEventListener("timeupdate",function(){if(a.duration)prog.style.width=(a.cur
     (boxes[k]=boxes[k]||[]).push(div);
   });
   Object.keys(boxes).forEach(function(k){
-    rate.then(function(){return fetch("/api/producto?curso="+k)}).then(function(r){return r.json()}).then(function(d){
-      if(!d||!d.precio)return;
-      var h="<b>"+fmt(d.precio)+"</b>"+(d.regular?"<s>"+fmt(d.regular)+"</s>":"")+"<small>pagamento único</small>";
-      boxes[k].forEach(function(el){el.innerHTML=h});
+    if(!U[k])return;var pinta=function(reg){var h="<b>USD "+U[k]+"</b>"+(reg?"<s>USD "+reg+"</s>":"")+"<small>pagamento único</small>";boxes[k].forEach(function(el){el.innerHTML=h})};pinta(0);
+    fetch("/api/producto?curso="+k).then(function(r){return r.json()}).then(function(d){
+      if(d&&d.precio&&d.regular>d.precio)pinta(Math.round(U[k]*d.regular/d.precio));
     }).catch(function(){});
   });
 })();
